@@ -8,11 +8,11 @@ WhereRebirth serves Retrofit requests locally because the legacy server is no lo
 fall back to JSON generated from the JavaBean return type. Lists and page data contain five records
 by default.
 
-Run `gradlew :app:testDevDebugUnitTest --tests *.GenerateApiMocksTest` to regenerate every fixture
+Run `./gradlew :app:testDevDebugUnitTest --tests "*.GenerateApiMocksTest" --rerun-tasks` to regenerate every fixture
 after editing `RetrofitApi` or its response JavaBeans. `_index.json` maps API methods to files.
 Regeneration overwrites hand-edited fixtures, including the home page data.
 
-Run `gradlew :app:testDevDebugUnitTest --tests *.ValidateApiMocksTest` to verify that every fixture
+Run `./gradlew :app:testDevDebugUnitTest --tests "*.ValidateApiMocksTest" --rerun-tasks` to verify that every fixture
 parses as the declared `JcsResponse<T>` type.
 
 The existing Retrofit converters, RxJava observers, and `onError` handlers are intentionally kept.

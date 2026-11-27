@@ -2,13 +2,13 @@
 
 [简体中文](README.zh-CN.md) | English
 
-WhereRebirth is an offline-restored Android local-life application based on a discontinued legacy project. It runs as a self-contained demo for learning, compatibility research, and portfolio demonstration.
+WhereRebirth is an offline-restored Android local-life application based on a discontinued legacy project. It runs as a self-contained demo for learning, compatibility research, and remembrance.
 
 ## Demo mode
 
 The original backend and push/share services are retired. Everything needed by the demo is bundled locally:
 
-- **Login:** any non-empty account and password (or verification code) succeeds. The UI shows that the account is not verified on this device.
+- **Login:** any non-empty phone number and password (or verification code) succeeds. The UI shows that the account is not verified on this device.
 - **API data:** Retrofit requests are answered by editable JSON fixtures under `app/src/main/assets/mock/api/`.
 - **Images:** banners, food, hotels, travel, mall, jobs, news, and avatars use bundled local images in `app/src/main/res/drawable-nodpi/`.
 - **Third-party login/share:** Facebook and Google buttons return a local demo account; sharing opens the system share sheet.
@@ -92,10 +92,4 @@ The repository contains no production credentials, private account details, API 
 
 The original project and its dependencies may have separate copyright and licensing terms. This repository does not claim ownership of the legacy source code and does not add a blanket open-source license. Confirm redistribution rights and add an appropriate license only after obtaining the necessary authorization.
 
-## Engineering maintenance record
-
-### November 20, 2026: Agent completion and implementation principles
-
-Long-term guidance is maintained in [AGENTS.md](AGENTS.md). This revision adds four requirements: update relevant Markdown and version records when work is complete; correct outdated or inaccurate technical descriptions; avoid excessive defensive logic; and synchronize remote changes again before committing and pushing a large task, resolving conflicts before delivery. User-visible changes belong in user release notes, while engineering maintenance is recorded here.
-
-Only engineering documents change. Static checks cover rule consistency, preservation of prior content, newly added local links and `git diff --check`; no build, tests, Lint or device verification ran.
+See [AGENTS.md](AGENTS.md) for engineering rules and the [development record](docs/DEVELOPMENT_HISTORY.en.md) for revisions and actual checks.

@@ -43,8 +43,10 @@ Gradle 8.13 不能在 Java 25 上运行，请把 Gradle JDK 设为 JDK 17。
 ### 校验全部 JSON
 
 ```bash
-./gradlew :app:testDevDebugUnitTest --tests "com.jiechengsheng.city.api.ValidateApiMocksTest"
+./gradlew :app:testDevDebugUnitTest --tests "com.jiechengsheng.city.api.ValidateApiMocksTest" --rerun-tasks
 ```
+
+修改资产 JSON 后请保留 `--rerun-tasks`。Gradle 不把 `src/main/assets` 作为该测试的输入，直接重跑可能显示 `UP-TO-DATE` 并跳过校验，不能把旧结果当作本次通过。
 
 ### 重新生成全部 JSON
 
@@ -88,10 +90,4 @@ Gradle 8.13 不能在 Java 25 上运行，请把 Gradle JDK 设为 JDK 17。
 
 原项目及其依赖可能具有各自的版权和许可证条款。本仓库不声明拥有旧项目源代码，也未提供统一的开源许可证。重新分发前请确认授权并添加合适的许可证。
 
-## 工程维护记录
-
-### 2026-11-20：Agent 任务收尾与实现原则
-
-长期约定见 [AGENTS.md](AGENTS.md)。本次补充四项要求：完成工作后同步相关 Markdown 与版本更新日志；修正过时或错误的技术说明；避免过度防御式编程；大规模任务在 commit / push 前再次 update，处理远程冲突后再交付。用户可感知变化沿用用户版本日志，纯工程维护记于本文。
-
-本次仅修改工程文档，静态检查覆盖规则一致性、原有内容保全、新增本地链接与 `git diff --check`；未运行构建、测试、Lint 或设备验证。
+工程规则见 [AGENTS.md](AGENTS.md)，修订与检查范围见[开发记录](docs/DEVELOPMENT_HISTORY.md)。
