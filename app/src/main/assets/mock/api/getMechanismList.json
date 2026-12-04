@@ -7,125 +7,115 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "per_page": 6,
+    "prev_page_url": null,
+    "to": 6,
+    "total": 6,
     "data": [
       {
         "id": 1,
-        "title": "Balanga",
-        "address": "Bataan, Philippines",
-        "lat": 14.6005,
-        "lng": 120.9852,
-        "distance": 1.2000000000000002,
+        "title": "Bataan Provincial Tourism & One-Stop Service Center",
+        "address": "Capitol Drive, City of Balanga, Bataan",
+        "lat": 14.6668,
+        "lng": 120.5388,
+        "distance": 5.4,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Government",
+          "One-Stop Service",
+          "Tourism"
         ],
         "native_select": false
       },
       {
         "id": 2,
-        "title": "Bataan",
-        "address": "Bataan, Philippines",
-        "lat": 14.601500000000001,
-        "lng": 120.9862,
-        "distance": 1.6,
+        "title": "Bataan Provincial Capitol",
+        "address": "Capitol Drive, City of Balanga, Bataan",
+        "lat": 14.6608,
+        "lng": 120.5366,
+        "distance": 5.6,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Provincial Government",
+          "Landmark"
         ],
         "native_select": false
       },
       {
         "id": 3,
-        "title": "Mariveles",
-        "address": "Bataan, Philippines",
-        "lat": 14.602500000000001,
-        "lng": 120.9872,
-        "distance": 2.0,
+        "title": "Bataan General Hospital and Medical Center",
+        "address": "Arellano Street, City of Balanga, Bataan",
+        "lat": 14.6757,
+        "lng": 120.5364,
+        "distance": 5.8,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Hospital",
+          "24/7 Emergency"
         ],
         "native_select": false
       },
       {
         "id": 4,
-        "title": "Dinalupihan",
-        "address": "Bataan, Philippines",
-        "lat": 14.6035,
-        "lng": 120.9882,
-        "distance": 2.4000000000000004,
+        "title": "PESO Bataan Public Employment Service Office",
+        "address": "Capitol Annex Building, City of Balanga, Bataan",
+        "lat": 14.6613,
+        "lng": 120.5377,
+        "distance": 5.5,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_4",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Employment",
+          "Government",
+          "Jobs"
         ],
         "native_select": false
       },
       {
         "id": 5,
-        "title": "Hermosa",
-        "address": "Bataan, Philippines",
-        "lat": 14.604500000000002,
-        "lng": 120.9892,
-        "distance": 2.8,
+        "title": "Provincial Social Welfare and Development Office",
+        "address": "Capitol Compound, City of Balanga, Bataan",
+        "lat": 14.6602,
+        "lng": 120.5355,
+        "distance": 5.7,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Social Welfare",
+          "Community"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 6,
+        "title": "Mt. Samat Shrine of Valor",
+        "address": "Diwa, Pilar, Bataan",
+        "lat": 14.5861,
+        "lng": 120.5083,
+        "distance": 12.2,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+        ],
+        "tags": [
+          "Historic Site",
+          "Tourist Spot"
         ],
         "native_select": false
       }

@@ -105,7 +105,9 @@
           "comment_status": 1,
           "order_comment_status": 0
         },
-        "image": ["android.resource://com.jiechengsheng.city/drawable/mock_food_2"],
+        "image": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+        ],
         "shop_title": "Balanga Pizza Corner",
         "shop_images": [],
         "num": 1,
@@ -194,7 +196,7 @@
           "delivery_type": 2,
           "goods": [
             {
-              "good_id": 1,
+              "good_id": 6,
               "title": "Sunblest Dried Mango 200g",
               "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
               "good_title": "Sunblest Dried Mango 200g",
@@ -206,7 +208,7 @@
               "status": 1
             },
             {
-              "good_id": 4,
+              "good_id": 8,
               "title": "Capiz Shell Night Lamp",
               "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "good_title": "Capiz Shell Night Lamp",
@@ -227,7 +229,7 @@
         ],
         "num": 3,
         "pay_time": 1762406400,
-        "wl_url": "https://1bataan.com/express/JT4021188PH"
+        "wl_url": "file:///android_asset/mock/web/logistics.html"
       },
       {
         "id": 3,
@@ -252,7 +254,7 @@
           "delivery_type": 2,
           "goods": [
             {
-              "good_id": 3,
+              "good_id": 1,
               "title": "Handwoven Abaca Tote Bag",
               "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
               "good_title": "Handwoven Abaca Tote Bag",

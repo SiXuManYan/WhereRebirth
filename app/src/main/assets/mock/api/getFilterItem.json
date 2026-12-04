@@ -5,108 +5,148 @@
     "area": [
       {
         "id": 1,
-        "name": "Balanga",
+        "name": "Balanga City",
         "nativeSelected": false
       },
       {
         "id": 2,
-        "name": "Bataan",
-        "nativeSelected": false
-      },
-      {
-        "id": 3,
         "name": "Mariveles",
         "nativeSelected": false
       },
       {
+        "id": 3,
+        "name": "Morong",
+        "nativeSelected": false
+      },
+      {
         "id": 4,
-        "name": "Dinalupihan",
+        "name": "Pilar",
         "nativeSelected": false
       },
       {
         "id": 5,
+        "name": "Dinalupihan",
+        "nativeSelected": false
+      },
+      {
+        "id": 6,
         "name": "Hermosa",
+        "nativeSelected": false
+      },
+      {
+        "id": 7,
+        "name": "Orani",
+        "nativeSelected": false
+      },
+      {
+        "id": 8,
+        "name": "Limay",
         "nativeSelected": false
       }
     ],
     "companyType": [
       {
         "id": 1,
-        "name": "Balanga",
+        "name": "Information Technology",
         "nativeSelected": false
       },
       {
         "id": 2,
-        "name": "Bataan",
+        "name": "Marketing & Advertising",
         "nativeSelected": false
       },
       {
         "id": 3,
-        "name": "Mariveles",
+        "name": "Logistics & Transportation",
         "nativeSelected": false
       },
       {
         "id": 4,
-        "name": "Dinalupihan",
+        "name": "Food & Beverage",
         "nativeSelected": false
       },
       {
         "id": 5,
-        "name": "Hermosa",
+        "name": "Banking & Finance",
+        "nativeSelected": false
+      },
+      {
+        "id": 6,
+        "name": "Retail & Trade",
+        "nativeSelected": false
+      },
+      {
+        "id": 7,
+        "name": "Hospitality & Tourism",
+        "nativeSelected": false
+      },
+      {
+        "id": 8,
+        "name": "Manufacturing",
         "nativeSelected": false
       }
     ],
     "jobResumeEducationLevel": [
       {
         "id": 1,
-        "name": "Balanga",
+        "name": "High School",
         "nativeSelected": false
       },
       {
         "id": 2,
-        "name": "Bataan",
+        "name": "Senior High School",
         "nativeSelected": false
       },
       {
         "id": 3,
-        "name": "Mariveles",
+        "name": "Vocational Course",
         "nativeSelected": false
       },
       {
         "id": 4,
-        "name": "Dinalupihan",
+        "name": "Associate Degree",
         "nativeSelected": false
       },
       {
         "id": 5,
-        "name": "Hermosa",
+        "name": "Bachelor's Degree",
+        "nativeSelected": false
+      },
+      {
+        "id": 6,
+        "name": "Master's Degree",
+        "nativeSelected": false
+      },
+      {
+        "id": 7,
+        "name": "Doctorate Degree",
         "nativeSelected": false
       }
     ],
     "experience": [
       {
         "id": 1,
-        "name": "Balanga",
+        "name": "Fresh Graduate (0-1 Year)",
         "nativeSelected": false
       },
       {
         "id": 2,
-        "name": "Bataan",
+        "name": "1 - 3 Years",
         "nativeSelected": false
       },
       {
         "id": 3,
-        "name": "Mariveles",
+        "name": "3 - 5 Years",
         "nativeSelected": false
       },
       {
         "id": 4,
-        "name": "Dinalupihan",
+        "name": "5 - 10 Years",
         "nativeSelected": false
       },
       {
         "id": 5,
-        "name": "Hermosa",
+        "name": "10 Years and Above",
         "nativeSelected": false
       }
     ]

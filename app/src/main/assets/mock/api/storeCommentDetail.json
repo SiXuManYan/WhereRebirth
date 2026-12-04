@@ -3,23 +3,17 @@
   "message": "local mock",
   "data": {
     "id": 1,
-    "star": 4.1,
-    "content": "Everything you need in one convenient place.",
-    "merchant_review": "157",
+    "star": 5.0,
+    "content": "Bought a rice cooker on sale and the cashier line moved fast even on a Saturday afternoon. Box was sealed and the warranty card was inside.",
+    "merchant_review": "Thank you for shopping with us! We are glad the rice cooker arrived in perfect condition. See you again soon.",
     "shop_title": "SM City Bataan",
     "shop_images": [
       "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
     ],
     "images": [
       "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+      "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
     ]
   }
 }

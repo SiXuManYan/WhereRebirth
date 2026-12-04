@@ -3,11 +3,11 @@
   "message": "local mock",
   "data": {
     "link": [
-      "https://1bataan.com",
-      "https://1bataan.com",
-      "https://1bataan.com",
-      "https://1bataan.com",
-      "https://1bataan.com"
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
     ]
   }
 }

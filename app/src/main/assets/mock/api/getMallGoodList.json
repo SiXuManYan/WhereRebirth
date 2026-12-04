@@ -9,10 +9,10 @@
     "last_page_url": "https://1bataan.com",
     "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
+    "per_page": 12,
     "prev_page_url": null,
-    "to": 5,
-    "total": 5,
+    "to": 12,
+    "total": 12,
     "data": [
       {
         "id": 1,
@@ -93,6 +93,118 @@
         "original_cost": 499.0,
         "shop_name": "Peninsula Tour Desk",
         "shop_id": 5
+      },
+      {
+        "id": 6,
+        "title": "Sunblest Dried Mango 200g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+        ],
+        "price": 185.0,
+        "stock": 36,
+        "sold": "40",
+        "category_id": "1",
+        "original_cost": 210.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 7,
+        "title": "Golden Bound Sardines in Olive Oil 155g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        ],
+        "price": 68.5,
+        "stock": 54,
+        "sold": "53",
+        "category_id": "1",
+        "original_cost": 85.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 8,
+        "title": "Capiz Shell Night Lamp",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        ],
+        "price": 450.0,
+        "stock": 18,
+        "sold": "66",
+        "category_id": "1",
+        "original_cost": 465.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 9,
+        "title": "Bataan Sunrise Coffee Blend 500g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+        ],
+        "price": 310.0,
+        "stock": 42,
+        "sold": "79",
+        "category_id": "1",
+        "original_cost": 340.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 10,
+        "title": "Barako Coffee Beans 500 g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_2",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        ],
+        "price": 310.0,
+        "stock": 30,
+        "sold": "92",
+        "category_id": "1",
+        "original_cost": 350.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 11,
+        "title": "Capiz Shell Wind Chime",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_3",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_3",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+        ],
+        "price": 260.0,
+        "stock": 25,
+        "sold": "105",
+        "category_id": "1",
+        "original_cost": 299.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
+      },
+      {
+        "id": 12,
+        "title": "Native Woven Storage Basket",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_4",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_4",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        ],
+        "price": 180.0,
+        "stock": 48,
+        "sold": "118",
+        "category_id": "1",
+        "original_cost": 220.0,
+        "shop_name": "Bataan Pasalubong Center",
+        "shop_id": 1
       }
     ]
   }

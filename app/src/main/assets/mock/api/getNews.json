@@ -7,131 +7,215 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "per_page": 10,
+    "prev_page_url": null,
+    "to": 10,
+    "total": 10,
     "data": [
       {
         "id": 1,
         "content_type": 1,
         "title": "Bataan launches coastal clean-up drive",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 1,
           "nickname": "Bataan News Desk",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
         },
-        "comment_num": 157,
+        "comment_num": 23,
         "read_num": 157,
-        "follow_status": 1,
-        "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "2 hours ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
         ]
       },
       {
         "id": 2,
-        "content_type": 2,
-        "title": "New public market opens in Balanga",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "content_type": 1,
+        "title": "Balanga riverfront promenade reopens after ₱48M facelift",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 2,
           "nickname": "Provincial Information Office",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
         },
-        "comment_num": 194,
-        "read_num": 194,
-        "follow_status": 2,
-        "collect_status": 2,
-        "created_at": "2026-10-20 10:30:00",
+        "comment_num": 41,
+        "read_num": 1286,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "5 hours ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_1"
         ]
       },
       {
         "id": 3,
-        "content_type": 3,
-        "title": "Local students win robotics competition",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "content_type": 1,
+        "title": "Where to eat in Balanga: chicken adobo under ₱150 at the public market food park",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 3,
-          "nickname": "Juan Dela Cruz",
+          "nickname": "Mika Reyes",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
         },
-        "comment_num": 231,
-        "read_num": 231,
-        "follow_status": 1,
-        "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "comment_num": 57,
+        "read_num": 2310,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "1 day ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
         ]
       },
       {
         "id": 4,
-        "content_type": 4,
-        "title": "Free health check-up program announced",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "content_type": 2,
+        "title": "Watch: sunrise over the Mount Samat shrine, one of Bataan's most moving views",
+        "video_time": "00:06",
+        "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
         "publisher": {
           "id": 4,
-          "nickname": "Maria Santos",
+          "nickname": "Bataan Tourism Vlogs",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
         },
-        "comment_num": 268,
-        "read_num": 268,
-        "follow_status": 2,
-        "collect_status": 2,
-        "created_at": "2026-10-20 10:30:00",
+        "comment_num": 89,
+        "read_num": 5420,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "1 day ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
         ]
       },
       {
         "id": 5,
-        "content_type": 5,
-        "title": "Provincial tourism arrivals hit new high",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "content_type": 1,
+        "title": "Public advisory: Bataan Public Market trading hours move to 5:00 AM - 2:00 PM starting November 15",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 5,
-          "nickname": "Coast Guard Bataan",
+          "nickname": "City of Balanga LGU",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
+        },
+        "comment_num": 12,
+        "read_num": 968,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "2 days ago",
+        "cover_images": []
+      },
+      {
+        "id": 6,
+        "content_type": 1,
+        "title": "Balanga Bazaar Week returns to The Strip Mall with 120 local stalls",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 6,
+          "nickname": "The Strip Mall Bazaar",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
         },
-        "comment_num": 305,
-        "read_num": 305,
-        "follow_status": 1,
-        "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "comment_num": 34,
+        "read_num": 1874,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "3 days ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
+        ]
+      },
+      {
+        "id": 7,
+        "content_type": 1,
+        "title": "Halo-halo showdown: five dessert stops in Bataan worth the detour",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 7,
+          "nickname": "Food Trip Bataan",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
+        },
+        "comment_num": 76,
+        "read_num": 3205,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "4 days ago",
+        "cover_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+        ]
+      },
+      {
+        "id": 8,
+        "content_type": 1,
+        "title": "Capitol opens 2026 investment roadshow for Mariveles port locators",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 8,
+          "nickname": "Bataan Investment Center",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
+        },
+        "comment_num": 18,
+        "read_num": 1102,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "5 days ago",
+        "cover_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+        ]
+      },
+      {
+        "id": 9,
+        "content_type": 1,
+        "title": "Bataan Bay Resort brings back its ₱399 weekday room deal",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 9,
+          "nickname": "Bataan Bay Resort",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
+        },
+        "comment_num": 102,
+        "read_num": 4860,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "6 days ago",
+        "cover_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
+        ]
+      },
+      {
+        "id": 10,
+        "content_type": 1,
+        "title": "1,200 vacancies up for grabs at the Balanga job fair on November 20",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 10,
+          "nickname": "Balanga PESO Job Desk",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
+        },
+        "comment_num": 9,
+        "read_num": 756,
+        "follow_status": 0,
+        "collect_status": 0,
+        "created_at": "1 week ago",
+        "cover_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_job_1"
         ]
       }
     ]

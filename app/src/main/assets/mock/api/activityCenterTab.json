@@ -3,29 +3,34 @@
   "message": "local mock",
   "data": [
     {
+      "nativeIsSelected": true,
+      "title": "All",
+      "type": 0
+    },
+    {
       "nativeIsSelected": false,
-      "title": "Balanga",
+      "title": "Goods",
       "type": 1
     },
     {
       "nativeIsSelected": false,
-      "title": "Bataan",
+      "title": "Water",
       "type": 2
     },
     {
       "nativeIsSelected": false,
-      "title": "Mariveles",
-      "type": 1
+      "title": "Electricity",
+      "type": 3
     },
     {
       "nativeIsSelected": false,
-      "title": "Dinalupihan",
-      "type": 2
+      "title": "Broadband",
+      "type": 4
     },
     {
       "nativeIsSelected": false,
-      "title": "Hermosa",
-      "type": 1
+      "title": "Mobile Load",
+      "type": 5
     }
   ]
 }

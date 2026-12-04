@@ -1,33 +1,30 @@
 package com.jiechengsheng.city.frames.common;
 
-import com.jiechengsheng.city.BuildConfig;
-
 /**
  * Created by Wangsw  2021/1/29 10:11.
- * app内 H5 常量
+ * 应用内网页入口；演示协议从随包资产读取，外部旅游网站保留原入口。
  */
 public class Html5Url {
 
     /**
      * 用户协议
      */
-    public static final String USER_AGREEMENT_URL = BuildConfig.SERVER_HOST + "users/agreement?lang=%1$s";
+    public static final String USER_AGREEMENT_URL = "file:///android_asset/mock/web/user-agreement.html?lang=%1$s";
 
     /**
      * 隐私政策
      */
-    public static final String PRIVACY_POLICY = BuildConfig.SERVER_HOST + "privacy/agreement?lang=%1$s";
+    public static final String PRIVACY_POLICY = "file:///android_asset/mock/web/privacy.html?lang=%1$s";
 
     /**
      * 免责声明
-     * http://appapi.wheretech.ph/
      */
-    public static final String DISCLAIMER = BuildConfig.SERVER_HOST + "disclaimers?lang=%1$s";
+    public static final String DISCLAIMER = "file:///android_asset/mock/web/disclaimer.html?lang=%1$s";
 
     /**
      * 条款和条件
      */
-    public static final String CONDITION_AGREEMENT = BuildConfig.SERVER_HOST + "term_condition/agreement?lang=%1$s";
+    public static final String CONDITION_AGREEMENT = "file:///android_asset/mock/web/terms.html?lang=%1$s";
 
     public static final String MODEL_HOTEL = "hotel";
     public static final String MODEL_NEWS = "news";
@@ -41,10 +38,9 @@ public class Html5Url {
     public static final String MODEL_JOB_APPLY_STATUS = "job_apply_status";
 
     /**
-     * 分享facebook
-     * 模块（hotel：酒店，news：新闻，travel：旅游景点，general：综合服务，restaurant：餐厅）
+     * 系统分享面板使用的演示说明，保留模块与编号，避免分享已停用的后台链接。
      */
-    public static final String SHARE_FACEBOOK = BuildConfig.SERVER_HOST + "share/facebook?module=%1$s&id=%2$s&device=android";
+    public static final String SHARE_FACEBOOK = "WhereRebirth local demo · module=%1$s&id=%2$s";
 
     /**
      * 旅游管理 URL

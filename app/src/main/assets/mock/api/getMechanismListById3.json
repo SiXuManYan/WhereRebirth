@@ -3,129 +3,197 @@
   "message": "local mock",
   "data": {
     "current_page": 1,
-    "first_page_url": "https://1bataan.com",
+    "first_page_url": "https://1bataan.com/generalapi/v2/infos?page=1",
     "from": 1,
     "last_page": 1,
-    "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
-    "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "last_page_url": "https://1bataan.com/generalapi/v2/infos?page=1",
+    "next_page_url": null,
+    "path": "https://1bataan.com/generalapi/v2/infos",
+    "per_page": 10,
+    "prev_page_url": null,
+    "to": 10,
+    "total": 10,
     "data": [
       {
         "id": 1,
-        "title": "Balanga",
-        "address": "Bataan, Philippines",
-        "lat": 14.6005,
-        "lng": 120.9852,
-        "distance": 1.2000000000000002,
+        "title": "Bataan Provincial Tourism & One-Stop Service Center",
+        "address": "Capitol Drive, City of Balanga, Bataan",
+        "lat": 14.6668,
+        "lng": 120.5388,
+        "distance": 0.5,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Government",
+          "Tourism",
+          "Walk-in Accepted"
         ],
         "native_select": false
       },
       {
         "id": 2,
-        "title": "Bataan",
-        "address": "Bataan, Philippines",
-        "lat": 14.601500000000001,
-        "lng": 120.9862,
-        "distance": 1.6,
+        "title": "Bureau of Fire Protection - Balanga Fire Station",
+        "address": "Roman Highway, City of Balanga, Bataan",
+        "lat": 14.669,
+        "lng": 120.5432,
+        "distance": 0.9,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Fire Station",
+          "Emergency Response"
         ],
         "native_select": false
       },
       {
         "id": 3,
-        "title": "Mariveles",
-        "address": "Bataan, Philippines",
-        "lat": 14.602500000000001,
-        "lng": 120.9872,
-        "distance": 2.0,
+        "title": "Bataan General Hospital",
+        "address": "Arellano Street, City of Balanga, Bataan",
+        "lat": 14.6725,
+        "lng": 120.5361,
+        "distance": 1.2,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Hospital",
+          "24 Hours",
+          "Emergency"
         ],
         "native_select": false
       },
       {
         "id": 4,
-        "title": "Dinalupihan",
-        "address": "Bataan, Philippines",
-        "lat": 14.6035,
-        "lng": 120.9882,
-        "distance": 2.4000000000000004,
+        "title": "Balanga City Police Station",
+        "address": "Golden Valley, City of Balanga, Bataan",
+        "lat": 14.6795,
+        "lng": 120.5345,
+        "distance": 1.6,
         "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_4"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Police",
+          "24 Hours",
+          "Public Safety"
         ],
         "native_select": false
       },
       {
         "id": 5,
-        "title": "Hermosa",
-        "address": "Bataan, Philippines",
-        "lat": 14.604500000000002,
-        "lng": 120.9892,
+        "title": "PHLPost - Balanga Central Post Office",
+        "address": "J.J. Linao Street, City of Balanga, Bataan",
+        "lat": 14.6748,
+        "lng": 120.5357,
+        "distance": 1.9,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+        ],
+        "tags": [
+          "Postal",
+          "Parcel Services"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 6,
+        "title": "Land Bank of the Philippines - Balanga Branch",
+        "address": "New Public Market Road, City of Balanga, Bataan",
+        "lat": 14.6705,
+        "lng": 120.5338,
+        "distance": 2.3,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_1"
+        ],
+        "tags": [
+          "Bank",
+          "Banking & Finance"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 7,
+        "title": "SSS Balanga Branch",
+        "address": "Don Manuel Banzon Avenue, City of Balanga, Bataan",
+        "lat": 14.6689,
+        "lng": 120.531,
         "distance": 2.8,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_4",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+        ],
+        "tags": [
+          "Social Security",
+          "Appointments Recommended"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 8,
+        "title": "PhilHealth Bataan Service Office",
+        "address": "Magsaysay Street, City of Balanga, Bataan",
+        "lat": 14.6612,
+        "lng": 120.5295,
+        "distance": 3.4,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ],
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Health Insurance",
+          "Senior Citizen Friendly"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 9,
+        "title": "LTO Bataan District Office",
+        "address": "National Road, Dinalupihan, Bataan",
+        "lat": 14.799,
+        "lng": 120.464,
+        "distance": 16.5,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+        ],
+        "tags": [
+          "Licensing",
+          "Driver Services"
+        ],
+        "native_select": false
+      },
+      {
+        "id": 10,
+        "title": "Bataan Economic Zone Authority - Administration Office",
+        "address": "Freeport Area, Mariveles, Bataan",
+        "lat": 14.4322,
+        "lng": 120.4907,
+        "distance": 26.5,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+        ],
+        "tags": [
+          "Freeport",
+          "Investment"
         ],
         "native_select": false
       }

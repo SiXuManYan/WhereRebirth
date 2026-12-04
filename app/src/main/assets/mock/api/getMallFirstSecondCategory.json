@@ -4,66 +4,139 @@
   "data": [
     {
       "id": 1,
-      "name": "SM City Bataan",
+      "name": "Souvenirs & Pasalubong",
       "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
       "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 11,
+          "name": "Woven Bags & Abaca Crafts",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_1",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 12,
+          "name": "Capiz Keepsakes & Home Decor",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 13,
+          "name": "Ref Magnets & Keychains",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+          "second_level": [],
+          "nativeIsSelected": false
+        }
       ],
       "nativeIsSelected": false
     },
     {
       "id": 2,
-      "name": "Ayala Harbor Point",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+      "name": "Food & Delicacies",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
       "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 21,
+          "name": "Cooked Meals & Fiesta Bilao",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 22,
+          "name": "Halo-Halo & Merienda Stops",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_2",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 23,
+          "name": "Sweets & Dried Mango Packs",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
+          "second_level": [],
+          "nativeIsSelected": false
+        }
       ],
       "nativeIsSelected": false
     },
     {
       "id": 3,
-      "name": "Robinsons Balanga",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+      "name": "Home & Living",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_housekeeping",
       "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 31,
+          "name": "Kitchen & Dining Ware",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_housekeeping",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 32,
+          "name": "Baskets & Storage",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_1",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 33,
+          "name": "Candles & Home Scents",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_housekeeping",
+          "second_level": [],
+          "nativeIsSelected": false
+        }
       ],
       "nativeIsSelected": false
     },
     {
       "id": 4,
-      "name": "Bataan Public Market",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+      "name": "Tours & Experiences",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
       "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 41,
+          "name": "Shrine & Heritage Day Tours",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 42,
+          "name": "Island Hopping & Water Sports",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_4",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 43,
+          "name": "Farm & Nature Visits",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+          "second_level": [],
+          "nativeIsSelected": false
+        }
       ],
       "nativeIsSelected": false
     },
     {
       "id": 5,
-      "name": "The Strip Mall",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+      "name": "Fashion & Beachwear",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_3",
       "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 51,
+          "name": "Resort Wear & Slippers",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_3",
+          "second_level": [],
+          "nativeIsSelected": false
+        },
+        {
+          "id": 52,
+          "name": "Souvenir Tees & Caps",
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_3",
+          "second_level": [],
+          "nativeIsSelected": false
+        }
       ],
       "nativeIsSelected": false
     }

@@ -4,33 +4,51 @@
   "data": [
     {
       "id": 1,
-      "name": "Bataan launches coastal clean-up drive",
+      "name": "Balanga City",
       "follow_status": 1,
-      "isEditable": false
+      "isEditable": true
     },
     {
       "id": 2,
-      "name": "New public market opens in Balanga",
-      "follow_status": 2,
-      "isEditable": false
+      "name": "Food & Dining",
+      "follow_status": 1,
+      "isEditable": true
     },
     {
       "id": 3,
-      "name": "Local students win robotics competition",
+      "name": "Travel & Tourism",
       "follow_status": 1,
-      "isEditable": false
+      "isEditable": true
     },
     {
       "id": 4,
-      "name": "Free health check-up program announced",
-      "follow_status": 2,
-      "isEditable": false
+      "name": "Business & Jobs",
+      "follow_status": 1,
+      "isEditable": true
     },
     {
       "id": 5,
-      "name": "Provincial tourism arrivals hit new high",
-      "follow_status": 1,
-      "isEditable": false
+      "name": "Health & Wellness",
+      "follow_status": 2,
+      "isEditable": true
+    },
+    {
+      "id": 6,
+      "name": "Sports",
+      "follow_status": 2,
+      "isEditable": true
+    },
+    {
+      "id": 7,
+      "name": "Community & Events",
+      "follow_status": 2,
+      "isEditable": true
+    },
+    {
+      "id": 8,
+      "name": "Real Estate",
+      "follow_status": 2,
+      "isEditable": true
     }
   ]
 }

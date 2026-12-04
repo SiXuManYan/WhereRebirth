@@ -4,28 +4,53 @@
   "data": [
     {
       "id": 1,
-      "name": "Balanga",
+      "name": "Food & Beverage",
       "has_children": 1
     },
     {
       "id": 2,
-      "name": "Bataan",
-      "has_children": 2
+      "name": "Hotels & Resorts",
+      "has_children": 1
     },
     {
       "id": 3,
-      "name": "Mariveles",
-      "has_children": 3
+      "name": "Shopping & Retail",
+      "has_children": 1
     },
     {
       "id": 4,
-      "name": "Dinalupihan",
-      "has_children": 4
+      "name": "Beauty & Wellness",
+      "has_children": 1
     },
     {
       "id": 5,
-      "name": "Hermosa",
-      "has_children": 5
+      "name": "Home & Repair Services",
+      "has_children": 1
+    },
+    {
+      "id": 6,
+      "name": "Auto & Transport Services",
+      "has_children": 1
+    },
+    {
+      "id": 7,
+      "name": "Health & Medical",
+      "has_children": 1
+    },
+    {
+      "id": 8,
+      "name": "Education & Training",
+      "has_children": 1
+    },
+    {
+      "id": 9,
+      "name": "Entertainment & Leisure",
+      "has_children": 1
+    },
+    {
+      "id": 10,
+      "name": "Agriculture & Local Products",
+      "has_children": 1
     }
   ]
 }

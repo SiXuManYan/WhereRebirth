@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- GrabPay: car cabin + body -->
+    <path
+        android:fillColor="#2EAF64"
+        android:pathData="M16,21 L19,14 Q20,12 22,12 H26 Q28,12 29,14 L32,21 Z" />
+    <path
+        android:fillColor="#2EAF64"
+        android:pathData="M9,20 H39 Q41,20 41,22 V30 Q41,32 39,32 H9 Q7,32 7,30 V22 Q7,20 9,20 Z" />
+    <!-- windshield -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,19 L22,14 H26 L28,19 Z" />
+    <!-- wheels -->
+    <path
+        android:fillColor="#2B3A45"
+        android:pathData="M19,32 A4,4 0 1 1 11,32 A4,4 0 1 1 19,32 Z" />
+    <path
+        android:fillColor="#2B3A45"
+        android:pathData="M37,32 A4,4 0 1 1 29,32 A4,4 0 1 1 37,32 Z" />
+</vector>

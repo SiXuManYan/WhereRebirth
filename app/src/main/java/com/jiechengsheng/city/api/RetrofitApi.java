@@ -2153,10 +2153,12 @@ public interface RetrofitApi {
 
     /**
      * 获取 账单退款信息详情
+     *
+     * @param order_id 订单编号；该端点没有路径占位符，使用查询参数传入。
      */
     @GET("billsapi/v2/bills/refund")
     Observable<JcsResponse<FoodRefundInfo>> getBillRefundInfo(
-            @Path("order_id") int order_id
+            @Query("order_id") int order_id
     );
 
 
@@ -2610,7 +2612,7 @@ public interface RetrofitApi {
      *
      * @param certificate_id 个人信息id
      */
-    @PUT("jobapi/v2/resumes/certificates/{certificate_id}\n")
+    @PUT("jobapi/v2/resumes/certificates/{certificate_id}")
     Observable<JcsResponse<JsonElement>> modifyCvCertificate(
             @Path("certificate_id") int certificate_id,
             @Body CreateCertificate request

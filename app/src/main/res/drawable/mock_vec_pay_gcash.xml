@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- GCash: phone body -->
+    <path
+        android:fillColor="#2B6CB0"
+        android:pathData="M16,6 H32 Q34,6 34,8 V40 Q34,42 32,42 H16 Q14,42 14,40 V8 Q14,6 16,6 Z" />
+    <!-- screen -->
+    <path
+        android:fillColor="#E8F1FB"
+        android:pathData="M17,10 H31 V34 H17 Z" />
+    <!-- coin -->
+    <path
+        android:fillColor="#F6C244"
+        android:pathData="M30,22 A6,6 0 1 1 18,22 A6,6 0 1 1 30,22 Z" />
+</vector>

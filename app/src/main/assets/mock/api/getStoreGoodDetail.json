@@ -3,21 +3,18 @@
   "message": "local mock",
   "data": {
     "id": 1,
-    "title": "SM City Bataan",
-    "delivery_times": "2026-10-20 10:30:00",
-    "take_times": "2026-10-20 10:30:00",
-    "desc": "Everything you need in one convenient place.",
-    "price": 399.0,
-    "original_price": 399.0,
+    "title": "Portable Rechargeable Mini Fan",
+    "delivery_times": "Same-day delivery in Balanga City, 09:00 - 18:00",
+    "take_times": "Self pickup at SM City Bataan service counter, daily 10:00 - 21:00",
+    "desc": "Compact USB rechargeable mini fan with 3 wind speeds and a 2000 mAh battery. A full 2-hour charge runs it for up to 6 hours - a lifesaver on humid Bataan afternoons. Order now for same-day delivery within Balanga City, or pick it up at the SM City Bataan service counter.",
+    "price": 189.0,
+    "original_price": 219.0,
     "images": [
       "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
     ],
-    "sale_num": 1,
-    "delivery_type": 1,
-    "inventory": 1
+    "sale_num": 63,
+    "delivery_type": 3,
+    "inventory": 20
   }
 }

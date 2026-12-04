@@ -1,0 +1,11 @@
+html { color-scheme: light; background: #f5f7fb; }
+body { margin: 0 auto; padding: 24px 20px 48px; max-width: 680px; color: #25324a; font: 16px/1.75 system-ui, sans-serif; }
+h1 { font-size: 25px; line-height: 1.35; color: #13213b; }
+h2 { margin-top: 28px; font-size: 19px; }
+article { background: white; border: 1px solid #e2e7f0; border-radius: 14px; padding: 8px 22px 22px; }
+.notice { border-left: 4px solid #3478dc; padding: 10px 14px; background: #eaf2ff; border-radius: 4px; }
+.muted { color: #627086; font-size: 14px; }
+a { color: #2464be; }
+li { margin: 10px 0; }
+nav { display: flex; gap: 18px; margin-bottom: 14px; }
+html[lang="en"] .zh, html[lang="zh-CN"] .en { display: none; }

@@ -3,29 +3,29 @@
   "message": "local mock",
   "data": [
     {
-      "title": "Balanga",
-      "type": 1,
-      "count": 157
+      "title": "All",
+      "type": 0,
+      "count": 6
     },
     {
-      "title": "Bataan",
+      "title": "To Pay",
+      "type": 1,
+      "count": 2
+    },
+    {
+      "title": "To Use",
       "type": 2,
-      "count": 194
+      "count": 1
     },
     {
-      "title": "Mariveles",
-      "type": 1,
-      "count": 231
+      "title": "To Review",
+      "type": 3,
+      "count": 3
     },
     {
-      "title": "Dinalupihan",
-      "type": 2,
-      "count": 268
-    },
-    {
-      "title": "Hermosa",
-      "type": 1,
-      "count": 305
+      "title": "After-sales",
+      "type": 6,
+      "count": 3
     }
   ]
 }

@@ -7,112 +7,170 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "per_page": 10,
+    "prev_page_url": null,
+    "to": 10,
+    "total": 10,
     "data": [
       {
         "id": 1,
-        "user_id": 1,
+        "user_id": 11,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-11-02 19:14:22",
         "comment_travel_type_id": 1,
-        "username": "Juan Dela Cruz",
+        "username": "Maria Santos",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Freshly prepared local favorites served all day.",
-        "star": 4.1,
-        "star_level": 4.1,
-        "hotel_id": 1,
-        "merchant_review": "157"
+        "content": "The inihaw na liempo is smoky and juicy, and the ensaladang talong pairs perfectly with it. Come before 12 noon or the parking gets tight.",
+        "star": 5.0,
+        "star_level": 4.8,
+        "hotel_id": 0,
+        "merchant_review": "Salamat po, Maria! See you again soon."
       },
       {
         "id": 2,
-        "user_id": 2,
+        "user_id": 12,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
         ],
-        "created_at": "2026-10-20 10:30:00",
-        "comment_travel_type_id": 2,
-        "username": "Maria Santos",
+        "created_at": "2026-10-28 12:40:05",
+        "comment_travel_type_id": 1,
+        "username": "Juan Dela Cruz",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
-        "content": "Freshly prepared local favorites served all day.",
-        "star": 4.2,
+        "content": "Big servings for the price. The halo-halo Bataan is the best way to end a lunch here.",
+        "star": 4.0,
         "star_level": 4.2,
-        "hotel_id": 2,
-        "merchant_review": "194"
+        "hotel_id": 0,
+        "merchant_review": "Thank you po! Our halo-halo is made with sweetened saba from our own market stall."
       },
       {
         "id": 3,
-        "user_id": 3,
-        "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
-        ],
-        "created_at": "2026-10-20 10:30:00",
-        "comment_travel_type_id": 3,
-        "username": "Where Demo",
+        "user_id": 13,
+        "images": [],
+        "created_at": "2026-10-21 18:02:51",
+        "comment_travel_type_id": 1,
+        "username": "Andrea Reyes",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Freshly prepared local favorites served all day.",
-        "star": 4.3,
-        "star_level": 4.3,
-        "hotel_id": 3,
-        "merchant_review": "231"
+        "content": "Service was quick even on a Friday night. Kare-kare sauce was rich and the bagoong is on the side.",
+        "star": 5.0,
+        "star_level": 5.0,
+        "hotel_id": 0,
+        "merchant_review": null
       },
       {
         "id": 4,
-        "user_id": 4,
+        "user_id": 14,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
         ],
-        "created_at": "2026-10-20 10:30:00",
-        "comment_travel_type_id": 4,
-        "username": "Juan Dela Cruz",
+        "created_at": "2026-10-15 20:05:47",
+        "comment_travel_type_id": 1,
+        "username": "Rodrigo Villanueva",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
-        "content": "Freshly prepared local favorites served all day.",
-        "star": 4.4,
-        "star_level": 4.4,
-        "hotel_id": 4,
-        "merchant_review": "268"
+        "content": "Ordered the chicken inasal (1 whole, ₱420) for a family dinner. The basting is slightly sweet and our kids loved it. Rice could be warmer, everything else is solid.",
+        "star": 4.0,
+        "star_level": 4.2,
+        "hotel_id": 0,
+        "merchant_review": null
       },
       {
         "id": 5,
-        "user_id": 5,
+        "user_id": 15,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+        ],
+        "created_at": "2026-10-09 12:18:33",
+        "comment_travel_type_id": 1,
+        "username": "Katrina Mendoza",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
+        "content": "Sinigang na hipon was nicely sour but the shrimps felt small for ₱295. The halo-halo Bataan at ₱120 saved the meal for us.",
+        "star": 3.0,
+        "star_level": 3.5,
+        "hotel_id": 0,
+        "merchant_review": "Hi Katrina, thank you for the feedback po. We now use bigger shrimp for the sinigang. We hope you can give it another try!"
+      },
+      {
+        "id": 6,
+        "user_id": 16,
+        "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
         ],
-        "created_at": "2026-10-20 10:30:00",
-        "comment_travel_type_id": 5,
-        "username": "Maria Santos",
+        "created_at": "2026-10-02 18:44:09",
+        "comment_travel_type_id": 1,
+        "username": "Jose Aquino",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
+        "content": "Bangus sisig at ₱220 is the hidden gem of this place. Crunchy fish skin on a hot sizzling plate, best value merienda in Balanga.",
+        "star": 5.0,
+        "star_level": 4.9,
+        "hotel_id": 0,
+        "merchant_review": null
+      },
+      {
+        "id": 7,
+        "user_id": 17,
+        "images": [],
+        "created_at": "2026-09-26 13:02:56",
+        "comment_travel_type_id": 1,
+        "username": "Beverly Cruz",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Freshly prepared local favorites served all day.",
-        "star": 4.5,
-        "star_level": 4.5,
-        "hotel_id": 5,
-        "merchant_review": "305"
+        "content": "Crispy kare-kare comes out sizzling with thick peanut sauce and bagnet on top. The ₱350 platter fed three of us, no need to order extra rice for one.",
+        "star": 4.0,
+        "star_level": 4.4,
+        "hotel_id": 0,
+        "merchant_review": null
+      },
+      {
+        "id": 8,
+        "user_id": 18,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+        ],
+        "created_at": "2026-09-18 19:31:22",
+        "comment_travel_type_id": 1,
+        "username": "Dennis Garcia",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
+        "content": "Waited almost 40 minutes for the inihaw na liempo even with only two tables open. Char was perfect but the wait took away the appetite.",
+        "star": 2.0,
+        "star_level": 2.5,
+        "hotel_id": 0,
+        "merchant_review": "We are very sorry po, Dennis. Our Friday crew was short-handed that night. We added two more grillers this month to fix this."
+      },
+      {
+        "id": 9,
+        "user_id": 19,
+        "images": [],
+        "created_at": "2026-09-10 11:24:05",
+        "comment_travel_type_id": 1,
+        "username": "Liza Del Rosario",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
+        "content": "Takeaway order of ensaladang talong and liempo for an office lunch. Packing was neat, no leaks, and they threw in extra spiced vinegar.",
+        "star": 4.0,
+        "star_level": 4.3,
+        "hotel_id": 0,
+        "merchant_review": null
+      },
+      {
+        "id": 10,
+        "user_id": 20,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+        ],
+        "created_at": "2026-09-03 17:58:41",
+        "comment_travel_type_id": 1,
+        "username": "Paolo Fernandez",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
+        "content": "Best halo-halo along the Roman Highway. They pile the ube halaya and leche flan on top instead of hiding them at the bottom.",
+        "star": 5.0,
+        "star_level": 4.7,
+        "hotel_id": 0,
+        "merchant_review": null
       }
     ]
   }

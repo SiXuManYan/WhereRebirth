@@ -4,47 +4,11 @@
   "data": [
     {
       "id": 1,
-      "title": "Balanga",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
-    },
-    {
-      "id": 2,
-      "title": "Bataan",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
-    },
-    {
-      "id": 3,
-      "title": "Mariveles",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
-    },
-    {
-      "id": 4,
-      "title": "Dinalupihan",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
-    },
-    {
-      "id": 5,
-      "title": "Hermosa",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
+      "title": "WherePay Wallet",
+      "channel_code": "WALLET",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_pay_wallet",
+      "is_tokenized_pay": true,
+      "is_auth": true,
       "nativeIsSelected": false
     }
   ]

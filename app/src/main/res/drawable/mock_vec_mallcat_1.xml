@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="150">
+    <!-- abaca woven tote bag -->
+    <path
+        android:fillColor="#8C5A33"
+        android:pathData="M62,58 L62,42 C62,26 86,26 86,42 L86,58 L78,58 L78,43 C78,34 70,34 70,43 L70,58 Z M114,58 L114,42 C114,26 138,26 138,42 L138,58 L130,58 L130,43 C130,34 122,34 122,43 L122,58 Z" />
+    <path
+        android:fillColor="#E8D5BE"
+        android:pathData="M46,58 L154,58 L146,126 C145,133 139,138 132,138 L68,138 C61,138 55,133 54,126 Z" />
+    <path
+        android:fillColor="#C68B59"
+        android:pathData="M50,78 L150,78 L149,86 L51,86 Z M53,102 L147,102 L146,110 L54,110 Z" />
+</vector>

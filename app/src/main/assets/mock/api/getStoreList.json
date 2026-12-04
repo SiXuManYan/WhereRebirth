@@ -7,10 +7,10 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
     "per_page": 5,
-    "prev_page_url": {},
+    "prev_page_url": null,
     "to": 5,
     "total": 5,
     "data": [
@@ -18,104 +18,43 @@
         "id": 1,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
         "title": "SM City Bataan",
-        "address": "Balanga City, Bataan",
-        "lat": 14.6005,
-        "lng": 120.9852,
+        "address": "Roman Highway, Balanga City, Bataan",
+        "lat": 14.6765,
+        "lng": 120.537,
         "distance": "1.2 km",
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
+          "Free delivery",
           "Top rated",
-          "New"
+          "Hot deals"
         ],
-        "grade": 4.1,
-        "delivery_type": 1,
+        "grade": 4.8,
+        "delivery_type": 3,
         "goods": [
           {
             "id": 1,
-            "sale_num": 1,
-            "inventory": 1,
-            "delivery_type": 1,
-            "price": 399.0,
-            "original_price": 399.0,
-            "title": "SM City Bataan",
+            "sale_num": 63,
+            "inventory": 20,
+            "delivery_type": 3,
+            "price": 189.0,
+            "original_price": 219.0,
+            "title": "Portable Rechargeable Mini Fan",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
             ]
           },
           {
             "id": 2,
-            "sale_num": 2,
-            "inventory": 2,
-            "delivery_type": 2,
-            "price": 499.0,
-            "original_price": 499.0,
-            "title": "Ayala Harbor Point",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 3,
-            "sale_num": 3,
-            "inventory": 3,
+            "sale_num": 41,
+            "inventory": 15,
             "delivery_type": 3,
-            "price": 599.0,
-            "original_price": 599.0,
-            "title": "Robinsons Balanga",
+            "price": 188.5,
+            "original_price": 210.0,
+            "title": "Bamboo Utensil Set (6 pcs)",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 4,
-            "sale_num": 4,
-            "inventory": 4,
-            "delivery_type": 4,
-            "price": 699.0,
-            "original_price": 699.0,
-            "title": "Bataan Public Market",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 5,
-            "sale_num": 5,
-            "inventory": 5,
-            "delivery_type": 5,
-            "price": 799.0,
-            "original_price": 799.0,
-            "title": "The Strip Mall",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
             ]
           }
         ]
@@ -123,104 +62,42 @@
       {
         "id": 2,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ],
         "title": "Ayala Harbor Point",
-        "address": "Balanga City, Bataan",
-        "lat": 14.601500000000001,
-        "lng": 120.9862,
-        "distance": "1.6 km",
+        "address": "Harbor Point, Mariveles, Bataan",
+        "lat": 14.6702,
+        "lng": 120.5233,
+        "distance": "3.4 km",
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Same-day delivery",
+          "New arrivals"
         ],
-        "grade": 4.2,
-        "delivery_type": 2,
+        "grade": 4.6,
+        "delivery_type": 3,
         "goods": [
           {
-            "id": 1,
-            "sale_num": 1,
-            "inventory": 1,
-            "delivery_type": 1,
-            "price": 399.0,
-            "original_price": 399.0,
-            "title": "SM City Bataan",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 2,
-            "sale_num": 2,
-            "inventory": 2,
-            "delivery_type": 2,
-            "price": 499.0,
-            "original_price": 499.0,
-            "title": "Ayala Harbor Point",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
             "id": 3,
-            "sale_num": 3,
-            "inventory": 3,
+            "sale_num": 27,
+            "inventory": 18,
             "delivery_type": 3,
-            "price": 599.0,
-            "original_price": 599.0,
-            "title": "Robinsons Balanga",
+            "price": 259.0,
+            "original_price": 299.0,
+            "title": "Insulated Cooler Bag (Medium)",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
             ]
           },
           {
-            "id": 4,
-            "sale_num": 4,
-            "inventory": 4,
-            "delivery_type": 4,
-            "price": 699.0,
-            "original_price": 699.0,
-            "title": "Bataan Public Market",
+            "id": 6,
+            "sale_num": 34,
+            "inventory": 25,
+            "delivery_type": 3,
+            "price": 129.0,
+            "original_price": 159.0,
+            "title": "Beach Towel Set (2 pcs)",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 5,
-            "sale_num": 5,
-            "inventory": 5,
-            "delivery_type": 5,
-            "price": 799.0,
-            "original_price": 799.0,
-            "title": "The Strip Mall",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
             ]
           }
@@ -230,104 +107,42 @@
         "id": 3,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
         "title": "Robinsons Balanga",
-        "address": "Balanga City, Bataan",
-        "lat": 14.602500000000001,
-        "lng": 120.9872,
-        "distance": "2.0 km",
+        "address": "Capitol Drive, Balanga City, Bataan",
+        "lat": 14.6839,
+        "lng": 120.5422,
+        "distance": "1.6 km",
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Big sale",
+          "Family friendly"
         ],
-        "grade": 4.3,
-        "delivery_type": 3,
+        "grade": 4.7,
+        "delivery_type": 2,
         "goods": [
           {
-            "id": 1,
-            "sale_num": 1,
-            "inventory": 1,
-            "delivery_type": 1,
-            "price": 399.0,
-            "original_price": 399.0,
-            "title": "SM City Bataan",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 2,
-            "sale_num": 2,
-            "inventory": 2,
+            "id": 7,
+            "sale_num": 19,
+            "inventory": 12,
             "delivery_type": 2,
-            "price": 499.0,
-            "original_price": 499.0,
-            "title": "Ayala Harbor Point",
+            "price": 899.0,
+            "original_price": 1099.0,
+            "title": "Rice Cooker 1.8 L",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
             ]
           },
           {
-            "id": 3,
-            "sale_num": 3,
-            "inventory": 3,
-            "delivery_type": 3,
-            "price": 599.0,
-            "original_price": 599.0,
-            "title": "Robinsons Balanga",
+            "id": 8,
+            "sale_num": 56,
+            "inventory": 30,
+            "delivery_type": 2,
+            "price": 349.0,
+            "original_price": 429.0,
+            "title": "LED Desk Lamp",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 4,
-            "sale_num": 4,
-            "inventory": 4,
-            "delivery_type": 4,
-            "price": 699.0,
-            "original_price": 699.0,
-            "title": "Bataan Public Market",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 5,
-            "sale_num": 5,
-            "inventory": 5,
-            "delivery_type": 5,
-            "price": 799.0,
-            "original_price": 799.0,
-            "title": "The Strip Mall",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
             ]
           }
         ]
@@ -335,104 +150,43 @@
       {
         "id": 4,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ],
         "title": "Bataan Public Market",
-        "address": "Balanga City, Bataan",
-        "lat": 14.6035,
-        "lng": 120.9882,
-        "distance": "2.4 km",
+        "address": "M. H. del Pilar Street, Balanga City, Bataan",
+        "lat": 14.669,
+        "lng": 120.534,
+        "distance": "0.8 km",
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
-          "New"
+          "Fresh produce",
+          "Local favorites",
+          "Budget picks"
         ],
         "grade": 4.4,
-        "delivery_type": 4,
+        "delivery_type": 1,
         "goods": [
           {
-            "id": 1,
-            "sale_num": 1,
-            "inventory": 1,
+            "id": 9,
+            "sale_num": 120,
+            "inventory": 50,
             "delivery_type": 1,
-            "price": 399.0,
-            "original_price": 399.0,
-            "title": "SM City Bataan",
+            "price": 95.0,
+            "original_price": 120.0,
+            "title": "Sun-dried Danggit (100 g)",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
             ]
           },
           {
-            "id": 2,
-            "sale_num": 2,
-            "inventory": 2,
-            "delivery_type": 2,
-            "price": 499.0,
-            "original_price": 499.0,
-            "title": "Ayala Harbor Point",
+            "id": 10,
+            "sale_num": 44,
+            "inventory": 22,
+            "delivery_type": 1,
+            "price": 175.0,
+            "original_price": 220.0,
+            "title": "Native Woven Bayong Bag",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 3,
-            "sale_num": 3,
-            "inventory": 3,
-            "delivery_type": 3,
-            "price": 599.0,
-            "original_price": 599.0,
-            "title": "Robinsons Balanga",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 4,
-            "sale_num": 4,
-            "inventory": 4,
-            "delivery_type": 4,
-            "price": 699.0,
-            "original_price": 699.0,
-            "title": "Bataan Public Market",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 5,
-            "sale_num": 5,
-            "inventory": 5,
-            "delivery_type": 5,
-            "price": 799.0,
-            "original_price": 799.0,
-            "title": "The Strip Mall",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
             ]
           }
@@ -442,104 +196,43 @@
         "id": 5,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
         "title": "The Strip Mall",
-        "address": "Balanga City, Bataan",
-        "lat": 14.604500000000002,
-        "lng": 120.9892,
-        "distance": "2.8 km",
+        "address": "National Road, Morong, Bataan",
+        "lat": 14.655,
+        "lng": 120.51,
+        "distance": "5.2 km",
         "tags": [
-          "Popular",
-          "Recommended",
-          "Family friendly",
-          "Top rated",
+          "Late-night shopping",
+          "Fashion outlet",
           "New"
         ],
-        "grade": 4.5,
-        "delivery_type": 5,
+        "grade": 4.2,
+        "delivery_type": 2,
         "goods": [
           {
-            "id": 1,
-            "sale_num": 1,
-            "inventory": 1,
-            "delivery_type": 1,
-            "price": 399.0,
-            "original_price": 399.0,
-            "title": "SM City Bataan",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 2,
-            "sale_num": 2,
-            "inventory": 2,
+            "id": 11,
+            "sale_num": 38,
+            "inventory": 26,
             "delivery_type": 2,
-            "price": 499.0,
-            "original_price": 499.0,
-            "title": "Ayala Harbor Point",
+            "price": 299.0,
+            "original_price": 399.0,
+            "title": "Graphic Tee - Bataan Coast",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
             ]
           },
           {
-            "id": 3,
-            "sale_num": 3,
-            "inventory": 3,
-            "delivery_type": 3,
-            "price": 599.0,
-            "original_price": 599.0,
-            "title": "Robinsons Balanga",
+            "id": 12,
+            "sale_num": 21,
+            "inventory": 14,
+            "delivery_type": 2,
+            "price": 749.0,
+            "original_price": 899.0,
+            "title": "Canvas Sneakers (Unisex)",
             "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 4,
-            "sale_num": 4,
-            "inventory": 4,
-            "delivery_type": 4,
-            "price": 699.0,
-            "original_price": 699.0,
-            "title": "Bataan Public Market",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-            ]
-          },
-          {
-            "id": 5,
-            "sale_num": 5,
-            "inventory": 5,
-            "delivery_type": 5,
-            "price": 799.0,
-            "original_price": 799.0,
-            "title": "The Strip Mall",
-            "images": [
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-              "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+              "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
             ]
           }
         ]

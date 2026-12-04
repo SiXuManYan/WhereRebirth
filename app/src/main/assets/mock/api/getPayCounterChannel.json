@@ -4,46 +4,37 @@
   "data": [
     {
       "id": 1,
-      "title": "Balanga",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
+      "title": "WherePay Wallet",
+      "channel_code": "WALLET",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_pay_wallet",
+      "is_tokenized_pay": true,
+      "is_auth": true,
+      "nativeIsSelected": true
     },
     {
       "id": 2,
-      "title": "Bataan",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
+      "title": "GCash",
+      "channel_code": "GCASH",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_pay_gcash",
       "is_tokenized_pay": false,
       "is_auth": false,
       "nativeIsSelected": false
     },
     {
       "id": 3,
-      "title": "Mariveles",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
+      "title": "Maya",
+      "channel_code": "MAYA",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_pay_maya",
       "is_tokenized_pay": false,
       "is_auth": false,
       "nativeIsSelected": false
     },
     {
       "id": 4,
-      "title": "Dinalupihan",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
-      "is_auth": false,
-      "nativeIsSelected": false
-    },
-    {
-      "id": 5,
-      "title": "Hermosa",
-      "channel_code": "200",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "is_tokenized_pay": false,
+      "title": "GrabPay",
+      "channel_code": "GRABPAY",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_pay_grabpay",
+      "is_tokenized_pay": true,
       "is_auth": false,
       "nativeIsSelected": false
     }

@@ -10,6 +10,7 @@ import com.shuyu.gsyvideoplayer.video.StandardGSYVideoPlayer;
  * 移除了旧的饺子播放器依赖，避免同时打包两份 ijkplayer 内核。
  */
 public class JcsVideoPlayer extends StandardGSYVideoPlayer {
+    /** 仅在数据源准备后触发播放，避免页面恢复时播放空地址。 */
     private boolean mHasSetUp = false;
 
     public JcsVideoPlayer(Context context) {
@@ -20,11 +21,13 @@ public class JcsVideoPlayer extends StandardGSYVideoPlayer {
         super(context, attrs);
     }
 
+    /** 本地 raw 视频交给播放器直接读取，跳过面向 HTTP 的代理缓存。 */
     public void setUp(String url, String title) {
-        setUp(url, true, title);
+        setUp(url, !url.startsWith("android.resource://"), title);
         mHasSetUp = true;
     }
 
+    /** 页面显示时播放已设置的数据源。 */
     public void startVideo() {
         if (mHasSetUp) {
             startPlayLogic();

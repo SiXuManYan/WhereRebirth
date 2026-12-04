@@ -7,7 +7,7 @@
       "category_name": "头条",
       "news_list": [
         {
-          "id": 1,
+          "id": 201,
           "content_type": 1,
           "title": "巴丹启动海岸清洁行动，千名志愿者参与",
           "cover_images": [
@@ -27,14 +27,14 @@
           "created_at": "2026-10-20 10:30:00"
         },
         {
-          "id": 2,
+          "id": 202,
           "content_type": 2,
           "title": "航拍巴丹：金色夕阳下的巴兰牙海滨大道",
           "cover_images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
           ],
-          "video_time": "02:35",
-          "video_link": "https://1bataan.com",
+          "video_time": "00:06",
+          "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
           "publisher": {
             "id": 2,
             "nickname": "巴丹省政府信息办公室",
@@ -47,7 +47,7 @@
           "created_at": "2026-10-19 18:10:00"
         },
         {
-          "id": 3,
+          "id": 203,
           "content_type": 1,
           "title": "巴兰牙新公共市场正式开放，本地商户入驻",
           "cover_images": [
@@ -73,7 +73,7 @@
       "category_name": "社区",
       "news_list": [
         {
-          "id": 4,
+          "id": 204,
           "content_type": 1,
           "title": "本地学生赢得全国机器人竞赛冠军",
           "cover_images": [
@@ -93,7 +93,7 @@
           "created_at": "2026-10-17 14:40:00"
         },
         {
-          "id": 5,
+          "id": 205,
           "content_type": 1,
           "title": "免费健康检查项目本周末在巴兰牙举行",
           "cover_images": [
@@ -113,7 +113,7 @@
           "created_at": "2026-10-16 08:30:00"
         },
         {
-          "id": 6,
+          "id": 206,
           "content_type": 1,
           "title": "社区志愿者在海边种下千棵红树",
           "cover_images": [
@@ -139,7 +139,7 @@
       "category_name": "生活",
       "news_list": [
         {
-          "id": 7,
+          "id": 207,
           "content_type": 1,
           "title": "周末去哪儿：五手指湾一日游攻略",
           "cover_images": [
@@ -159,7 +159,7 @@
           "created_at": "2026-10-14 11:15:00"
         },
         {
-          "id": 8,
+          "id": 208,
           "content_type": 1,
           "title": "巴丹美食节本周末开幕，海鲜与甜品等你来",
           "cover_images": [
@@ -179,14 +179,14 @@
           "created_at": "2026-10-13 17:45:00"
         },
         {
-          "id": 9,
+          "id": 209,
           "content_type": 2,
           "title": "三分钟学会做正宗菲律宾阿斗波",
           "cover_images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
           ],
-          "video_time": "03:10",
-          "video_link": "https://1bataan.com",
+          "video_time": "00:06",
+          "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
           "publisher": {
             "id": 4,
             "nickname": "巴丹生活指南",

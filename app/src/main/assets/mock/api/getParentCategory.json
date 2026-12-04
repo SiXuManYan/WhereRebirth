@@ -3,446 +3,452 @@
   "message": "local mock",
   "data": [
     {
-      "id": 1,
-      "name": "Balanga",
+      "id": 3,
+      "name": "Hotels & Resorts",
       "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "has_children": 1,
-      "child_categories": [
-        {
-          "id": 1,
-          "name": "Balanga",
-          "parentCategory": {},
-          "has_children": 1,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 2,
-          "name": "Bataan",
-          "parentCategory": {},
-          "has_children": 2,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 3,
-          "name": "Mariveles",
-          "parentCategory": {},
-          "has_children": 3,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 4,
-          "name": "Dinalupihan",
-          "parentCategory": {},
-          "has_children": 4,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 5,
-          "name": "Hermosa",
-          "parentCategory": {},
-          "has_children": 5,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Bataan",
-      "type": 2,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_hotel",
       "has_children": 2,
       "child_categories": [
         {
-          "id": 1,
-          "name": "Balanga",
-          "parentCategory": {},
+          "id": "301",
+          "name": "Beach Resorts",
+          "type": 1,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_hotel",
           "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "302",
+          "name": "City Hotels",
           "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 2,
-          "name": "Bataan",
-          "parentCategory": {},
-          "has_children": 2,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 3,
-          "name": "Mariveles",
-          "parentCategory": {},
-          "has_children": 3,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 4,
-          "name": "Dinalupihan",
-          "parentCategory": {},
-          "has_children": 4,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 5,
-          "name": "Hermosa",
-          "parentCategory": {},
-          "has_children": 5,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Mariveles",
-      "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "has_children": 3,
-      "child_categories": [
-        {
-          "id": 1,
-          "name": "Balanga",
-          "parentCategory": {},
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_hotel",
           "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "303",
+          "name": "Homestays & Inns",
           "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 2,
-          "name": "Bataan",
-          "parentCategory": {},
-          "has_children": 2,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 3,
-          "name": "Mariveles",
-          "parentCategory": {},
-          "has_children": 3,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 4,
-          "name": "Dinalupihan",
-          "parentCategory": {},
-          "has_children": 4,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 5,
-          "name": "Hermosa",
-          "parentCategory": {},
-          "has_children": 5,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_hotel",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         }
       ]
     },
     {
       "id": 4,
-      "name": "Dinalupihan",
+      "name": "Tourist Attractions",
       "type": 2,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "has_children": 4,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+      "has_children": 2,
       "child_categories": [
         {
-          "id": 1,
-          "name": "Balanga",
-          "parentCategory": {},
+          "id": "401",
+          "name": "Nature Parks & Mountains",
+          "type": 2,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
           "has_children": 1,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 2,
-          "name": "Bataan",
-          "parentCategory": {},
-          "has_children": 2,
+          "id": "402",
+          "name": "Historic Sites",
           "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 3,
-          "name": "Mariveles",
-          "parentCategory": {},
-          "has_children": 3,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
-          "isNativeWebType": false
-        },
-        {
-          "id": 4,
-          "name": "Dinalupihan",
-          "parentCategory": {},
-          "has_children": 4,
+          "id": "403",
+          "name": "Beaches & Coves",
           "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 5,
-          "name": "Hermosa",
-          "parentCategory": {},
-          "has_children": 5,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "id": "404",
+          "name": "Island Hopping & Day Tours",
+          "type": 2,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_travel",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "405",
+          "name": "Pasalubong & Souvenir Shops",
+          "type": 2,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Government Offices",
+      "type": 3,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "101",
+          "name": "Provincial Capitol Offices",
+          "type": 3,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "102",
+          "name": "City & Municipal Halls",
+          "type": 3,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "103",
+          "name": "Barangay Offices",
+          "type": 3,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "104",
+          "name": "Hospitals & Health Centers",
+          "type": 3,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "105",
+          "name": "Post & Utility Bill Offices",
+          "type": 3,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_bills",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Business & Enterprise",
+      "type": 6,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "201",
+          "name": "Banks & Finance",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "202",
+          "name": "Construction & Hardware",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "203",
+          "name": "Logistics & Freight",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "204",
+          "name": "Professional Services",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "205",
+          "name": "Jobs & Employment",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_job",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "206",
+          "name": "Shops & Retail Stores",
+          "type": 6,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         }
       ]
     },
     {
       "id": 5,
-      "name": "Hermosa",
-      "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "has_children": 5,
+      "name": "Education & Schools",
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_education",
+      "has_children": 2,
       "child_categories": [
         {
-          "id": 1,
-          "name": "Balanga",
-          "parentCategory": {},
+          "id": "501",
+          "name": "Universities & Colleges",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_education",
           "has_children": 1,
-          "type": 1,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 2,
-          "name": "Bataan",
-          "parentCategory": {},
-          "has_children": 2,
-          "type": 2,
-          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "id": "502",
+          "name": "Training Centers",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_education",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Health & Medical",
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "601",
+          "name": "Hospitals & Clinics",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 3,
-          "name": "Mariveles",
-          "parentCategory": {},
-          "has_children": 3,
-          "type": 1,
+          "id": "602",
+          "name": "Pharmacies",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Community Services",
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "801",
+          "name": "Utilities & Billing",
+          "type": 0,
           "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 4,
-          "name": "Dinalupihan",
-          "parentCategory": {},
-          "has_children": 4,
-          "type": 2,
+          "id": "802",
+          "name": "Transportation",
+          "type": 0,
           "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Comprehensive Services",
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "701",
+          "name": "Housekeeping & Cleaning",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_housekeeping",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         },
         {
-          "id": 5,
-          "name": "Hermosa",
-          "parentCategory": {},
-          "has_children": 5,
-          "type": 1,
+          "id": "702",
+          "name": "Appliance Repair",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_category_repair",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "703",
+          "name": "Education & Training",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_education",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "704",
+          "name": "Health & Medical Services",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "110",
+          "name": "Business Permits & Licensing",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "111",
+          "name": "Civil Registry & Certification",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "112",
+          "name": "Social Welfare & Assistance",
+          "type": 0,
           "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-          "child_categories": [
-            {},
-            {},
-            {},
-            {},
-            {}
-          ],
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "113",
+          "name": "Health & Sanitation Services",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "114",
+          "name": "Education & Training Programs",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_education",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "115",
+          "name": "Utilities & Billing Support",
+          "type": 0,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_bills",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Food & Dining",
+      "type": 5,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
+      "has_children": 2,
+      "child_categories": [
+        {
+          "id": "8901",
+          "name": "Filipino Restaurants",
+          "type": 5,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
+          "isNativeWebType": false
+        },
+        {
+          "id": "8902",
+          "name": "Cafés & Coffee Shops",
+          "type": 5,
+          "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_category_cafe",
+          "has_children": 1,
+          "child_categories": [],
+          "parentCategory": null,
           "isNativeWebType": false
         }
       ]

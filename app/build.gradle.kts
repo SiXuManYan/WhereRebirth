@@ -3,6 +3,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import org.gradle.api.tasks.testing.Test
 
 plugins {
     alias(libs.plugins.android.application)
@@ -94,6 +95,13 @@ android {
             jniLibs.srcDirs("libs")
         }
     }
+}
+
+// 普通测试只读资产；只有显式传入生成开关时才允许重写手工维护的 JSON。
+tasks.withType<Test>().configureEach {
+    systemProperty("generateApiMocks", providers.gradleProperty("generateApiMocks").getOrElse("false"))
+    inputs.dir("src/main/assets/mock")
+    inputs.dir("src/main/res")
 }
 
 dependencies {

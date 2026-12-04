@@ -5,7 +5,7 @@
     {
       "id": "1",
       "sex": 1,
-      "address": "Block 4 Lot 12, Don Manuel Banzon Ave., Balanga City, Bataan 2100",
+      "address": "Block 4 Lot 12, Don Manuel Banzon Ave., Brgy. Ibayo, Balanga City, Bataan 2100",
       "contact_name": "Juan Dela Cruz",
       "contact_number": "0917 555 0104",
       "city_name": "Balanga",
@@ -14,7 +14,7 @@
     {
       "id": "2",
       "sex": 2,
-      "address": "22 Capitol Drive, San Jose, Balanga City, Bataan 2100",
+      "address": "22 Capitol Drive, Brgy. San Jose, Balanga City, Bataan 2100",
       "contact_name": "Maria Santos",
       "contact_number": "0917 555 0105",
       "city_name": "Balanga",
@@ -32,11 +32,20 @@
     {
       "id": "4",
       "sex": 2,
-      "address": "88 Morong Star Beach Rd., Brgy. Nagbalayong, Morong, Bataan 2108",
+      "address": "145 Gov. J.J. Linao Rd., Brgy. Liyang, Pilar, Bataan 2101",
       "contact_name": "Ana Lopez",
       "contact_number": "0917 555 0107",
-      "city_name": "Morong",
+      "city_name": "Pilar",
       "city_id": 3
+    },
+    {
+      "id": "5",
+      "sex": 1,
+      "address": "18 Roman Hwy., Brgy. San Ramon, Dinalupihan, Bataan 2104",
+      "contact_name": "Carlo Mendoza",
+      "contact_number": "0917 555 0108",
+      "city_name": "Dinalupihan",
+      "city_id": 4
     }
   ]
 }

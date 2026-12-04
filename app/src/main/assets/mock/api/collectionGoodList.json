@@ -7,62 +7,62 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
     "per_page": 5,
-    "prev_page_url": {},
+    "prev_page_url": null,
     "to": 5,
     "total": 5,
     "data": [
       {
         "id": 1,
         "good_id": 1,
-        "title": "Balanga",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "price": 399.0,
-        "original_cost": 399.0,
-        "delete_status": 1,
+        "title": "Handwoven Abaca Tote Bag",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+        "price": 449.0,
+        "original_cost": 599.0,
+        "delete_status": 0,
         "good_status": 1
       },
       {
         "id": 2,
         "good_id": 2,
-        "title": "Bataan",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "price": 499.0,
-        "original_cost": 499.0,
-        "delete_status": 2,
-        "good_status": 2
+        "title": "Classic Chicken Adobo Solo Meal",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+        "price": 149.0,
+        "original_cost": 189.0,
+        "delete_status": 0,
+        "good_status": 1
       },
       {
         "id": 3,
         "good_id": 3,
-        "title": "Mariveles",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "price": 599.0,
-        "original_cost": 599.0,
-        "delete_status": 1,
+        "title": "Special Halo-Halo Overload",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
+        "price": 98.0,
+        "original_cost": 128.0,
+        "delete_status": 0,
         "good_status": 1
       },
       {
         "id": 4,
         "good_id": 4,
-        "title": "Dinalupihan",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "price": 699.0,
-        "original_cost": 699.0,
-        "delete_status": 2,
-        "good_status": 2
+        "title": "Fiesta Bilao Combo Good for 8",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+        "price": 680.0,
+        "original_cost": 850.0,
+        "delete_status": 1,
+        "good_status": 1
       },
       {
         "id": 5,
         "good_id": 5,
-        "title": "Hermosa",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "price": 799.0,
-        "original_cost": 799.0,
-        "delete_status": 1,
-        "good_status": 1
+        "title": "Mount Samat Shrine Day Tour Pass",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+        "price": 399.0,
+        "original_cost": 499.0,
+        "delete_status": 0,
+        "good_status": 0
       }
     ]
   }

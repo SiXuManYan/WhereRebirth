@@ -19,7 +19,7 @@
         "shop_title": "SM City Bataan",
         "good_info": {
           "order_id": 1,
-          "good_id": 4,
+          "good_id": 8,
           "good_title": "Capiz Shell Night Lamp",
           "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "good_num": 1,
@@ -41,11 +41,11 @@
         "shop_title": "Ayala Harbor Point",
         "good_info": {
           "order_id": 4,
-          "good_id": 3,
+          "good_id": 1,
           "good_title": "Handwoven Abaca Tote Bag",
-          "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "good_num": 1,
-          "good_price": "450.00",
+          "good_price": "449.00",
           "good_specs": "Natural Brown",
           "created_at": "2026-11-02 11:18:33",
           "delete_status": 0,
@@ -63,7 +63,7 @@
         "shop_title": "Robinsons Balanga",
         "good_info": {
           "order_id": 5,
-          "good_id": 5,
+          "good_id": 9,
           "good_title": "Bataan Sunrise Coffee Blend 500g",
           "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
           "good_num": 2,

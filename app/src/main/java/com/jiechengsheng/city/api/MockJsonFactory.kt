@@ -6,6 +6,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.JsonPrimitive
+import com.google.gson.JsonParser
 import com.google.gson.annotations.SerializedName
 import java.lang.reflect.Field
 import java.lang.reflect.GenericArrayType
@@ -49,10 +50,15 @@ object MockJsonFactory {
     /** 校验手写/生成 JSON 是否能按声明的 JavaBean 解析，避免运行时才抛异常。 */
     @JvmStatic
     fun isCompatible(json: String, returnType: Type?): Boolean {
-        val type = responseWrapperType(returnType) ?: return true
         return try {
-            gson.fromJson<Any>(json, type)
-            true
+            val root = JsonParser.parseString(json).takeIf { it.isJsonObject }?.asJsonObject ?: return false
+            val code = root["code"]?.takeIf { it.isJsonPrimitive }?.asJsonPrimitive ?: return false
+            val message = root["message"]?.takeIf { it.isJsonPrimitive }?.asJsonPrimitive ?: return false
+            if (!code.isNumber || !message.isString || !root.has("data")) return false
+            // Gson 会接受 null 或缺失字段，但成功回调需要实际 data。
+            if (code.asInt == 200 && root["data"].isJsonNull) return false
+            val type = responseWrapperType(returnType) ?: return true
+            gson.fromJson<Any>(json, type) != null
         } catch (_: Exception) {
             false
         }
@@ -121,10 +127,14 @@ object MockJsonFactory {
         return result
     }
 
+    /** 处理分页、分类叶节点和状态字段中无法仅凭 JVM 类型推断的协议约定。 */
     private fun specialField(name: String, type: Type, visiting: MutableSet<Type>, path: String, index: Int): JsonElement? {
         val key = name.lowercase()
         val n = index + 1
         return when {
+            // 兜底分类使用叶节点，避免递归类型生成空对象或越界的有/无子级枚举。
+            key == "has_children" -> JsonPrimitive(1)
+            key == "child_categories" -> JsonArray()
             key == "module_type" || key == "itemtype" || key == "item_type" -> JsonPrimitive(index % 4 + 1)
             key == "current_page" || key == "last_page" || key == "from" -> JsonPrimitive(1)
             key == "per_page" || key == "to" || key == "total" -> JsonPrimitive(LIST_SIZE)
@@ -165,6 +175,7 @@ object MockJsonFactory {
         }
     }
 
+    /** 生成可离线展示的文本与链接；图片、视频和网页均引用随包资源。 */
     private fun stringValue(key: String, path: String, n: Int): String {
         val d = domain(path, key)
         return when {
@@ -174,14 +185,16 @@ object MockJsonFactory {
             key.contains("verification") || key.contains("verify") -> "123456"
             key.contains("integral") || key.contains("point") -> "100"
             key.contains("uuid") -> "demo-uuid-$n"
-            key == "path" -> "https://1bataan.com"
+            key == "path" -> "file:///android_asset/mock/web/banner.html"
             key.contains("code") -> "200"
             key.contains("tag") -> listOf("Popular", "Recommended", "Family friendly", "Top rated", "New")[(n - 1) % 5]
             key == "lat" || key.contains("latitude") -> String.format(Locale.ROOT, "%.4f", 14.5995 + n / 1000.0)
             key == "lng" || key.contains("longitude") -> String.format(Locale.ROOT, "%.4f", 120.9842 + n / 1000.0)
             key.contains("phone") || key.contains("mobile") -> String.format(Locale.ROOT, "0917 555 %04d", 100 + n)
             key.contains("email") -> "demo$n@whererebirth.local"
-            key.contains("url") || key.contains("link") -> "https://1bataan.com"
+            key == "video_link" || key == "video" -> "android.resource://com.jiechengsheng.city/raw/mock_news_demo"
+            key == "video_time" -> "00:06"
+            key.contains("url") || key.contains("link") -> "file:///android_asset/mock/web/banner.html"
             key.contains("date") || key.endsWith("_at") || key.contains("time") -> DATE
             key.contains("address") -> addressValue(d)
             key.contains("description") || key.contains("desc") || key.contains("content") || key.contains("remark") -> descriptionValue(d)

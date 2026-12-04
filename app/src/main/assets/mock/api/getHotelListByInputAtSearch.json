@@ -7,10 +7,10 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
     "per_page": 5,
-    "prev_page_url": {},
+    "prev_page_url": null,
     "to": 5,
     "total": 5,
     "data": [
@@ -22,10 +22,10 @@
         "address": "Balanga City, Bataan",
         "lat": 14.6005,
         "lng": 120.9852,
-        "price": 1,
-        "distance": 1.2000000000000002,
-        "remain_room_num": 1,
-        "star_level": 4.1,
+        "price": 399,
+        "distance": 1.2,
+        "remain_room_num": 3,
+        "star_level": 4,
         "facebook_link": "https://1bataan.com",
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
@@ -36,38 +36,24 @@
         ],
         "tags": [
           {
-            "name": "Bataan Bay Resort",
+            "name": "Beachfront",
             "pivot": {
               "hotel_id": 1,
               "hotel_tag_id": 1
             }
           },
           {
-            "name": "Sea Breeze Hotel",
+            "name": "Free Wi-Fi",
             "pivot": {
-              "hotel_id": 2,
+              "hotel_id": 1,
               "hotel_tag_id": 2
             }
           },
           {
-            "name": "Casa Marina",
+            "name": "Swimming Pool",
             "pivot": {
-              "hotel_id": 3,
+              "hotel_id": 1,
               "hotel_tag_id": 3
-            }
-          },
-          {
-            "name": "Mango Grove Inn",
-            "pivot": {
-              "hotel_id": 4,
-              "hotel_tag_id": 4
-            }
-          },
-          {
-            "name": "The Peninsula Suites",
-            "pivot": {
-              "hotel_id": 5,
-              "hotel_tag_id": 5
             }
           }
         ]
@@ -78,54 +64,38 @@
         "grade": 4.2,
         "comment_counts": 194,
         "address": "Balanga City, Bataan",
-        "lat": 14.601500000000001,
+        "lat": 14.6015,
         "lng": 120.9862,
-        "price": 2,
+        "price": 499,
         "distance": 1.6,
-        "remain_room_num": 2,
-        "star_level": 4.2,
+        "remain_room_num": 3,
+        "star_level": 4,
         "facebook_link": "https://1bataan.com",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
         ],
         "tags": [
           {
-            "name": "Bataan Bay Resort",
-            "pivot": {
-              "hotel_id": 1,
-              "hotel_tag_id": 1
-            }
-          },
-          {
-            "name": "Sea Breeze Hotel",
+            "name": "City Center",
             "pivot": {
               "hotel_id": 2,
-              "hotel_tag_id": 2
-            }
-          },
-          {
-            "name": "Casa Marina",
-            "pivot": {
-              "hotel_id": 3,
-              "hotel_tag_id": 3
-            }
-          },
-          {
-            "name": "Mango Grove Inn",
-            "pivot": {
-              "hotel_id": 4,
               "hotel_tag_id": 4
             }
           },
           {
-            "name": "The Peninsula Suites",
+            "name": "Breakfast Included",
             "pivot": {
-              "hotel_id": 5,
+              "hotel_id": 2,
               "hotel_tag_id": 5
+            }
+          },
+          {
+            "name": "Free Wi-Fi",
+            "pivot": {
+              "hotel_id": 2,
+              "hotel_tag_id": 6
             }
           }
         ]
@@ -136,54 +106,38 @@
         "grade": 4.3,
         "comment_counts": 231,
         "address": "Balanga City, Bataan",
-        "lat": 14.602500000000001,
+        "lat": 14.6025,
         "lng": 120.9872,
-        "price": 3,
+        "price": 599,
         "distance": 2.0,
         "remain_room_num": 3,
-        "star_level": 4.3,
+        "star_level": 4,
         "facebook_link": "https://1bataan.com",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
         ],
         "tags": [
           {
-            "name": "Bataan Bay Resort",
-            "pivot": {
-              "hotel_id": 1,
-              "hotel_tag_id": 1
-            }
-          },
-          {
-            "name": "Sea Breeze Hotel",
-            "pivot": {
-              "hotel_id": 2,
-              "hotel_tag_id": 2
-            }
-          },
-          {
-            "name": "Casa Marina",
+            "name": "Harbor View",
             "pivot": {
               "hotel_id": 3,
-              "hotel_tag_id": 3
+              "hotel_tag_id": 7
             }
           },
           {
-            "name": "Mango Grove Inn",
+            "name": "Family Friendly",
             "pivot": {
-              "hotel_id": 4,
-              "hotel_tag_id": 4
+              "hotel_id": 3,
+              "hotel_tag_id": 8
             }
           },
           {
-            "name": "The Peninsula Suites",
+            "name": "Pool Access",
             "pivot": {
-              "hotel_id": 5,
-              "hotel_tag_id": 5
+              "hotel_id": 3,
+              "hotel_tag_id": 9
             }
           }
         ]
@@ -196,13 +150,12 @@
         "address": "Balanga City, Bataan",
         "lat": 14.6035,
         "lng": 120.9882,
-        "price": 4,
-        "distance": 2.4000000000000004,
-        "remain_room_num": 4,
-        "star_level": 4.4,
+        "price": 699,
+        "distance": 2.4,
+        "remain_room_num": 3,
+        "star_level": 4,
         "facebook_link": "https://1bataan.com",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
@@ -210,38 +163,24 @@
         ],
         "tags": [
           {
-            "name": "Bataan Bay Resort",
-            "pivot": {
-              "hotel_id": 1,
-              "hotel_tag_id": 1
-            }
-          },
-          {
-            "name": "Sea Breeze Hotel",
-            "pivot": {
-              "hotel_id": 2,
-              "hotel_tag_id": 2
-            }
-          },
-          {
-            "name": "Casa Marina",
-            "pivot": {
-              "hotel_id": 3,
-              "hotel_tag_id": 3
-            }
-          },
-          {
-            "name": "Mango Grove Inn",
+            "name": "Garden View",
             "pivot": {
               "hotel_id": 4,
-              "hotel_tag_id": 4
+              "hotel_tag_id": 10
             }
           },
           {
-            "name": "The Peninsula Suites",
+            "name": "Budget Stay",
             "pivot": {
-              "hotel_id": 5,
-              "hotel_tag_id": 5
+              "hotel_id": 4,
+              "hotel_tag_id": 11
+            }
+          },
+          {
+            "name": "Free Parking",
+            "pivot": {
+              "hotel_id": 4,
+              "hotel_tag_id": 12
             }
           }
         ]
@@ -252,54 +191,39 @@
         "grade": 4.5,
         "comment_counts": 305,
         "address": "Balanga City, Bataan",
-        "lat": 14.604500000000002,
+        "lat": 14.6045,
         "lng": 120.9892,
-        "price": 5,
+        "price": 799,
         "distance": 2.8,
-        "remain_room_num": 5,
-        "star_level": 4.5,
+        "remain_room_num": 3,
+        "star_level": 4,
         "facebook_link": "https://1bataan.com",
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
         ],
         "tags": [
           {
-            "name": "Bataan Bay Resort",
-            "pivot": {
-              "hotel_id": 1,
-              "hotel_tag_id": 1
-            }
-          },
-          {
-            "name": "Sea Breeze Hotel",
-            "pivot": {
-              "hotel_id": 2,
-              "hotel_tag_id": 2
-            }
-          },
-          {
-            "name": "Casa Marina",
-            "pivot": {
-              "hotel_id": 3,
-              "hotel_tag_id": 3
-            }
-          },
-          {
-            "name": "Mango Grove Inn",
-            "pivot": {
-              "hotel_id": 4,
-              "hotel_tag_id": 4
-            }
-          },
-          {
-            "name": "The Peninsula Suites",
+            "name": "Business Suite",
             "pivot": {
               "hotel_id": 5,
-              "hotel_tag_id": 5
+              "hotel_tag_id": 13
+            }
+          },
+          {
+            "name": "Fitness Gym",
+            "pivot": {
+              "hotel_id": 5,
+              "hotel_tag_id": 14
+            }
+          },
+          {
+            "name": "Airport Shuttle",
+            "pivot": {
+              "hotel_id": 5,
+              "hotel_tag_id": 15
             }
           }
         ]

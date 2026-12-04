@@ -3,148 +3,63 @@
   "message": "local mock",
   "data": [
     {
-      "id": 1,
-      "name": "Balanga",
-      "parentCategory": {
-        "id": 1,
-        "name": "Balanga",
-        "type": 1,
-        "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-        "has_children": 1,
-        "child_categories": [
-          {},
-          {},
-          {},
-          {},
-          {}
-        ]
-      },
+      "id": "210",
+      "name": "Water & Sewer Connections",
+      "parentCategory": null,
       "has_children": 1,
-      "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "child_categories": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_bills",
+      "child_categories": [],
       "isNativeWebType": false
     },
     {
-      "id": 2,
-      "name": "Bataan",
-      "parentCategory": {
-        "id": 2,
-        "name": "Bataan",
-        "type": 2,
-        "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-        "has_children": 2,
-        "child_categories": [
-          {},
-          {},
-          {},
-          {},
-          {}
-        ]
-      },
-      "has_children": 2,
-      "type": 2,
+      "id": "211",
+      "name": "Internet & Cable Providers",
+      "parentCategory": null,
+      "has_children": 1,
+      "type": 0,
       "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "child_categories": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "child_categories": [],
       "isNativeWebType": false
     },
     {
-      "id": 3,
-      "name": "Mariveles",
-      "parentCategory": {
-        "id": 3,
-        "name": "Mariveles",
-        "type": 1,
-        "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-        "has_children": 3,
-        "child_categories": [
-          {},
-          {},
-          {},
-          {},
-          {}
-        ]
-      },
-      "has_children": 3,
-      "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "child_categories": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "id": "212",
+      "name": "Waste Management & Recycling",
+      "parentCategory": null,
+      "has_children": 1,
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_housekeeping",
+      "child_categories": [],
       "isNativeWebType": false
     },
     {
-      "id": 4,
-      "name": "Dinalupihan",
-      "parentCategory": {
-        "id": 4,
-        "name": "Dinalupihan",
-        "type": 2,
-        "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-        "has_children": 4,
-        "child_categories": [
-          {},
-          {},
-          {},
-          {},
-          {}
-        ]
-      },
-      "has_children": 4,
-      "type": 2,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "child_categories": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "id": "213",
+      "name": "Road & Bridge Maintenance",
+      "parentCategory": null,
+      "has_children": 1,
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_government",
+      "child_categories": [],
       "isNativeWebType": false
     },
     {
-      "id": 5,
-      "name": "Hermosa",
-      "parentCategory": {
-        "id": 5,
-        "name": "Hermosa",
-        "type": 1,
-        "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-        "has_children": 5,
-        "child_categories": [
-          {},
-          {},
-          {},
-          {},
-          {}
-        ]
-      },
-      "has_children": 5,
-      "type": 1,
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_convenience",
-      "child_categories": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "id": "214",
+      "name": "Barangay Public Safety",
+      "parentCategory": null,
+      "has_children": 1,
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_yellow",
+      "child_categories": [],
+      "isNativeWebType": false
+    },
+    {
+      "id": "215",
+      "name": "Community Health Outreach",
+      "parentCategory": null,
+      "has_children": 1,
+      "type": 0,
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_health",
+      "child_categories": [],
       "isNativeWebType": false
     }
   ]

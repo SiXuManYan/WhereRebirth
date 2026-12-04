@@ -3,116 +3,119 @@
   "message": "local mock",
   "data": {
     "current_page": 1,
-    "first_page_url": "https://1bataan.com",
+    "first_page_url": "https://1bataan.com/generalapi/v2/comments?page=1",
     "from": 1,
     "last_page": 1,
-    "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
-    "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "last_page_url": "https://1bataan.com/generalapi/v2/comments?page=1",
+    "next_page_url": null,
+    "path": "https://1bataan.com/generalapi/v2/comments",
+    "per_page": 10,
+    "prev_page_url": null,
+    "to": 6,
+    "total": 6,
     "data": [
       {
         "id": 1,
         "user_id": 1,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-11-08 15:42:10",
         "comment_travel_type_id": 1,
         "username": "Juan Dela Cruz",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Everything you need in one convenient place.",
-        "star": 4.1,
-        "star_level": 4.1,
-        "hotel_id": 1,
-        "merchant_review": "157"
+        "content": "Bought a rice cooker on sale and the cashier line moved fast even on a Saturday afternoon. Box was sealed and the warranty card was inside.",
+        "star": 5.0,
+        "star_level": 5.0,
+        "hotel_id": 0,
+        "merchant_review": "Thank you for shopping with us! We are glad the rice cooker arrived in perfect condition. See you again soon."
       },
       {
         "id": 2,
         "user_id": 2,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-11-05 09:18:37",
         "comment_travel_type_id": 2,
         "username": "Maria Santos",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
-        "content": "Everything you need in one convenient place.",
-        "star": 4.2,
-        "star_level": 4.2,
-        "hotel_id": 2,
-        "merchant_review": "194"
+        "content": "Picked up running sneakers from the sports section. Staff checked the stockroom for my size, and the soles feel great on morning walks along the Balanga riverside.",
+        "star": 4.5,
+        "star_level": 4.5,
+        "hotel_id": 0,
+        "merchant_review": "Thanks for the review! New sneaker arrivals drop every Friday at the department store."
       },
       {
         "id": 3,
         "user_id": 3,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-10-31 18:05:22",
         "comment_travel_type_id": 3,
-        "username": "Where Demo",
+        "username": "Ana Reyes",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Everything you need in one convenient place.",
-        "star": 4.3,
-        "star_level": 4.3,
-        "hotel_id": 3,
-        "merchant_review": "231"
+        "content": "Food court lunch after grocery shopping. The grilled milkfish stall is worth the queue and the milk tea was not too sweet.",
+        "star": 4.0,
+        "star_level": 4.0,
+        "hotel_id": 0,
+        "merchant_review": "We are happy you enjoyed the food court. The milk tea stall opens at 10 AM daily."
       },
       {
         "id": 4,
         "user_id": 4,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-10-26 12:47:09",
         "comment_travel_type_id": 4,
-        "username": "Juan Dela Cruz",
+        "username": "Carlo Mendoza",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
-        "content": "Everything you need in one convenient place.",
-        "star": 4.4,
-        "star_level": 4.4,
-        "hotel_id": 4,
-        "merchant_review": "268"
+        "content": "Reserved a phone case online for in-store pickup. It took a while to locate my parcel at the counter, but the case fits perfectly.",
+        "star": 3.5,
+        "star_level": 3.5,
+        "hotel_id": 0,
+        "merchant_review": null
       },
       {
         "id": 5,
         "user_id": 5,
         "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-10-19 16:33:41",
         "comment_travel_type_id": 5,
-        "username": "Maria Santos",
+        "username": "Grace Lim",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1",
-        "content": "Everything you need in one convenient place.",
+        "content": "Weekend grocery haul in the supermarket. Fresh produce was well stocked and extra checkout lanes opened within minutes.",
+        "star": 5.0,
+        "star_level": 5.0,
+        "hotel_id": 0,
+        "merchant_review": "Thank you, Grace! Weekend fresh-produce deliveries arrive before 8 AM if you want the best picks."
+      },
+      {
+        "id": 6,
+        "user_id": 6,
+        "images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+        ],
+        "created_at": "2026-10-11 10:12:55",
+        "comment_travel_type_id": 6,
+        "username": "Pedro Ramos",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2",
+        "content": "Came for beach supplies before our Morong trip and found a wide straw hat plus reef-safe sunscreen in one run through the aisles.",
         "star": 4.5,
         "star_level": 4.5,
-        "hotel_id": 5,
-        "merchant_review": "305"
+        "hotel_id": 0,
+        "merchant_review": null
       }
     ]
   }

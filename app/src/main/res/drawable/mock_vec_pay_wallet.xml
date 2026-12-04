@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- WherePay Wallet: wallet body -->
+    <path
+        android:fillColor="#4A90D9"
+        android:pathData="M10,12 H38 Q42,12 42,16 V34 Q42,38 38,38 H10 Q6,38 6,34 V16 Q6,12 10,12 Z" />
+    <!-- darker top band -->
+    <path
+        android:fillColor="#3574B8"
+        android:pathData="M10,12 H38 Q42,12 42,16 V19 H6 V16 Q6,12 10,12 Z" />
+    <!-- clasp -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,25 A4,4 0 1 1 30,25 A4,4 0 1 1 38,25 Z" />
+</vector>

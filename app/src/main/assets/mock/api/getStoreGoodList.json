@@ -7,91 +7,71 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
     "per_page": 5,
-    "prev_page_url": {},
+    "prev_page_url": null,
     "to": 5,
     "total": 5,
     "data": [
       {
         "id": 1,
-        "sale_num": 1,
-        "inventory": 1,
-        "delivery_type": 1,
-        "price": 399.0,
-        "original_price": 399.0,
-        "title": "SM City Bataan",
+        "sale_num": 63,
+        "inventory": 20,
+        "delivery_type": 3,
+        "price": 189.0,
+        "original_price": 219.0,
+        "title": "Portable Rechargeable Mini Fan",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ]
       },
       {
         "id": 2,
-        "sale_num": 2,
-        "inventory": 2,
-        "delivery_type": 2,
-        "price": 499.0,
-        "original_price": 499.0,
-        "title": "Ayala Harbor Point",
+        "sale_num": 41,
+        "inventory": 15,
+        "delivery_type": 3,
+        "price": 188.5,
+        "original_price": 210.0,
+        "title": "Bamboo Utensil Set (6 pcs)",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ]
       },
       {
         "id": 3,
-        "sale_num": 3,
-        "inventory": 3,
+        "sale_num": 27,
+        "inventory": 18,
         "delivery_type": 3,
-        "price": 599.0,
-        "original_price": 599.0,
-        "title": "Robinsons Balanga",
+        "price": 259.0,
+        "original_price": 299.0,
+        "title": "Insulated Cooler Bag (Medium)",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ]
       },
       {
         "id": 4,
-        "sale_num": 4,
-        "inventory": 4,
-        "delivery_type": 4,
-        "price": 699.0,
+        "sale_num": 88,
+        "inventory": 35,
+        "delivery_type": 2,
+        "price": 549.0,
         "original_price": 699.0,
-        "title": "Bataan Public Market",
+        "title": "Solar Power Bank 10000 mAh",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ]
       },
       {
         "id": 5,
-        "sale_num": 5,
-        "inventory": 5,
-        "delivery_type": 5,
-        "price": 799.0,
-        "original_price": 799.0,
-        "title": "The Strip Mall",
+        "sale_num": 52,
+        "inventory": 40,
+        "delivery_type": 1,
+        "price": 149.0,
+        "original_price": 199.0,
+        "title": "Capiz Shell Coaster Set (6 pcs)",
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ]
       }
     ]

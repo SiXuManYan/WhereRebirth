@@ -10,6 +10,7 @@ The original backend and push/share services are retired. Everything needed by t
 
 - **Login:** any non-empty phone number and password (or verification code) succeeds. The UI shows that the account is not verified on this device.
 - **API data:** Retrofit requests are answered by editable JSON fixtures under `app/src/main/assets/mock/api/`.
+- **Web pages and video:** policy information, banner introductions, sample logistics and news articles are local; news videos use a bundled six-second silent demo clip.
 - **Images:** banners, food, hotels, travel, mall, jobs, news, and avatars use bundled local images in `app/src/main/res/drawable-nodpi/`.
 - **Third-party login/share:** Facebook and Google buttons return a local demo account; sharing opens the system share sheet.
 - **Push:** JPush/JCore and the Mob ShareSDK were removed. No push service or commercial share SDK is initialized.
@@ -29,33 +30,39 @@ Gradle 8.13 does not run on Java 25. Use JDK 17 for the Gradle JVM.
 
 The legacy backend is no longer available, so API requests are satisfied locally while retaining the original Retrofit, RxJava, and `BaseObserver` call chain.
 
+All 287 interface methods have fixtures, covering shopping, jobs, food, hotels, travel, accounts, bills, news, points and messages. Pagination respects the requested page, and search matches local names, titles, descriptions and addresses. Order and collection tabs and category levels apply local filters; news and order details follow the selected IDs. See the [Mock data guide](app/src/main/assets/mock/README.md) for the module inventory, supported parameters and maintenance workflow.
+
+These are static demo snapshots. Submissions, cancellations, collections, payments and form saves return local acknowledgements without persisting business changes; reloading a page restores its JSON snapshot. Balances, amounts, payment success and résumé-generation notices are examples. Résumés retain their native preview without exporting an actual PDF. Map tiles and manually opened external websites still require networking.
+
 ### Files
 
 - `app/src/main/assets/mock/api/`: one response fixture per `RetrofitApi` method.
 - `app/src/main/assets/mock/api/_index.json`: mapping between Retrofit method names, fixture filenames, and return types.
 - `app/src/main/java/com/jiechengsheng/city/api/LocalMockInterceptor.kt`: loads fixture files and creates local HTTP responses.
+- `app/src/main/java/com/jiechengsheng/city/api/LocalMockResponses.kt`: checks response envelopes and handles pagination, search, collection filters and news relationships; adjacent helpers maintain order and category rules.
 - `app/src/main/java/com/jiechengsheng/city/api/MockJsonFactory.kt`: generates fallback JSON from JavaBean types.
 - `app/src/test/java/com/jiechengsheng/city/api/GenerateApiMocksTest.kt`: regenerates every fixture.
 - `app/src/test/java/com/jiechengsheng/city/api/ValidateApiMocksTest.kt`: verifies that every fixture parses against its declared JavaBean type.
+- `app/src/test/java/com/jiechengsheng/city/api/ApiRequestContractsTest.kt`: executes every method through an in-memory interceptor and checks request declarations, local media and web assets.
 
-At runtime, `LocalMockInterceptor` first checks whether the selected fixture parses as the method's declared return type. Missing or incompatible fixtures fall back to generated JSON, so a malformed hand-edited fixture cannot reach Retrofit's converter.
+At runtime, the response's `code`, `message` and `data` envelope and declared return type are checked first. Missing, malformed or incompatible fixtures fall back to generated JSON. Valid error fixtures retain the existing `onError` chain.
 
 Overloaded Retrofit methods use a parameter-type suffix in the filename to prevent collisions.
 
 ### Validate fixtures
 
 ```bash
-./gradlew :app:testDevDebugUnitTest --tests "com.jiechengsheng.city.api.ValidateApiMocksTest" --rerun-tasks
+./gradlew :app:testDevDebugUnitTest
 ```
 
-`--rerun-tasks` matters: Gradle does not track `src/main/assets` as a test input, so after hand-editing a fixture the task can report `UP-TO-DATE` and skip validation entirely, returning a stale pass. Always force the re-run when fixtures changed.
+The regular unit suite checks all JSON, request declarations, resource paths, pagination and list relationships. Mock assets and resources are registered as test inputs, so edits trigger another run; `--rerun-tasks` can also force one. The generator is skipped during regular tests to protect hand-edited data.
 
 ### Regenerate all fixtures
 
-Run this after adding an API method or changing a response JavaBean. **This overwrites hand-edited fixtures**, including the home-page data.
+Enable the generator explicitly when rebuilding baseline samples. For a new method or changed Bean, usually edit the relevant fixture and validate it. **The following command overwrites every hand-edited fixture**, including home-page data and relationships between API IDs. Preserve those changes first.
 
 ```bash
-./gradlew :app:testDevDebugUnitTest --tests "com.jiechengsheng.city.api.GenerateApiMocksTest" --rerun-tasks
+./gradlew :app:testDevDebugUnitTest --tests "com.jiechengsheng.city.api.GenerateApiMocksTest" -PgenerateApiMocks=true --rerun-tasks
 ```
 
 The generator creates complete `JcsResponse<T>` payloads, five records for collection and pagination responses, and type-aware sample values (ids, status flags, names, local image resources). After regenerating, re-apply any bespoke home/job/news fixtures if needed.
@@ -66,9 +73,11 @@ The generator creates complete `JcsResponse<T>` payloads, five records for colle
 2. Open the referenced fixture.
 3. Keep the `code`, `message`, and `data` envelope expected by `JcsResponse<T>`.
 4. Preserve discriminators such as `module_type`, `content_type`, status values, and IDs.
+   For paginated responses, `data.data` contains the complete local dataset and `per_page` sets the page size. Keep related news, order and category IDs consistent.
 5. Run the validation test above and build the app.
 
 Local images are referenced as `android.resource://com.jiechengsheng.city/drawable/<name>` or `.../mipmap/<name>`.
+Bundled web pages are under `app/src/main/assets/mock/web/`, and the local news video is `app/src/main/res/raw/mock_news_demo.mp4`.
 
 ### Demo images and app icon
 

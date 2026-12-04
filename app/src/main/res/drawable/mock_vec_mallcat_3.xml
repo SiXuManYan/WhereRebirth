@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="150">
+    <!-- fashion shopping bag -->
+    <path
+        android:fillColor="#2E5E8C"
+        android:pathData="M78,56 L78,40 C78,24 122,24 122,40 L122,56 L114,56 L114,41 C114,33 86,33 86,41 L86,56 Z" />
+    <path
+        android:fillColor="#4A90D9"
+        android:pathData="M48,56 L152,56 L143,128 C142,135 136,140 129,140 L71,140 C64,140 58,135 57,128 Z" />
+    <path
+        android:fillColor="#F2B23E"
+        android:pathData="M116,62 L130,76 L116,90 L102,76 Z" />
+</vector>

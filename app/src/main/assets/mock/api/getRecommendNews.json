@@ -3,123 +3,143 @@
   "message": "local mock",
   "data": [
     {
-      "id": 1,
-      "content_type": 1,
-      "title": "Bataan launches coastal clean-up drive",
-      "video_time": "2026-10-20 10:30:00",
-      "video_link": "https://1bataan.com",
+      "id": 101,
+      "content_type": 2,
+      "title": "Volunteers extend the coastal clean-up to the Morong shoreline this weekend",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
       "publisher": {
         "id": 1,
         "nickname": "Bataan News Desk",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
       },
-      "comment_num": 157,
-      "read_num": 157,
+      "comment_num": 63,
+      "read_num": 8421,
       "follow_status": 1,
       "collect_status": 1,
-      "created_at": "2026-10-20 10:30:00",
+      "created_at": "3 hours ago",
       "cover_images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
       ]
     },
     {
-      "id": 2,
+      "id": 102,
       "content_type": 2,
-      "title": "New public market opens in Balanga",
-      "video_time": "2026-10-20 10:30:00",
-      "video_link": "https://1bataan.com",
-      "publisher": {
-        "id": 2,
-        "nickname": "Provincial Information Office",
-        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
-      },
-      "comment_num": 194,
-      "read_num": 194,
-      "follow_status": 2,
-      "collect_status": 2,
-      "created_at": "2026-10-20 10:30:00",
-      "cover_images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
-      ]
-    },
-    {
-      "id": 3,
-      "content_type": 3,
-      "title": "Local students win robotics competition",
-      "video_time": "2026-10-20 10:30:00",
-      "video_link": "https://1bataan.com",
-      "publisher": {
-        "id": 3,
-        "nickname": "Juan Dela Cruz",
-        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
-      },
-      "comment_num": 231,
-      "read_num": 231,
-      "follow_status": 1,
-      "collect_status": 1,
-      "created_at": "2026-10-20 10:30:00",
-      "cover_images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
-      ]
-    },
-    {
-      "id": 4,
-      "content_type": 4,
-      "title": "Free health check-up program announced",
-      "video_time": "2026-10-20 10:30:00",
-      "video_link": "https://1bataan.com",
+      "title": "Sunrise hike up Mount Samat: trails, jeepney fares and what to bring",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
       "publisher": {
         "id": 4,
         "nickname": "Maria Santos",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
       },
-      "comment_num": 268,
-      "read_num": 268,
-      "follow_status": 2,
-      "collect_status": 2,
-      "created_at": "2026-10-20 10:30:00",
+      "comment_num": 118,
+      "read_num": 12650,
+      "follow_status": 1,
+      "collect_status": 1,
+      "created_at": "1 day ago",
       "cover_images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_travel_1"
       ]
     },
     {
-      "id": 5,
-      "content_type": 5,
-      "title": "Provincial tourism arrivals hit new high",
-      "video_time": "2026-10-20 10:30:00",
-      "video_link": "https://1bataan.com",
+      "id": 103,
+      "content_type": 2,
+      "title": "Island-hopping off Morong: a ₱450 day trip aboard a local bangka",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
       "publisher": {
-        "id": 5,
-        "nickname": "Coast Guard Bataan",
+        "id": 3,
+        "nickname": "Juan Dela Cruz",
         "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
       },
-      "comment_num": 305,
-      "read_num": 305,
+      "comment_num": 74,
+      "read_num": 9802,
       "follow_status": 1,
       "collect_status": 1,
-      "created_at": "2026-10-20 10:30:00",
+      "created_at": "1 day ago",
       "cover_images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+      ]
+    },
+    {
+      "id": 104,
+      "content_type": 2,
+      "title": "Carinderia row in Balanga: chicken adobo with rice for under ₱100",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
+      "publisher": {
+        "id": 5,
+        "nickname": "Bataan Eats",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
+      },
+      "comment_num": 52,
+      "read_num": 7314,
+      "follow_status": 1,
+      "collect_status": 1,
+      "created_at": "2 days ago",
+      "cover_images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+      ]
+    },
+    {
+      "id": 105,
+      "content_type": 2,
+      "title": "The halo-halo stall by The Strip Mall that sells out before noon",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
+      "publisher": {
+        "id": 6,
+        "nickname": "Food Trip Bataan",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
+      },
+      "comment_num": 96,
+      "read_num": 11047,
+      "follow_status": 1,
+      "collect_status": 1,
+      "created_at": "3 days ago",
+      "cover_images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+      ]
+    },
+    {
+      "id": 106,
+      "content_type": 2,
+      "title": "Provincial capitol unveils free weekend bus from Balanga to heritage sites",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
+      "publisher": {
+        "id": 2,
+        "nickname": "Provincial Information Office",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
+      },
+      "comment_num": 203,
+      "read_num": 15438,
+      "follow_status": 1,
+      "collect_status": 1,
+      "created_at": "4 days ago",
+      "cover_images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+      ]
+    },
+    {
+      "id": 107,
+      "content_type": 2,
+      "title": "Where Tech opens a Balanga office and hires local Android developers",
+      "video_time": "00:06",
+      "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
+      "publisher": {
+        "id": 7,
+        "nickname": "Bataan Business Today",
+        "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
+      },
+      "comment_num": 41,
+      "read_num": 6120,
+      "follow_status": 1,
+      "collect_status": 1,
+      "created_at": "5 days ago",
+      "cover_images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_4"
       ]
     }
   ]

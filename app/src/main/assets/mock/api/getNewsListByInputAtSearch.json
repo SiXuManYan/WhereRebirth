@@ -3,135 +3,117 @@
   "message": "local mock",
   "data": {
     "current_page": 1,
-    "first_page_url": "https://1bataan.com",
+    "first_page_url": "https://1bataan.com/newsapi/v2/news?page=1",
     "from": 1,
     "last_page": 1,
-    "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
-    "path": "https://1bataan.com",
+    "last_page_url": "https://1bataan.com/newsapi/v2/news?page=1",
+    "next_page_url": null,
+    "path": "https://1bataan.com/newsapi/v2/news",
     "per_page": 5,
-    "prev_page_url": {},
+    "prev_page_url": null,
     "to": 5,
     "total": 5,
     "data": [
       {
-        "id": 1,
+        "id": 301,
         "content_type": 1,
         "title": "Bataan launches coastal clean-up drive",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 1,
           "nickname": "Bataan News Desk",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
         },
-        "comment_num": 157,
+        "comment_num": 23,
         "read_num": 157,
         "follow_status": 1,
         "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-11-06 09:15:00",
         "cover_images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
         ]
       },
       {
-        "id": 2,
+        "id": 302,
         "content_type": 2,
-        "title": "New public market opens in Balanga",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "title": "Balanga city hall opens 24-hour public assistance desk",
+        "video_time": "00:06",
+        "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
         "publisher": {
           "id": 2,
-          "nickname": "Provincial Information Office",
+          "nickname": "1Bataan Citizen Journal",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
         },
-        "comment_num": 194,
-        "read_num": 194,
-        "follow_status": 2,
-        "collect_status": 2,
-        "created_at": "2026-10-20 10:30:00",
+        "comment_num": 41,
+        "read_num": 986,
+        "follow_status": 1,
+        "collect_status": 1,
+        "created_at": "2026-11-09 14:20:00",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
         ]
       },
       {
-        "id": 3,
-        "content_type": 3,
-        "title": "Local students win robotics competition",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "id": 303,
+        "content_type": 1,
+        "title": "Mariveles port rolls out e-trike shuttle routes for commuters",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 3,
-          "nickname": "Juan Dela Cruz",
+          "nickname": "Provincial Information Office",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
         },
-        "comment_num": 231,
-        "read_num": 231,
+        "comment_num": 12,
+        "read_num": 431,
         "follow_status": 1,
         "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-11-05 08:40:00",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
         ]
       },
       {
-        "id": 4,
-        "content_type": 4,
-        "title": "Free health check-up program announced",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
+        "id": 304,
+        "content_type": 1,
+        "title": "Morong pawikan sanctuary releases 96 turtle hatchlings to the West Philippine Sea",
+        "video_time": "",
+        "video_link": "",
         "publisher": {
           "id": 4,
-          "nickname": "Maria Santos",
+          "nickname": "Bantay Dagat Morong",
           "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_2"
         },
-        "comment_num": 268,
-        "read_num": 268,
-        "follow_status": 2,
-        "collect_status": 2,
-        "created_at": "2026-10-20 10:30:00",
-        "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
-        ]
-      },
-      {
-        "id": 5,
-        "content_type": 5,
-        "title": "Provincial tourism arrivals hit new high",
-        "video_time": "2026-10-20 10:30:00",
-        "video_link": "https://1bataan.com",
-        "publisher": {
-          "id": 5,
-          "nickname": "Coast Guard Bataan",
-          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
-        },
-        "comment_num": 305,
-        "read_num": 305,
+        "comment_num": 58,
+        "read_num": 1723,
         "follow_status": 1,
         "collect_status": 1,
-        "created_at": "2026-10-20 10:30:00",
+        "created_at": "2026-10-28 17:05:00",
+        "cover_images": []
+      },
+      {
+        "id": 305,
+        "content_type": 1,
+        "title": "Bataan Bay Resort earns DOT accreditation as Balanga tourist arrivals climb",
+        "video_time": "",
+        "video_link": "",
+        "publisher": {
+          "id": 5,
+          "nickname": "Department of Tourism Bataan",
+          "avatar": "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1"
+        },
+        "comment_num": 34,
+        "read_num": 1208,
+        "follow_status": 1,
+        "collect_status": 1,
+        "created_at": "2026-11-02 11:30:00",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
         ]
       }
     ]

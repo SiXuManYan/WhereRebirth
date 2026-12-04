@@ -16,80 +16,83 @@
     "data": [
       {
         "id": 1,
-        "title": "手工编织托特包",
+        "title": "Handwoven Abaca Tote Bag",
         "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
         "sub_images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
         ],
-        "price": 899.0,
-        "stock": 20,
-        "sold": "已售 36",
-        "category_id": "11",
-        "original_cost": 1299.0,
-        "shop_name": "巴丹手作",
+        "price": 449.0,
+        "stock": 45,
+        "sold": "128 sold",
+        "category_id": "1",
+        "original_cost": 599.0,
+        "shop_name": "SM City Bataan",
         "shop_id": 1
       },
       {
-        "id": 2,
-        "title": "本地陶瓷咖啡杯",
-        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+        "id": 6,
+        "title": "Sunblest Dried Mango 200g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_1",
         "sub_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
-        ],
-        "price": 399.0,
-        "stock": 35,
-        "sold": "已售 82",
-        "category_id": "13",
-        "original_cost": 599.0,
-        "shop_name": "巴丹生活馆",
-        "shop_id": 2
-      },
-      {
-        "id": 3,
-        "title": "芒果干礼盒",
-        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_food_2",
-        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
         ],
-        "price": 259.0,
-        "stock": 100,
-        "sold": "已售 215",
-        "category_id": "12",
-        "original_cost": 329.0,
-        "shop_name": "巴丹特产",
+        "price": 185.0,
+        "stock": 120,
+        "sold": "356 sold",
+        "category_id": "2",
+        "original_cost": 220.0,
+        "shop_name": "Bataan Public Market",
+        "shop_id": 4
+      },
+      {
+        "id": 10,
+        "title": "Barako Coffee Beans 500 g",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_2",
+        "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
+        ],
+        "price": 265.0,
+        "stock": 60,
+        "sold": "92 sold",
+        "category_id": "2",
+        "original_cost": 320.0,
+        "shop_name": "Robinsons Balanga",
         "shop_id": 3
       },
       {
-        "id": 4,
-        "title": "藤编收纳篮",
-        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
+        "id": 11,
+        "title": "Capiz Shell Wind Chime",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_3",
         "sub_images": [
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
-        "price": 599.0,
-        "stock": 18,
-        "sold": "已售 27",
-        "category_id": "13",
-        "original_cost": 899.0,
-        "shop_name": "巴丹手作",
-        "shop_id": 1
+        "price": 329.0,
+        "stock": 38,
+        "sold": "64 sold",
+        "category_id": "3",
+        "original_cost": 450.0,
+        "shop_name": "Ayala Harbor Point",
+        "shop_id": 2
       },
       {
-        "id": 5,
-        "title": "手工椰子皂套装",
-        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+        "id": 12,
+        "title": "Native Woven Storage Basket",
+        "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_4",
         "sub_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_vec_good_4",
+          "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
         ],
-        "price": 199.0,
-        "stock": 60,
-        "sold": "已售 134",
-        "category_id": "13",
-        "original_cost": 299.0,
-        "shop_name": "巴丹生活馆",
-        "shop_id": 2
+        "price": 399.0,
+        "stock": 52,
+        "sold": "210 sold",
+        "category_id": "1",
+        "original_cost": 519.0,
+        "shop_name": "The Strip Mall",
+        "shop_id": 5
       }
     ]
   }

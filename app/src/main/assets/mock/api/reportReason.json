@@ -4,27 +4,42 @@
   "data": [
     {
       "id": 1,
-      "title": "Balanga",
+      "title": "Fake job posting",
       "nativeIsSelected": false
     },
     {
       "id": 2,
-      "title": "Bataan",
+      "title": "Fraud or scam",
       "nativeIsSelected": false
     },
     {
       "id": 3,
-      "title": "Mariveles",
+      "title": "Position already filled",
       "nativeIsSelected": false
     },
     {
       "id": 4,
-      "title": "Dinalupihan",
+      "title": "Discriminatory content",
       "nativeIsSelected": false
     },
     {
       "id": 5,
-      "title": "Hermosa",
+      "title": "Offensive or inappropriate content",
+      "nativeIsSelected": false
+    },
+    {
+      "id": 6,
+      "title": "Spam or advertising",
+      "nativeIsSelected": false
+    },
+    {
+      "id": 7,
+      "title": "Incorrect job description",
+      "nativeIsSelected": false
+    },
+    {
+      "id": 8,
+      "title": "Other",
       "nativeIsSelected": false
     }
   ]

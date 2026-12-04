@@ -4,67 +4,97 @@
   "data": [
     {
       "id": 1,
-      "name": "SM City Bataan",
+      "name": "Woven Bags & Baskets",
       "shop_id": 1,
-      "num": 1,
+      "num": 8,
       "level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 101,
+          "name": "Abaca Tote Bags",
+          "shop_id": 1,
+          "num": 4,
+          "level": []
+        },
+        {
+          "id": 102,
+          "name": "Nito & Rattan Baskets",
+          "shop_id": 1,
+          "num": 4,
+          "level": []
+        }
       ]
     },
     {
       "id": 2,
-      "name": "Ayala Harbor Point",
-      "shop_id": 2,
-      "num": 2,
+      "name": "Capiz & Wood Keepsakes",
+      "shop_id": 1,
+      "num": 6,
       "level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 201,
+          "name": "Capiz Frames & Trays",
+          "shop_id": 1,
+          "num": 3,
+          "level": []
+        },
+        {
+          "id": 202,
+          "name": "Wooden Keychains & Decor",
+          "shop_id": 1,
+          "num": 3,
+          "level": []
+        }
       ]
     },
     {
       "id": 3,
-      "name": "Robinsons Balanga",
-      "shop_id": 3,
-      "num": 3,
+      "name": "Sweets & Delicacies",
+      "shop_id": 1,
+      "num": 12,
       "level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 301,
+          "name": "Dried Mango & Suman",
+          "shop_id": 1,
+          "num": 5,
+          "level": []
+        },
+        {
+          "id": 302,
+          "name": "Coco Jam & Pastillas",
+          "shop_id": 1,
+          "num": 4,
+          "level": []
+        },
+        {
+          "id": 303,
+          "name": "Pasalubong Gift Boxes",
+          "shop_id": 1,
+          "num": 3,
+          "level": []
+        }
       ]
     },
     {
       "id": 4,
-      "name": "Bataan Public Market",
-      "shop_id": 4,
-      "num": 4,
-      "level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ]
-    },
-    {
-      "id": 5,
-      "name": "The Strip Mall",
-      "shop_id": 5,
+      "name": "Apparel & Accessories",
+      "shop_id": 1,
       "num": 5,
       "level": [
-        {},
-        {},
-        {},
-        {},
-        {}
+        {
+          "id": 401,
+          "name": "Bataan Souvenir Tees",
+          "shop_id": 1,
+          "num": 3,
+          "level": []
+        },
+        {
+          "id": 402,
+          "name": "Tote Bags & Caps",
+          "shop_id": 1,
+          "num": 2,
+          "level": []
+        }
       ]
     }
   ]

@@ -7,52 +7,60 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "per_page": 6,
+    "prev_page_url": null,
+    "to": 6,
+    "total": 6,
     "data": [
       {
+        "id": 601,
+        "order_type": 2,
+        "total_price": 1150.00,
+        "order_status": 2,
+        "created_at": "2026-11-07 09:42:15",
+        "refund_price": 0
+      },
+      {
         "id": 1,
-        "order_type": 1,
-        "total_price": 399.0,
+        "order_type": 3,
+        "total_price": 1247.75,
         "order_status": 1,
-        "created_at": "2026-10-20 10:30:00",
-        "refund_price": 399.0
+        "created_at": "2026-11-05 19:08:22",
+        "refund_price": 0
       },
       {
         "id": 2,
-        "order_type": 2,
-        "total_price": 499.0,
+        "order_type": 1,
+        "total_price": 100.00,
         "order_status": 2,
-        "created_at": "2026-10-20 10:30:00",
-        "refund_price": 499.0
+        "created_at": "2026-11-02 08:15:40",
+        "refund_price": 0
       },
       {
         "id": 3,
-        "order_type": 3,
-        "total_price": 599.0,
-        "order_status": 1,
-        "created_at": "2026-10-20 10:30:00",
-        "refund_price": 599.0
+        "order_type": 4,
+        "total_price": 1299.00,
+        "order_status": 3,
+        "created_at": "2026-10-30 14:26:03",
+        "refund_price": 1299.00
       },
       {
         "id": 4,
-        "order_type": 4,
-        "total_price": 699.0,
-        "order_status": 2,
-        "created_at": "2026-10-20 10:30:00",
-        "refund_price": 699.0
+        "order_type": 1,
+        "total_price": 300.00,
+        "order_status": 0,
+        "created_at": "2026-10-26 21:47:56",
+        "refund_price": 0
       },
       {
         "id": 5,
-        "order_type": 5,
-        "total_price": 799.0,
-        "order_status": 1,
-        "created_at": "2026-10-20 10:30:00",
-        "refund_price": 799.0
+        "order_type": 2,
+        "total_price": 220.00,
+        "order_status": 8,
+        "created_at": "2026-09-25 11:33:12",
+        "refund_price": 220.00
       }
     ]
   }

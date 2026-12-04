@@ -10,7 +10,7 @@
     "trade_no": "WHM20261105001",
     "remark": "Please pack the dried mangoes separately from the lamp.",
     "delivery_fee": "49.00",
-    "price": 849.0,
+    "price": 869.0,
     "order_status": 4,
     "address": {
       "sex": 1,
@@ -26,11 +26,11 @@
     "goods": [
       {
         "order_id": 1,
-        "good_id": 1,
+        "good_id": 6,
         "good_title": "Sunblest Dried Mango 200g",
         "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
         "good_num": 2,
-        "good_price": "185.00",
+        "good_price": 185.0,
         "good_specs": {
           "Flavor": "Original",
           "Pack": "200 g"
@@ -46,11 +46,11 @@
       },
       {
         "order_id": 1,
-        "good_id": 4,
+        "good_id": 8,
         "good_title": "Capiz Shell Night Lamp",
         "good_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
         "good_num": 1,
-        "good_price": "450.00",
+        "good_price": 450.0,
         "good_specs": {
           "Shade": "White Capiz"
         },
@@ -72,9 +72,9 @@
     "comments_id": 0,
     "company_name": "J&T Express Bataan",
     "logistics": "JT4021188PH",
-    "total_price": "820.00",
+    "total_price": 869.0,
     "platform_coupon_money": "0.00",
     "shop_coupon_money": "20.00",
-    "wl_url": "https://1bataan.com/express/JT4021188PH"
+    "wl_url": "file:///android_asset/mock/web/logistics.html"
   }
 }

@@ -4,116 +4,147 @@
   "data": [
     {
       "id": 1,
-      "title": "Balanga",
-      "address": "Bataan, Philippines",
-      "lat": 14.6005,
-      "lng": 120.9852,
-      "distance": 1.2000000000000002,
+      "title": "Bataan Provincial Tourism & One-Stop Service Center",
+      "address": "Capitol Drive, City of Balanga, Bataan",
+      "lat": 14.6668,
+      "lng": 120.5388,
+      "distance": 5.4,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
+        "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
       ],
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Government",
+        "Tourism",
+        "One-Stop Service",
+        "Walk-in"
       ],
       "native_select": false
     },
     {
       "id": 2,
-      "title": "Bataan",
-      "address": "Bataan, Philippines",
-      "lat": 14.601500000000001,
-      "lng": 120.9862,
-      "distance": 1.6,
+      "title": "Balanga City Hall",
+      "address": "Plaza Mayor de Balanga, City of Balanga, Bataan",
+      "lat": 14.6768,
+      "lng": 120.5359,
+      "distance": 5.9,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
       ],
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "City Hall",
+        "Business Permits",
+        "Civil Registry"
       ],
       "native_select": false
     },
     {
       "id": 3,
-      "title": "Mariveles",
-      "address": "Bataan, Philippines",
-      "lat": 14.602500000000001,
-      "lng": 120.9872,
-      "distance": 2.0,
+      "title": "Bataan General Hospital and Medical Center",
+      "address": "Laurel Street, City of Balanga, Bataan",
+      "lat": 14.6737,
+      "lng": 120.5342,
+      "distance": 6.0,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
       ],
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Hospital",
+        "24 Hours",
+        "Public Health"
       ],
       "native_select": false
     },
     {
       "id": 4,
-      "title": "Dinalupihan",
-      "address": "Bataan, Philippines",
-      "lat": 14.6035,
-      "lng": 120.9882,
-      "distance": 2.4000000000000004,
+      "title": "Balanga City Police Station",
+      "address": "Capitol Drive, City of Balanga, Bataan",
+      "lat": 14.6774,
+      "lng": 120.5383,
+      "distance": 5.7,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
       ],
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Police",
+        "Emergency",
+        "24 Hours"
       ],
       "native_select": false
     },
     {
       "id": 5,
-      "title": "Hermosa",
-      "address": "Bataan, Philippines",
-      "lat": 14.604500000000002,
-      "lng": 120.9892,
-      "distance": 2.8,
+      "title": "BFP Balanga Fire Station",
+      "address": "Don Manuel Banzon Avenue, City of Balanga, Bataan",
+      "lat": 14.6708,
+      "lng": 120.5366,
+      "distance": 5.7,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
+      ],
+      "tags": [
+        "Fire Station",
+        "Emergency",
+        "Rescue"
+      ],
+      "native_select": false
+    },
+    {
+      "id": 6,
+      "title": "Orani Municipal Hall",
+      "address": "National Road, Orani, Bataan",
+      "lat": 14.8001,
+      "lng": 120.5341,
+      "distance": 16.3,
+      "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
       ],
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Municipal Hall",
+        "Permits",
+        "Government"
+      ],
+      "native_select": false
+    },
+    {
+      "id": 7,
+      "title": "Mariveles Municipal Hall",
+      "address": "National Road, Mariveles, Bataan",
+      "lat": 14.4364,
+      "lng": 120.486,
+      "distance": 27.5,
+      "images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_4"
+      ],
+      "tags": [
+        "Municipal Hall",
+        "Government",
+        "Freeport Info"
+      ],
+      "native_select": false
+    },
+    {
+      "id": 8,
+      "title": "Morong Municipal Hall",
+      "address": "National Road, Morong, Bataan",
+      "lat": 14.6772,
+      "lng": 120.2859,
+      "distance": 32.7,
+      "images": [
+        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_2"
+      ],
+      "tags": [
+        "Municipal Hall",
+        "Tourism Desk",
+        "Government"
       ],
       "native_select": false
     }

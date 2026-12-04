@@ -24,7 +24,7 @@
             "nativeIsSelectEdit": false,
             "id": 1,
             "cart_id": 1,
-            "good_id": 1,
+            "good_id": 6,
             "specs_id": 11,
             "good_num": 2,
             "created_at": "2026-11-05 18:12:40",
@@ -93,7 +93,7 @@
             "specs": [
               {
                 "id": 11,
-                "goods_id": 1,
+                "goods_id": 6,
                 "specs_id": 11,
                 "price": 185.0,
                 "stock": 24,
@@ -110,7 +110,7 @@
               },
               {
                 "id": 12,
-                "goods_id": 1,
+                "goods_id": 6,
                 "specs_id": 12,
                 "price": 340.0,
                 "stock": 15,
@@ -133,7 +133,7 @@
             "nativeIsSelectEdit": false,
             "id": 2,
             "cart_id": 2,
-            "good_id": 2,
+            "good_id": 7,
             "specs_id": 21,
             "good_num": 1,
             "created_at": "2026-11-06 08:47:02",
@@ -181,7 +181,7 @@
             "specs": [
               {
                 "id": 21,
-                "goods_id": 2,
+                "goods_id": 7,
                 "specs_id": 21,
                 "price": 68.5,
                 "stock": 40,
@@ -196,7 +196,7 @@
               },
               {
                 "id": 22,
-                "goods_id": 2,
+                "goods_id": 7,
                 "specs_id": 22,
                 "price": 62.0,
                 "stock": 36,
@@ -234,7 +234,7 @@
             "nativeIsSelectEdit": false,
             "id": 3,
             "cart_id": 3,
-            "good_id": 3,
+            "good_id": 1,
             "specs_id": 31,
             "good_num": 1,
             "created_at": "2026-11-06 10:21:55",
@@ -242,7 +242,7 @@
             "good_specs": "Natural Brown",
             "goods_info": {
               "title": "Handwoven Abaca Tote Bag",
-              "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+              "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "attribute_list": [
                 {
                   "key": "Color",
@@ -267,45 +267,45 @@
               ],
               "min_price": 450.0,
               "max_price": "520.00",
-              "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+              "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
               "good_stock": 12
             },
             "specs_info": {
               "specs": {
                 "Color": "Natural Brown"
               },
-              "price": 450.0,
-              "original_cost": 520.0,
+              "price": 449.0,
+              "original_cost": 599.0,
               "stock": 12,
               "delete_status": 0
             },
             "specs": [
               {
                 "id": 31,
-                "goods_id": 3,
+                "goods_id": 1,
                 "specs_id": 31,
-                "price": 450.0,
+                "price": 449.0,
                 "stock": 12,
-                "image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+                "image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
                 "specs": {
                   "Color": "Natural Brown"
                 },
-                "original_cost": 520.0,
+                "original_cost": 599.0,
                 "nativeSpecsValues": [
                   "Natural Brown"
                 ]
               },
               {
                 "id": 32,
-                "goods_id": 3,
+                "goods_id": 1,
                 "specs_id": 32,
-                "price": 480.0,
+                "price": 449.0,
                 "stock": 6,
-                "image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+                "image": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
                 "specs": {
                   "Color": "Charcoal Black"
                 },
-                "original_cost": 550.0,
+                "original_cost": 599.0,
                 "nativeSpecsValues": [
                   "Charcoal Black"
                 ]
@@ -335,7 +335,7 @@
             "nativeIsSelectEdit": false,
             "id": 4,
             "cart_id": 4,
-            "good_id": 4,
+            "good_id": 8,
             "specs_id": 41,
             "good_num": 1,
             "created_at": "2026-11-06 19:33:18",
@@ -383,7 +383,7 @@
             "specs": [
               {
                 "id": 41,
-                "goods_id": 4,
+                "goods_id": 8,
                 "specs_id": 41,
                 "price": 450.0,
                 "stock": 8,
@@ -398,7 +398,7 @@
               },
               {
                 "id": 42,
-                "goods_id": 4,
+                "goods_id": 8,
                 "specs_id": 42,
                 "price": 465.0,
                 "stock": 5,
@@ -419,7 +419,7 @@
             "nativeIsSelectEdit": false,
             "id": 5,
             "cart_id": 5,
-            "good_id": 5,
+            "good_id": 9,
             "specs_id": 51,
             "good_num": 2,
             "created_at": "2026-11-06 19:35:04",
@@ -481,7 +481,7 @@
             "specs": [
               {
                 "id": 51,
-                "goods_id": 5,
+                "goods_id": 9,
                 "specs_id": 51,
                 "price": 310.0,
                 "stock": 30,
@@ -498,7 +498,7 @@
               },
               {
                 "id": 52,
-                "goods_id": 5,
+                "goods_id": 9,
                 "specs_id": 52,
                 "price": 320.0,
                 "stock": 22,

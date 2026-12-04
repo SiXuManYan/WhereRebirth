@@ -3,23 +3,15 @@
   "message": "local mock",
   "data": {
     "id": 1,
-    "star": 4.1,
-    "content": "Everything you need in one convenient place.",
-    "merchant_review": "157",
-    "shop_title": "SM City Bataan",
+    "star": 5.0,
+    "content": "The weave is tight and the straps feel strong. Brought it to the Balanga public market and got so many compliments.",
+    "merchant_review": "Thank you, Maria! Enjoy your abaca tote.",
+    "shop_title": "Bataan Pasalubong Center",
     "shop_images": [
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
       "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
     ],
     "images": [
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+      "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
     ]
   }
 }

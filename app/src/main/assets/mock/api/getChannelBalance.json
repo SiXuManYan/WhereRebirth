@@ -2,7 +2,7 @@
   "code": 200,
   "message": "local mock",
   "data": {
-    "channel_code": "200",
+    "channel_code": "WALLET",
     "balance": 399.0
   }
 }

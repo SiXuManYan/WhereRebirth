@@ -7,12 +7,12 @@
     "from": 1,
     "last_page": 1,
     "last_page_url": "https://1bataan.com",
-    "next_page_url": {},
+    "next_page_url": null,
     "path": "https://1bataan.com",
-    "per_page": 5,
-    "prev_page_url": {},
-    "to": 5,
-    "total": 5,
+    "per_page": 10,
+    "prev_page_url": null,
+    "to": 7,
+    "total": 7,
     "data": [
       {
         "type": 1,
@@ -20,427 +20,473 @@
           "id": 1,
           "comment_num": 157,
           "grade": 4.1,
-          "name": "Balanga",
-          "address": "Bataan, Philippines",
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
           ]
         },
         "travel": {
           "id": 1,
-          "comment_num": 157,
+          "comment_num": 5,
           "grade": 4.1,
-          "name": "Balanga",
+          "name": "Mount Samat",
           "address": "Bataan, Philippines",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
           ]
         },
         "news": {
           "id": 1,
           "content_type": 1,
-          "title": "Balanga",
-          "video_time": "2026-10-20 10:30:00",
-          "video_link": "https://1bataan.com",
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
           "created_at": "2026-10-20 10:30:00",
           "cover_images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
           ],
           "publisher": {
             "id": 1,
-            "nickname": "Balanga"
+            "nickname": "Bataan News Desk"
           }
         },
         "general": {
           "id": 1,
-          "name": "Balanga",
-          "address": "Bataan, Philippines",
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
           "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
           ]
         },
         "restaurant": {
           "id": 1,
-          "name": "Balanga",
-          "address": "Bataan, Philippines",
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
           ]
         },
         "estore": {
           "id": 1,
-          "name": "Balanga",
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+          ]
+        }
+      },
+      {
+        "type": 12,
+        "hotel": {
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+          ]
+        },
+        "travel": {
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
           "address": "Bataan, Philippines",
           "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+          ]
+        },
+        "news": {
+          "id": 1,
+          "content_type": 1,
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
+          "created_at": "2026-10-20 10:30:00",
+          "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+          ],
+          "publisher": {
+            "id": 1,
+            "nickname": "Bataan News Desk"
+          }
+        },
+        "general": {
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
+          "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          ]
+        },
+        "restaurant": {
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+          ]
+        },
+        "estore": {
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
           ]
         }
       },
       {
         "type": 2,
         "hotel": {
-          "id": 2,
-          "comment_num": 194,
-          "grade": 4.2,
-          "name": "Bataan",
-          "address": "Bataan, Philippines",
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
           ]
         },
         "travel": {
-          "id": 2,
-          "comment_num": 194,
-          "grade": 4.2,
-          "name": "Bataan",
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
           "address": "Bataan, Philippines",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
           ]
         },
         "news": {
-          "id": 2,
-          "content_type": 2,
-          "title": "Bataan",
-          "video_time": "2026-10-20 10:30:00",
-          "video_link": "https://1bataan.com",
+          "id": 1,
+          "content_type": 1,
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
           "created_at": "2026-10-20 10:30:00",
           "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+          ],
+          "publisher": {
+            "id": 1,
+            "nickname": "Bataan News Desk"
+          }
+        },
+        "general": {
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
+          "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          ]
+        },
+        "restaurant": {
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+          ]
+        },
+        "estore": {
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+          ]
+        }
+      },
+      {
+        "type": 11,
+        "hotel": {
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+          ]
+        },
+        "travel": {
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
+          "address": "Bataan, Philippines",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+          ]
+        },
+        "news": {
+          "id": 1,
+          "content_type": 1,
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
+          "created_at": "2026-10-20 10:30:00",
+          "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+          ],
+          "publisher": {
+            "id": 1,
+            "nickname": "Bataan News Desk"
+          }
+        },
+        "general": {
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
+          "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          ]
+        },
+        "restaurant": {
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+          ]
+        },
+        "estore": {
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+          ]
+        }
+      },
+      {
+        "type": 13,
+        "hotel": {
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+          ]
+        },
+        "travel": {
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
+          "address": "Bataan, Philippines",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+          ]
+        },
+        "news": {
+          "id": 1,
+          "content_type": 1,
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
+          "created_at": "2026-10-20 10:30:00",
+          "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+          ],
+          "publisher": {
+            "id": 1,
+            "nickname": "Bataan News Desk"
+          }
+        },
+        "general": {
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          ]
+        },
+        "restaurant": {
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+          ]
+        },
+        "estore": {
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+          ]
+        }
+      },
+      {
+        "type": 3,
+        "hotel": {
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+          ]
+        },
+        "travel": {
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
+          "address": "Bataan, Philippines",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+          ]
+        },
+        "news": {
+          "id": 1,
+          "content_type": 1,
+          "title": "Bataan launches coastal clean-up drive",
+          "video_time": "",
+          "video_link": "",
+          "created_at": "2026-10-20 10:30:00",
+          "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
+          ],
+          "publisher": {
+            "id": 1,
+            "nickname": "Bataan News Desk"
+          }
+        },
+        "general": {
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          ]
+        },
+        "restaurant": {
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
+          ]
+        },
+        "estore": {
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+          ]
+        }
+      },
+      {
+        "type": 3,
+        "hotel": {
+          "id": 1,
+          "comment_num": 157,
+          "grade": 4.1,
+          "name": "Bataan Bay Resort",
+          "address": "Balanga City, Bataan",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+          ]
+        },
+        "travel": {
+          "id": 1,
+          "comment_num": 5,
+          "grade": 4.1,
+          "name": "Mount Samat",
+          "address": "Bataan, Philippines",
+          "images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
+          ]
+        },
+        "news": {
+          "id": 401,
+          "content_type": 2,
+          "title": "New public market opens in Balanga",
+          "video_time": "00:06",
+          "video_link": "android.resource://com.jiechengsheng.city/raw/mock_news_demo",
+          "created_at": "2026-11-03 14:20:00",
+          "cover_images": [
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
+            "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
           ],
           "publisher": {
             "id": 2,
-            "nickname": "Bataan"
+            "nickname": "Provincial Information Office"
           }
         },
         "general": {
-          "id": 2,
-          "name": "Bataan",
-          "address": "Bataan, Philippines",
+          "id": 1,
+          "name": "Bataan Provincial Tourism & One-Stop Service Center",
+          "address": "Capitol Drive, City of Balanga, Bataan",
           "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
           ]
         },
         "restaurant": {
-          "id": 2,
-          "name": "Bataan",
-          "address": "Bataan, Philippines",
+          "id": 1,
+          "name": "Inihaw ni Mang Rudy",
+          "address": "121 Capitol Drive, Barangay Tenejero, Balanga City, Bataan",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
           ]
         },
         "estore": {
-          "id": 2,
-          "name": "Bataan",
-          "address": "Bataan, Philippines",
+          "id": 1,
+          "name": "Bataan Fresh Mart",
+          "address": "Capitol Drive, Balanga City, Bataan",
           "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        }
-      },
-      {
-        "type": 1,
-        "hotel": {
-          "id": 3,
-          "comment_num": 231,
-          "grade": 4.3,
-          "name": "Mariveles",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "travel": {
-          "id": 3,
-          "comment_num": 231,
-          "grade": 4.3,
-          "name": "Mariveles",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "news": {
-          "id": 3,
-          "content_type": 3,
-          "title": "Mariveles",
-          "video_time": "2026-10-20 10:30:00",
-          "video_link": "https://1bataan.com",
-          "created_at": "2026-10-20 10:30:00",
-          "cover_images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ],
-          "publisher": {
-            "id": 3,
-            "nickname": "Mariveles"
-          }
-        },
-        "general": {
-          "id": 3,
-          "name": "Mariveles",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "restaurant": {
-          "id": 3,
-          "name": "Mariveles",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "estore": {
-          "id": 3,
-          "name": "Mariveles",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        }
-      },
-      {
-        "type": 2,
-        "hotel": {
-          "id": 4,
-          "comment_num": 268,
-          "grade": 4.4,
-          "name": "Dinalupihan",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "travel": {
-          "id": 4,
-          "comment_num": 268,
-          "grade": 4.4,
-          "name": "Dinalupihan",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "news": {
-          "id": 4,
-          "content_type": 4,
-          "title": "Dinalupihan",
-          "video_time": "2026-10-20 10:30:00",
-          "video_link": "https://1bataan.com",
-          "created_at": "2026-10-20 10:30:00",
-          "cover_images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ],
-          "publisher": {
-            "id": 4,
-            "nickname": "Dinalupihan"
-          }
-        },
-        "general": {
-          "id": 4,
-          "name": "Dinalupihan",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "restaurant": {
-          "id": 4,
-          "name": "Dinalupihan",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "estore": {
-          "id": 4,
-          "name": "Dinalupihan",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        }
-      },
-      {
-        "type": 1,
-        "hotel": {
-          "id": 5,
-          "comment_num": 305,
-          "grade": 4.5,
-          "name": "Hermosa",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "travel": {
-          "id": 5,
-          "comment_num": 305,
-          "grade": 4.5,
-          "name": "Hermosa",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "news": {
-          "id": 5,
-          "content_type": 5,
-          "title": "Hermosa",
-          "video_time": "2026-10-20 10:30:00",
-          "video_link": "https://1bataan.com",
-          "created_at": "2026-10-20 10:30:00",
-          "cover_images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ],
-          "publisher": {
-            "id": 5,
-            "nickname": "Hermosa"
-          }
-        },
-        "general": {
-          "id": 5,
-          "name": "Hermosa",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "restaurant": {
-          "id": 5,
-          "name": "Hermosa",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
-          ]
-        },
-        "estore": {
-          "id": 5,
-          "name": "Hermosa",
-          "address": "Bataan, Philippines",
-          "images": [
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
+            "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
           ]
         }
       }

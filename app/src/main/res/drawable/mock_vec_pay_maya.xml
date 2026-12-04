@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Maya: bank card body -->
+    <path
+        android:fillColor="#1BA089"
+        android:pathData="M10,14 H38 Q42,14 42,18 V30 Q42,34 38,34 H10 Q6,34 6,30 V18 Q6,14 10,14 Z" />
+    <!-- magnetic stripe -->
+    <path
+        android:fillColor="#12705F"
+        android:pathData="M6,19 H42 V23 H6 Z" />
+    <!-- chip -->
+    <path
+        android:fillColor="#F6C244"
+        android:pathData="M11,26 H18 V30 H11 Z" />
+</vector>

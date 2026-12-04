@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="150">
+    <!-- island hopping: sun, hills and sea -->
+    <path
+        android:fillColor="#F2B23E"
+        android:pathData="M152,22 C160,22 166,28 166,36 C166,44 160,50 152,50 C144,50 138,44 138,36 C138,28 144,22 152,22 Z" />
+    <path
+        android:fillColor="#2E8B57"
+        android:pathData="M30,96 L78,96 L52,52 Z M70,96 L122,96 L95,62 Z" />
+    <path
+        android:fillColor="#4A90D9"
+        android:pathData="M22,96 L178,96 L178,112 C160,118 140,118 122,112 C104,106 86,106 68,112 C50,118 34,118 22,112 Z" />
+</vector>

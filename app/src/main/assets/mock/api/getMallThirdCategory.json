@@ -4,67 +4,30 @@
   "data": [
     {
       "id": 1,
-      "name": "SM City Bataan",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
-      "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "name": "Souvenir Bags & Crafts",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_1",
+      "second_level": [],
       "nativeIsSelected": false
     },
     {
       "id": 2,
-      "name": "Ayala Harbor Point",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
-      "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "name": "Cooked Meals & Fiesta Bilao",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_food",
+      "second_level": [],
       "nativeIsSelected": false
     },
     {
       "id": 3,
-      "name": "Robinsons Balanga",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
-      "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "name": "Halo-Halo & Merienda",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_2",
+      "second_level": [],
       "nativeIsSelected": false
     },
     {
       "id": 4,
-      "name": "Bataan Public Market",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
-      "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
-      "nativeIsSelected": false
-    },
-    {
-      "id": 5,
-      "name": "The Strip Mall",
-      "icon": "android.resource://com.jiechengsheng.city/drawable/ic_module_mall",
-      "second_level": [
-        {},
-        {},
-        {},
-        {},
-        {}
-      ],
+      "name": "Day Tours & Passes",
+      "icon": "android.resource://com.jiechengsheng.city/drawable/mock_vec_mallcat_4",
+      "second_level": [],
       "nativeIsSelected": false
     }
   ]

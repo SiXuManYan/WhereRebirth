@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="150dp"
+    android:viewportWidth="200"
+    android:viewportHeight="150">
+    <!-- halo-halo dessert cup -->
+    <path
+        android:fillColor="#A8CFE8"
+        android:pathData="M64,72 L136,72 L122,128 C120,135 114,139 107,139 L93,139 C86,139 80,135 78,128 Z" />
+    <path
+        android:fillColor="#D94F70"
+        android:pathData="M58,72 C58,50 92,50 92,72 Z" />
+    <path
+        android:fillColor="#F2B23E"
+        android:pathData="M92,72 C92,47 140,47 140,72 Z" />
+    <path
+        android:fillColor="#D94F70"
+        android:pathData="M110,44 C110,38 118,38 118,44 C118,50 110,50 110,44 Z" />
+</vector>

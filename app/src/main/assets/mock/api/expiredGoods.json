@@ -3,43 +3,27 @@
   "message": "local mock",
   "data": [
     {
-      "cart_id": 1,
-      "good_data": {
-        "id": 1,
-        "title": "SM City Bataan",
-        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
-      }
-    },
-    {
-      "cart_id": 2,
+      "cart_id": 6,
       "good_data": {
         "id": 2,
-        "title": "Ayala Harbor Point",
-        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
+        "title": "Classic Chicken Adobo Solo Meal",
+        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_food_1"
       }
     },
     {
-      "cart_id": 3,
+      "cart_id": 7,
       "good_data": {
         "id": 3,
-        "title": "Robinsons Balanga",
-        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        "title": "Special Halo-Halo Overload",
+        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_food_2"
       }
     },
     {
-      "cart_id": 4,
+      "cart_id": 8,
       "good_data": {
         "id": 4,
-        "title": "Bataan Public Market",
-        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_2"
-      }
-    },
-    {
-      "cart_id": 5,
-      "good_data": {
-        "id": 5,
-        "title": "The Strip Mall",
-        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_mall_1"
+        "title": "Fiesta Bilao Combo Good for 8",
+        "photo": "android.resource://com.jiechengsheng.city/drawable/mock_banner_2"
       }
     }
   ]

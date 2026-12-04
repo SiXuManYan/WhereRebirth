@@ -6,151 +6,147 @@
       "id": 1,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
       ],
       "name": "Bataan Bay Resort",
       "grade": 4.1,
       "comment_counts": "157",
-      "address": "Balanga City, Bataan",
+      "address": "Roman Highway, Balanga City, Bataan",
       "lat": 14.6005,
       "lng": 120.9852,
-      "price": 399.0,
-      "original_cost": 399.0,
+      "price": 399,
+      "original_cost": 499,
       "distance": "1.2 km",
-      "remain_room_num": "3",
+      "remain_room_num": "5",
       "facebook_link": "https://1bataan.com",
       "star_level": "4",
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Free breakfast",
+        "Beachfront",
+        "Free Wi-Fi"
       ],
-      "contentType": 1
+      "contentType": 0
     },
     {
       "id": 2,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
       ],
-      "name": "Sea Breeze Hotel",
-      "grade": 4.2,
-      "comment_counts": "194",
-      "address": "Balanga City, Bataan",
-      "lat": 14.601500000000001,
-      "lng": 120.9862,
-      "price": 499.0,
-      "original_cost": 499.0,
-      "distance": "1.6 km",
-      "remain_room_num": "3",
+      "name": "Mariveles Sunset Lodge",
+      "grade": 4.0,
+      "comment_counts": "89",
+      "address": "Bagac Road, Mariveles, Bataan",
+      "lat": 14.4361,
+      "lng": 120.4867,
+      "price": 450,
+      "original_cost": 450,
+      "distance": "21.5 km",
+      "remain_room_num": "2",
       "facebook_link": "https://1bataan.com",
-      "star_level": "4",
+      "star_level": "2",
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Budget stay",
+        "Seaview"
       ],
-      "contentType": 2
+      "contentType": 0
     },
     {
       "id": 3,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
       ],
-      "name": "Casa Marina",
-      "grade": 4.3,
-      "comment_counts": "231",
-      "address": "Balanga City, Bataan",
-      "lat": 14.602500000000001,
-      "lng": 120.9872,
-      "price": 599.0,
-      "original_cost": 599.0,
-      "distance": "2.0 km",
-      "remain_room_num": "3",
+      "name": "Morong Coral Beach Inn",
+      "grade": 4.4,
+      "comment_counts": "203",
+      "address": "Pawikan Road, Morong, Bataan",
+      "lat": 14.6753,
+      "lng": 120.2736,
+      "price": 520,
+      "original_cost": 650,
+      "distance": "38.6 km",
+      "remain_room_num": "8",
       "facebook_link": "https://1bataan.com",
-      "star_level": "4",
+      "star_level": "3",
       "tags": [
-        "Popular",
-        "Recommended",
+        "Beachfront",
         "Family friendly",
-        "Top rated",
-        "New"
+        "Free parking"
       ],
-      "contentType": 3
+      "contentType": 0
     },
     {
       "id": 4,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
       ],
-      "name": "Mango Grove Inn",
-      "grade": 4.4,
-      "comment_counts": "268",
-      "address": "Balanga City, Bataan",
-      "lat": 14.6035,
-      "lng": 120.9882,
-      "price": 699.0,
-      "original_cost": 699.0,
-      "distance": "2.4 km",
-      "remain_room_num": "3",
+      "name": "Balanga Central Suites",
+      "grade": 4.1,
+      "comment_counts": "112",
+      "address": "City Center, Balanga City, Bataan",
+      "lat": 14.6776,
+      "lng": 120.5304,
+      "price": 380,
+      "original_cost": 380,
+      "distance": "0.6 km",
+      "remain_room_num": "6",
       "facebook_link": "https://1bataan.com",
-      "star_level": "4",
+      "star_level": "3",
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Near SM City Bataan",
+        "Business trip"
       ],
-      "contentType": 4
+      "contentType": 0
     },
     {
       "id": 5,
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2"
+      ],
+      "name": "Pawikan Cove Guesthouse",
+      "grade": 3.9,
+      "comment_counts": "64",
+      "address": "Coastal Road, Morong, Bataan",
+      "lat": 14.6636,
+      "lng": 120.2628,
+      "price": 340,
+      "original_cost": 420,
+      "distance": "40.2 km",
+      "remain_room_num": "3",
+      "facebook_link": "https://1bataan.com",
+      "star_level": "2",
+      "tags": [
+        "Quiet",
+        "Pet friendly"
+      ],
+      "contentType": 0
+    },
+    {
+      "id": 6,
+      "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_2",
         "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1"
       ],
-      "name": "The Peninsula Suites",
-      "grade": 4.5,
-      "comment_counts": "305",
-      "address": "Balanga City, Bataan",
-      "lat": 14.604500000000002,
-      "lng": 120.9892,
-      "price": 799.0,
-      "original_cost": 799.0,
-      "distance": "2.8 km",
-      "remain_room_num": "3",
+      "name": "Balanga Riverside Inn",
+      "grade": 3.8,
+      "comment_counts": "47",
+      "address": "Riverside Drive, Balanga City, Bataan",
+      "lat": 14.6812,
+      "lng": 120.5432,
+      "price": 299,
+      "original_cost": 359,
+      "distance": "1.8 km",
+      "remain_room_num": "12",
       "facebook_link": "https://1bataan.com",
-      "star_level": "4",
+      "star_level": "2",
       "tags": [
-        "Popular",
-        "Recommended",
-        "Family friendly",
-        "Top rated",
-        "New"
+        "Free parking",
+        "Near bus stop"
       ],
-      "contentType": 5
+      "contentType": 0
     }
   ]
 }

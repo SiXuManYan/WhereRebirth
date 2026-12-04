@@ -2,7 +2,14 @@
 
 [简体中文](CHANGELOG.md)
 
-These entries recover local-demo changes using their original committed-source dates. The old services have shut down; this project does not restore real accounts, payments, transactions or push services. Package-release status is unconfirmed. Dates are not release dates, and no new version number is assigned.
+Historical entries recover local-demo changes using their original committed-source dates; current changes are marked unreleased. The old services have shut down; this project does not restore real accounts, payments, transactions or push services. Historical package-release status is unconfirmed. Dates are not release dates, and no new version number is assigned.
+
+## Unreleased · 2026-12-04
+
+- Add local pages for policy information, banner introductions and sample logistics; share local-demo descriptions instead of links to the retired backend.
+- Use a bundled demo clip for news lists, home, search, collections and recommended videos, keeping selected news IDs, titles and media types in detail views.
+- Support local pagination, keyword search and order/collection tab filters. Correct category levels and home-entry ID relationships, and align states and goods between lists and details for five order modules.
+- Fix a bill-refund request rejected by Retrofit before reaching local responses. Accounts, orders, payments and saves remain static demo snapshots without persisting business changes.
 
 ## Source revision · 2026-11-07
 
