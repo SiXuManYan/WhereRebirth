@@ -18,18 +18,13 @@ import com.jiechengsheng.city.utils.SPUtil
 
 interface HomeChildView : BaseMvpView {
     fun bindComplexRecommend(data: MutableList<HomeRecommendResponse>, lastPage: Boolean) {
-
     }
 
     fun bindMallRecommend(toMutableList: MutableList<MallGood>, lastPage: Boolean) {
-
     }
-
 }
 
 class HomeChildPresenter(private var view: HomeChildView) : BaseMvpPresenter(view) {
-
-
     /**
      * 推荐列表
      */
@@ -38,9 +33,14 @@ class HomeChildPresenter(private var view: HomeChildView) : BaseMvpPresenter(vie
 
         val selectLatLng = CacheUtil.getSafeSelectLatLng()
 
-
         requestApi(
-            mRetrofit.getRecommends(page, selectLatLng.latitude.toString(), selectLatLng.longitude.toString(), areaId, categoryId),
+            mRetrofit.getRecommends(
+                page,
+                selectLatLng.latitude.toString(),
+                selectLatLng.longitude.toString(),
+                areaId,
+                categoryId
+            ),
             object : BaseMvpObserver<PageResponse<HomeRecommendResponse>>(view, page) {
                 override fun onSuccess(response: PageResponse<HomeRecommendResponse>) {
                     val isLastPage = response.lastPage == page
@@ -55,17 +55,15 @@ class HomeChildPresenter(private var view: HomeChildView) : BaseMvpPresenter(vie
             })
     }
 
-
     fun getMallRecommend(categoryId: Int, page: Int) {
-
-        requestApi(mRetrofit.getMallRecommendGood(1, page, categoryId), object : BaseMvpObserver<PageResponse<MallGood>>(view,page) {
-            override fun onSuccess(response: PageResponse<MallGood>) {
-
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                view.bindMallRecommend(data.toMutableList(), isLastPage)
-            }
-        })
+        requestApi(
+            mRetrofit.getMallRecommendGood(1, page, categoryId),
+            object : BaseMvpObserver<PageResponse<MallGood>>(view, page) {
+                override fun onSuccess(response: PageResponse<MallGood>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    view.bindMallRecommend(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
 }

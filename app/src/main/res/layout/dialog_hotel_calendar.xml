@@ -4,7 +4,6 @@
     android:layout_height="700dp"
     android:background="@color/white">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -30,7 +29,6 @@
             android:src="@mipmap/ic_close_black" />
 
     </RelativeLayout>
-
 
     <LinearLayout
         android:id="@+id/week_ll"
@@ -70,7 +68,6 @@
 
     </LinearLayout>
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/calendarRecycler"
         android:layout_width="match_parent"
@@ -91,6 +88,5 @@
         android:text="@string/ensure"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_17" />
-
 
 </RelativeLayout>

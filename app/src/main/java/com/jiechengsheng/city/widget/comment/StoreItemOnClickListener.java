@@ -1,8 +1,6 @@
 package com.jiechengsheng.city.widget.comment;
 
-
 public interface StoreItemOnClickListener {
-
     /**
      * 评级控件中的点击事件
      *

@@ -80,13 +80,21 @@ android {
         create("dev") {
             buildConfigField("String", "SERVER_HOST", providers.gradleProperty("SERVER_HOST_TEST").get())
             buildConfigField("String", "GOOGLE_CLOUD_API_KEY", providers.gradleProperty("GOOGLE_CLOUD_API_KEY").get())
-            buildConfigField("String", "GOOGLE_CLOUD_OAUTH_CLIENT_ID", providers.gradleProperty("GOOGLE_CLOUD_OAUTH_CLIENT_ID").get())
+            buildConfigField(
+                "String",
+                "GOOGLE_CLOUD_OAUTH_CLIENT_ID",
+                providers.gradleProperty("GOOGLE_CLOUD_OAUTH_CLIENT_ID").get()
+            )
         }
 
         create("formal") {
             buildConfigField("String", "SERVER_HOST", providers.gradleProperty("SERVER_HOST_RELEASE").get())
             buildConfigField("String", "GOOGLE_CLOUD_API_KEY", providers.gradleProperty("GOOGLE_CLOUD_API_KEY").get())
-            buildConfigField("String", "GOOGLE_CLOUD_OAUTH_CLIENT_ID", providers.gradleProperty("GOOGLE_CLOUD_OAUTH_CLIENT_ID").get())
+            buildConfigField(
+                "String",
+                "GOOGLE_CLOUD_OAUTH_CLIENT_ID",
+                providers.gradleProperty("GOOGLE_CLOUD_OAUTH_CLIENT_ID").get()
+            )
         }
     }
 

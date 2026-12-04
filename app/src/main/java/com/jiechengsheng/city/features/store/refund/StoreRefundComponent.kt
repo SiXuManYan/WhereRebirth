@@ -18,7 +18,6 @@ import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-
 /**
  * Created by Wangsw  2021/7/1 10:27.
  *
@@ -39,16 +38,13 @@ interface StoreRefundView : BaseMvpView {
      * 图片上传成功
      */
     fun upLoadImageSuccess(link: java.util.ArrayList<String>, orderId: Int, desc: String)
-
 }
 
 class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(view) {
-
     /**
      * 申请售后
      */
     fun storeRefund(order_Id: Int, description: String, descImages: String? = null) {
-
         val apply = StoreRefundRequest().apply {
             orderId = order_Id
             desc = description
@@ -59,7 +55,6 @@ class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter
             override fun onSuccess(response: JsonElement?) {
                 view.applicationSuccess()
             }
-
         })
     }
 
@@ -67,7 +62,6 @@ class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter
      * 修改申请售后
      */
     fun modifyRefundAgain(order_Id: Int, description: String, descImages: String? = null) {
-
         val apply = StoreRefundModifyRequest().apply {
             desc = description
             images = descImages
@@ -77,16 +71,13 @@ class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter
             override fun onSuccess(response: JsonElement?) {
                 view.modifyApplicationSuccess()
             }
-
         })
     }
-
 
     /**
      * 多图上传
      */
     fun upLoadImage(imageUrls: ArrayList<String>, orderId: Int, desc: String) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -106,22 +97,19 @@ class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter
 //                val link = response.link
 //                val descImages = Gson().toJson(link)
 //                storeRefund(orderId, desc, descImages)
-                view.upLoadImageSuccess(response.link, orderId , desc)
+                view.upLoadImageSuccess(response.link, orderId, desc)
             }
 
             override fun onError(errorResponse: ErrorResponse?) {
                 super.onError(errorResponse)
             }
-
         })
     }
-
 
     /**
      * 获取所有已经上传过的图片
      */
-    fun getAllAlreadyUploadImage(mImageAdapter: StoreRefundAdapter):java.util.ArrayList<String>{
-
+    fun getAllAlreadyUploadImage(mImageAdapter: StoreRefundAdapter): java.util.ArrayList<String> {
         val link = java.util.ArrayList<String>()
         mImageAdapter.data.forEach {
             if (RegexUtils.isURL(it)) {
@@ -130,27 +118,22 @@ class StoreRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter
         }
         return link
     }
-
 }
 
-
 class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(view) {
-
     /**
      * 申请售后
      */
     fun storeRefund(order_Id: Int, description: String, descImages: String? = null) {
-
         val apply = MallRefundRequest().apply {
             cancel_reason = description
             cancel_images = descImages
         }
 
-        requestApi(mRetrofit.mallRefund(order_Id,apply), object : BaseMvpObserver<JsonElement>(view) {
+        requestApi(mRetrofit.mallRefund(order_Id, apply), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
                 view.applicationSuccess()
             }
-
         })
     }
 
@@ -158,7 +141,6 @@ class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(
      * 修改申请售后
      */
     fun modifyRefundAgain(order_Id: Int, description: String, descImages: String? = null) {
-
         val apply = MallRefundModifyRequest().apply {
             desc = description
             images = descImages
@@ -168,16 +150,13 @@ class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(
             override fun onSuccess(response: JsonElement?) {
                 view.modifyApplicationSuccess()
             }
-
         })
     }
-
 
     /**
      * 多图上传
      */
     fun upLoadImage(imageUrls: ArrayList<String>, orderId: Int, desc: String) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -192,8 +171,8 @@ class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(
         val type = "2"
         val description = type.toRequestBody("multipart/form-data".toMediaType())
 
-        if (map.isEmpty()){
-            view.upLoadImageSuccess(ArrayList<String>(), orderId , desc)
+        if (map.isEmpty()) {
+            view.upLoadImageSuccess(ArrayList<String>(), orderId, desc)
             return
         }
 
@@ -202,22 +181,19 @@ class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(
 //                val link = response.link
 //                val descImages = Gson().toJson(link)
 //                storeRefund(orderId, desc, descImages)
-                view.upLoadImageSuccess(response.link, orderId , desc)
+                view.upLoadImageSuccess(response.link, orderId, desc)
             }
 
             override fun onError(errorResponse: ErrorResponse?) {
                 super.onError(errorResponse)
             }
-
         })
     }
-
 
     /**
      * 获取所有已经上传过的图片
      */
-    fun getAllAlreadyUploadImage(mImageAdapter: StoreRefundAdapter):java.util.ArrayList<String>{
-
+    fun getAllAlreadyUploadImage(mImageAdapter: StoreRefundAdapter): java.util.ArrayList<String> {
         val link = java.util.ArrayList<String>()
         mImageAdapter.data.forEach {
             if (RegexUtils.isURL(it)) {
@@ -226,5 +202,4 @@ class MallRefundPresenter(private var view: StoreRefundView) : BaseMvpPresenter(
         }
         return link
     }
-
 }

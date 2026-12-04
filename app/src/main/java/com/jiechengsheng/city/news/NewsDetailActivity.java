@@ -9,7 +9,6 @@ import com.jiechengsheng.city.utils.ShareUtil;
  * create by zyf on 2021/1/24 11:58 下午
  */
 public class NewsDetailActivity extends BaseNewsDetailActivity {
-
     @Override
     protected void dealDiff() {
     }
@@ -23,7 +22,6 @@ public class NewsDetailActivity extends BaseNewsDetailActivity {
     protected int getLayoutId() {
         return R.layout.activity_news_detail2;
     }
-
 
     @Override
     protected boolean isStatusDark() {

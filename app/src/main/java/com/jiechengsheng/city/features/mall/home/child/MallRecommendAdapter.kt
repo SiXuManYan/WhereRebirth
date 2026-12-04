@@ -16,18 +16,15 @@ import com.jiechengsheng.city.features.mall.shop.home.MallShopHomeActivity
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.GlideUtil
 
-
 /**
  * Created by Wangsw  2021/12/2 17:09.
  * 新版商城推荐
  */
 class MallRecommendAdapter : BaseQuickAdapter<MallGood, BaseViewHolder>(R.layout.item_mall_recommend), LoadMoreModule {
-
     /** 是否需要隐藏店铺名称 */
     var hideShopName = false
 
     override fun convert(holder: BaseViewHolder, item: MallGood) {
-
         val container_ll = holder.getView<LinearLayout>(R.id.container_ll)
         val image = holder.getView<ImageView>(R.id.image_iv)
         val title = holder.getView<TextView>(R.id.title_tv)
@@ -52,10 +49,8 @@ class MallRecommendAdapter : BaseQuickAdapter<MallGood, BaseViewHolder>(R.layout
         }
         container_ll.layoutParams = layoutParams
 
-
         GlideUtil.load(context, item.main_image, image, 4)
         title.text = item.title
-
 
         container_ll.setOnClickListener {
             MallDetailActivity.navigation(context, item.id)

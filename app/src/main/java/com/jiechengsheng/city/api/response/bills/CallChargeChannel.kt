@@ -8,10 +8,6 @@ import android.os.Parcelable
  * 话费充值缴费渠道
  */
 class CallChargeChannel() : Parcelable {
-
-
-
-
     var channelName = ""
 
     var channelItem = ArrayList<CallChargeChannelItem>()
@@ -47,9 +43,7 @@ class CallChargeChannel() : Parcelable {
  * 话费充值渠道数据
  */
 class CallChargeChannelItem() : Parcelable {
-
     var isChecked = false
-
 
     /** 金额 */
     var Denomination = ""

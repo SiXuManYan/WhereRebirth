@@ -13,7 +13,6 @@
         android:layout_height="@dimen/dp_52"
         tools:src="@tools:sample/avatars" />
 
-
     <TextView
         android:id="@+id/name_tv"
         android:layout_width="match_parent"

@@ -26,5 +26,4 @@
         android:src="@drawable/shape_point_normal"
         android:visibility="gone" />
 
-
 </LinearLayout>

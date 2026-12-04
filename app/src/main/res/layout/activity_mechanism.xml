@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
@@ -27,7 +26,6 @@
                     android:id="@+id/media_rv"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
-
 
                 <com.jiechengsheng.city.widget.pager.IndicatorView2
                     android:id="@+id/point_view"
@@ -66,7 +64,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_5">
 
-
                     <ImageView
                         android:id="@+id/address_start_iv"
                         android:layout_width="wrap_content"
@@ -85,9 +82,7 @@
                         android:textSize="@dimen/sp_14"
                         tools:text="Walk from No. 77 Northwest of Roosevelt Square to Exit B2-2 of Xi'an Road Station, Metro Line 1/2" />
 
-
                 </RelativeLayout>
-
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -119,7 +114,6 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </LinearLayout>
 
                     <LinearLayout
@@ -145,12 +139,9 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </LinearLayout>
 
-
                 </LinearLayout>
-
 
                 <TextView
                     android:id="@+id/time_tv"
@@ -164,7 +155,6 @@
                     app:drawableStartCompat="@mipmap/ic_tag_clock"
                     tools:text="Mon- Fri 09:00-17:00" />
 
-
                 <TextView
                     android:id="@+id/phone_tv"
                     android:layout_width="match_parent"
@@ -176,7 +166,6 @@
                     app:drawableStartCompat="@mipmap/ic_tag_phone"
                     tools:text="20200802" />
 
-
                 <TextView
                     android:id="@+id/mail_tv"
                     android:layout_width="match_parent"
@@ -187,7 +176,6 @@
                     android:textSize="@dimen/sp_14"
                     app:drawableStartCompat="@mipmap/ic_tag_mail"
                     tools:text="tangtang@aliyun.com" />
-
 
                 <TextView
                     android:id="@+id/web_tv"
@@ -211,7 +199,6 @@
                     app:drawableStartCompat="@mipmap/ic_tag_facebook"
                     tools:text="www.facebook.com" />
 
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_48"
@@ -221,7 +208,6 @@
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_16"
                     android:textStyle="bold" />
-
 
                 <TextView
                     android:id="@+id/content_tv"
@@ -233,15 +219,11 @@
                     android:textSize="@dimen/sp_14"
                     tools:text="@string/test_hint" />
 
-
             </LinearLayout>
-
 
         </LinearLayout>
 
-
     </androidx.core.widget.NestedScrollView>
-
 
     <View
         android:id="@+id/useView"
@@ -257,7 +239,6 @@
         android:minHeight="?attr/actionBarSize"
         app:contentInsetEnd="@dimen/dp_15"
         app:contentInsetStart="@dimen/dp_15">
-
 
         <ImageView
             android:id="@+id/back_iv"
@@ -285,6 +266,5 @@
             android:src="@mipmap/ic_like_normal_light" />
 
     </androidx.appcompat.widget.Toolbar>
-
 
 </RelativeLayout>

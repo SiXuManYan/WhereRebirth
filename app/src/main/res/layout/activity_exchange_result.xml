@@ -18,23 +18,19 @@
         android:scaleType="centerInside"
         android:src="@mipmap/ic_back_black" />
 
-
     <ImageView
         android:layout_width="wrap_content"
         android:src="@mipmap/ic_exchange_en"
         android:layout_marginTop="@dimen/dp_16"
         android:layout_gravity="center_horizontal"
-        android:layout_height="wrap_content"/>
-
-
+        android:layout_height="wrap_content" />
 
     <ImageView
         android:layout_width="wrap_content"
         android:layout_marginTop="@dimen/dp_20"
         android:layout_gravity="center_horizontal"
         android:src="@mipmap/ic_pay_success_common"
-        android:layout_height="wrap_content"/>
-
+        android:layout_height="wrap_content" />
 
     <TextView
         android:id="@+id/view_coupon_tv"
@@ -50,6 +46,6 @@
         android:background="@drawable/stock_blue_radius_20"
         android:text="@string/view_coupons"
         android:layout_gravity="center_horizontal"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

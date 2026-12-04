@@ -16,7 +16,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class CompanyPhotoAdapter : BaseMultiItemQuickAdapter<CompanyPhoto, BaseViewHolder>() {
-
     init {
         addItemType(CompanyPhoto.HORIZONTAL_IMAGE, R.layout.item_company_photo)
         addItemType(CompanyPhoto.HORIZONTAL_IMAGE_LOOK_MORE, R.layout.item_company_photo_more)
@@ -24,9 +23,7 @@ class CompanyPhotoAdapter : BaseMultiItemQuickAdapter<CompanyPhoto, BaseViewHold
 
     override fun convert(holder: BaseViewHolder, item: CompanyPhoto) {
         when (holder.itemViewType) {
-
             CompanyPhoto.HORIZONTAL_IMAGE -> {
-
                 val image = holder.getView<ImageView>(R.id.company_image_iv)
 
                 val currentPosition = holder.adapterPosition
@@ -46,23 +43,19 @@ class CompanyPhotoAdapter : BaseMultiItemQuickAdapter<CompanyPhoto, BaseViewHold
 
             CompanyPhoto.HORIZONTAL_IMAGE_LOOK_MORE -> {
             }
+
             else -> {}
         }
     }
 }
 
-
 class CompanyPhoto : MultiItemEntity {
-
     companion object {
-
-
         /** 横向图片 */
         var HORIZONTAL_IMAGE = 0
 
         /** 查看更多 */
         var HORIZONTAL_IMAGE_LOOK_MORE = 1
-
     }
 
     var src = ""
@@ -72,15 +65,11 @@ class CompanyPhoto : MultiItemEntity {
         get() = type
 }
 
-
 class CompanyAlbumAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.item_company_album) {
-
-
     var screenWidth = ScreenUtils.getScreenWidth()
     var itemWidth = (screenWidth - SizeUtils.dp2px(16f)) / 3
 
     override fun convert(holder: BaseViewHolder, item: String) {
-
         val imageIv = holder.getView<ImageView>(R.id.image_iv)
 
         // 重置宽高
@@ -89,7 +78,5 @@ class CompanyAlbumAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.it
         imageIv.layoutParams = layoutParams
 
         GlideUtil.load(context, item, imageIv)
-
     }
-
 }

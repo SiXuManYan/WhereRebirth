@@ -12,14 +12,9 @@ import com.jiechengsheng.city.api.response.order.bill.BillsField
  *
  */
 class BillOrderDetailAdapter : BaseQuickAdapter<BillsField, BaseViewHolder>(R.layout.item_bill_channel) {
-
-
     override fun convert(holder: BaseViewHolder, item: BillsField) {
         holder.getView<ImageView>(R.id.arrow_iv).visibility = View.GONE
         holder.setText(R.id.title_tv, item.key)
         holder.setText(R.id.desc_tv, item.value)
-
     }
-
-
 }

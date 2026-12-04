@@ -7,14 +7,12 @@
     android:background="@drawable/shape_gradient_mine"
     android:orientation="vertical">
 
-
     <com.scwang.smart.refresh.layout.SmartRefreshLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:srlDragRate="0.75"
         app:srlEnableLoadMore="false"
         app:srlEnablePureScrollMode="true">
-
 
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
@@ -26,7 +24,6 @@
                 android:layout_height="match_parent"
                 android:orientation="vertical"
                 tools:paddingTop="@dimen/dp_40">
-
 
                 <RelativeLayout
                     android:id="@+id/user_info_rl"
@@ -73,9 +70,7 @@
 
                     </LinearLayout>
 
-
                 </RelativeLayout>
-
 
                 <ImageView
                     android:id="@+id/integral_iv"
@@ -90,7 +85,6 @@
                     android:layout_height="match_parent"
                     android:background="@color/white"
                     android:orientation="vertical">
-
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -138,7 +132,6 @@
                             android:textSize="@dimen/sp_13"
                             app:drawableTopCompat="@mipmap/ic_mine_viewed" />
 
-
                         <TextView
                             android:id="@+id/vouchers_tv"
                             android:layout_width="@dimen/dp_0"
@@ -152,9 +145,7 @@
                             android:textSize="@dimen/sp_13"
                             app:drawableTopCompat="@mipmap/ic_mine_voucher" />
 
-
                     </LinearLayout>
-
 
                     <RelativeLayout
                         android:id="@+id/merchant_rl"
@@ -180,16 +171,13 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </RelativeLayout>
-
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
                         android:layout_marginStart="@dimen/dp_15"
                         android:background="@color/grey_F5F5F5" />
-
 
                     <RelativeLayout
                         android:id="@+id/employer_rl"
@@ -215,16 +203,13 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </RelativeLayout>
-
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
                         android:layout_marginStart="@dimen/dp_15"
                         android:background="@color/grey_F5F5F5" />
-
 
                     <RelativeLayout
                         android:id="@+id/language_rl"
@@ -249,7 +234,6 @@
                             android:text="@string/mine_change_language"
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
-
 
                     </RelativeLayout>
 
@@ -283,7 +267,6 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </RelativeLayout>
 
                     <View
@@ -316,7 +299,6 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </RelativeLayout>
 
                     <View
@@ -324,7 +306,6 @@
                         android:layout_height="1px"
                         android:layout_marginStart="@dimen/dp_15"
                         android:background="@color/grey_F5F5F5" />
-
 
                     <RelativeLayout
                         android:id="@+id/feedback_rl"
@@ -349,7 +330,6 @@
                             android:text="@string/feed_back"
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
-
 
                     </RelativeLayout>
 
@@ -383,7 +363,6 @@
                             android:textColor="@color/black_333333"
                             android:textSize="@dimen/sp_14" />
 
-
                     </RelativeLayout>
 
                 </LinearLayout>
@@ -392,9 +371,7 @@
 
         </androidx.core.widget.NestedScrollView>
 
-
     </com.scwang.smart.refresh.layout.SmartRefreshLayout>
-
 
     <ImageView
         android:layout_width="wrap_content"
@@ -410,7 +387,6 @@
         android:gravity="end|center_vertical"
         android:orientation="horizontal">
 
-
         <ImageView
             android:id="@+id/activity_center_iv"
             android:layout_width="wrap_content"
@@ -422,7 +398,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_mine_activity_en"
             android:visibility="visible" />
-
 
         <ImageView
             android:id="@+id/setting_iv"
@@ -444,6 +419,5 @@
             android:paddingEnd="@dimen/dp_15" />
 
     </LinearLayout>
-
 
 </FrameLayout>

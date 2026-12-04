@@ -25,17 +25,16 @@ import io.reactivex.Flowable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.greenrobot.eventbus.EventBus
-import top.zibin.luban.Luban
+import top.zibin.luban.Luban
+
 import com.jiechengsheng.city.databinding.ActivityCommentPostBatchBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2022/3/26 14:01.
  *
  */
 class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchCommentView, OnImageAddClickListener {
-
     private lateinit var binding: ActivityCommentPostBatchBinding
 
     /** 订单id */
@@ -49,9 +48,7 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
     private lateinit var mAdapter: BatchCommentAdapter
 
     companion object {
-
         fun navigation(context: Context, orderId: Int, goods: MutableList<OrderMallGoods>) {
-
             // 商品
             val arrayList = ArrayList<BatchCommentItem>()
             goods.forEach {
@@ -69,7 +66,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
         }
 
         fun navigation2(context: Context, orderId: Int, goods: MutableList<MallOrderGood>) {
-
             // 商品
             val arrayList = ArrayList<BatchCommentItem>()
             goods.forEach {
@@ -85,7 +81,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
             }
             start(context, orderId, arrayList)
         }
-
 
         private fun start(context: Context, orderId: Int, arrayList: ArrayList<BatchCommentItem>) {
             // 订单id
@@ -104,7 +99,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
         }
     }
 
-
     override fun getLayoutId() = R.layout.activity_comment_post_batch
 
     override fun initView() {
@@ -119,7 +113,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
             val arrayList = it.getSerializable(Constant.PARAM_DATA) as ArrayList<BatchCommentItem>
             mAdapter.setNewInstance(arrayList)
         }
-
     }
 
     private fun initContent() {
@@ -138,7 +131,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
     }
 
     override fun bindListener() {
-
         binding.commitTv.setOnClickListener {
             showLoadingDialog(false)
             binding.commitTv.isClickable = false
@@ -151,7 +143,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
         handleImageAddPosition = adapterPosition
         FeaturesUtil.handleMediaSelect(this, Constant.IMG, max)
     }
-
 
     @SuppressLint("CheckResult")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -169,7 +160,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
             }
             .observeOn(AndroidSchedulers.mainThread())
             .doOnError {
-
                 val newImageData = ArrayList<RefundImage>()
                 elements.forEach { file ->
                     val apply = RefundImage().apply {
@@ -181,7 +171,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
                 loadPicture(newImageData)
             }
             .subscribe {
-
                 val newImageData = ArrayList<RefundImage>()
                 it.forEach { file ->
                     val apply = RefundImage().apply {
@@ -203,7 +192,6 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
         mAdapter.notifyItemChanged(handleImageAddPosition)
     }
 
-
     override fun commentSuccess() {
         dismissLoadingDialog()
         binding.commitTv.isClickable = true
@@ -212,12 +200,9 @@ class BatchCommentActivity : BaseMvpActivity<BatchCommentPresenter>(), BatchComm
         finish()
     }
 
-
     override fun onError(errorResponse: ErrorResponse?) {
         super.onError(errorResponse)
         binding.commitTv.isClickable = true
         dismissLoadingDialog()
     }
-
 }
-

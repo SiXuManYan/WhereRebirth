@@ -6,4 +6,3 @@
     android:layout_height="@dimen/dp_130"
     android:scaleType="centerCrop"
     tools:src="@mipmap/ic_company_photo_footer" />
-

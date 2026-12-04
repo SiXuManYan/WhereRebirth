@@ -43,7 +43,6 @@ class RestaurantDetailResponse {
     var facebook = ""
     var email = ""
 
-    var comments:ArrayList<HotelComment> = ArrayList()
-    var goods : ArrayList<DishResponse> = ArrayList()
-
+    var comments: ArrayList<HotelComment> = ArrayList()
+    var goods: ArrayList<DishResponse> = ArrayList()
 }

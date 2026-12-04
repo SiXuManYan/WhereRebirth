@@ -21,7 +21,6 @@
             android:padding="@dimen/dp_10"
             android:src="@drawable/ic_back_black" />
 
-
         <LinearLayout
             android:id="@+id/search_ll"
             android:layout_width="match_parent"
@@ -54,7 +53,6 @@
 
         </LinearLayout>
 
-
     </RelativeLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -62,6 +60,5 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
 
 </LinearLayout>

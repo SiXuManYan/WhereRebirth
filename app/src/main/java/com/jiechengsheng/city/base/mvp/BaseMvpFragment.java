@@ -22,9 +22,7 @@ import org.greenrobot.eventbus.ThreadMode;
  * Created by Wangsw  2021/1/26 15:02.
  */
 public abstract class BaseMvpFragment<T extends BaseMvpPresenter> extends BaseFragment implements BaseMvpView {
-
     public T presenter;
-
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -50,7 +48,6 @@ public abstract class BaseMvpFragment<T extends BaseMvpPresenter> extends BaseFr
 
     @Override
     public void onError(ErrorResponse errorResponse) {
-
         int errCode = errorResponse.getErrCode();
         String errMsg = errorResponse.getErrMsg();
 
@@ -60,7 +57,6 @@ public abstract class BaseMvpFragment<T extends BaseMvpPresenter> extends BaseFr
             }
         }
 
-
         if (errCode <= 0) {
             ToastUtils.showLong(errMsg);
             return;
@@ -68,15 +64,11 @@ public abstract class BaseMvpFragment<T extends BaseMvpPresenter> extends BaseFr
         if (!errMsg.isEmpty()) {
             ToastUtils.showShort(errMsg);
         }
-
-
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
     }
-
 
     @Override
     public void showLoading() {

@@ -8,7 +8,8 @@ import com.jiechengsheng.city.api.request.merchant.MerchantSettledData
 import com.jiechengsheng.city.base.BaseEvent
 import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.FragemntSettledResultBinding
 
 /**
@@ -16,16 +17,13 @@ import com.jiechengsheng.city.databinding.FragemntSettledResultBinding
  * 商家入驻审核中、审核结果
  */
 class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), SettledResultView {
-
     private var _binding: FragemntSettledResultBinding? = null
     private val binding get() = _binding!!
-
 
     /**
      * 审核状态（1：待审核，2：审核通过，3：审核未通过）
      */
     var type = 0
-
 
     override fun getLayoutId() = R.layout.fragemnt_settled_result
 
@@ -35,8 +33,6 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
     }
 
     override fun initData() {
-
-
     }
 
     override fun onDestroyView() {
@@ -44,10 +40,7 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
         _binding = null
     }
 
-    
-
     override fun bindListener() = Unit
-
 
     /**
      * 审核状态（1：待审核，2：审核通过，3：审核未通过）
@@ -65,6 +58,7 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
 //                    EventBus.getDefault().post(BaseEvent<Boolean>(EventCode.EVENT_MERCHANT_COMMIT_NEW))
 //                }
             }
+
             3 -> {
                 binding.typeImageIv.setImageResource(R.mipmap.ic_audit_fail)
                 binding.typeTextTv.text = getString(R.string.merchant_verify_faild_title)
@@ -75,17 +69,15 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
                     EventBus.getDefault().post(BaseEvent<Boolean>(EventCode.EVENT_MERCHANT_RECOMMIT))
                 }
             }
+
             else -> {
                 binding.typeImageIv.setImageResource(R.mipmap.ic_auditing)
                 binding.typeTextTv.text = getString(R.string.merchant_verify_ing_title)
                 binding.typeDescTv.text = getString(R.string.merchant_verify_ing_desc)
                 binding.recommitTv.visibility = View.GONE
-
             }
         }
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -97,6 +89,7 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
                 type = 1
                 changeContent(type)
             }
+
             EventCode.EVENT_MERCHANT_CHANGE_TYPE -> {
                 type = if (baseEvent.data is MerchantSettledData) {
                     (baseEvent.data as MerchantSettledData).is_verify
@@ -105,19 +98,15 @@ class SettledResultFragment : BaseMvpFragment<SettledResultPresenter>(), Settled
                 }
                 changeContent(type)
             }
-            else -> {
 
+            else -> {
             }
         }
     }
-
-
 }
 
 interface SettledResultView : BaseMvpView {
-
 }
 
 class SettledResultPresenter(private var view: SettledResultView) : BaseMvpPresenter(view) {
-
 }

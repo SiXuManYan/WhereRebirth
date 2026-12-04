@@ -10,17 +10,11 @@ import java.util.*
  *
  */
 class SecondCategoryPresenter(val view: SecondCategoryView) : BaseMvpPresenter(view) {
-
-
     fun getSecondCategory(pid: Int) {
-
         requestApi(mRetrofit.getStoreCategoryNext(pid), object : BaseMvpObserver<ArrayList<Category>>(view) {
             override fun onSuccess(response: ArrayList<Category>) {
                 view.bindData(response)
             }
-
         })
     }
-
-
 }

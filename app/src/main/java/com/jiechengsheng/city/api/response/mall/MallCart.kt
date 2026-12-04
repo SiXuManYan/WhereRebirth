@@ -9,8 +9,6 @@ import java.math.BigDecimal
  *
  */
 class MallCartGroup : Serializable, MultiItemEntity {
-
-
     /** 店铺id */
     var shop_id = 0
 
@@ -28,17 +26,14 @@ class MallCartGroup : Serializable, MultiItemEntity {
     /** 按钮是否可用 */
     var nativeEnable = true
 
-
     /** 本地记录，通过城市id额外获取的 当前店铺配送费 */
     var nativeShopDelivery: BigDecimal? = null
     var nativeRemark = ""
-
 
     var delivery_fee: BigDecimal? = BigDecimal.ZERO
 
     /** 0 普通商品 1 失效商品 */
     var nativeIsNormalType = 0
-
 
     override val itemType: Int
         get() = nativeIsNormalType
@@ -55,12 +50,9 @@ class MallCartGroup : Serializable, MultiItemEntity {
 
     /** 优惠的店铺券id */
     var nativeShopCouponId: Int? = null
-
-
 }
 
 class MallCartItem : Serializable {
-
     /** 本地记录是否选中 */
     var nativeIsSelect = false
 
@@ -83,11 +75,8 @@ class MallCartItem : Serializable {
     var goods_info: MallGoodInfo? = null
     var specs_info: MallSpecsInfo? = null
 
-
     /** 所有的商品属性组合信息 */
     var specs = ArrayList<MallSpecs>()
-
-
 }
 
 /** 商品详情 */
@@ -99,11 +88,10 @@ class MallGoodInfo : Serializable {
 //   var good_stock = 1
     /** 商品属性 */
     var attribute_list = ArrayList<MallAttribute>()
-    var min_price  = BigDecimal.ZERO
+    var min_price = BigDecimal.ZERO
     var max_price = ""
     var main_image = ""
     var good_stock = 0
-
 }
 
 class MallSpecsInfo : Serializable {
@@ -111,7 +99,6 @@ class MallSpecsInfo : Serializable {
     var price: BigDecimal = BigDecimal.ZERO
     var original_cost: BigDecimal = BigDecimal.ZERO
     var stock = 0
-
 
     /** SKU是否被删除  0未删除 1已删除 */
     var delete_status = 0

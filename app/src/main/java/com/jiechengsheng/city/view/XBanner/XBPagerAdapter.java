@@ -12,7 +12,6 @@ import androidx.viewpager.widget.PagerAdapter;
  * Created by Abby on 12/3/2017.
  */
 public class XBPagerAdapter extends PagerAdapter {
-
     private final List<View> mData;
     private XBanner.BannerPageListener mBannerPageListner;
     private final int mImageCount;
@@ -47,27 +46,22 @@ public class XBPagerAdapter extends PagerAdapter {
      * Reset the data
      */
     public void setData(List<View> data) {
-
         if (mData != null) {
             mData.clear();
             mData.addAll(data);
             notifyDataSetChanged();
         }
-
     }
-
 
     @Override
     public boolean isViewFromObject(View view, Object object) {
         return view == object;
     }
 
-
     @Override
     public int getCount() {
         return mData.size();
     }
-
 
     @Override
     public Object instantiateItem(ViewGroup container, final int position) {
@@ -91,7 +85,6 @@ public class XBPagerAdapter extends PagerAdapter {
         container.removeView((View) object);
     }
 
-
     private int getTruePos(int pos) {
         //get the position of the indicator
         int truepos = (pos - 1) % mImageCount;
@@ -102,7 +95,6 @@ public class XBPagerAdapter extends PagerAdapter {
     }
 
     public void releaseAdapter() {
-
         mBannerPageListner = null;
         if (mData != null && mData.size() > 0) {
             for (int i = 0; i < mData.size(); i++) {
@@ -111,6 +103,4 @@ public class XBPagerAdapter extends PagerAdapter {
             mData.clear();
         }
     }
-
-
 }

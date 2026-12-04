@@ -12,15 +12,10 @@ import java.io.File;
  * Created by Wangsw  2022/4/1 14:57.
  */
 public class FileUtil {
-
-
     public static String getImagesPath(Context context) {
-
-
-
         final String path = context.getExternalFilesDir(DIRECTORY_PICTURES).getPath() + "/where/compression/";
 
-        return createPathIfNotExist(path,context);
+        return createPathIfNotExist(path, context);
     }
 
     public static String createPathIfNotExist(String pPath, Context context) {

@@ -23,15 +23,16 @@ import com.jiechengsheng.city.features.store.history.SearchHistoryAdapter
 import com.jiechengsheng.city.features.store.search.StoreSearchActivity
 import com.jiechengsheng.city.government.activity.ConvenienceServiceSearchActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.MyLayoutManager
+import com.jiechengsheng.city.view.MyLayoutManager
+
 import com.jiechengsheng.city.databinding.ActivitySearchAllBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/2/25 10:25.
  * 搜索
  */
 class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
-
     private lateinit var binding: ActivitySearchAllBinding
 
     /**
@@ -56,7 +57,6 @@ class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
 
     /** 商城店铺id */
     private var shopId = 0
-
 
     private var hideHistory = false
 
@@ -92,14 +92,12 @@ class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
         }
 
         KeyboardUtils.showSoftInput(binding.searchAet)
-
     }
 
     override fun initData() {
         presenter = SearchAllPresenter(this)
         val searchHistory = presenter.searchHistory
         mAdapter.setNewInstance(searchHistory)
-
     }
 
     override fun bindListener() {
@@ -119,11 +117,9 @@ class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
                 }
                 return false
             }
-
         })
 
         binding.deleteIv.setOnClickListener {
-
             val create = AlertDialog.Builder(this)
                 .setTitle(R.string.hint)
                 .setCancelable(false)
@@ -137,8 +133,6 @@ class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
                 }
                 .create()
                 .show()
-
-
         }
     }
 
@@ -153,40 +147,47 @@ class SearchAllActivity : BaseMvpActivity<SearchAllPresenter>(), SearchAllView {
             0 -> {
                 startActivity(SearchAllResultActivity::class.java, bundle)
             }
+
             1 -> {
                 bundle.putString(Constant.PARAM_CATEGORY_ID, categoryId)
                 startActivity(YellowPageSearchResultActivity::class.java, bundle)
             }
+
             2 -> {
                 bundle.putString(Constant.PARAM_CATEGORY_ID, categoryId)
                 startActivity(ConvenienceServiceSearchActivity::class.java, bundle)
             }
+
             3, 4, 7 -> {
                 setResult(Activity.RESULT_OK, Intent().putExtras(bundle))
                 finish()
             }
+
             5 -> {
                 startActivity(StoreSearchActivity::class.java, bundle)
             }
+
             6 -> {
                 bundle.putString(Constant.PARAM_CATEGORY_ID, categoryId)
                 startActivity(MallSearchResultActivity::class.java, bundle)
             }
+
             8 -> {
                 bundle.putInt(Constant.PARAM_SHOP_ID, shopId)
                 startActivity(MallSearchResultActivity::class.java, bundle)
             }
+
             9 -> {
                 startActivity(JobSearchResultActivity::class.java, bundle)
             }
+
             10 -> {
                 QuestionActivity.navigation4Search(this, finalInput)
             }
+
             else -> {
             }
         }
-
-
     }
 
     override fun onDestroy() {

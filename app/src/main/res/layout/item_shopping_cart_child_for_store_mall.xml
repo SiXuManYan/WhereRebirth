@@ -16,7 +16,6 @@
         android:paddingEnd="@dimen/dp_15"
         tools:background="@color/white">
 
-
         <CheckedTextView
             android:id="@+id/good_checked_tv"
             android:layout_width="@dimen/dp_20"
@@ -27,7 +26,6 @@
             android:drawableStart="@drawable/selector_store_cart_select_all"
             android:drawablePadding="0dp" />
 
-
         <ImageView
             android:id="@+id/image_iv"
             android:layout_width="@dimen/dp_83"
@@ -37,7 +35,6 @@
             android:layout_toEndOf="@+id/good_checked_tv"
             android:scaleType="centerCrop"
             tools:src="@tools:sample/avatars" />
-
 
         <TextView
             android:id="@+id/good_name_tv"
@@ -50,7 +47,6 @@
             android:textSize="@dimen/sp_13"
             tools:text="商品名称" />
 
-
         <ViewSwitcher
             android:id="@+id/sku_sw"
             android:layout_width="wrap_content"
@@ -58,7 +54,6 @@
             android:layout_below="@+id/good_name_tv"
             android:layout_marginTop="@dimen/dp_4"
             android:layout_toEndOf="@+id/image_iv">
-
 
             <TextView
                 android:id="@+id/good_attr_tv"
@@ -86,9 +81,7 @@
                 android:textColor="@color/orange_FF5837"
                 android:textSize="@dimen/sp_12" />
 
-
         </ViewSwitcher>
-
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -97,7 +90,6 @@
             android:layout_toEndOf="@+id/image_iv"
             android:gravity="center_vertical"
             android:orientation="vertical">
-
 
             <TextView
                 android:id="@+id/now_price_tv"
@@ -109,7 +101,6 @@
                 android:textStyle="bold"
                 tools:text="$1000.00" />
 
-
             <TextView
                 android:id="@+id/original_price_tv"
                 android:layout_width="wrap_content"
@@ -120,9 +111,7 @@
                 android:textSize="@dimen/sp_11"
                 tools:text="$1000.00" />
 
-
         </LinearLayout>
-
 
         <ViewSwitcher
             android:id="@+id/number_sku_sw"
@@ -146,9 +135,7 @@
                 android:textColor="@color/orange_FF5837"
                 android:textSize="@dimen/sp_12" />
 
-
         </ViewSwitcher>
-
 
     </RelativeLayout>
 
@@ -166,6 +153,5 @@
         android:textSize="@dimen/sp_12"
         android:visibility="gone"
         tools:visibility="visible" />
-
 
 </LinearLayout>

@@ -8,8 +8,6 @@ import java.io.Serializable
  * 提交酒店评价
  */
 class HotelCommitComment {
-
-
     /**
      * "["ssssss","xxxxx"]"
      */
@@ -20,28 +18,22 @@ class HotelCommitComment {
 
     var star: Int = 5
 
-
     var comment_travel_type_id = ""
-
 }
 
 class BatchComment {
-
     var order_id = 0
     var goods_comments = ""
 
     var goods_comments_temp = ArrayList<BatchCommentItem>()
 }
 
-
 class BatchCommentItem : Serializable {
-
     // 提交
     var good_id = 0
     var star = 5
     var content = ""
     var image = ArrayList<String>()
-
 
     // 数据
     var nativeImage = ArrayList<RefundImage>()
@@ -49,7 +41,6 @@ class BatchCommentItem : Serializable {
     var nativeGoodName = ""
     var nativeGoodNumber = 0
 }
-
 
 class BatchCommentGood {
     var nativeGoodId = 0
@@ -59,10 +50,7 @@ class BatchCommentGood {
 }
 
 class ComplaintRequest {
-
-
     companion object {
-
         /** estore 投诉 */
         var TYPE_MALL = 0
 
@@ -78,8 +66,6 @@ class ComplaintRequest {
 
     var order_id = 0
     var content = ""
-    var image :String? = null
-    var type :Int? = null
-
-
+    var image: String? = null
+    var type: Int? = null
 }

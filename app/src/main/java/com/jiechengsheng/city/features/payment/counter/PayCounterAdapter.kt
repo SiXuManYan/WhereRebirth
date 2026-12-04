@@ -15,10 +15,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class PayCounterAdapter : BaseQuickAdapter<PayCounterChannel, BaseViewHolder>(R.layout.item_pay_counter) {
-
-
     override fun convert(holder: BaseViewHolder, item: PayCounterChannel) {
-
         val channel_title_tv = holder.getView<TextView>(R.id.channel_title_tv)
         val is_bound_tv = holder.getView<TextView>(R.id.is_bound_tv)
         val view_balance_tv = holder.getView<TextView>(R.id.view_balance_tv)
@@ -32,7 +29,6 @@ class PayCounterAdapter : BaseQuickAdapter<PayCounterChannel, BaseViewHolder>(R.
         GlideUtil.load(context, item.icon, icon_iv)
 
         if (item.is_tokenized_pay) {
-
             // 支持绑定token免密支付
             support_token_fl.visibility = View.VISIBLE
             if (item.is_auth) {
@@ -45,12 +41,10 @@ class PayCounterAdapter : BaseQuickAdapter<PayCounterChannel, BaseViewHolder>(R.
                 view_balance_tv.visibility = View.GONE
                 to_bind_tv.visibility = View.VISIBLE
             }
-
         } else {
             is_bound_tv.visibility = View.GONE
             support_token_fl.visibility = View.GONE
         }
-
 
         if (item.nativeIsSelected) {
             check_iv.setImageResource(R.mipmap.ic_checked_blue)

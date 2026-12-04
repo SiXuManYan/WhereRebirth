@@ -13,7 +13,6 @@ import java.util.List;
  * Created by Wangsw  2021/3/30 11:34.
  */
 public class AreaFilterPresenter extends BaseMvpPresenter {
-
     private AreaFilterView view;
 
     public AreaFilterPresenter(AreaFilterView view) {
@@ -35,6 +34,5 @@ public class AreaFilterPresenter extends BaseMvpPresenter {
                 view.bindList(list);
             }
         });
-
     }
 }

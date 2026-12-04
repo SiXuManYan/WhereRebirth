@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:fitsSystemWindows="true">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -32,15 +31,12 @@
             android:textColor="@color/black_333333"
             android:textSize="@dimen/sp_17" />
 
-
     </RelativeLayout>
-
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/title_rl">
-
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -52,13 +48,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_94">
 
-
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
                     android:src="@mipmap/ic_order_status" />
-
 
                 <TextView
                     android:id="@+id/status_tv"
@@ -71,7 +65,6 @@
                     android:textSize="@dimen/sp_17"
                     android:textStyle="bold"
                     tools:text="交易关闭" />
-
 
                 <TextView
                     android:id="@+id/status_desc_tv"
@@ -88,7 +81,6 @@
                     android:textSize="@dimen/sp_12"
                     tools:text="asdiajdoaj asjidjasoijd aojsdioasjio oaijdiajsiodj aoisjdiao iasojd isajddjoisjdiasioj dioasj  jdijasid aoi aiosjdio jaij dioaj j ioajidj  aiosjdiao dioajdiajd iaj aiojd aoi aosidjiao jiaosjdiaj siodj aiosjd oiaj daoisjd iaoj doaioj doj ioasjdia iojji oi" />
 
-
                 <TextView
                     android:id="@+id/price_tv"
                     android:layout_width="wrap_content"
@@ -101,9 +93,7 @@
                     android:textStyle="bold"
                     tools:text="₱1098.00" />
 
-
             </RelativeLayout>
-
 
             <LinearLayout
                 android:id="@+id/logistics_container_ll"
@@ -114,7 +104,6 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_48"
@@ -124,7 +113,6 @@
                     android:text="@string/logistics_information"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/logistics_company_tv"
@@ -140,7 +128,7 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                  >
+                    >
 
                     <TextView
                         android:id="@+id/logistics_number_tv"
@@ -154,7 +142,6 @@
                         android:textColor="@color/grey_666666"
                         android:textSize="@dimen/sp_14"
                         tools:text="@string/logistics_number_format" />
-
 
                     <TextView
                         android:id="@+id/copy_tv"
@@ -173,15 +160,12 @@
                         android:textSize="@dimen/sp_14"
                         app:drawableEndCompat="@mipmap/ic_copy" />
 
-
                 </RelativeLayout>
-
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_16"
                     android:background="@color/grey_F5F5F5" />
-
 
             </LinearLayout>
 
@@ -199,7 +183,6 @@
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
 
-
                 <TextView
                     android:id="@+id/order_number_tv"
                     android:layout_width="wrap_content"
@@ -212,12 +195,10 @@
 
             </RelativeLayout>
 
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
                 android:background="@color/grey_F5F5F5" />
-
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -233,7 +214,6 @@
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
 
-
                 <TextView
                     android:id="@+id/created_date_tv"
                     android:layout_width="wrap_content"
@@ -246,7 +226,6 @@
 
             </RelativeLayout>
 
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_16"
@@ -258,7 +237,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
-
 
                 <TextView
                     android:layout_width="match_parent"
@@ -274,7 +252,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="1px"
                     android:background="@color/grey_F5F5F5" />
-
 
                 <TextView
                     android:id="@+id/address_name_tv"
@@ -318,7 +295,6 @@
                 android:visibility="gone"
                 tools:visibility="visible">
 
-
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -336,12 +312,10 @@
 
             <!---->
 
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_16"
                 android:background="@color/grey_F5F5F5" />
-
 
             <!-- 支付信息 -->
 
@@ -369,7 +343,6 @@
                         android:textColor="@color/black_333333"
                         android:textSize="@dimen/sp_14" />
 
-
                     <TextView
                         android:id="@+id/pay_way_tv"
                         android:layout_width="match_parent"
@@ -383,17 +356,14 @@
 
                 </LinearLayout>
 
-
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_16"
                     android:background="@color/grey_F5F5F5" />
 
-
             </LinearLayout>
 
             <!-- 支付信息 -->
-
 
             <TextView
                 android:id="@+id/business_name_tv"
@@ -412,7 +382,6 @@
                 android:layout_height="wrap_content"
                 tools:itemCount="1"
                 tools:listitem="@layout/item_dishes_for_order_detail" />
-
 
             <RelativeLayout
                 android:id="@+id/delivery_rl"
@@ -433,7 +402,6 @@
                     android:text="@string/delivery_fee_2"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/delivery_price_tv"
@@ -457,7 +425,6 @@
 
             </RelativeLayout>
 
-
             <RelativeLayout
                 android:id="@+id/remark_rl"
                 android:layout_width="match_parent"
@@ -480,7 +447,6 @@
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
 
-
                 <TextView
                     android:id="@+id/remarks_value_tv"
                     android:layout_width="match_parent"
@@ -495,18 +461,14 @@
                     android:textSize="@dimen/sp_14"
                     tools:text="麻烦尽快发货麻烦尽快发货麻烦尽快发货麻烦尽麻烦尽快发货麻烦尽快发货麻烦尽快发货麻烦尽快发货麻烦尽快发货快发货麻烦尽快发货" />
 
-
             </RelativeLayout>
-
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_16"
                 android:background="@color/grey_F5F5F5" />
 
-
             <!---->
-
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -523,7 +485,6 @@
                     android:text="@string/total_price"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/total_price_old_tv"
@@ -548,7 +509,6 @@
 
             </RelativeLayout>
 
-
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_48">
@@ -564,7 +524,6 @@
                     android:text="@string/delivery_fee_2"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/total_delivery_fee_tv"
@@ -589,7 +548,6 @@
 
             </RelativeLayout>
 
-
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_48">
@@ -605,7 +563,6 @@
                     android:text="@string/shop_offers"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/shop_offers_tv"
@@ -630,7 +587,6 @@
 
             </RelativeLayout>
 
-
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_48">
@@ -646,7 +602,6 @@
                     android:text="@string/platform_offers"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/coupon_tv"
@@ -671,7 +626,6 @@
 
             </RelativeLayout>
 
-
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/dp_48">
@@ -687,7 +641,6 @@
                     android:text="@string/total_cart_3"
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
-
 
                 <TextView
                     android:id="@+id/total_price_copy_tv"
@@ -712,11 +665,9 @@
 
             </RelativeLayout>
 
-
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
     <View
         android:id="@+id/bottom_v"
@@ -736,7 +687,6 @@
         android:paddingEnd="@dimen/dp_15"
         android:visibility="gone"
         tools:visibility="visible">
-
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -758,7 +708,6 @@
                 tools:text="xxxx"
                 tools:visibility="visible" />
 
-
             <TextView
                 android:id="@+id/right_tv"
                 android:layout_width="wrap_content"
@@ -774,7 +723,6 @@
                 tools:visibility="visible" />
 
         </LinearLayout>
-
 
     </RelativeLayout>
 

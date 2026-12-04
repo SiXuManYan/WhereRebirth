@@ -13,22 +13,21 @@ import com.jiechengsheng.city.base.BaseEvent
 import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.refund.add.form.third.ThirdChannelFormActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityRefundChannelSelectedBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/4/25 19:03.
  * 退款渠道
  */
 class RefundChannelActivity : BaseMvpActivity<RefundChannelPresenter>(), RefundChannelView, OnItemClickListener {
-
     private lateinit var binding: ActivityRefundChannelSelectedBinding
-
 
     private var channelCode = ""
     private var channelCategory = ""
     private var channelName = ""
-
 
     private lateinit var mAdapter: RefundChannelAdapter
     override fun isStatusDark() = true
@@ -37,9 +36,9 @@ class RefundChannelActivity : BaseMvpActivity<RefundChannelPresenter>(), RefundC
 
     @SuppressLint("NotifyDataSetChanged")
     override fun initView() {
-        binding = ActivityRefundChannelSelectedBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityRefundChannelSelectedBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         mAdapter = RefundChannelAdapter().apply {
-
             setOnItemClickListener(this@RefundChannelActivity)
         }
         binding.channelRv.adapter = mAdapter
@@ -49,7 +48,6 @@ class RefundChannelActivity : BaseMvpActivity<RefundChannelPresenter>(), RefundC
         presenter = RefundChannelPresenter(this)
         presenter.getChannel()
     }
-
 
     override fun bindChanel(data: ArrayList<RefundChannel>) {
         mAdapter.setNewInstance(data)
@@ -76,13 +74,10 @@ class RefundChannelActivity : BaseMvpActivity<RefundChannelPresenter>(), RefundC
                 finish()
             }
         }
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
-
         val itemViewType = adapter.getItemViewType(position)
         if (itemViewType == Footprint.TYPE_TITLE) {
             return
@@ -98,7 +93,5 @@ class RefundChannelActivity : BaseMvpActivity<RefundChannelPresenter>(), RefundC
             item.isSelected = index == position
             mAdapter.notifyDataSetChanged()
         }
-
-
     }
 }

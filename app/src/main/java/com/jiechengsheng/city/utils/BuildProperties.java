@@ -16,7 +16,6 @@ import java.util.Set;
  */
 
 public class BuildProperties {
-
     private final Properties properties;
 
     private BuildProperties() throws IOException {

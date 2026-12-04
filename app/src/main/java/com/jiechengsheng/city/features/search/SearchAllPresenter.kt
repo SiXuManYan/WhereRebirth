@@ -11,7 +11,6 @@ import java.util.*
  * Created by Wangsw  2021/2/25 10:26.
  */
 class SearchAllPresenter(private val view: SearchAllView) : BaseMvpPresenter(view) {
-
     /**
      * 保存搜索记录
      */

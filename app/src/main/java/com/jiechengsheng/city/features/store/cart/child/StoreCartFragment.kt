@@ -14,8 +14,10 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.store.order.StoreOrderCommitActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.FragemntStoreCartBinding
+
 /**
  * Created by Wangsw  2021/7/5 13:40.
  * 购物车
@@ -23,7 +25,6 @@ import com.jiechengsheng.city.databinding.FragemntStoreCartBinding
 class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
     SwipeRefreshLayout.OnRefreshListener,
     StoreCartValueChangeListener, OnChildSelectClick, OnGroupSelectClick {
-
     private var _binding: FragemntStoreCartBinding? = null
     private val binding get() = _binding!!
 
@@ -32,14 +33,12 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
      */
     private var listType = 0
 
-
     private var isEditMode = false
 
     private lateinit var mAdapter: StoreCartAdapter
     private lateinit var emptyView: EmptyView
 
     companion object {
-
         /**
          * 美食评论
          * @param listType  列表类型（0：自提，1：商家配送）
@@ -52,7 +51,6 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
             fragment.arguments = bundle
             return fragment
         }
-
     }
 
     override fun getLayoutId() = R.layout.fragemnt_store_cart
@@ -73,27 +71,21 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
             numberChangeListener = this@StoreCartFragment
             onChildSelectClick = this@StoreCartFragment
             onGroupSelectClick = this@StoreCartFragment
-
         }
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
         }
-
     }
-
 
     override fun initData() {
         presenter = StoreCartPresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.getStoreCart(listType)
@@ -122,21 +114,17 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
             binding.selectAllTv.isChecked = isSelectAll
         }
 
-
         binding.deleteTv.setOnClickListener {
-
             if (binding.selectAllTv.isChecked) {
                 presenter.clearStoreCart()
                 mAdapter.setNewInstance(null)
                 emptyView.showEmptyContainer()
             } else {
-
                 presenter.deleteCart(mAdapter)
             }
         }
 
         binding.settlementTv.setOnClickListener {
-
             val selectedCount = presenter.getSelectedCount(mAdapter)
             if (selectedCount <= 0) {
                 ToastUtils.showShort(R.string.please_select_a_product)
@@ -147,7 +135,6 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
 
             val appList: ArrayList<StoreOrderCommitData> = ArrayList()
             selectedData.forEach {
-
                 // shop
                 val shop = StoreOrderCommitData().apply {
                     shop_id = it.shop_id
@@ -178,16 +165,12 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
             startActivityAfterLogin(StoreOrderCommitActivity::class.java, Bundle().apply {
                 putSerializable(Constant.PARAM_ORDER_COMMIT_DATA, appList)
             })
-
         }
-
-
     }
 
     override fun onRefresh() {
         loadOnVisible()
     }
-
 
     override fun bindList(data: ArrayList<StoreCartGroup>) {
         if (binding.swipeLayout.isRefreshing) {
@@ -207,7 +190,8 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
 
     override fun onChildNumberChange(cartId: Int, add: Boolean, number: Int) {
         val handlePrice = presenter.handlePrice(mAdapter)
-        binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, handlePrice.stripTrailingZeros().toPlainString())
+        binding.totalPriceTv.text =
+            StringUtils.getString(R.string.price_unit_format, handlePrice.stripTrailingZeros().toPlainString())
 
         presenter.changeCartNumber(cartId, add)
     }
@@ -219,20 +203,18 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
     private fun handleBottom() {
         // 总价格
         val handlePrice = presenter.handlePrice(mAdapter)
-        binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, handlePrice.stripTrailingZeros().toPlainString())
+        binding.totalPriceTv.text =
+            StringUtils.getString(R.string.price_unit_format, handlePrice.stripTrailingZeros().toPlainString())
         // 选中数量
 //        select_count_tv.text = getString(R.string.total_format, presenter.getSelectedCount(mAdapter))
         // 是否全选
         binding.selectAllTv.isChecked = presenter.checkSelectAll(mAdapter)
     }
 
-
-        override fun deleteSuccess() = onRefresh()
+    override fun deleteSuccess() = onRefresh()
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
-
         when (baseEvent.code) {
-
             EventCode.EVENT_STORE_CART_HANDLE -> {
                 isEditMode = baseEvent.data as Boolean
                 if (isEditMode) {
@@ -243,6 +225,7 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
                     binding.totalPriceTv.visibility = View.VISIBLE
                 }
             }
+
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 // 支付成功，手动调用接口删除
                 presenter.deleteCart(mAdapter)
@@ -251,7 +234,5 @@ class StoreCartFragment : BaseMvpFragment<StoreCartPresenter>(), StoreCartView,
             else -> {
             }
         }
-
-
     }
 }

@@ -21,8 +21,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 商城提交订单
  */
 class MallOrderCommitAdapter : BaseQuickAdapter<MallCartGroup, BaseViewHolder>(R.layout.item_order_commit_mall) {
-
-
     override fun convert(holder: BaseViewHolder, item: MallCartGroup) {
         val shop_name_tv = holder.getView<TextView>(R.id.shop_name_tv)
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
@@ -37,14 +35,13 @@ class MallOrderCommitAdapter : BaseQuickAdapter<MallCartGroup, BaseViewHolder>(R
         if (item.nativeShopCouponId == null || item.nativeShopCouponId == 0) {
             discount_tv.text = ""
         } else {
-            discount_tv.text = StringUtils.getString(R.string.price_unit_format, item.nativeShopCouponPrice.toPlainString())
+            discount_tv.text =
+                StringUtils.getString(R.string.price_unit_format, item.nativeShopCouponPrice.toPlainString())
         }
 
         child_container_ll.removeAllViews()
 
-
         item.gwc.forEach {
-
             val child = LayoutInflater.from(context).inflate(R.layout.item_dishes_for_order_submit_mall, null)
             val image_iv = child.findViewById<ImageView>(R.id.order_image_iv)
             val good_name_tv = child.findViewById<TextView>(R.id.good_name_tv)
@@ -53,14 +50,12 @@ class MallOrderCommitAdapter : BaseQuickAdapter<MallCartGroup, BaseViewHolder>(R
             val price_tv = child.findViewById<TextView>(R.id.now_price_tv)
             val original_price_tv = child.findViewById<TextView>(R.id.original_price_tv)
 
-
             it.goods_info?.let { mgi ->
                 GlideUtil.load(context, mgi.photo, image_iv, 4)
                 good_name_tv.text = mgi.title
             }
 
             good_count_tv.text = StringUtils.getString(R.string.count_format, it.good_num)
-
 
             it.specs_info?.let { msi ->
                 // 价格
@@ -73,7 +68,6 @@ class MallOrderCommitAdapter : BaseQuickAdapter<MallCartGroup, BaseViewHolder>(R
                     attr.append(spec.value + " ")
                 }
                 attr_tv.text = attr
-
             }
 
             child_container_ll.addView(child)
@@ -85,24 +79,19 @@ class MallOrderCommitAdapter : BaseQuickAdapter<MallCartGroup, BaseViewHolder>(R
                 params.topMargin = SizeUtils.dp2px(10f)
             }
             child.layoutParams = params
-
-
         }
 
         delivery_price_tv.text = StringUtils.getString(R.string.price_unit_format, item.delivery_fee?.toPlainString())
 
         remark_aet.addTextChangedListener(object : TextWatcher {
-
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-
 
             override fun afterTextChanged(s: Editable?) {
                 val text = remark_aet.text.toString()
                 item.nativeRemark = text
             }
-
         })
     }
 }

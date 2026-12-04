@@ -18,7 +18,6 @@
         android:gravity="center"
         android:orientation="vertical">
 
-
         <TextView
             android:id="@+id/price_tv"
             android:layout_width="wrap_content"
@@ -28,7 +27,6 @@
             android:textSize="@dimen/sp_24"
             android:textStyle="bold"
             tools:text="$1000" />
-
 
         <TextView
             android:id="@+id/threshold_tv"
@@ -57,7 +55,6 @@
         android:paddingStart="@dimen/dp_8"
         android:paddingEnd="@dimen/dp_8">
 
-
         <TextView
             android:id="@+id/type_tv"
             android:layout_width="wrap_content"
@@ -71,7 +68,6 @@
             android:text="@string/coupon_type_platform"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_11" />
-
 
         <TextView
             android:id="@+id/name_tv"
@@ -102,7 +98,6 @@
             android:textSize="@dimen/sp_12"
             tools:text="2018.04.11 至 2018.05.11" />
 
-
         <ImageView
             android:id="@+id/checked_ck"
             android:layout_width="wrap_content"
@@ -114,8 +109,6 @@
             android:scaleType="centerCrop"
             android:src="@mipmap/ic_un_checked" />
 
-
     </RelativeLayout>
-
 
 </LinearLayout>

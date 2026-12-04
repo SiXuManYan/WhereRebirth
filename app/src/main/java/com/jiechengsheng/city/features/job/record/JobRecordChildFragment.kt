@@ -16,14 +16,15 @@ import com.jiechengsheng.city.features.job.home.JobHomeView
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/12/16 15:49.
  * 投递列表、面试列表
  */
 class JobRecordChildFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeRefreshLayout.OnRefreshListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
@@ -49,14 +50,13 @@ class JobRecordChildFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView,
         binding.swipeLayout.setColorSchemeColors(ColorUtils.getColor(R.color.color_1c1380))
         binding.swipeLayout.setBackgroundColor(ColorUtils.getColor(R.color.grey_F5F5F5))
         emptyView = EmptyView(requireContext()).apply {
-           setEmptyImage(R.mipmap.ic_empty_job_applied)
+            setEmptyImage(R.mipmap.ic_empty_job_applied)
             if (type == 0) {
                 setEmptyMessage(R.string.empty_applied)
-            }else {
+            } else {
                 setEmptyMessage(R.string.empty_interviews)
             }
-           setEmptyHint(R.string.empty_applied_hint)
-
+            setEmptyHint(R.string.empty_applied_hint)
         }
 
         addEmptyList(emptyView)
@@ -70,14 +70,12 @@ class JobRecordChildFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView,
             }
         }
 
-
         val manager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recycler.apply {
             adapter = mAdapter
             layoutManager = manager
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5), SizeUtils.dp2px(4f), 0, 0))
         }
-
     }
 
     override fun initData() {
@@ -88,8 +86,6 @@ class JobRecordChildFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView,
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() = onRefresh()
 
@@ -139,14 +135,15 @@ class JobRecordChildFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView,
                     onRefresh()
                 }
             }
+
             EventCode.EVENT_LOGIN_SUCCESS,
             EventCode.EVENT_NAVIGATION_TO_JOB_INTERVIEWS -> {
                 if (isViewCreated) {
                     onRefresh()
                 }
             }
+
             else -> {}
         }
-
     }
 }

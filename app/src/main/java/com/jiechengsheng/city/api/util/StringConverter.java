@@ -14,7 +14,6 @@ import java.lang.reflect.Type;
  * create by zyf on 2021/1/27 10:39 下午
  */
 public class StringConverter implements JsonSerializer<String>, JsonDeserializer<String> {
-
     public JsonElement serialize(String src, Type typeOfSrc, JsonSerializationContext context) {
         if (src == null) {
             return new JsonPrimitive("");
@@ -24,9 +23,7 @@ public class StringConverter implements JsonSerializer<String>, JsonDeserializer
     }
 
     public String deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
-            throws JsonParseException {
+        throws JsonParseException {
         return json.getAsJsonPrimitive().getAsString();
     }
 }
-
-

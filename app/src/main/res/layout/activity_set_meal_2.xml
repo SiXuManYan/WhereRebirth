@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
@@ -19,7 +18,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-
             <FrameLayout
                 android:id="@+id/media_fl"
                 android:layout_width="match_parent"
@@ -30,7 +28,6 @@
                     android:id="@+id/media_rv"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
-
 
                 <com.jiechengsheng.city.widget.pager.IndicatorView2
                     android:id="@+id/point_view"
@@ -51,7 +48,6 @@
                 android:paddingTop="@dimen/dp_7"
                 android:paddingEnd="@dimen/dp_15">
 
-
                 <TextView
                     android:id="@+id/name_tv"
                     android:layout_width="match_parent"
@@ -68,7 +64,6 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_48">
-
 
                     <TextView
                         android:id="@+id/now_price_tv"
@@ -91,7 +86,6 @@
                         android:textSize="@dimen/sp_12"
                         tools:text="$1000.00" />
 
-
                     <TextView
                         android:id="@+id/sales_tv"
                         android:layout_width="wrap_content"
@@ -104,9 +98,7 @@
                         android:textSize="@dimen/sp_13"
                         tools:text="@string/sale_format" />
 
-
                 </RelativeLayout>
-
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -121,7 +113,6 @@
                         android:textSize="@dimen/sp_13"
                         tools:text="@string/stock_format" />
 
-
                     <com.jiechengsheng.city.widget.NumberView2
                         android:id="@+id/number_view"
                         android:layout_width="wrap_content"
@@ -129,12 +120,9 @@
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true" />
 
-
                 </RelativeLayout>
 
-
             </LinearLayout>
-
 
             <TextView
                 android:layout_width="wrap_content"
@@ -151,7 +139,6 @@
                 android:textSize="@dimen/sp_13"
                 android:visibility="gone" />
 
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/dp_44"
@@ -163,7 +150,6 @@
                 android:textColor="@color/black_333333"
                 android:textSize="@dimen/sp_16"
                 android:textStyle="bold" />
-
 
             <TextView
                 android:id="@+id/set_meal_content_tv"
@@ -180,8 +166,7 @@
                 android:paddingBottom="@dimen/dp_10"
                 android:textColor="@color/grey_666666"
                 android:textSize="@dimen/sp_14"
-              />
-
+                />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -212,18 +197,14 @@
                 android:textSize="@dimen/sp_14"
                 />
 
-
         </LinearLayout>
 
-
     </androidx.core.widget.NestedScrollView>
-
 
     <View
         android:id="@+id/useView"
         android:layout_width="match_parent"
         android:layout_height="24dp" />
-
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
@@ -235,7 +216,6 @@
         app:contentInsetEnd="@dimen/dp_15"
         app:contentInsetStart="@dimen/dp_15">
 
-
         <ImageView
             android:id="@+id/back_iv"
             android:layout_width="@dimen/dp_30"
@@ -244,9 +224,7 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_light" />
 
-
     </androidx.appcompat.widget.Toolbar>
-
 
     <!-- 2022-08-05 隐藏购物车 -->
     <com.jiechengsheng.city.widget.MessageView
@@ -261,7 +239,6 @@
         android:alpha="0.9"
         android:paddingStart="@dimen/dp_15"
         android:paddingEnd="@dimen/dp_15" />
-
 
     <View
         android:layout_width="match_parent"
@@ -303,7 +280,6 @@
             android:textStyle="bold"
             tools:text="¥7878" />
 
-
         <!-- 2022-08-05 隐藏下单和加入购物车-->
         <LinearLayout
             android:id="@+id/pay_ll"
@@ -338,11 +314,8 @@
                 android:textSize="@dimen/sp_15"
                 android:textStyle="bold" />
 
-
         </LinearLayout>
 
-
     </RelativeLayout>
-
 
 </RelativeLayout>

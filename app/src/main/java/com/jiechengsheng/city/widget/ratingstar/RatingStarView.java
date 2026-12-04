@@ -101,7 +101,7 @@ public class RatingStarView extends View implements View.OnClickListener {
 
     private void loadAttributes(AttributeSet attrs, int defStyle) {
         final TypedArray a = getContext().obtainStyledAttributes(
-                attrs, R.styleable.RatingStarView, defStyle, 0);
+            attrs, R.styleable.RatingStarView, defStyle, 0);
         strokeColor = a.getColor(R.styleable.RatingStarView_rsv_strokeColor, strokeColor);
         starForegroundColor = a.getColor(R.styleable.RatingStarView_rsv_starForegroundColor, starForegroundColor);
         starBackgroundColor = a.getColor(R.styleable.RatingStarView_rsv_starBackgroundColor, starBackgroundColor);
@@ -238,7 +238,7 @@ public class RatingStarView extends View implements View.OnClickListener {
         this.starHeight = starHeight;
         this.starWidth = startWidth;
         Log.d(TAG, "drawing starCount = " + starCount + ", contentWidth = " + contentWidth
-                + ", startWidth = " + startWidth + ", starHeight = " + starHeight);
+            + ", startWidth = " + startWidth + ", starHeight = " + starHeight);
 
         starList = new ArrayList<>(starCount);
 
@@ -295,8 +295,8 @@ public class RatingStarView extends View implements View.OnClickListener {
         }
 
         Log.d(TAG, "[onMeasure] width = " + width + ", pLeft = " + getPaddingLeft()
-                + ", pRight = " + getPaddingRight() + ", starMargin = " + starMargin
-                + ", starHeight = " + starHeight + ", starWidth = " + StarModel.getStarWidth(starHeight));
+            + ", pRight = " + getPaddingRight() + ", starMargin = " + starMargin
+            + ", starHeight = " + starHeight + ", starWidth = " + StarModel.getStarWidth(starHeight));
 
         int widthInt = (int) (width);
         if (widthInt < width) {

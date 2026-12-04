@@ -9,9 +9,7 @@ import com.jiechengsheng.city.api.network.BaseMvpView
  */
 
 interface MediaDetailView : BaseMvpView {
-
 }
 
-class MediaDetailPresenter(private var view: MediaDetailView) : BaseMvpPresenter(view){
-
+class MediaDetailPresenter(private var view: MediaDetailView) : BaseMvpPresenter(view) {
 }

@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.hotel.map
 
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -41,7 +40,8 @@ import com.jiechengsheng.city.utils.LocationUtil
 import com.jiechengsheng.city.utils.PermissionUtils
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMapHotelBinding
 import android.view.ViewGroup
 
@@ -50,7 +50,6 @@ import android.view.ViewGroup
  *  闂備胶澧楃敮鎺旇姳閻㈢鎹堕柡澶嬪缁?
  */
 class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, JcsCalendarDialog.OnDateSelectedListener {
-
     private lateinit var binding: ActivityMapHotelBinding
 
     /** 闂備胶澧楃敮鎺旇姳閻㈢绀嗛柛鈩冪懆椤?id ,闂佹椿娼块崝宥夊春濞戙垺鍤旂€瑰嫭婢樼徊鍧楁⒑閻楀牆绗掔紒銊ョ仛缁嬪鈧綆鍓氶悾閬嶆倵濞戞瑥濮囬柛銊ユ捣閻?*/
@@ -71,7 +70,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
     /** 闂備胶澧楃敮鎺旇姳閻㈢绀嗛柛鈩兩戝▓?*/
     var grade: String? = null
 
-
     /** 闂佽娼欏鈥澄涢崸妤€鏋佸ù鍏兼綑濞?*/
     private var roomNumber = 1
 
@@ -79,7 +77,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
 
     private lateinit var mStartDateBean: JcsCalendarAdapter.CalendarBean
     private lateinit var mEndDateBean: JcsCalendarAdapter.CalendarBean
-
 
     private var contentIsMap = false
 
@@ -97,7 +94,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
     override fun getLayoutId() = R.layout.activity_map_hotel
 
     companion object {
-
         fun navigation(
             context: Context,
             hotelCategoryId: Int,
@@ -108,7 +104,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             startDate: JcsCalendarAdapter.CalendarBean,
             endDate: JcsCalendarAdapter.CalendarBean,
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_CATEGORY_ID, hotelCategoryId)
                 putString(Constant.PARAM_STAR_LEVEL, starLevel)
@@ -129,7 +124,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         }
     }
 
-
     override fun initView() {
         binding = ActivityMapHotelBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initExtra()
@@ -138,7 +132,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         initBehavior()
         initMarkerClickListContent()
     }
-
 
     /** 婵犮垼娉涚€氼噣骞冩繝鍥х婵犲﹤鎳庨崑?*/
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -161,7 +154,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         requestMarkerList()
     }
 
-
     private fun initExtra() {
         val bundle = intent.extras ?: return
         bundle.apply {
@@ -174,14 +166,11 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             roomNumber = getInt(Constant.PARAM_ROOM_NUMBER, 1)
             updateDate()
         }
-
-
     }
 
     private fun updateDate() {
         binding.startDateTv.text = mStartDateBean.showMonthDayDateWithSplit
         binding.endDateTv.text = mEndDateBean.showMonthDayDateWithSplit
-
     }
 
     private fun initCategory() {
@@ -193,11 +182,9 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             endDateBean = mEndDateBean
             roomNumberCount = this@HotelMapActivity.roomNumber
         }
-
     }
 
     private fun initBehavior() {
-
         makerBehavior = BottomSheetBehavior.from(binding.bottomSheetRv)
         makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         makerBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
@@ -206,20 +193,19 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
                 BottomSheetBehavior.STATE_EXPANDED -> {
                     binding.contentVp.visibility = View.GONE
                 }
+
                 BottomSheetBehavior.STATE_HIDDEN -> {
                     binding.contentVp.visibility = View.VISIBLE
                 }
+
                 else -> {
                 }
             }
         })
-
     }
-
 
     private fun initMarkerClickListContent() {
         mMarkerContentAdapter = HotelHomeRecommendAdapter().apply {
-
             setOnItemClickListener { _, _, position ->
                 val data = this.data[position]
                 HotelDetailActivity2.navigation(
@@ -232,10 +218,8 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
                     grade,
                     roomNumber
                 )
-
             }
         }
-
 
         val pagerSnapHelper = PagerSnapHelper()
         pagerSnapHelper.attachToRecyclerView(binding.bottomSheetRv)
@@ -246,14 +230,10 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             addOnScrollListener(object : RecyclerView.OnScrollListener() {
                 override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
 //                    newState == RecyclerView.SCROLL_STATE_IDLE
-
                 }
             })
         }
-
-
     }
 
     override fun initData() {
@@ -266,17 +246,13 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         presenter.getHotelChildCategory(hotelCategoryId)
     }
 
-
     override fun bindListener() {
         binding.searchTv.setOnClickListener {
             searchLauncher.launch(Intent(this, SearchAllActivity::class.java).putExtra(Constant.PARAM_TYPE, 4))
             //  makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         }
 
-
         binding.typeIv.setOnClickListener {
-
-
             if (contentIsMap) {
                 binding.typeIv.setImageResource(R.mipmap.ic_type_map)
                 makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
@@ -285,12 +261,10 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
                 makerBehavior.state = BottomSheetBehavior.STATE_EXPANDED
             }
             contentIsMap = !contentIsMap
-
         }
 
         binding.contentVp.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
-
 
             override fun onPageScrollStateChanged(state: Int) = Unit
 
@@ -303,7 +277,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
                 requestMarkerList()
                 makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
             }
-
         })
 
         binding.backIv.setOnClickListener {
@@ -315,13 +288,11 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             search()
         }
 
-
-        binding.dateLl.setOnClickListener(object :ClickUtils.OnDebouncingClickListener(500){
+        binding.dateLl.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
             override fun onDebouncingClick(v: View?) {
                 mJcsCalendarDialog.show(supportFragmentManager)
             }
         })
-
     }
 
     override fun bindCategory(response: ArrayList<Category>) {
@@ -343,7 +314,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
     // 闂侀潻闄勫妯好瑰Ο鑽も枖濠电姴瀚悾閬嶆煙绾版ê浜鹃梺鍝勭墕閵嗗¨ker
     private var makers: ArrayList<Marker?> = ArrayList()
 
-
     private fun initMap() {
         // 闂佸吋鍎抽崲鑼躲亹?SupportMapFragment 濡ょ姷鍋犲▔娑橈耿椤忓牆鎹堕柡澶嬪缁傚牓鏌涢幋婵囶棞妞わ富鍓氱缓浠嬪箣閹烘垟鏋忛梺娲绘娇閸斿秴顪冮崒婊勫珰闂佸灝顑囧﹢鎾⒑椤愶絾鐨戦柣?
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? SupportMapFragment
@@ -354,10 +324,8 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         this.googleMap = googleMap
 
         googleMap.apply {
-
             // 缂備礁顦抽褎鎱ㄩ埡鍛闁哄鐏濆浠嬫煛閸噥娈樺?
             moveCamera(CameraUpdateFactory.newLatLng(LatLng(Constant.LAT, Constant.LNG)))
-
 
             // 闁荤姴顑呴崯顖炲汲閿濆绀冮柛娑卞灣閺嬩繃I padding 闂傚倸鍟鍫曨敆濞岀go闁荤偞鍑归崑濠冨閸曨垰绠?
             setPadding(0, 0, 0, SizeUtils.dp2px(220f))
@@ -388,15 +356,17 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
 
         // 閻熸粎澧楅幐鍛婃櫠閻樿櫕濯寸€广儱娲ㄩ弸?
         enableMyLocation()
-
-
     }
 
     private fun requestMarkerList() {
         if (!::googleMap.isInitialized) return
-        presenter.getMakerData(search_input = searchInput, star_level = starLevel, price_range = priceRange, currentRequestCategoryId)
+        presenter.getMakerData(
+            search_input = searchInput,
+            star_level = starLevel,
+            price_range = priceRange,
+            currentRequestCategoryId
+        )
     }
-
 
     @SuppressLint("MissingPermission")
     private fun enableMyLocation() {
@@ -416,7 +386,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         requestMarkerList()
     }
 
-
     /**
      * 闂佸吋鍎抽崲鑼躲亹閸ヮ剙绠ｉ柟瀵稿У閻ｅ崬霉閿濆懐肖闁汇倕妫欑粚閬嶅焺閸愌呯
      */
@@ -427,7 +396,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             override fun onGetLocation(lat: Double, lng: Double) {
                 CacheUtil.getShareDefault().put(Constant.SP_MY_LATITUDE, lat.toFloat())
                 CacheUtil.getShareDefault().put(Constant.SP_MY_LONGITUDE, lng.toFloat())
-
 
                 // 闂傚倵鍋撴繝濠傚暔娴犲牏绱掓径搴殭濠殿喒鏅犲畷姘跺级鐠恒劎歇闂佸憡鎸哥粔宕囩礊閸涱垳纾?
                 myLocation = CameraPosition.Builder().target(LatLng(lat, lng))
@@ -448,7 +416,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
                 .tilt(0f)
                 .build()
             googleMap.animateCamera(CameraUpdateFactory.newCameraPosition(targetCamera))
-
         }, 10)
     }
 
@@ -467,7 +434,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
     override fun onMyLocationClick(location: Location) {
 //        ToastUtils.showShort("Current location : \nlatitude:${location.latitude}" + "\nlongitude:${location.longitude}  ")
     }
-
 
     override fun bindMakerList(response: MutableList<HotelHomeRecommend>) {
         if (!::googleMap.isInitialized) return
@@ -488,14 +454,11 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
 
         googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 100))
 
-
         // 闂侀潻璐熼崝灞斤耿閹绢喖鐐婇柛娆嶅劤閻熸劖绻涢敐鍫殭濠殿喚鍋炲鍕樄闁革絿鐦瞐rker
         addMarkersToMap(response)
 
         // 闁诲繒鍋炲ú婊堝Φ濮濈敘rker 闂佸憡甯楅〃澶愬Υ閸愵喖鏋侀柣妤€鐗嗙粊?
         mMarkerContentAdapter.setNewInstance(response)
-
-
     }
 
     private fun addMarkersToMap(response: MutableList<HotelHomeRecommend>) {
@@ -504,7 +467,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         makers.clear()
 
         response.forEach {
-
             val view = LayoutInflater.from(this).inflate(R.layout.custom_info_hotel_maker_2, null)
             view.findViewById<AppCompatCheckedTextView>(R.id.title_tv).apply {
                 text = StringUtils.getString(R.string.price_unit_format, it.price.toPlainString())
@@ -525,9 +487,7 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
             maker?.tag = it
             makers.add(maker)
         }
-
     }
-
 
     /**
      * 闂佺粯鍔楅幊鎾诲吹椤曗偓瀵粙宕堕宥呮暪婵炴垶鎸搁敃锕€鈻撻幋鐐碘攳闁斥晛鍟╃槐鏍磼閹邦収娈旂憸?
@@ -573,7 +533,6 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
 
         // 闂侀潻闄勫妯好瑰鈧悰顕€鎼归銈嗗缂備礁顦抽褎鎱ㄩ埡鍛闁规鍠楃粣妤呮煛瀹ュ懏鐭楃紓宥呮噽缁?
         Handler(mainLooper).postDelayed({
-
             val targetCamera = CameraPosition.Builder().target(marker.position)
                 .zoom(15.5f)
                 .bearing(0f)
@@ -591,8 +550,5 @@ class HotelMapActivity : BaseMvpActivity<HotelMapPresenter>(), HotelMapView, Jcs
         updateDate()
         EventBus.getDefault().post(BaseEvent(EventCode.EVENT_REFRESH_CHILD_START_DATE, mStartDateBean))
         EventBus.getDefault().post(BaseEvent(EventCode.EVENT_REFRESH_CHILD_END_DATE, mEndDateBean))
-
     }
-
-
 }

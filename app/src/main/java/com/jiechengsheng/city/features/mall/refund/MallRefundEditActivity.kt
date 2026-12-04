@@ -36,17 +36,17 @@ import io.reactivex.Flowable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import org.greenrobot.eventbus.EventBus
-import top.zibin.luban.Luban
+import top.zibin.luban.Luban
+
 import com.jiechengsheng.city.databinding.ActivityMallRefundBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2022/3/24 15:45.
  * 售后表单
  */
-class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallRefundEditView, OnItemChildClickListener {
-
+class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallRefundEditView,
+    OnItemChildClickListener {
     private lateinit var binding: ActivityMallRefundBinding
 
     /** 商品订单id */
@@ -64,7 +64,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
     /** 打款id */
     private var remitId = 0
 
-
     private lateinit var mAdapter: MallOrderDetailAdapter
     private lateinit var mImageAdapter: StoreRefundAdapter2
 
@@ -73,9 +72,7 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
     override fun getLayoutId() = R.layout.activity_mall_refund
 
     companion object {
-
         fun navigation(context: Context, orderId: Int, refundId: Int, isChange: Boolean) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ORDER_ID, orderId)
                 putInt(Constant.PARAM_REFUND_ID, refundId)
@@ -100,10 +97,7 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
                 loadRefundMethod(refundMethod)
             }
         }
-
     }
-
-
 
     override fun initView() {
         binding = ActivityMallRefundBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -111,7 +105,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
         initExtra()
         initContent()
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -122,7 +115,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
     }
 
     private fun initContent() {
-
         // 商品
         mAdapter = MallOrderDetailAdapter()
         binding.goodRv.apply {
@@ -157,16 +149,12 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
         } else {
             binding.refundTv.setText(R.string.submit_application)
         }
-
-
     }
-
 
     override fun initData() {
         presenter = MallRefundEditPresenter(this)
         presenter.getData(orderId, refundId)
     }
-
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         when (view.id) {
@@ -180,12 +168,15 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
                 val max = 7 - size
                 FeaturesUtil.handleMediaSelect(this, Constant.IMG, max)
             }
+
             R.id.image_iv -> {
                 // 展示图片
             }
+
             R.id.delete_iv -> {
                 mImageAdapter.removeAt(position)
             }
+
             else -> {
             }
         }
@@ -208,7 +199,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
                 }
                 .observeOn(AndroidSchedulers.mainThread())
                 .doOnError {
-
                     elements.forEach {
                         val apply = RefundImage().apply {
                             type = RefundImage.TYPE_EDIT
@@ -216,7 +206,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
                         }
                         mImageAdapter.addData(apply)
                     }
-
                 }
                 .subscribe {
                     it.forEach { file ->
@@ -228,7 +217,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
                     }
                 }
         }
-
     }
 
     override fun bindDetail(response: MallRefundInfo) {
@@ -258,7 +246,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
         response.remit_info?.let {
             loadRefundMethod(it)
         }
-
     }
 
     private fun loadRefundMethod(refundMethod: RefundMethod) {
@@ -271,7 +258,6 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
     }
 
     override fun bindListener() {
-
         binding.refundTv.setOnClickListener {
             if (remitId == 0) {
                 ToastUtils.showShort(R.string.please_add_refund_methods)
@@ -291,10 +277,11 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
         }
 
         binding.refundMethodTv.setOnClickListener {
-            launcher.launch(Intent(this, RefundMethodActivity::class.java)
-                .putExtra(Constant.PARAM_HANDLE_SELECT, true))
+            launcher.launch(
+                Intent(this, RefundMethodActivity::class.java)
+                    .putExtra(Constant.PARAM_HANDLE_SELECT, true)
+            )
         }
-
     }
 
     override fun applicationSuccess() {
@@ -322,7 +309,4 @@ class MallRefundEditActivity : BaseMvpActivity<MallRefundEditPresenter>(), MallR
         super.onError(errorResponse)
         dismissLoadingDialog()
     }
-
-
 }
-

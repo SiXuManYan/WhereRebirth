@@ -31,17 +31,16 @@ import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import org.greenrobot.eventbus.EventBus
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityTakeawayOrderDetail2Binding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/7/28 16:12.
  * 美食外卖模块订单详情
  */
 class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter>(), TakeawayOrderDetailView {
-
     private lateinit var binding: ActivityTakeawayOrderDetail2Binding
 
     private var orderId = 0;
@@ -65,7 +64,8 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
     override fun isStatusDark() = true
 
     override fun initView() {
-        binding = ActivityTakeawayOrderDetail2Binding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityTakeawayOrderDetail2Binding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
 
         BarUtils.setStatusBarColor(this, Color.WHITE)
         val bundle = intent.extras
@@ -86,8 +86,6 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
             }
             isNestedScrollingEnabled = true
         }
-
-
     }
 
     override fun initData() {
@@ -122,7 +120,6 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                 searchLauncher.launch(intent)
             }
         }
-
     }
 
     override fun bindDetail(it: TakeawayOrderDetail) {
@@ -158,13 +155,11 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
         binding.addressNameTv.text = address.address
         binding.contactNameTv.text = getString(R.string.address_name_format, contactName, contactNumber)
 
-
         if (status != 1 && status != 3) {
             binding.paymentContainerLl.visibility = View.VISIBLE
             binding.payWayTv.text = paymentChannel.payment_channel
         } else {
             binding.paymentContainerLl.visibility = View.GONE
-
         }
 
         binding.businessNameTv.text = restaurantName
@@ -173,7 +168,6 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
         binding.remarksTv.text = orderData.remark
 
         mAdapter.setNewInstance(goodData)
-
 
         // 处理底部
         when (status) {
@@ -197,7 +191,6 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                         }
                         .setNegativeButton(R.string.cancel) { dialogInterface, i -> dialogInterface.dismiss() }
                         .create().show()
-
                 }
                 binding.rightTv.setOnClickListener {
                     val orderIds = ArrayList<Int>()
@@ -210,9 +203,9 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
 
 //                    WebPayActivity.navigation(this, Constant.PAY_INFO_TAKEAWAY, orderIds)
                     PayCounterActivity.navigation(this, PayUrlGet.TAKEAWAY, orderIds, orderPrice.toPlainString())
-
                 }
             }
+
             5 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -226,11 +219,11 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                     doRefund(orderPrice)
                 }
             }
+
             8 -> {
                 if (orderData.comment_status == 1) {
                     binding.bottomContainerRl.visibility = View.VISIBLE
                     binding.leftTv.apply {
-
                         visibility = View.GONE
                     }
                     binding.rightTv.apply {
@@ -248,6 +241,7 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                     binding.bottomContainerRl.visibility = View.GONE
                 }
             }
+
             9, 11, 12 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -260,6 +254,7 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                 }
                 binding.rightTv.visibility = View.GONE
             }
+
             13 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -279,12 +274,12 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                     }
                 }
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
         }
         binding.bottomV.visibility = binding.bottomContainerRl.visibility
-
 
         // 投诉
         binding.complaintTv.visibility = if (status == 12) View.VISIBLE else View.GONE
@@ -298,7 +293,6 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
             binding.failReasonRl.visibility = View.GONE
             binding.reasonSplitV.visibility = View.GONE
         }
-
     }
 
     override fun cancelSuccess() {
@@ -306,17 +300,18 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
         presenter.getDetail(orderId)
     }
 
-
     private fun doRefund(price: BigDecimal) {
-        ComplexRefundActivity.navigation(this,
+        ComplexRefundActivity.navigation(
+            this,
             orderId,
             price.toPlainString(),
             price.toPlainString(),
-            ComplexRefundPresenter.TYPE_TAKEAWAY)
+            ComplexRefundPresenter.TYPE_TAKEAWAY
+        )
     }
 
-    private fun viewRefundInfo() = FoodRefundInfoActivity.navigation(this, orderId, FoodRefundInfoPresenter.TYPE_TAKEAWAY)
-
+    private fun viewRefundInfo() =
+        FoodRefundInfoActivity.navigation(this, orderId, FoodRefundInfoPresenter.TYPE_TAKEAWAY)
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         when (baseEvent.code) {
@@ -325,10 +320,8 @@ class TakeawayOrderDetailActivity : BaseMvpActivity<TakeawayOrderDetailPresenter
                 // 退款成功
                 presenter.getDetail(orderId)
             }
+
             else -> {}
         }
-
-
     }
-
 }

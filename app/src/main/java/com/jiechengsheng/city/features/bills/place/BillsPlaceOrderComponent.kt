@@ -17,8 +17,6 @@ interface BillsPlaceOrderView : BaseMvpView {
 }
 
 class BillsPlaceOrderPresenter(private var view: BillsPlaceOrderView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取折扣以及最终支付价格
      * @param module       1-话费，2-水费，3-电费，4-网费
@@ -27,21 +25,23 @@ class BillsPlaceOrderPresenter(private var view: BillsPlaceOrderView) : BaseMvpP
      * @param couponId 优惠券id
      */
     fun billsOrderDiscount(module: Int, oldPrice: String, payAccount: String, couponId: Int?) {
-
-        requestApi(mRetrofit.billsOrderDiscount(module, oldPrice, payAccount, couponId),
+        requestApi(
+            mRetrofit.billsOrderDiscount(module, oldPrice, payAccount, couponId),
             object : BaseMvpObserver<BillsOrderDiscount>(view) {
                 override fun onSuccess(response: BillsOrderDiscount) {
-
                     view.bindOrderDiscount(response)
                 }
-
             })
-
     }
 
-
-    fun placeOrder(billerTag: String, firstField: String, secondField: String, money: String, billType: Int,couponId:Int) {
-
+    fun placeOrder(
+        billerTag: String,
+        firstField: String,
+        secondField: String,
+        money: String,
+        billType: Int,
+        couponId: Int
+    ) {
         if (money.isBlank()) {
             return
         }
@@ -59,8 +59,6 @@ class BillsPlaceOrderPresenter(private var view: BillsPlaceOrderView) : BaseMvpP
             override fun onSuccess(response: HotelOrderCommitResponse) {
                 view.commitSuccess(response)
             }
-
         })
-
     }
 }

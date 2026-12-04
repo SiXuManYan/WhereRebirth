@@ -25,7 +25,6 @@ import com.shuyu.gsyvideoplayer.video.base.GSYBaseVideoPlayer;
  * 播放器，带封面
  */
 public class WhereVideo extends StandardGSYVideoPlayer {
-
     ImageView mCoverImage;
     ImageView start;
 
@@ -53,7 +52,7 @@ public class WhereVideo extends StandardGSYVideoPlayer {
         mCoverImage = (ImageView) findViewById(R.id.thumbImage);
 
         if (mThumbImageViewLayout != null &&
-                (mCurrentState == -1 || mCurrentState == CURRENT_STATE_NORMAL || mCurrentState == CURRENT_STATE_ERROR)) {
+            (mCurrentState == -1 || mCurrentState == CURRENT_STATE_NORMAL || mCurrentState == CURRENT_STATE_ERROR)) {
             mThumbImageViewLayout.setVisibility(VISIBLE);
         }
     }
@@ -67,14 +66,14 @@ public class WhereVideo extends StandardGSYVideoPlayer {
         mCoverOriginUrl = url;
         mDefaultRes = res;
         Glide.with(getContext().getApplicationContext())
-                .setDefaultRequestOptions(
-                        new RequestOptions()
-                                .frame(1000000)
-                                .centerCrop()
-                                .error(res)
-                                .placeholder(res))
-                .load(url)
-                .into(mCoverImage);
+            .setDefaultRequestOptions(
+                new RequestOptions()
+                    .frame(1000000)
+                    .centerCrop()
+                    .error(res)
+                    .placeholder(res))
+            .load(url)
+            .into(mCoverImage);
     }
 
     public void loadCoverImageBy(int id, int res) {
@@ -95,7 +94,6 @@ public class WhereVideo extends StandardGSYVideoPlayer {
         return gsyBaseVideoPlayer;
     }
 
-
     @Override
     public GSYBaseVideoPlayer showSmallVideo(Point size, boolean actionBar, boolean statusBar) {
         //下面这里替换成你自己的强制转化
@@ -112,7 +110,6 @@ public class WhereVideo extends StandardGSYVideoPlayer {
         WhereVideo st = (WhereVideo) to;
         st.mShowFullAnimation = sf.mShowFullAnimation;
     }
-
 
     /**
      * 退出window层播放全屏效果
@@ -158,9 +155,7 @@ public class WhereVideo extends StandardGSYVideoPlayer {
                 }
             }, delay);
         }
-
     }
-
 
     /******************* 下方两个重载方法，在播放开始前不屏蔽封面，不需要可屏蔽 ********************/
     @Override
@@ -201,7 +196,6 @@ public class WhereVideo extends StandardGSYVideoPlayer {
         }
         byStartedClick = true;
         super.onClickUiToggle(e);
-
     }
 
     @Override

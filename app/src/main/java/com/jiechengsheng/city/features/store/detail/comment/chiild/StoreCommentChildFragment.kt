@@ -12,17 +12,18 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.hotel.comment.child.HotelCommentAdapter
 import com.jiechengsheng.city.features.store.detail.comment.StoreCommentActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2021/7/16 15:24.
  * 商城评论
  */
-class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), StoreCommentView, SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
-
+class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), StoreCommentView,
+    SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
-
 
     /** 商家id */
     private var shop_id = 0
@@ -42,9 +43,7 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
     private var page = Constant.DEFAULT_FIRST_PAGE
     private var headerView: View? = null
 
-
     companion object {
-
         /**
          * 美食评论
          * @param shop_id 商家ID
@@ -61,12 +60,10 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
                 listType?.let {
                     putInt(Constant.PARAM_TYPE, listType)
                 }
-
             }
             fragment.arguments = bundle
             return fragment
         }
-
     }
 
     override fun getLayoutId() = R.layout.fragment_refresh_list
@@ -79,7 +76,6 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
             listType = it.getInt(Constant.PARAM_ACCOUNT, 1)
         }
 
-
         // list
         if (showAll) {
             binding.swipeLayout.setOnRefreshListener(this)
@@ -91,7 +87,6 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
             showEmptyDefault()
             addEmptyList(this)
         }
-
 
         headerView = LayoutInflater.from(context).inflate(R.layout.layout_store_comment_header, null)
         val footerView = LayoutInflater.from(context).inflate(R.layout.layout_store_comment_footer, null)
@@ -106,7 +101,6 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
         headerView?.setOnClickListener {
             footerView.performClick()
         }
-
 
         mAdapter = HotelCommentAdapter().apply {
             footerWithEmptyEnable = true
@@ -125,7 +119,6 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
         binding.recycler.apply {
             adapter = mAdapter
         }
-
     }
 
     override fun initData() {
@@ -137,10 +130,7 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
         _binding = null
     }
 
-    
-
     override fun bindListener() {
-
     }
 
     override fun onRefresh() {
@@ -157,7 +147,6 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
     override fun loadOnVisible() {
         presenter.getStoreCommentList(shop_id, page, showAll, listType)
     }
-
 
     override fun bindCommentData(data: MutableList<HotelComment>, isLastPage: Boolean, total: Int) {
         if (binding.swipeLayout.isRefreshing) {
@@ -188,7 +177,5 @@ class StoreCommentChildFragment : BaseMvpFragment<StoreCommentPresenter>(), Stor
 
         val header_count_tv = headerView?.findViewById<TextView>(R.id.header_count_tv)
         header_count_tv?.text = getString(R.string.comment_format, total)
-
     }
-
 }

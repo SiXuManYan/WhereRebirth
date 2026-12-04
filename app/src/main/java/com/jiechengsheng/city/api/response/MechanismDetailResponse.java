@@ -3,53 +3,94 @@ package com.jiechengsheng.city.api.response;
 import com.google.gson.annotations.SerializedName;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
+
 import java.util.List;
 
 /**
- * create by zyf on 2021/1/2 11:42 AM
- */
-public class MechanismDetailResponse implements Serializable {
 
+ * create by zyf on 2021/1/2 11:42 AM
+
+ */
+
+public class MechanismDetailResponse implements Serializable {
     /**
+
      * id : 1
+
      * uuid : 55b1bfe1-5841-49fb-99ee-9c877577f3c5
+
      * title : Aldyen's Catering Service
+
      * images : ["https://whereoss.oss-accelerate.aliyuncs.com/shops/webp%20%282%29.webp","https://whereoss.oss-accelerate.aliyuncs.com/shops/webp%20%283%29.webp","https://whereoss.oss-accelerate.aliyuncs.com/shops/webp%20%2821%29.webp"]
+
      * week_start : 1
+
      * week_end : 5
+
      * start_time : 09:00
+
      * end_time : 21:00
+
      * address : Joshua St Bataan Homes San Jose Balanga
+
      * lat : 14.6704114
+
      * lng : 120.534082
+
      * tel : 0999-9970331
-     * abstract : 
+
+     * abstract :
+
      * collect_status : 2
-     * extension_tel : 
-     * web_site : 
-     * email : 
-     * facebook : 
+
+     * extension_tel :
+
+     * web_site :
+
+     * email :
+
+     * facebook :
+
      */
 
     public int id;
+
     public String uuid;
+
     public String title;
+
     public int week_start;
+
     public int week_end;
+
     public String start_time;
+
     public String end_time;
+
     public String address;
+
     public Double lat;
+
     public Double lng;
+
     public String tel;
+
     @SerializedName("abstract")
+
     public String abstractX;
+
     public int collect_status;
+
     public String extension_tel;
+
     public String web_site;
+
     public String email;
+
     public String facebook;
+
     public List<String> images = new ArrayList<>();
 
     public int getId() {

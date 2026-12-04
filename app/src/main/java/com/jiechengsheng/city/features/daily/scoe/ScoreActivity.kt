@@ -9,15 +9,16 @@ import com.jiechengsheng.city.features.daily.sign.SignInRuleActivity
 import com.jiechengsheng.city.features.integral.child.detail.IntegralChildAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityScoreBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/11/25 18:25.
  * 我的积分
  */
 class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
-
     private lateinit var binding: ActivityScoreBinding
 
     private val ruleTv: android.widget.CheckedTextView
@@ -40,7 +41,6 @@ class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
 
         initScroll()
     }
-
 
     override fun initData() {
         presenter = ScorePresenter(this)
@@ -106,7 +106,6 @@ class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
 
             changeStatusTextColor()
         }
-
     }
 
     override fun bindUserIntegral(integral: String) {
@@ -114,7 +113,6 @@ class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
     }
 
     override fun bindDetailData(data: List<IntegralDetailResponse>, lastPage: Boolean) {
-
         val loadMoreModule = mAdapter.loadMoreModule
         if (data.isEmpty()) {
             if (page == Constant.DEFAULT_FIRST_PAGE) {
@@ -137,5 +135,4 @@ class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
             }
         }
     }
-
 }

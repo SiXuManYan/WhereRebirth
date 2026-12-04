@@ -31,17 +31,17 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.ShareUtil
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.shuyu.gsyvideoplayer.GSYVideoManager
+import com.shuyu.gsyvideoplayer.GSYVideoManager
+
 import com.jiechengsheng.city.databinding.ActivityTravelDetailBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/10/18 16:16.
  *  旅游详情
  */
 class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDetailView {
-
     private lateinit var binding: ActivityTravelDetailBinding
-
 
     private var travelId = 0
 
@@ -65,16 +65,13 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
     /** 轮播 */
     private lateinit var mMediaAdapter: DetailMediaAdapter
 
-
     private lateinit var emptyView: EmptyView
 
     /** 评价 */
     private lateinit var mCommentAdapter: HotelCommentAdapter
 
     companion object {
-
         fun navigation(context: Context, travelId: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, travelId)
             }
@@ -100,15 +97,12 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         initMedia()
     }
 
-
     private fun initExtra() {
         val bundle = intent.extras ?: return
         bundle.apply {
             travelId = getInt(Constant.PARAM_ID)
         }
-
     }
-
 
     private fun initScroll() {
         // alpha
@@ -136,7 +130,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
             changeStatusTextColor()
         }
 
-
         emptyView = EmptyView(this).apply {
             empty_iv.visibility = View.GONE
             parent_ll.layoutParams.height = SizeUtils.dp2px(92f)
@@ -150,8 +143,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
             override fun canScrollVertically(): Boolean = false
         }
         binding.commentRv.adapter = mCommentAdapter
-
-
     }
 
     /**
@@ -168,14 +159,12 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val linearManager = recyclerView.layoutManager as LinearLayoutManager
                 val firstItemPosition: Int = linearManager.findFirstVisibleItemPosition()
                 val lastItemPosition: Int = linearManager.findLastVisibleItemPosition()
 
                 //大于0说明有播放
                 if (GSYVideoManager.instance().playPosition >= 0) {
-
                     //当前播放的位置
                     val position = GSYVideoManager.instance().playPosition
 
@@ -188,18 +177,12 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
                         GSYVideoManager.releaseAllVideos()
                         mMediaAdapter.notifyDataSetChanged()
                     }
-
                 }
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     binding.pointView.onPageSelected(firstItemPosition)
                 }
-
-
             }
-
-
         })
-
     }
 
     override fun initData() {
@@ -208,7 +191,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
     }
 
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 2) {
                 if (isToolbarDark) {
@@ -236,7 +218,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         )
     }
 
-
     private fun setShareImage() {
         binding.shareIv.setImageResource(
             if (isToolbarDark) {
@@ -246,7 +227,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
             }
         )
     }
-
 
     override fun onBackPressed() {
         if (GSYVideoManager.backFromWindowFull(this)) {
@@ -269,7 +249,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         super.onDestroy()
         GSYVideoManager.releaseAllVideos()
     }
-
 
     override fun bindListener() {
         binding.phoneLl.setOnClickListener {
@@ -355,7 +334,6 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         }
 
         binding.commentCountTv.text = getString(R.string.comment_format, response.comments_count)
-
     }
 
     override fun collectionHandleSuccess(collectionStatus: Boolean) {
@@ -369,19 +347,16 @@ class TravelDetailActivity : BaseMvpActivity<TravelDetailPresenter>(), TravelDet
         setLikeImage()
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
-            EventCode.EVENT_POSITION  -> {
+            EventCode.EVENT_POSITION -> {
                 val position = baseEvent.data as Int
                 binding.mediaRv.scrollToPosition(position)
                 binding.pointView.onPageSelected(position)
             }
+
             else -> {}
         }
-
     }
-
-
 }

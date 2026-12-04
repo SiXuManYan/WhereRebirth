@@ -28,29 +28,28 @@ import com.jiechengsheng.city.features.store.filter.screen.ScreenFilterFragment
 import com.jiechengsheng.city.features.store.recommend.StoreRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityStoreFilerBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/6/9 10:24.
  * 鍟嗗煄绛涢€?
  */
-class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilterView, OnLoadMoreListener, OnItemClickListener {
-
+class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilterView, OnLoadMoreListener,
+    OnItemClickListener {
     private lateinit var binding: ActivityStoreFilerBinding
-
 
     private lateinit var mAdapter: StoreRecommendAdapter
     private lateinit var thirdCategoryAdapter: ThirdCategoryAdapter
     private lateinit var emptyView: EmptyView
-
 
     /** 涓€绾у垎绫?id */
     private var mPid = 0
     private var page = Constant.DEFAULT_FIRST_PAGE
     private var cateIds: ArrayList<Int> = ArrayList()
     private var moreFilter: ScreenFilterFragment.ScreenMoreFilter? = null
-
 
     override fun getLayoutId() = R.layout.activity_store_filer
 
@@ -96,7 +95,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
             presenter.getData(page, cateIds, moreFilter)
         }
 
-
         binding.threeCategoryRv.apply {
             adapter = thirdCategoryAdapter
             layoutManager = LinearLayoutManager(this@StoreFilterActivity, LinearLayoutManager.HORIZONTAL, false)
@@ -107,7 +105,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
      * 绛涢€?
      */
     private fun initFilter() {
-
         // 绛涢€?
         binding.filterStore.filterPager.offscreenPageLimit = 2
         binding.filterStore.filterPager.adapter = StoreFilterPagerAdapter(supportFragmentManager, 0).apply {
@@ -115,7 +112,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
         }
 
         binding.filterStore.filterPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
 
             override fun onPageScrollStateChanged(state: Int) = Unit
@@ -143,8 +139,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
         binding.cartIv.setOnClickListener {
             startActivityAfterLogin(StoreCartActivity::class.java)
         }
-
-
     }
 
     private fun initContent() {
@@ -165,17 +159,13 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
             setOnLoadMoreListener(this@StoreFilterActivity)
             isAutoLoadMore = true
             isEnableLoadMoreIfNotFullPage = true
-
         }
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = gridLayoutManager
             addItemDecoration(decoration)
         }
-
-
     }
-
 
     override fun initData() {
         presenter = StoreFilterPresenter(this)
@@ -184,8 +174,8 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
 
     override fun bindListener() {
         binding.titleRl.setOnClickListener {
-            startActivity(SearchAllActivity::class.java,Bundle().apply {
-                putInt(Constant.PARAM_TYPE , 5)
+            startActivity(SearchAllActivity::class.java, Bundle().apply {
+                putInt(Constant.PARAM_TYPE, 5)
             })
         }
     }
@@ -199,7 +189,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
         page = Constant.DEFAULT_FIRST_PAGE
         when (data) {
             is Category -> {
-
                 val default = Category().apply {
                     this.id = data.id
                     name = getString(R.string.all)
@@ -219,12 +208,12 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
                 presenter.getData(page, cateIds, moreFilter)
                 handleFilterVisible(View.GONE)
             }
+
             is ScreenFilterFragment.ScreenMoreFilter -> {
                 presenter.getData(page, cateIds, data)
                 handleFilterVisible(View.GONE)
             }
         }
-
     }
 
     private fun switchFilterPager(index: Int) {
@@ -242,12 +231,10 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
         binding.filterStore.filterPager.setCurrentItem(index, true)
     }
 
-
     private fun handleFilterVisible(visibility: Int) {
         binding.filterStore.filterContainerLl.visibility = visibility
 
         if (visibility == View.GONE) {
-
             for (index in 0 until binding.categoryLl.childCount) {
                 // 娓呯┖tab閫変腑鐘舵€?
                 val childTabLL = binding.categoryLl.getChildAt(index) as LinearLayout
@@ -264,7 +251,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
      * 鍒囨崲tab鐘舵€?
      */
     private fun changeFilterTabStyle(pagerPosition: Int, tabIndex: Int) {
-
         val childTabLL = binding.categoryLl.getChildAt(tabIndex) as LinearLayout
         val tabText = childTabLL.getChildAt(0) as CheckedTextView
         val tabImage = childTabLL.getChildAt(1) as ImageView
@@ -277,7 +263,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
             tabImage.setImageResource(R.mipmap.ic_arrow_filter_black)
             tabText.typeface = Typeface.defaultFromStyle(Typeface.NORMAL)
         }
-
     }
 
     override fun bindData(data: MutableList<StoreRecommend>, lastPage: Boolean) {
@@ -304,7 +289,6 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
         }
     }
 
-
     override fun onLoadMore() {
         page++
         presenter.getData(page, cateIds, moreFilter)
@@ -316,5 +300,4 @@ class StoreFilterActivity : BaseMvpActivity<StoreFilterPresenter>(), StoreFilter
             putInt(Constant.PARAM_ID, data.id)
         })
     }
-
 }

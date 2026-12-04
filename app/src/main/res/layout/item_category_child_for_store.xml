@@ -32,5 +32,4 @@
         android:textSize="@dimen/sp_12"
         tools:text="@tools:sample/lorem/random" />
 
-
 </LinearLayout>

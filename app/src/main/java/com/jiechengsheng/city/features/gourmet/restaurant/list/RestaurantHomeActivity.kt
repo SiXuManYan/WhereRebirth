@@ -51,7 +51,8 @@ import com.jiechengsheng.city.utils.PermissionUtils
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
+import org.greenrobot.eventbus.ThreadMode
+
 import com.jiechengsheng.city.databinding.ActivityGourmetListBinding
 import android.view.ViewGroup
 
@@ -60,9 +61,7 @@ import android.view.ViewGroup
  * 缂傚倸鍊搁崐鎼佸磹閹间礁纾圭紒瀣紩濞差亜围濠㈣泛顑囬崢鎰版⒑閹稿海绠撻柨娑樻瀵板嫰骞囬鈹洦鐓曢柍钘夋楠炴鐥ィ鍐暫婵﹥妞藉畷顐﹀礋椤撴稒鐎遍梻浣告啞閿氱紓宥咃躬瀹曟椽鍩€?
  */
 class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), RestaurantHomeView {
-
     private lateinit var binding: ActivityGourmetListBinding
-
 
     private var mCategoryId = 0
     private var mPidName = ""
@@ -77,7 +76,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
 
     /** marker 闂傚倸鍊搁崐鎼佸磹妞嬪孩顐介柨鐔哄Т绾惧鏌涢弴銊ョ€柛銉墻閺佸鏌嶈閸撶喖鐛繝鍌楁瀻闁规儳纾娲⒑閹稿孩纾甸柛瀣崌閹嘲鈻庡▎鎴犳殼濡ょ姷鍋為悧婊呮閹烘鍤嬫い鎺嗗亾闁逞屽墯濞叉﹢寮查懜鐐瑰亝闁告劏鏂侀幏娲⒑閸涘﹦鈽夐柨鏇樺€濋幃妯绘綇閵娧咁啎闂佸憡绮岄崯浼村礆娴煎瓨鐓?item */
     private lateinit var mMarkerContentAdapter: DelicacyAdapter
-
 
     /** maker  Behavior */
     private lateinit var makerBehavior: BottomSheetBehavior<RecyclerView>
@@ -95,12 +93,9 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
     // 闂傚倸鍊搁崐椋庢濮橆剦鐒藉┑鐘崇閳锋棃鏌涢弴銊ヤ航闁绘柨妫欐穱濠囶敍濮樸儱浠洪梺鑽ゅ枑鐎氬牓鎮㈤崗鐓庢闂侀潧鐗嗛崐褰掓倶閸愩劉鏀介柣妯虹仛閺嗏晛鈹戦纰卞殶闁逞屽墯閸戝綊宕ｉ崘顔肩畺濡わ絽鍟悞鑲┾偓骞垮劚濡盯宕㈤悽鐢电＜闁告挆鍐炬毉闂佹寧鑹鹃湁婵犲﹤鐗忛悾鐑樻叏婵犲啯銇濈€规洦鍋婂畷鐔碱敇閻戝棙姣囬梻鍌欑窔濞佳兾涘Δ鍐Уker
     private var makers: ArrayList<Marker?> = ArrayList()
 
-
     override fun isStatusDark() = true
 
-
     override fun getLayoutId() = R.layout.activity_gourmet_list
-
 
     /** 婵犵數濮烽弫鍛婃叏娴兼潙鍨傞柣鎾崇岸閺嬫牗绻涢幋鐐茬劰闁稿鎸搁～婵嬫偂鎼淬垻褰庢俊銈囧Х閸嬫盯宕婊勫床婵犻潧顑呴悙濠勬喐韫囨侗鏁婇柟閭﹀厴閺€浠嬫煟濡鍤嬬€规悶鍎甸弻鐔煎礃閺屻儱寮伴悗?*/
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -111,7 +106,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
         }
     }
 
-
     override fun initView() {
         binding = ActivityGourmetListBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initExtra()
@@ -121,7 +115,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
         initBehavior()
         initMarkerClickListContent()
     }
-
 
     private fun initExtra() {
         val bundle = intent.extras ?: return
@@ -138,9 +131,7 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
         binding.filterLayout.filterPager.adapter = adapter
     }
 
-
     private fun initList() {
-
         // 闂傚倸鍊搁崐椋庣矆娓氣偓楠炲鏁嶉崟顒佹濠德板€曢幊宀勫焵椤掆偓閸燁垰顕ラ崟顖氱疀妞?
         emptyView = EmptyView(this).apply {
             setEmptyImage(R.mipmap.ic_empty_search)
@@ -175,19 +166,15 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
                 })
             layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
         }
-
     }
-
 
     private fun initMap() {
         // 闂傚倸鍊搁崐椋庣矆娓氣偓瀹曘儳鈧綆鍠栫壕鍧楁煙閹増顥夐幖鏉戯躬閺屻倝鎳濋幍顔肩墯婵?SupportMapFragment 濠电姴鐥夐弶搴撳亾濡や焦鍙忛柣鎴ｆ绾惧鏌ｅΟ鑽ゃ偞闁哄鐗楃换娑㈠箣閻戝洤鍙曢梺鑲╁鐎笛囧Φ閸曨喚鐤€闁规崘娉涢。娲⒑閸︻厽鍤€闁绘牕銈稿濠氬焺閸愩劎绐為柣搴秵娴滃爼宕电€ｎ剛纾藉ù锝囶焾閳ь剚鎮傞幃褔骞樼拠鑼舵憰濠电偞鍨崹鍦不閿濆棛绡€闂傚牊绋掔粊鈺備繆椤愩倕浠滄い顏勫暣婵℃儼绠涢幘鑸敌掗梻浣告啞閹歌顫濋妸褏纾介柟鎯ь嚟椤╃兘鎮楅敐搴濈敖妞ゆ挻妞藉娲捶椤撶偛濡洪梺鎼炲妿閸犳牕顕ｅ宀€鐤€婵炴垶鐟㈤幏鍝勨攽閻愯泛鐨虹紒顕呭灡缁绘盯宕堕浣哄幈闂佸搫鍊藉▔鏇炵摥婵＄偑鍊ゆ禍婊堝疮閺夋垹鏆﹂柟鐑樺焾閻撱儵鏌涢弴銊ヤ簽鐟滅増鎸冲濠氬磼濞嗘埈妲梺璇茬箲缁诲牓銆侀弽顓炵倞鐟滄繈鎳撻崸妤佺厵缂備降鍨归弸鐔兼煃闁垮鐏﹂柕鍥у楠炲洭宕滄担鑽锋垿姊哄Ч鍥у闁搞劌娼″?
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? SupportMapFragment
         mapFragment?.getMapAsync(this)
-
     }
 
     private fun initBehavior() {
-
         makerBehavior = BottomSheetBehavior.from(binding.bottomSheetRv)
         makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         makerBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
@@ -197,10 +184,12 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
                     binding.recycler.visibility = View.GONE
                     binding.swipeLayout.isEnabled = false
                 }
+
                 BottomSheetBehavior.STATE_HIDDEN -> {
                     binding.recycler.visibility = View.VISIBLE
                     binding.swipeLayout.isEnabled = !binding.recycler.canScrollVertically(-1)
                 }
+
                 else -> {
                 }
             }
@@ -212,7 +201,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
             }
         })
     }
-
 
     private fun initMarkerClickListContent() {
         mMarkerContentAdapter = DelicacyAdapter().apply {
@@ -244,10 +232,7 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
                 }
             }
         })
-
-
     }
-
 
     override fun initData() {
         presenter = RestaurantHomePresenter(this)
@@ -264,9 +249,7 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
     }
 
     override fun bindListener() {
-
         binding.swipeLayout.setOnRefreshListener {
-
             when {
                 mMarkerContentAdapter.data.isEmpty() -> {
                     presenter.getMakerData(mRequest)
@@ -343,7 +326,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
     }
 
     fun onItemChildClick(adapter: DelicacyAdapter, position: Int) {
-
         val data = adapter.data[position]
         val bundle = Bundle()
         bundle.putString(Constant.PARAM_ID, data.id.toString())
@@ -502,12 +484,11 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
 
         if (DeviceUtils.isTablet()) {
             if (response.isNotEmpty()) {
-                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(response[0].lat, response[0].lng),15f))
+                googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(response[0].lat, response[0].lng), 15f))
             }
         } else {
             googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 300))
         }
-
 
         // 闂傚倸鍊搁崐椋庢濮橆剦鐒介柤濮愬€栫€氬鏌ｉ弮鍌氬付缂佲偓婢舵劖鍊堕柣鎰摠閻忣噣鏌ら弶鎸庡仴闁哄瞼鍠撶槐鎺楀閻樺磭浜梻浣虹帛閸旀洟鏁冮鍫濊摕婵炴垶菤閺嬪海鈧箍鍎遍幊搴㈡叏閵忋倖鈷戦柤濮愬€曢弸鎴︽煕閺冣偓閻楁粓骞戦姀鐘闁靛繆鍓濆▍婊堟⒑閸撴彃浜介柛瀣閳绘捇顢橀悢铏圭槇濠电偛鐗嗛悘婵嬪几閵堝鐓曢悗锝庡墮娴犳粍銇勯弴妯哄姦鐎规洜鍠栭、姘跺川椤旇鐎搁梻鍌氬€风欢姘焽閼姐倕绶ら柛褎顨嗛崕濠囨煟椤掍椒鎴穔er
         addMarkersToMap(response)
@@ -525,7 +506,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
         makers.clear()
 
         response.forEach {
-
             val view = LayoutInflater.from(this).inflate(R.layout.custom_info_contents_2, null)
             val title_tv = view.findViewById<TextView>(R.id.title_tv)
             val image_iv = view.findViewById<ImageView>(R.id.image_iv)
@@ -542,16 +522,13 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
             maker?.tag = it
             makers.add(maker)
         }
-
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
         this.googleMap = googleMap
         googleMap.apply {
-
             // 缂傚倸鍊搁崐鎼佸磹妞嬪海鐭嗗〒姘ｅ亾閽樻繈鏌熼崜浣烘憘闁轰礁顑囬幉鍛婃償閵娿儳鐤勯梺闈浥堥弲娑㈡偂濞戙垺鐓曟繛鎴濆船楠炴ɑ銇勯敂璇蹭喊婵﹥妞藉畷顐﹀礋閸倣锕傛⒑鐠囪尙绠茬紒璇插€块、姘舵晲閸℃瑯娴勯柣搴秵閸嬪棝宕㈤幖浣光拺闁告挻褰冩禍鐐烘煕閿濆啫鍔氶柍缁樻尭铻ｅ〒姘煎灣閸?
             moveCamera(CameraUpdateFactory.newLatLng(LatLng(Constant.LAT, Constant.LNG)))
-
 
             // 闂傚倸鍊峰ù鍥х暦閸偅鍙忛柟缁㈠櫘閺佸嫰鏌涘☉娆愮稇闁汇値鍠楅妵鍕冀椤愵澀绮跺┑顔款潐閻擄繝寮婚妸銉㈡斀闁糕檧鏅滅瑧缂傚倷璁查崑鎾绘煕閹伴潧鏋熼柣鎾存礃缁绘盯骞嬪┑鍡氬煘闂佽楠忕紞渚€寮婚敍鍕ㄥ亾閿濆倹娅囩紒鐘虫箯 padding 闂傚倸鍊搁崐鎼佸磹閹间礁纾归柟闂寸閻ゎ喗銇勯幇鈺佺労闁搞倖娲熼弻娑㈩敃閿濆棗顦╅梺杞扮濡瑧鎹㈠☉妯兼殕闁逞屽墴钘熼柡澶婃闂傚倸鍊峰ù鍥х暦閻㈢纾婚柣鎰惈缁€鍕喐閻楀牆绗掔痪鎹愵嚙閳规垿鎮╅幓鎺撴濡炪倖娲熸禍鍫曞蓟濞戙垹鍗抽柕濞垮劤娴犫晝绱?
             setPadding(0, 0, 0, SizeUtils.dp2px(220f))
@@ -583,7 +560,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
         // 闂傚倷娴囧畷鐢稿窗閹邦喖鍨濋幖娣灪濞呯姵淇婇妶鍛櫣缂佺姳鍗抽弻娑樷槈濮楀牊鏁惧┑鐐叉噽婵炩偓闁哄矉绲借灒闁圭娴疯ぐ褎绻濆▓鍨仩妞ゆ洦鍙冮崺鈧い鎺嗗亾缂佺姴绉瑰畷鏇㈠础閻忕粯妞芥俊鎼佸煛娴ｇ娈?
         enableMyLocation()
         presenter.getMakerData(mRequest)
-
     }
 
     @SuppressLint("MissingPermission")
@@ -600,7 +576,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
     }
-
 
     /**
      * 闂傚倸鍊搁崐椋庣矆娓氣偓瀹曘儳鈧綆鍠栫壕鍧楁煙閹増顥夐幖鏉戯躬閺屻倝鎳濋幍顔肩墯婵炲瓨绮岀紞濠囧蓟濞戙垹唯妞ゆ梻鍘ч～鈺冪磽娴ｅ搫顎撶紓宥勭窔瀵鎮㈢悰鈥充壕闁汇垺顔栭悞楣冨冀閿熺姵鈷戝ù鍏肩懅閸掓壆鈧娲﹂崜鐔凤耿娓氣偓濮婃椽骞愭惔锝囩暤闂佺娅曢崝姗€宕愰幘顔解拻濞达絽婀卞﹢浠嬫煕婵犲啯绀€閾荤偞绻涢崱妯虹仼闁活厽宀稿娲敆閳ь剛绮旈幘顔藉€挎繛宸簼閻撴洟鏌熼弶鑳闁硅櫕鍔欒棟?
@@ -635,7 +610,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
     override fun onInfoWindowClick(marker: Marker) = Unit
 
     override fun onMarkerClick(marker: Marker): Boolean {
-
         // 闂傚倸鍊搁崐椋庣矆娴ｉ潻鑰块梺顒€绉查埀顒€鍊圭粋鎺斺偓锝庝簽閿涙盯姊洪悷鏉库挃缂侇噮鍨堕幃?maker 闂傚倸鍊峰ù鍥х暦閸偅鍙忕€规洖娲ㄩ惌鍡椕归敐鍫綈婵炲懐濮撮湁闁绘ê妯婇崕鎰版煕鐎ｅ吀閭柡灞剧洴閸╁嫰宕橀浣诡潔缂傚倷鑳舵刊瀵哥礊娓氣偓瀵鎮㈤崗鑲╁姺闂佹寧娲嶉崑鎾搭殽閻愭惌娈橀柍褜鍓氶鏍窗濡ゅ懎绠查柛銉戝本缍庡┑鐐叉▕娴滃爼寮崘顔界厪闊洤锕ュ▍鍡涘疮閹间焦鈷?
         makers.forEach {
             val makerTag = it?.tag as RestaurantResponse
@@ -646,7 +620,6 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
             image_iv.setImageResource(R.mipmap.ic_marker_common_food)
 
             it.setIcon(BitmapDescriptorFactory.fromBitmap(ConvertUtils.view2Bitmap(view)))
-
         }
         marker.hideInfoWindow()
 
@@ -674,11 +647,8 @@ class RestaurantHomeActivity : BaseMvpActivity<RestaurantHomePresenter>(), Resta
                 .tilt(0f)
                 .build()
             googleMap.animateCamera(CameraUpdateFactory.newCameraPosition(targetCamera))
-
         }, 10)
 
         return false
     }
-
-
 }

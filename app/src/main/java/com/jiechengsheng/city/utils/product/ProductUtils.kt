@@ -11,12 +11,10 @@ import com.blankj.utilcode.util.VibrateUtils
  *
  */
 object ProductUtils {
-
     /**
      * 非空校验，提供震动和抖动反馈
      */
     fun checkEditEmptyWithVibrate(vararg args: EditText): Boolean {
-
         args.forEach {
             if (it.text.toString().trim().isEmpty()) {
                 VibrateUtils.vibrate(10)
@@ -39,8 +37,6 @@ object ProductUtils {
         return true
     }
 
-
-
     /**
      * 晃动动画
      *
@@ -53,5 +49,4 @@ object ProductUtils {
         translateAnimation.duration = 300
         return translateAnimation
     }
-
 }

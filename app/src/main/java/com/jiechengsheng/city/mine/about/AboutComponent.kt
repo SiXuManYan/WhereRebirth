@@ -13,20 +13,16 @@ import com.jiechengsheng.city.api.response.feedback.About
 
 interface AboutView : BaseMvpView {
     fun bindMessage(response: About)
-
 }
 
 class AboutPresenter(private var view: AboutView) : BaseMvpPresenter(view) {
     fun getMessage() {
-        requestApi(mRetrofit.about() , object :BaseMvpObserver<About>(view,false){
+        requestApi(mRetrofit.about(), object : BaseMvpObserver<About>(view, false) {
             override fun onSuccess(response: About) {
                 view.bindMessage(response)
             }
 
             override fun onError(errorResponse: ErrorResponse?) = Unit
-
         })
-
     }
-
 }

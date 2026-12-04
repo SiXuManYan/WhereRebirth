@@ -23,7 +23,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.OnWorkTimeSelected
 import me.shaohui.bottomdialog.BottomDialog
 import org.greenrobot.eventbus.EventBus
-import java.util.*
+import java.util.*
+
 import com.jiechengsheng.city.databinding.ActivityJobCvExperienceBinding
 import android.view.ViewGroup
 
@@ -32,9 +33,7 @@ import android.view.ViewGroup
  *  简历-工作经历表单
  */
 class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
-
     private lateinit var binding: ActivityJobCvExperienceBinding
-
 
     /**
      * 工作经历id， 不为0时为修改
@@ -46,7 +45,6 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
     private var startDialog: BottomDialog? = null
     private var endDialog: BottomDialog? = null
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_job_cv_experience
@@ -55,7 +53,6 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
         binding = ActivityJobCvExperienceBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         draftData = intent.getParcelableExtra(Constant.PARAM_DATA)
         initDraft()
-
     }
 
     private fun initDraft() {
@@ -71,7 +68,6 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
                 binding.deleteTv.visibility = View.VISIBLE
             }
         }
-
     }
 
     override fun initData() {
@@ -91,12 +87,9 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
                 binding.endDateTv.text = string
             }
         })
-
-
     }
 
     override fun bindListener() {
-
         binding.startDateTv.setOnClickListener {
             startDialog?.show()
         }
@@ -105,11 +98,8 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
             endDialog?.show()
         }
 
-
         binding.saveTv.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
-
             override fun onDebouncingClick(v: View?) {
-
                 requiredEdit.forEach {
                     if (it.text.isNullOrBlank()) {
                         ToastUtils.showShort(R.string.please_enter)
@@ -124,7 +114,7 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
                     return
                 }
 
-                if (!BusinessUtils.checkDateLegal(startDate, endDate,"yyyy-MM")) {
+                if (!BusinessUtils.checkDateLegal(startDate, endDate, "yyyy-MM")) {
                     ToastUtils.showShort(R.string.legal_time)
                     return
                 }
@@ -142,16 +132,12 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
                 }, 500)
 
                 presenter.handleExperiences(draftExperienceId, apply)
-
             }
-
         })
-
 
         binding.newExperienceIv.setOnClickListener {
             startActivity(CvFormJobExperienceActivity::class.java)
         }
-
 
         binding.deleteTv.setOnClickListener {
             AlertDialog.Builder(this, R.style.JobAlertDialogTheme)
@@ -167,9 +153,7 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
                 }
                 .create().show()
         }
-
     }
-
 
     private fun selectBirthday(textView: TextView) {
         val ca = Calendar.getInstance()
@@ -186,7 +170,6 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
         // 上限
         datePicker.maxDate = ca.timeInMillis
 
-
         datePickerDialog.show()
     }
 
@@ -200,7 +183,6 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
         finish()
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
@@ -208,6 +190,4 @@ class CvFormJobExperienceActivity : BaseMvpActivity<CvFormPresenter>(), CvFormVi
             else -> {}
         }
     }
-
-
 }

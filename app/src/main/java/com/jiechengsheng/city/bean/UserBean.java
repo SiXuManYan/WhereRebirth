@@ -1,7 +1,6 @@
 package com.jiechengsheng.city.bean;
 
 public class UserBean {
-
     /**
      * id : 用户ID
      * nickname : 昵称
@@ -23,5 +22,4 @@ public class UserBean {
     public String created_at;
     public String name;
     public String type;
-
 }

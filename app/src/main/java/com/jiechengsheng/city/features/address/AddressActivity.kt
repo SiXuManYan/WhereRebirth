@@ -19,15 +19,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.address.edit.AddressEditActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityAddressBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/3/22 10:33.
  * 收货地址
  */
-class AddressActivity : BaseMvpActivity<AddressPresenter>(), AddressView, OnItemChildClickListener, OnItemClickListener {
-
+class AddressActivity : BaseMvpActivity<AddressPresenter>(), AddressView, OnItemChildClickListener,
+    OnItemClickListener {
     private lateinit var binding: ActivityAddressBinding
 
     var handleItemClick = false
@@ -55,7 +57,6 @@ class AddressActivity : BaseMvpActivity<AddressPresenter>(), AddressView, OnItem
             setOnItemChildClickListener(this@AddressActivity)
             setOnItemClickListener(this@AddressActivity)
         }
-
 
         binding.recyclerView.adapter = mAdapter
         binding.recyclerView.addItemDecoration(itemDecoration)
@@ -131,15 +132,11 @@ class AddressActivity : BaseMvpActivity<AddressPresenter>(), AddressView, OnItem
                 putString(Constant.PARAM_AREA_NAME, address.city_name)
                 putInt(Constant.PARAM_AREA_ID, address.city_id)
             })
-        }else{
+        } else {
             setResult(Activity.RESULT_OK, Intent().putExtras(Bundle().apply {
                 putSerializable(Constant.PARAM_DATA, address)
             }))
             finish()
         }
-
-
-
-
     }
 }

@@ -13,9 +13,8 @@ import com.jiechengsheng.city.api.response.bills.CallChargeChannelItem
  * Created by Wangsw  2022/7/6 14:27.
  *
  */
-class CallChargesChanelItemAdapter : BaseQuickAdapter<CallChargeChannelItem, BaseViewHolder>(R.layout.item_call_charges_money) {
-
-
+class CallChargesChanelItemAdapter :
+    BaseQuickAdapter<CallChargeChannelItem, BaseViewHolder>(R.layout.item_call_charges_money) {
     override fun convert(holder: BaseViewHolder, item: CallChargeChannelItem) {
         holder.setText(R.id.money_tv, item.Denomination)
         val check = holder.getView<ImageView>(R.id.check_iv)
@@ -31,11 +30,9 @@ class CallChargesChanelItemAdapter : BaseQuickAdapter<CallChargeChannelItem, Bas
 
         val discount = item.discount
         if (discount.isNotBlank()) {
-            spanUtils.append(" $discount").setForegroundColor(ColorUtils.getColor(R.color.red_FF4934)).setFontSize(12, true)
+            spanUtils.append(" $discount").setForegroundColor(ColorUtils.getColor(R.color.red_FF4934))
+                .setFontSize(12, true)
         }
         item_name_tv.text = spanUtils.create()
-
-
     }
-
 }

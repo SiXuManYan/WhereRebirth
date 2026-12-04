@@ -8,8 +8,7 @@ import java.util.ArrayList
  * Created by Wangsw  2021/4/16 10:45.
  *
  */
-interface CategoryEditView :BaseMvpView{
-
+interface CategoryEditView : BaseMvpView {
     /**
      * 未关注分类
      */
@@ -24,6 +23,4 @@ interface CategoryEditView :BaseMvpView{
      * 关注成功
      */
     fun followSuccess()
-
-
 }

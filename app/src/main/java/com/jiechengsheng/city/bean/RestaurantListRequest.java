@@ -4,7 +4,6 @@ package com.jiechengsheng.city.bean;
  * Created by Wangsw  2021/3/25 16:26.
  */
 public class RestaurantListRequest {
-
     /**
      * 商业区ID
      */

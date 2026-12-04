@@ -6,12 +6,10 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
-
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_layout"
@@ -24,13 +22,6 @@
             android:layout_height="match_parent"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-
 </LinearLayout>
-
-
-
-
-

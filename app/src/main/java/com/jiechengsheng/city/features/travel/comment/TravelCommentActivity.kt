@@ -11,15 +11,16 @@ import com.jiechengsheng.city.api.response.hotel.HotelComment
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.hotel.comment.child.HotelCommentAdapter
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityTravelCommentBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/10/19 14:35.
  * 旅游评论
  */
 class TravelCommentActivity : BaseMvpActivity<TravelCommentPresenter>(), TravelCommentView {
-
     private lateinit var binding: ActivityTravelCommentBinding
 
     private var travelId = 0
@@ -27,7 +28,6 @@ class TravelCommentActivity : BaseMvpActivity<TravelCommentPresenter>(), TravelC
 
     private lateinit var mAdapter: HotelCommentAdapter
     private lateinit var emptyView: EmptyView
-
 
     override fun getLayoutId() = R.layout.activity_travel_comment
 
@@ -56,7 +56,6 @@ class TravelCommentActivity : BaseMvpActivity<TravelCommentPresenter>(), TravelC
             setEmptyView(emptyView)
         }
         binding.recycler.adapter = mAdapter
-
     }
 
     override fun initData() {
@@ -65,7 +64,6 @@ class TravelCommentActivity : BaseMvpActivity<TravelCommentPresenter>(), TravelC
     }
 
     override fun bindListener() = Unit
-
 
     override fun onRefresh() {
         binding.swipeLayout.isRefreshing = true
@@ -105,30 +103,22 @@ class TravelCommentActivity : BaseMvpActivity<TravelCommentPresenter>(), TravelC
             }
         }
     }
-
-
 }
-
 
 interface TravelCommentView : BaseMvpView, SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
     fun bindData(data: MutableList<HotelComment>, lastPage: Boolean)
-
 }
 
 class TravelCommentPresenter(private var view: TravelCommentView) : BaseMvpPresenter(view) {
     fun getDetail(page: Int, travelId: Int) {
-        requestApi(mRetrofit.travelComment(travelId, page), object : BaseMvpObserver<PageResponse<HotelComment>>(view,page) {
-
-            override fun onSuccess(response: PageResponse<HotelComment>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                view.bindData(data.toMutableList(), isLastPage)
-            }
-
-        })
+        requestApi(
+            mRetrofit.travelComment(travelId, page),
+            object : BaseMvpObserver<PageResponse<HotelComment>>(view, page) {
+                override fun onSuccess(response: PageResponse<HotelComment>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
 }
-
-
-

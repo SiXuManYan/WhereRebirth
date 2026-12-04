@@ -56,7 +56,6 @@ public class JcsTitle extends ConstraintLayout {
         mBackgroundRes = array.getResourceId(R.styleable.JcsTitle_backgroundRes, 0);
         mShowBottomLine = array.getBoolean(R.styleable.JcsTitle_showBottomLine, false);
 
-
         array.recycle();
         initView(context);
     }
@@ -108,10 +107,9 @@ public class JcsTitle extends ConstraintLayout {
         }
     }
 
-    public void setBackGround(@ColorRes int color){
+    public void setBackGround(@ColorRes int color) {
         mTitleLayout.setBackgroundColor(ColorUtils.getColor(color));
     }
-
 
     public void setBackIvClickListener(View.OnClickListener listener) {
         mBackIv.setOnClickListener(listener);
@@ -130,13 +128,11 @@ public class JcsTitle extends ConstraintLayout {
         this.mMiddleTitleTv.setText(middleTitle);
     }
 
-
     public void setMiddleTitle(@StringRes int strResId) {
         String string = StringUtils.getString(strResId);
         this.mMiddleTitle = string;
         this.mMiddleTitleTv.setText(string);
     }
-
 
     public void setMiddleTitleColor(int color) {
         this.mMiddleTitleColor = color;

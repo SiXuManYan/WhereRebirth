@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.response.store.comment
  *
  */
 class StoreCommentCount {
-
     /**
      * 全部
      */
@@ -20,5 +19,4 @@ class StoreCommentCount {
      * 有图
      */
     var image = 0
-
 }

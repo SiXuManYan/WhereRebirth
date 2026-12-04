@@ -24,15 +24,16 @@ import com.jiechengsheng.city.view.WebLayout
 import com.just.agentweb.AgentWeb
 import com.just.agentweb.DefaultWebClient
 import com.just.agentweb.WebChromeClient
-import com.just.agentweb.WebViewClient
+import com.just.agentweb.WebViewClient
+
 import com.jiechengsheng.city.databinding.ActivityFeedbackQuestionDetailBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/13 10:50.
  * 问题详情
  */
 class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnItemClickListener {
-
     private lateinit var binding: ActivityFeedbackQuestionDetailBinding
 
     private var url = ""
@@ -48,7 +49,8 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
     override fun getLayoutId() = R.layout.activity_feedback_question_detail
 
     override fun initView() {
-        binding = ActivityFeedbackQuestionDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityFeedbackQuestionDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initWeb()
         initBottom()
     }
@@ -59,15 +61,14 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
         }
         webParent = findViewById(R.id.web_ll)
 
-        val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
+        val params =
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
         mAgentWeb = AgentWeb.with(this)
             .setAgentWebParent(webParent, params)
             .useDefaultIndicator()
             .setWebChromeClient(object : WebChromeClient() {
-
             })
             .setWebViewClient(object : WebViewClient() {
-
             })
             .setSecurityType(AgentWeb.SecurityType.DEFAULT_CHECK)
             .setWebLayout(WebLayout(this))
@@ -75,11 +76,9 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
             .createAgentWeb()
             .ready()
             .go(url)
-
     }
 
     private fun initBottom() {
-
         // 按钮
         mAdapter = QuestionDetAdapter().apply {
             setOnItemClickListener(this@QuestionDetActivity)
@@ -102,13 +101,13 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
                     ds.color = getColor(R.color.blue_4C9EF2)
                     ds.isUnderlineText = false
                 }
+
                 override fun onClick(widget: View) {
-                   startActivity(FeedBackPostActivity::class.java)
+                    startActivity(FeedBackPostActivity::class.java)
                 }
             }).create()
         binding.feedbackTv.movementMethod = LinkMovementMethod.getInstance()
         binding.feedbackTv.text = span
-
     }
 
     override fun initData() {
@@ -116,12 +115,10 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
     }
 
     override fun bindListener() {
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val tab = mAdapter.data[position]
         if (!tab.nativeCanClick) {
             return
@@ -132,7 +129,7 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
             item.nativeCanClick = false
         }
         mAdapter.notifyDataSetChanged()
-        ToastUtils.getDefaultMaker().setGravity(Gravity.CENTER,0,0)
+        ToastUtils.getDefaultMaker().setGravity(Gravity.CENTER, 0, 0)
         ToastUtils.showShort(R.string.question_click_hint)
     }
 
@@ -152,12 +149,9 @@ class QuestionDetActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, 
         super.onResume()
     }
 
-
     override fun onDestroy() {
         super.onDestroy()
         //mAgentWeb.destroy();
         mAgentWeb.webLifeCycle.onDestroy()
     }
-
-
 }

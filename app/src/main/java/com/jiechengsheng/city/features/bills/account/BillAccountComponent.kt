@@ -15,12 +15,9 @@ import com.jiechengsheng.city.api.response.bills.BillAccountEdit
 interface BillAccountView : BaseMvpView {
     fun bindAccount(response: ArrayList<BillAccount>) {}
     fun handleSuccess(response: JsonElement) {}
-
-
 }
 
 class BillAccountPresenter(private var view: BillAccountView) : BaseMvpPresenter(view) {
-
     fun getBillAccount(module: Int) {
         requestApi(mRetrofit.getBillsAccountHistory(module), object : BaseMvpObserver<ArrayList<BillAccount>>(view) {
             override fun onSuccess(response: ArrayList<BillAccount>) {
@@ -29,9 +26,7 @@ class BillAccountPresenter(private var view: BillAccountView) : BaseMvpPresenter
         })
     }
 
-
     fun addAccount(billType: Int, first: String, second: String, isDefault: Boolean) {
-
         val apply = BillAccountEdit().apply {
             first_field = first
             second_field = second
@@ -48,12 +43,9 @@ class BillAccountPresenter(private var view: BillAccountView) : BaseMvpPresenter
                 view.handleSuccess(response)
             }
         })
-
     }
 
-
     fun editAccount(billType: Int, first: String, second: String, isDefault: Boolean, id: Int) {
-
         val apply = BillAccountEdit().apply {
             first_field = first
             second_field = second
@@ -70,9 +62,7 @@ class BillAccountPresenter(private var view: BillAccountView) : BaseMvpPresenter
                 view.handleSuccess(response)
             }
         })
-
     }
-
 
     fun deleteAccount(id: Int) {
         requestApi(mRetrofit.deleteBillsAccount(id), object : BaseMvpObserver<JsonElement>(view) {
@@ -80,6 +70,5 @@ class BillAccountPresenter(private var view: BillAccountView) : BaseMvpPresenter
                 view.handleSuccess(response)
             }
         })
-
     }
 }

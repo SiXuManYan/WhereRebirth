@@ -16,7 +16,8 @@ import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.widget.ratingstar.OnChangeRatingByClickListener
 import com.zhihu.matisse.Matisse
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityStoreCommentPostBinding
 import android.view.ViewGroup
 
@@ -25,7 +26,6 @@ import android.view.ViewGroup
  * 商城发布评价
  */
 class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), StoreCommentPostView {
-
     private lateinit var binding: ActivityStoreCommentPostBinding
 
     private var orderId = 0
@@ -55,6 +55,7 @@ class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), S
                     R.id.delete_iv -> {
                         mImageAdapter.removeAt(position)
                     }
+
                     else -> {
                     }
                 }
@@ -74,7 +75,6 @@ class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), S
     }
 
     override fun bindListener() {
-
         binding.selectIv.setOnClickListener {
             val size = mImageAdapter.data.size
             if (size == 6) {
@@ -86,7 +86,6 @@ class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), S
         }
 
         binding.commitTv.setOnClickListener {
-
             val rating = binding.starView.rating.toInt()
             val content = binding.contentEt.text.toString().trim()
 
@@ -97,16 +96,12 @@ class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), S
             }
         }
 
-
         binding.starView.onChangeRatingByClickListener = object : OnChangeRatingByClickListener {
             override fun clickRatingResult(rating: Int) {
                 binding.commentValueTv.text = BusinessUtils.getCommentRatingText(rating)
             }
-
         }
-
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -124,6 +119,4 @@ class StoreCommentPostActivity : BaseMvpActivity<StoreCommentPostPresenter>(), S
         ToastUtils.showShort(R.string.commit_success)
         finish()
     }
-
-
 }

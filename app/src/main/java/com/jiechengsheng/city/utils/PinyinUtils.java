@@ -96,5 +96,4 @@ public class PinyinUtils {
         }
         return sb.toString();
     }
-
 }

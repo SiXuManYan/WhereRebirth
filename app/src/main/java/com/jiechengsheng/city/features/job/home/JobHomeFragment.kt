@@ -19,18 +19,18 @@ import com.jiechengsheng.city.features.search.SearchAllActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.LocalLanguageUtil
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentJobHomeBinding
+
 /**
  * Created by Wangsw  2022/12/15 10:47.
  * 新版招聘首页
  *
  */
 class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeRefreshLayout.OnRefreshListener {
-
     private var _binding: FragmentJobHomeBinding? = null
     private val binding get() = _binding!!
-
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: JobHomeAdapter
@@ -43,7 +43,6 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
     private var selectedFilterJson = ""
 
     override fun getLayoutId() = R.layout.fragment_job_home
-
 
     /** 处理选择地址 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -65,8 +64,6 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
                     binding.filterIv.setImageResource(R.mipmap.ic_job_filter_blue)
                 }
             }
-
-
         }
     }
 
@@ -75,15 +72,12 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
         initContent()
     }
 
-
     private fun initContent() {
-
         binding.swipeLayout.setOnRefreshListener(this)
         binding.swipeLayout.setColorSchemeColors(ColorUtils.getColor(R.color.color_1c1380))
         emptyView = EmptyView(requireContext())
         emptyView.showEmptyDefault()
         addEmptyList(emptyView)
-
 
         mAdapter = JobHomeAdapter().apply {
             setEmptyView(emptyView)
@@ -94,19 +88,21 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
             }
         }
 
-
         val manager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = manager
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-                SizeUtils.dp2px(4f),
-                0,
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.grey_F5F5F5),
+                    SizeUtils.dp2px(4f),
+                    0,
+                    0
+                )
+            )
         }
         initDefaultUI()
     }
-
 
     private fun initDefaultUI() {
         val languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(requireContext())
@@ -115,12 +111,10 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
         } else {
             binding.backIv.setImageResource(R.mipmap.ic_job_en)
         }
-
     }
 
     override fun initData() {
         presenter = JobHomePresenter(this)
-
     }
 
     override fun onDestroyView() {
@@ -128,14 +122,11 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
         _binding = null
     }
 
-    
-
     override fun loadOnVisible() {
         onRefresh()
     }
 
     override fun bindListener() {
-
         binding.backIv.setOnClickListener {
             activity?.finish()
         }
@@ -150,14 +141,14 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
 //        }
 
         binding.filterIv.setOnClickListener {
-            searchLauncher.launch(Intent(requireContext(), JobFilterActivity::class.java)
+            searchLauncher.launch(
+                Intent(requireContext(), JobFilterActivity::class.java)
                 .putExtras(Bundle().apply {
                     putString(Constant.PARAM_DATA, selectedFilterJson)
-                }))
+                })
+            )
         }
-
     }
-
 
     override fun onRefresh() {
         page = Constant.DEFAULT_FIRST_PAGE
@@ -191,6 +182,4 @@ class JobHomeFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeR
             }
         }
     }
-
-
 }

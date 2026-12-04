@@ -27,7 +27,6 @@ import java.util.Locale;
  * create by zyf on 2021/1/10 8:00 下午
  */
 public class LanguageActivity extends BaseActivity {
-
     private RecyclerView mRecycler;
     private LanguageAdapter mAdapter;
     private List<LanguageAdapter.LanguageBean> mLanguageList;
@@ -47,7 +46,6 @@ public class LanguageActivity extends BaseActivity {
     protected void initData() {
         Locale languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(this);
         mDefaultLanguage = languageLocale.getLanguage();
-
 
         mLanguageList = new ArrayList<>();
         mLanguageList.add(new LanguageAdapter.LanguageBean("简体中文", "zh", "zh".equals(mDefaultLanguage)));
@@ -104,10 +102,7 @@ public class LanguageActivity extends BaseActivity {
         return R.layout.activity_language;
     }
 
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
     }
-
 }

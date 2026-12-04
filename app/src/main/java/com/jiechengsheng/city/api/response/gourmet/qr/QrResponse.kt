@@ -5,15 +5,15 @@ package com.jiechengsheng.city.api.response.gourmet.qr
  *
  */
 data class QrResponse(
-        /** 餐厅名称 */
-        var restaurant_name: String = "",
-        /** 商品名称 */
-        var good_name: String = "",
-        /** 超时日期 */
-        var expire_date: String = "",
-        /** 券码号 */
-        var coupon_no: String = "",
-        /** 券码二维码 */
-        var coupon_qr_code: String = ""
+    /** 餐厅名称 */
+    var restaurant_name: String = "",
+    /** 商品名称 */
+    var good_name: String = "",
+    /** 超时日期 */
+    var expire_date: String = "",
+    /** 券码号 */
+    var coupon_no: String = "",
+    /** 券码二维码 */
+    var coupon_qr_code: String = ""
 
 )

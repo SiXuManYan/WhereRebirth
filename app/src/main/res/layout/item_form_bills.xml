@@ -32,5 +32,4 @@
         android:textColorHint="@color/grey_B5B5B5"
         android:textSize="@dimen/sp_14" />
 
-
 </LinearLayout>

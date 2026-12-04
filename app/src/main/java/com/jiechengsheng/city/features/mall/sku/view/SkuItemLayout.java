@@ -8,7 +8,6 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-
 import androidx.annotation.Nullable;
 
 import com.blankj.utilcode.util.ColorUtils;
@@ -21,9 +20,7 @@ import com.jiechengsheng.city.features.mall.sku.widget.FlowLayout;
 
 import java.util.List;
 
-
 public class SkuItemLayout extends LinearLayout {
-
     /**
      * 组标题
      */
@@ -55,7 +52,6 @@ public class SkuItemLayout extends LinearLayout {
         attrNameTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         attrNameTv.setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
         attrNameTv.setIncludeFontPadding(false);
-
 
         LayoutParams attributeNameParams = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         attributeNameParams.leftMargin = ScreenUtils.dp2PxInt(context, 15);
@@ -97,13 +93,13 @@ public class SkuItemLayout extends LinearLayout {
         attrNameTv.setText(attributeName);
         attrValueLayout.removeAllViewsInLayout();
         for (int i = 0; i < attributeValueList.size(); i++) {
-        SkuItemView itemView = new SkuItemView(getContext());
+            SkuItemView itemView = new SkuItemView(getContext());
             itemView.setId(ViewUtils.generateViewId());
             itemView.setAttributeValue(attributeValueList.get(i));
             itemView.setOnClickListener(new ItemClickListener(position, itemView));
             itemView.setLayoutParams(new FlowLayout.LayoutParams(
-                    FlowLayout.LayoutParams.WRAP_CONTENT,
-                    SizeUtils.dp2px(28f)));
+                FlowLayout.LayoutParams.WRAP_CONTENT,
+                SizeUtils.dp2px(28f)));
             attrValueLayout.addView(itemView);
         }
     }
@@ -113,7 +109,7 @@ public class SkuItemLayout extends LinearLayout {
      */
     public void clearItemViewStatus() {
         for (int i = 0; i < attrValueLayout.getChildCount(); i++) {
-     SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
+            SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
             itemView.setSelected(false);
             itemView.setEnabled(false);
         }
@@ -126,7 +122,7 @@ public class SkuItemLayout extends LinearLayout {
      */
     public void optionItemViewEnableStatus(String attributeValue) {
         for (int i = 0; i < attrValueLayout.getChildCount(); i++) {
-          SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
+            SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
             if (attributeValue.equals(itemView.getAttributeValue())) {
                 itemView.setEnabled(true);
             }
@@ -140,7 +136,7 @@ public class SkuItemLayout extends LinearLayout {
      */
     public void optionItemViewSelectStatus(SkuAttribute selectValue) {
         for (int i = 0; i < attrValueLayout.getChildCount(); i++) {
-         SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
+            SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
             if (selectValue.getValue().equals(itemView.getAttributeValue())) {
                 itemView.setEnabled(true);
                 itemView.setSelected(true);
@@ -154,7 +150,7 @@ public class SkuItemLayout extends LinearLayout {
      */
     public boolean isSelected() {
         for (int i = 0; i < attrValueLayout.getChildCount(); i++) {
-        SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
+            SkuItemView itemView = (SkuItemView) attrValueLayout.getChildAt(i);
             if (itemView.isSelected()) {
                 return true;
             }
@@ -170,7 +166,7 @@ public class SkuItemLayout extends LinearLayout {
         return attrNameTv.getText().toString();
     }
 
-    private void onSkuItemClicked(int position,SkuItemView view) {
+    private void onSkuItemClicked(int position, SkuItemView view) {
         boolean selected = !view.isSelected();
         SkuAttribute attribute = new SkuAttribute();
         attribute.setKey(attrNameTv.getText().toString());

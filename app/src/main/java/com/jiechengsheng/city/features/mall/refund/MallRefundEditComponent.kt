@@ -33,22 +33,18 @@ interface MallRefundEditView : BaseMvpView {
 }
 
 class MallRefundEditPresenter(private var view: MallRefundEditView) : BaseMvpPresenter(view) {
-
     fun getData(orderId: Int, refund_id: Int) {
         requestApi(mRetrofit.mallRefundInfo(orderId, refund_id), object : BaseMvpObserver<MallRefundInfo>(view) {
             override fun onSuccess(response: MallRefundInfo) {
                 view.bindDetail(response)
             }
-
         })
     }
-
 
     /**
      * 申请售后
      */
     fun doRefund(orderId: Int, remitId: Int, cancelReason: String, cancelImages: String? = null) {
-
         val apply = MallRefundRequest().apply {
             cancel_reason = cancelReason
             cancel_images = cancelImages
@@ -59,7 +55,6 @@ class MallRefundEditPresenter(private var view: MallRefundEditView) : BaseMvpPre
             override fun onSuccess(response: JsonElement?) {
                 view.applicationSuccess()
             }
-
         })
     }
 
@@ -80,7 +75,6 @@ class MallRefundEditPresenter(private var view: MallRefundEditView) : BaseMvpPre
      * 获取所有已经上传过的图片
      */
     fun getAllAlreadyUploadImage(mImageAdapter: StoreRefundAdapter2): java.util.ArrayList<String> {
-
         val link = java.util.ArrayList<String>()
         mImageAdapter.data.forEach {
             if (RegexUtils.isURL(it.imageSource)) {
@@ -90,12 +84,10 @@ class MallRefundEditPresenter(private var view: MallRefundEditView) : BaseMvpPre
         return link
     }
 
-
     /**
      * 多图上传
      */
     fun upLoadImage(adapter: StoreRefundAdapter2, orderId: Int, remitId: Int, desc: String) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         val imageImageUrls = getImageImageUrls(adapter)
 
@@ -119,15 +111,12 @@ class MallRefundEditPresenter(private var view: MallRefundEditView) : BaseMvpPre
 
         requestApi(mRetrofit.uploadMultiImages(description, map), object : BaseMvpObserver<UploadFileResponse2>(view) {
             override fun onSuccess(response: UploadFileResponse2) {
-
                 view.upLoadImageSuccess(response.link, orderId, remitId, desc)
             }
 
             override fun onError(errorResponse: ErrorResponse?) {
                 super.onError(errorResponse)
             }
-
         })
     }
-
 }

@@ -7,7 +7,6 @@
     android:orientation="vertical"
     tools:background="@color/transplant">
 
-
     <TextView
         android:id="@+id/philippines_tv"
         android:layout_width="match_parent"
@@ -56,6 +55,5 @@
         android:text="@string/cancel"
         android:textColor="@color/blue_007AFF"
         android:textSize="@dimen/sp_16" />
-
 
 </LinearLayout>

@@ -18,7 +18,7 @@
         android:text="A"
         android:textSize="@dimen/sp_13"
         android:textColor="@color/grey_666666"
-        android:clickable="false"/>
+        android:clickable="false" />
 
     <TextView
         android:id="@+id/tv_item_city_listview_name"
@@ -30,6 +30,6 @@
         android:layout_marginBottom="1dp"
         android:gravity="center_vertical"
         android:textSize="@dimen/sp_14"
-        android:textColor="@color/black_333333"/>
+        android:textColor="@color/black_333333" />
 
 </LinearLayout>

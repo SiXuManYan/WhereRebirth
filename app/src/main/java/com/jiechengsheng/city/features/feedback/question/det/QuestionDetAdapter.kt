@@ -14,7 +14,6 @@ import com.jiechengsheng.city.api.response.feedback.FeedbackQuestionTab
  *
  */
 class QuestionDetAdapter : BaseQuickAdapter<FeedbackQuestionTab, BaseViewHolder>(R.layout.item_question_tab) {
-
     override fun convert(holder: BaseViewHolder, item: FeedbackQuestionTab) {
         val parent_ll = holder.getView<LinearLayout>(R.id.parent_ll)
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
@@ -42,9 +41,6 @@ class QuestionDetAdapter : BaseQuickAdapter<FeedbackQuestionTab, BaseViewHolder>
             } else {
                 image_iv.setImageResource(R.mipmap.ic_question_unsolved_gray)
             }
-
         }
-
-
     }
 }

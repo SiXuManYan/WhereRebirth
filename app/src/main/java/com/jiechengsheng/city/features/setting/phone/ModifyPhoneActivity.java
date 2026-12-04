@@ -24,7 +24,6 @@ import org.greenrobot.eventbus.ThreadMode;
  * 修改手机号
  */
 public class ModifyPhoneActivity extends BaseMvpActivity<ModifyPhonePresenter> implements ModifyPhoneView {
-
     private TextView current_phone_tv;
 
     @Override
@@ -47,8 +46,6 @@ public class ModifyPhoneActivity extends BaseMvpActivity<ModifyPhonePresenter> i
         if (!TextUtils.isEmpty(phone)) {
             current_phone_tv.setText(getString(R.string.account_with_country_format, countryCode, FeaturesUtil.getFormatPhoneNumber(phone)));
         }
-
-
     }
 
     @Override
@@ -62,9 +59,7 @@ public class ModifyPhoneActivity extends BaseMvpActivity<ModifyPhonePresenter> i
             bundle.putInt(Constant.PARAM_VERIFY_USE_MODE, 0);
             startActivity(CodeVerifyActivity.class, bundle);
         });
-
     }
-
 
     @Override
     protected boolean isStatusDark() {
@@ -73,7 +68,6 @@ public class ModifyPhoneActivity extends BaseMvpActivity<ModifyPhonePresenter> i
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
         int code = baseEvent.code;
         switch (code) {
             case EventCode.EVENT_REFRESH_USER_INFO:
@@ -84,6 +78,4 @@ public class ModifyPhoneActivity extends BaseMvpActivity<ModifyPhonePresenter> i
                 break;
         }
     }
-
-
 }

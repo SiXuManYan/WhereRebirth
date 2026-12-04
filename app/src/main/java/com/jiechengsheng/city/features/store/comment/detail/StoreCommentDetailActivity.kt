@@ -11,9 +11,11 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.store.refund.StoreRefundAdapter
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.utils.GlideUtil
+import com.jiechengsheng.city.utils.GlideUtil
+
 import com.jiechengsheng.city.databinding.ActivityStoreCommentDetailBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/7/15 15:55.
  * 商城评价详情
@@ -21,7 +23,6 @@ import android.view.ViewGroup
  * 1 新版商城
  */
 class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(), StoreCommentDetailView {
-
     private lateinit var binding: ActivityStoreCommentDetailBinding
 
     private var orderId = 0
@@ -45,7 +46,6 @@ class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(
             useType = it.getInt(Constant.PARAM_TYPE)
         }
 
-
         // 相册
         mImageAdapter = StoreRefundAdapter().apply {
             hideDelete = true
@@ -53,13 +53,13 @@ class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(
 
         binding.imageRv.apply {
             adapter = mImageAdapter
-            layoutManager = object : GridLayoutManager(this@StoreCommentDetailActivity, 4, RecyclerView.VERTICAL, false) {
-                override fun canScrollVertically(): Boolean {
-                    return false
+            layoutManager =
+                object : GridLayoutManager(this@StoreCommentDetailActivity, 4, RecyclerView.VERTICAL, false) {
+                    override fun canScrollVertically(): Boolean {
+                        return false
+                    }
                 }
-            }
         }
-
     }
 
     override fun initData() {
@@ -71,15 +71,12 @@ class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(
         if (useType == 1) {
             presenter.getMallComment(commentId)
         }
-
     }
 
     override fun bindListener() {
-
     }
 
     override fun bingDetail(response: StoreCommentDetail) {
-
         if (response.shop_images.isNotEmpty()) {
             GlideUtil.load(this, response.shop_images[0], binding.imageIv)
         }
@@ -95,7 +92,6 @@ class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(
             binding.commentTextLl.visibility = View.VISIBLE
             binding.contentTv.text = content
         }
-
 
         val merchantReview = response.merchant_review
         if (merchantReview.isNotEmpty()) {
@@ -113,6 +109,5 @@ class StoreCommentDetailActivity : BaseMvpActivity<StoreCommentDetailPresenter>(
             binding.commentImageLl.visibility = View.GONE
         }
         binding.commentValueTv.text = BusinessUtils.getCommentRatingText(rating.toInt())
-
     }
 }

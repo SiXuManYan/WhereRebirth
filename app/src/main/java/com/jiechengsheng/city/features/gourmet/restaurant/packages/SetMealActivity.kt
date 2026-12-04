@@ -23,7 +23,8 @@ import com.jiechengsheng.city.features.hotel.detail.media.MediaData
 import com.jiechengsheng.city.utils.BigDecimalUtil
 import com.jiechengsheng.city.utils.Constant
 import com.shuyu.gsyvideoplayer.GSYVideoManager
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivitySetMeal2Binding
 import android.view.ViewGroup
 
@@ -32,9 +33,7 @@ import android.view.ViewGroup
  * 菜品详情
  */
 class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
-
     private lateinit var binding: ActivitySetMeal2Binding
-
 
     private var isToolbarDark = false
     private var mEatInFoodId = 0
@@ -79,12 +78,10 @@ class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
             changeMessageCountSize(14f, 14f)
         }
 
-        if (BuildConfig.FLAVOR == "dev"){
+        if (BuildConfig.FLAVOR == "dev") {
             binding.payLl.visibility = View.VISIBLE
         }
-
     }
-
 
     private fun initExtra() {
         val bundle = intent.extras
@@ -106,7 +103,6 @@ class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val layoutManager = recyclerView.layoutManager as LinearLayoutManager
 
                 val firstItemPosition = layoutManager.findFirstVisibleItemPosition()
@@ -150,7 +146,6 @@ class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
         }
     }
 
-
     override fun initData() {
         presenter = SetMealPresenter(this)
         presenter.getDetail(mEatInFoodId)
@@ -187,7 +182,6 @@ class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
     }
 
     override fun bindData(data: DishDetailResponse, inventoryValue: Int) {
-
         val mediaList = ArrayList<MediaData>()
         val media = MediaData().apply {
             type = MediaData.IMAGE
@@ -289,6 +283,4 @@ class SetMealActivity : BaseMvpActivity<SetMealPresenter>(), SetMealView {
         totalPrice = BigDecimalUtil.mul(singlePrice, BigDecimal(goodNumber))
         binding.totalPriceTv.text = getString(R.string.price_unit_format, totalPrice.toPlainString())
     }
-
-
 }

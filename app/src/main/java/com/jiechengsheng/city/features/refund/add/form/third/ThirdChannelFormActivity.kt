@@ -10,7 +10,8 @@ import com.jiechengsheng.city.features.refund.add.verify.RefundBindVerifyActivit
 import com.jiechengsheng.city.utils.Constant
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
+import org.greenrobot.eventbus.ThreadMode
+
 import com.jiechengsheng.city.databinding.ActivityRefundChannelThirdFormBinding
 import android.view.ViewGroup
 
@@ -19,7 +20,6 @@ import android.view.ViewGroup
  * 绑定第三方退款渠道
  */
 class ThirdChannelFormActivity : BaseActivity() {
-
     private lateinit var binding: ActivityRefundChannelThirdFormBinding
 
     /** 渠道名 */
@@ -38,7 +38,8 @@ class ThirdChannelFormActivity : BaseActivity() {
     override fun getLayoutId() = R.layout.activity_refund_channel_third_form
 
     override fun initView() {
-        binding = ActivityRefundChannelThirdFormBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityRefundChannelThirdFormBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
 
         initExtra()
         binding.userNameEt.addTextChangedListener(
@@ -54,7 +55,6 @@ class ThirdChannelFormActivity : BaseActivity() {
                 handleAlpha()
             }
         )
-
     }
 
     private fun initExtra() {
@@ -76,16 +76,12 @@ class ThirdChannelFormActivity : BaseActivity() {
         } else {
             binding.nextTv.alpha = 0.5f
         }
-
     }
 
     override fun initData() = Unit
 
     override fun bindListener() {
-
-
         binding.nextTv.setOnClickListener {
-
             if (userName.isBlank()) {
                 ToastUtils.showShort(R.string.edit_account_name_hint)
                 return@setOnClickListener
@@ -95,7 +91,14 @@ class ThirdChannelFormActivity : BaseActivity() {
                 return@setOnClickListener
             }
             // 跳转至短信验证
-            RefundBindVerifyActivity.navigation(this, channelName, userName, accountNumber,channelCode,channelCategory)
+            RefundBindVerifyActivity.navigation(
+                this,
+                channelName,
+                userName,
+                accountNumber,
+                channelCode,
+                channelCategory
+            )
         }
     }
 
@@ -115,5 +118,4 @@ class ThirdChannelFormActivity : BaseActivity() {
             }
         }
     }
-
 }

@@ -24,22 +24,22 @@ import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.ShareUtil
-import com.jiechengsheng.city.widget.JcsBanner
+import com.jiechengsheng.city.widget.JcsBanner
+
 import com.jiechengsheng.city.databinding.ActivityMechanismBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/9/4 15:08.
  *  机构详情
  */
 class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
-
     private lateinit var binding: ActivityMechanismBinding
 
     private var infoId = 0
 
     /** 是否收藏  2 已收藏*/
     private var collect_status = 1
-
 
     private lateinit var mAdapter: ImageBannerAdapter
 
@@ -50,11 +50,8 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
     private var mLat = 0.0
     private var mLng = 0.0
 
-
     companion object {
-
         fun navigation(context: Context, id: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, id)
             }
@@ -101,9 +98,7 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
         mAdapter.setOnItemClickListener { _, _, position ->
             MediaDetailActivity.navigationOnlyStringImage(this, position, mAdapter.data)
         }
-
     }
-
 
     override fun initData() {
         presenter = MechanismPresenter(this)
@@ -142,8 +137,6 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
                 presenter.unCollection(infoId)
             }
         }
-
-
     }
 
     private fun initScroll() {
@@ -171,12 +164,9 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
 
             changeStatusTextColor()
         }
-
     }
 
-
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 2) {
                 if (isToolbarDark) {
@@ -215,7 +205,6 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
     }
 
     override fun bindDetail(data: MechanismDetailResponse) {
-
         binding.nameTv.text = data.title
         binding.addressNameTv.text = data.address
         collect_status = data.collect_status
@@ -237,7 +226,6 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
             } else {
                 View.VISIBLE
             }
-
         }
         binding.mailTv.apply {
             text = data.email
@@ -262,7 +250,6 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
             } else {
                 View.VISIBLE
             }
-
         }
         val content = data.abstractX
         binding.contentTv.text = if (content.isBlank()) {
@@ -278,7 +265,6 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
         mLng = data.lng
         binding.pointView.setPointCount(data.images.size)
         mAdapter.setNewInstance(data.images)
-
     }
 
     override fun collectionHandleSuccess(collectionStatus: Int) {
@@ -296,14 +282,13 @@ class MechanismActivity : BaseMvpActivity<MechanismPresenter>(), MechanismView {
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
-            EventCode.EVENT_POSITION  -> {
+            EventCode.EVENT_POSITION -> {
                 val position = baseEvent.data as Int
                 binding.mediaRv.scrollToPosition(position)
                 binding.pointView.onPageSelected(position)
             }
+
             else -> {}
         }
-
     }
-
 }

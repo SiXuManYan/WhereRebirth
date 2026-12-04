@@ -19,21 +19,21 @@ public class Sku implements Parcelable {
     public int stockQuantity;
     public boolean inStock;
     public BigDecimal originPrice = BigDecimal.ZERO;
-    public BigDecimal sellingPrice= BigDecimal.ZERO;
+    public BigDecimal sellingPrice = BigDecimal.ZERO;
     public List<SkuAttribute> attributes = new ArrayList<>();
 
     @Override
     public String toString() {
         return "Sku{" +
-                "id='" + id + '\'' +
-                ", goods_id='" + goods_id + '\'' +
-                ", mainImage='" + mainImage + '\'' +
-                ", stockQuantity=" + stockQuantity +
-                ", inStock=" + inStock +
-                ", originPrice=" + originPrice +
-                ", sellingPrice=" + sellingPrice +
-                ", attributes=" + attributes +
-                '}';
+            "id='" + id + '\'' +
+            ", goods_id='" + goods_id + '\'' +
+            ", mainImage='" + mainImage + '\'' +
+            ", stockQuantity=" + stockQuantity +
+            ", inStock=" + inStock +
+            ", originPrice=" + originPrice +
+            ", sellingPrice=" + sellingPrice +
+            ", attributes=" + attributes +
+            '}';
     }
 
     public Sku() {

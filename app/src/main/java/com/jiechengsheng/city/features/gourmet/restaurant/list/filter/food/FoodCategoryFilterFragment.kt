@@ -15,13 +15,16 @@ import org.greenrobot.eventbus.EventBus
  * Created by Wangsw  2021/3/29 15:55.
  * 餐厅美食分类筛选
  */
-class FoodCategoryFilterFragment : BaseMvpFragment<FoodCategoryFilterPresenter>(), FoodCategoryFilterView, OnItemClickListener {
+class FoodCategoryFilterFragment : BaseMvpFragment<FoodCategoryFilterPresenter>(), FoodCategoryFilterView,
+    OnItemClickListener {
     private val dataList = ArrayList<Category>()
-    private  lateinit var mEmptyView: EmptyView
-    private  lateinit  var mAdapter: FoodCategoryFilterAdapter
-    private  lateinit  var contentRv: RecyclerView
+    private lateinit var mEmptyView: EmptyView
+    private lateinit var mAdapter: FoodCategoryFilterAdapter
+    private lateinit var contentRv: RecyclerView
+
     @JvmField
     var pid = 0
+
     @JvmField
     var pidName = ""
     override fun getLayoutId(): Int {

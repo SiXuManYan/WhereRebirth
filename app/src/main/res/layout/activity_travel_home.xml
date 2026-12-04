@@ -13,12 +13,10 @@
         app:layout_constraintTop_toTopOf="parent"
         app:middleTitle="@string/hotel_title" />
 
-
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:id="@+id/bottom_cl"
@@ -39,6 +37,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     app:layout_scrollFlags="scroll|enterAlways|enterAlwaysCollapsed">
+
                     <LinearLayout
                         android:id="@+id/ll_banner"
                         android:layout_width="match_parent"
@@ -50,7 +49,6 @@
                             android:id="@+id/top_banner"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent" />
-
 
                     </LinearLayout>
 
@@ -68,7 +66,6 @@
 
                 </LinearLayout>
 
-
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/dp_40"
@@ -80,9 +77,7 @@
                     android:textColor="@color/blue_377BFF"
                     android:textSize="@dimen/sp_16" />
 
-
             </com.google.android.material.appbar.AppBarLayout>
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_home"
@@ -96,15 +91,8 @@
                 tools:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/item_home_recommend_hotel_3" />
 
-
-
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-
-
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-
-
 
 </LinearLayout>

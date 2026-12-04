@@ -10,7 +10,6 @@ import android.view.MotionEvent
  * Created by Wangsw  2022/1/26 11:05.
  */
 class HomeSwipeRefreshLayout : SwipeRefreshLayout {
-
     private var mTouchSlop = 0
     private var mPrevX = 0f
 

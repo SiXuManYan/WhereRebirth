@@ -12,4 +12,3 @@
     android:textColor="@color/white"
     android:textSize="@dimen/sp_8"
     tools:text="满减100-20" />
-

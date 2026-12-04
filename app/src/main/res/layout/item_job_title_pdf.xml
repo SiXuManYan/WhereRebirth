@@ -27,23 +27,18 @@
             android:textStyle="bold"
             tools:text="@string/job_experience" />
 
-
         <View
             android:layout_width="@dimen/dp_36"
             android:layout_below="@+id/title_tv"
             android:background="@color/color_1c1380"
             android:layout_marginTop="@dimen/dp_4"
-            android:layout_height="@dimen/dp_2"/>
-
-
+            android:layout_height="@dimen/dp_2" />
 
     </RelativeLayout>
-
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
         android:background="@color/grey_F5F5F5" />
-
 
 </LinearLayout>

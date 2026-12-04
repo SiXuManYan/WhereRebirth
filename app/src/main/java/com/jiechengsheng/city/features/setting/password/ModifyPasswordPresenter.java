@@ -14,7 +14,6 @@ import com.jiechengsheng.city.utils.FeaturesUtil;
  * Created by Wangsw  2021/2/4 14:33.
  */
 public class ModifyPasswordPresenter extends BaseMvpPresenter {
-
     private ModifyPasswordView mView;
 
     public ModifyPasswordPresenter(ModifyPasswordView baseMvpView) {
@@ -41,11 +40,10 @@ public class ModifyPasswordPresenter extends BaseMvpPresenter {
             return;
         }
 
-
         ModifyPasswordRequest request = ModifyPasswordRequest.Builder.aModifyPasswordRequest()
-                .old_password(oldPassword)
-                .new_password(newPassword)
-                .build();
+            .old_password(oldPassword)
+            .new_password(newPassword)
+            .build();
 
         requestApi(mRetrofit.modifyPassword(request), new BaseMvpObserver<JsonElement>(mView) {
             @Override
@@ -53,7 +51,5 @@ public class ModifyPasswordPresenter extends BaseMvpPresenter {
                 mView.modifyPasswordSuccess();
             }
         });
-
-
     }
 }

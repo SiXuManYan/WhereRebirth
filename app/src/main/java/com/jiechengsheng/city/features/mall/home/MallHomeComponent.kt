@@ -13,20 +13,16 @@ import com.jiechengsheng.city.api.response.mall.MallCategory
  */
 interface MallHomeView : BaseMvpView {
     fun bindCategory(response: ArrayList<MallCategory>, titles: ArrayList<String>)
-
 }
 
-
 class MallHomePresenter(private var view: MallHomeView) : BaseMvpPresenter(view) {
-
-
     fun getFirstCategory(needAll: Boolean? = false) {
-
         requestApi(mRetrofit.mallFirstSecondCategory, object : BaseMvpObserver<ArrayList<MallCategory>>(view) {
             override fun onSuccess(response: ArrayList<MallCategory>) {
                 needAll?.let {
                     if (it) {
-                        response.add(0,
+                        response.add(
+                            0,
                             MallCategory().apply {
                                 id = 0
                                 name = StringUtils.getString(R.string.all)
@@ -43,9 +39,5 @@ class MallHomePresenter(private var view: MallHomeView) : BaseMvpPresenter(view)
                 view.bindCategory(response, titles)
             }
         })
-
-
     }
-
-
 }

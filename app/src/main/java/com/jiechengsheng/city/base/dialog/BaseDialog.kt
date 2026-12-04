@@ -4,21 +4,20 @@ import android.app.Dialog
 import android.content.Context
 import com.jiechengsheng.city.R
 
-
 /**
  * 对话框基类
  */
-abstract class BaseDialog @JvmOverloads constructor(context: Context, style: Int = R.style.Dialog, animal: Boolean = false) : Dialog(context, style) {
-
-
+abstract class BaseDialog @JvmOverloads constructor(
+    context: Context,
+    style: Int = R.style.Dialog,
+    animal: Boolean = false
+) : Dialog(context, style) {
     init {
         if (animal) {
             window!!.setWindowAnimations(R.style.DialogFadeAnimation)
         }
         initView()
     }
-
-
 
     /**
      * 初始化控件
@@ -29,6 +28,4 @@ abstract class BaseDialog @JvmOverloads constructor(context: Context, style: Int
     }
 
     abstract fun getContentId(): Int
-
-
 }

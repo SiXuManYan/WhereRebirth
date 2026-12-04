@@ -12,15 +12,16 @@ import com.jiechengsheng.city.features.job.home.JobHomePresenter
 import com.jiechengsheng.city.features.job.home.JobHomeView
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityJobSearchResultBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/9/28 10:08.
  * 职位搜素结果
  */
 class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView, SwipeRefreshLayout.OnRefreshListener {
-
     private lateinit var binding: ActivityJobSearchResultBinding
 
     private var page = Constant.DEFAULT_FIRST_PAGE
@@ -30,7 +31,6 @@ class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView
     private var search: String? = null
 
     override fun isStatusDark() = true
-
 
     override fun getLayoutId() = R.layout.activity_job_search_result
 
@@ -43,12 +43,10 @@ class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView
     }
 
     private fun initContent() {
-
         binding.swipeLayout.setOnRefreshListener(this)
         emptyView = EmptyView(this)
         emptyView.showEmptyDefault()
         addEmptyList(emptyView)
-
 
         mAdapter = JobHomeAdapter().apply {
             setEmptyView(emptyView)
@@ -59,17 +57,19 @@ class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView
             }
         }
 
-
         val manager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = manager
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-                SizeUtils.dp2px(4f),
-                0,
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.grey_F5F5F5),
+                    SizeUtils.dp2px(4f),
+                    0,
+                    0
+                )
+            )
         }
-
     }
 
     override fun initData() {
@@ -80,7 +80,6 @@ class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView
     override fun bindListener() {
         binding.searchLl.setOnClickListener { finish() }
     }
-
 
     override fun onRefresh() {
         page = Constant.DEFAULT_FIRST_PAGE
@@ -116,7 +115,5 @@ class JobSearchResultActivity : BaseMvpActivity<JobHomePresenter>(), JobHomeView
     }
 
     override fun bindJobCollectionList(toMutableList: MutableList<Job>, lastPage: Boolean) {
-
     }
-
 }

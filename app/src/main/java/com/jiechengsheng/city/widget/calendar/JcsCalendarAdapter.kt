@@ -11,7 +11,8 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter.CalendarBean
 import java.io.Serializable
 
-class JcsCalendarAdapter(sectionHeadResId: Int, layoutResId: Int, data: List<CalendarBean>) : BaseSectionQuickAdapter<CalendarBean, BaseViewHolder>(sectionHeadResId, layoutResId, data.toMutableList()) {
+class JcsCalendarAdapter(sectionHeadResId: Int, layoutResId: Int, data: List<CalendarBean>) :
+    BaseSectionQuickAdapter<CalendarBean, BaseViewHolder>(sectionHeadResId, layoutResId, data.toMutableList()) {
     var isEndSelected = false
 
     override fun convertHeader(helper: BaseViewHolder, item: CalendarBean) {
@@ -19,19 +20,16 @@ class JcsCalendarAdapter(sectionHeadResId: Int, layoutResId: Int, data: List<Cal
     }
 
     override fun convert(holder: BaseViewHolder, item: CalendarBean) {
-
-
-        val dateView = holder.getView<View>( R.id.dateView)
-        val leftView = holder.getView<View>( R.id.leftView)
-        val rightView = holder.getView<View>( R.id.rightView)
-        val actionTv = holder.getView<TextView>( R.id.actionTv)
-
+        val dateView = holder.getView<View>(R.id.dateView)
+        val leftView = holder.getView<View>(R.id.leftView)
+        val rightView = holder.getView<View>(R.id.rightView)
+        val actionTv = holder.getView<TextView>(R.id.actionTv)
 
         // day 为 0 ，说明是空白item
         if (item.day != 0) {
             holder.setText(R.id.dayTv, item.day.toString())
             val itemView = holder.itemView
-            if (item.isStartDay)  {
+            if (item.isStartDay) {
                 if (isEndSelected) {
                     rightView.setBackgroundColor(ColorUtils.getColor(R.color.color_DCE8FF))
                 }
@@ -101,15 +99,12 @@ class JcsCalendarAdapter(sectionHeadResId: Int, layoutResId: Int, data: List<Cal
         var isToday = false
         var mIsHeader = false
 
-
         override val isHeader: Boolean
             get() = mIsHeader
-
 
 //
 //        override var itemType = 0
 //
 //        override var isHeader = false
-
     }
 }

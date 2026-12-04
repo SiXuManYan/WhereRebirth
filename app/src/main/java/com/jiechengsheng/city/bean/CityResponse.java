@@ -9,7 +9,7 @@ public class CityResponse {
     public boolean isHot;
     public double lat;
     public double lng;
-    public boolean nativeIsSelected = false ;
+    public boolean nativeIsSelected = false;
 
     public CityResponse() {
     }
@@ -75,7 +75,6 @@ public class CityResponse {
 
     @Override
     public int hashCode() {
-
         return Objects.hash(name);
     }
 }

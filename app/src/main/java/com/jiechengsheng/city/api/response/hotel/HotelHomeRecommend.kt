@@ -9,10 +9,10 @@ import java.util.*
  *
  */
 class HotelHomeRecommend : MultiItemEntity {
-
     companion object {
         /** 0普通列表 */
         val CONTENT_TYPE_COMMON = 0
+
         /** 1外层增加 CardView */
         val CONTENT_TYPE_CARD = 1
     }

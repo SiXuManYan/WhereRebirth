@@ -27,7 +27,8 @@ import com.jiechengsheng.city.features.store.refund.image.StoreRefundAdapter2
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMallRefundOrderDetailBinding
 import android.view.ViewGroup
 
@@ -36,7 +37,6 @@ import android.view.ViewGroup
  * 鍟嗗搧鍞悗璇︽儏
  */
 class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallRefundInfoIVniew {
-
     private lateinit var binding: ActivityMallRefundOrderDetailBinding
 
     /** 鍟嗗搧璁㈠崟id */
@@ -50,9 +50,7 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
     private lateinit var mImageAdapter: StoreRefundAdapter2
 
     companion object {
-
         fun navigation(context: Context, goodOrderId: Int, refundId: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ORDER_ID, goodOrderId)
                 putInt(Constant.PARAM_REFUND_ID, refundId)
@@ -70,7 +68,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
 
     private var alreadyComplaint = false
 
-
     /** 澶勭悊鐢宠瘔 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) {
@@ -79,16 +76,15 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
         }
     }
 
-
     override fun getLayoutId() = R.layout.activity_mall_refund_order_detail
 
     override fun initView() {
-        binding = ActivityMallRefundOrderDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityMallRefundOrderDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         BarUtils.setStatusBarColor(this, Color.WHITE)
         initExtra()
         initContent()
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -97,7 +93,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
         }
     }
 
-
     private fun initContent() {
         // 鐩稿唽
         mImageAdapter = StoreRefundAdapter2()
@@ -105,7 +100,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
             adapter = mImageAdapter
             layoutManager = GridLayoutManager(context, 4, GridLayoutManager.VERTICAL, false)
         }
-
     }
 
     override fun initData() {
@@ -116,7 +110,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
     override fun bindListener() {
         // 鍙栨秷鐢宠
         binding.leftTv.setOnClickListener {
-
             AlertDialog.Builder(this@MallRefundInfoActivity)
                 .setTitle(R.string.prompt)
                 .setMessage(R.string.confirm_cancel_application)
@@ -127,7 +120,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
                 }
                 .setNegativeButton(R.string.cancel) { dialogInterface, i -> dialogInterface.dismiss() }
                 .create().show()
-
         }
 
         // 淇敼鐢宠
@@ -144,9 +136,7 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
                 searchLauncher.launch(intent)
             }
         }
-
     }
-
 
     override fun bindDetail(response: MallRefundInfo) {
         val goods = response.goods
@@ -175,11 +165,9 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
             } else {
                 binding.logisticsContainerLl.visibility = View.GONE
             }
-
         } else {
             binding.logisticsContainerLl.visibility = View.GONE
         }
-
 
         // 鍞悗鍟嗗搧
         GlideUtil.load(this, goods.good_image, binding.dishesItem.orderImageIv, 4)
@@ -206,7 +194,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
                 imageSource = it
             }
             photos.add(apply)
-
         }
         mImageAdapter.setNewInstance(photos)
 
@@ -217,16 +204,19 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
                 binding.leftTv.visibility = View.VISIBLE
                 binding.rightTv.visibility = View.GONE
             }
+
             4 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.visibility = View.VISIBLE
                 binding.rightTv.visibility = View.VISIBLE
             }
+
             8 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.visibility = View.GONE
                 binding.rightTv.visibility = View.VISIBLE
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
@@ -259,8 +249,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
         } else {
             binding.reasonSplitV.visibility = View.GONE
         }
-
-
     }
 
     override fun cancelSuccess() {
@@ -268,7 +256,6 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         finish()
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -281,44 +268,32 @@ class MallRefundInfoActivity : BaseMvpActivity<MallRefundInfoPresenter>(), MallR
                 // 瀹屾垚淇敼銆佹彁浜ゅ敭鍚庯紝鍒锋柊椤甸潰
                 presenter.getData(goodOrderId, refundId)
             }
-            else -> {
 
+            else -> {
             }
         }
     }
-
-
 }
-
 
 interface MallRefundInfoIVniew : BaseMvpView {
     fun bindDetail(response: MallRefundInfo)
     fun cancelSuccess()
-
 }
 
-
 class MallRefundInfoPresenter(private var view: MallRefundInfoIVniew) : BaseMvpPresenter(view) {
-
-
     fun getData(orderId: Int, refundId: Int) {
         requestApi(mRetrofit.mallRefundOrderDetail(orderId, refundId), object : BaseMvpObserver<MallRefundInfo>(view) {
             override fun onSuccess(response: MallRefundInfo) {
                 view.bindDetail(response)
             }
-
         })
     }
-
 
     fun cancelRefund(refundId: Int) {
         requestApi(mRetrofit.cancelRefund(refundId), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
                 view.cancelSuccess()
             }
-
         })
-
     }
-
 }

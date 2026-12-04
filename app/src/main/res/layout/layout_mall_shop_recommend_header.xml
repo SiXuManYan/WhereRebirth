@@ -8,13 +8,11 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/header_rv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         tools:itemCount="2" />
-
 
 </LinearLayout>

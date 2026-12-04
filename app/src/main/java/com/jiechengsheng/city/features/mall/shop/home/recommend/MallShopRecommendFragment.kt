@@ -19,14 +19,15 @@ import com.jiechengsheng.city.features.coupon.center.CouponCenterAdapter
 import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentMallShopRecommendBinding
+
 /**
  * Created by Wangsw  2022/2/24 14:09.
  * 商城店铺推荐
  */
 class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), ShopRecommendView {
-
     private var _binding: FragmentMallShopRecommendBinding? = null
     private val binding get() = _binding!!
 
@@ -53,7 +54,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
     private lateinit var emptyView: EmptyView
 
     companion object {
-
         /**
          * @param shopId 店铺id
          */
@@ -62,13 +62,10 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
 
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_SHOP_ID, shopId)
-
             }
             fragment.arguments = bundle
             return fragment
         }
-
-
     }
 
     override fun getLayoutId() = R.layout.fragment_mall_shop_recommend
@@ -83,10 +80,9 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
         initCouponHeader()
     }
 
-
     private fun initRecommendHeader() {
-
-        recommendHeader = LayoutInflater.from(requireContext()).inflate(R.layout.layout_mall_shop_recommend_header, null, false)
+        recommendHeader =
+            LayoutInflater.from(requireContext()).inflate(R.layout.layout_mall_shop_recommend_header, null, false)
         mAdapter.addHeaderView(recommendHeader)
 
         mRecommendHeaderAdapter = ShopRecommendHeaderAdapter()
@@ -99,10 +95,9 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
         header_rv.adapter = mRecommendHeaderAdapter
     }
 
-
     private fun initCouponHeader() {
-
-        couponHeader = LayoutInflater.from(requireContext()).inflate(R.layout.layout_mall_shop_recommend_header, null, false)
+        couponHeader =
+            LayoutInflater.from(requireContext()).inflate(R.layout.layout_mall_shop_recommend_header, null, false)
         mAdapter.addHeaderView(couponHeader, 0)
 
         mCouponHeaderAdapter = CouponCenterAdapter().apply {
@@ -129,7 +124,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
         }
     }
 
-
     private fun initContent() {
         emptyView = EmptyView(requireContext())
         emptyView.showEmptyDefault()
@@ -145,7 +139,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
                 goodRequest.page = mPage
                 presenter.getMallList(goodRequest)
             }
-
         }
         val gridLayoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
         val decoration = DividerDecoration(ColorUtils.getColor(R.color.transplant), SizeUtils.dp2px(10f), 0, 0)
@@ -154,7 +147,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
             layoutManager = gridLayoutManager
             addItemDecoration(decoration)
         }
-
     }
 
     override fun initData() {
@@ -170,8 +162,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.requestShopCoupon(mShopId)
@@ -217,7 +207,6 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
     }
 
     override fun bindCoupon(response: MutableList<Coupon>) {
-
         if (response.size > 0) {
             couponHeader.visibility = View.VISIBLE
         } else {
@@ -242,6 +231,4 @@ class MallShopRecommendFragment : BaseMvpFragment<ShopRecommendPresenter>(), Sho
         ToastUtils.showShort(message)
         presenter.requestShopCoupon(mShopId)
     }
-
-
 }

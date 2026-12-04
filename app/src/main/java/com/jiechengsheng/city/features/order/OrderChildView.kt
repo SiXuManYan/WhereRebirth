@@ -7,7 +7,7 @@ import com.jiechengsheng.city.api.response.order.OrderListResponse
  * Created by Wangsw  2021/5/12 14:08.
  *
  */
-interface OrderChildView :BaseMvpView{
+interface OrderChildView : BaseMvpView {
     fun bindList(toMutableList: MutableList<OrderListResponse>, lastPage: Boolean)
 
     /** 确认收货 */

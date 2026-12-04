@@ -7,7 +7,6 @@
     android:paddingTop="@dimen/dp_12"
     android:paddingBottom="@dimen/dp_12">
 
-
     <TextView
         android:id="@+id/sku_title_tv"
         android:layout_width="wrap_content"
@@ -19,13 +18,12 @@
         android:textStyle="bold"
         tools:text="颜色" />
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/second_rv"
         tools:itemCount="1"
         android:layout_marginTop="@dimen/dp_16"
         tools:listitem="@layout/item_sku_second"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.widget.verify;
 
-
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.content.Context;
@@ -21,7 +20,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-
 import com.jiechengsheng.city.R;
 
 import java.lang.reflect.Field;
@@ -31,7 +29,6 @@ import java.lang.reflect.Field;
  * </br>
  */
 public class VerificationCodeView extends LinearLayout implements TextWatcher, View.OnKeyListener, View.OnFocusChangeListener {
-
     private Context mContext;
     private OnCodeFinishListener onCodeFinishListener;
 
@@ -292,7 +289,7 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
         //修改光标的颜色（反射）
         if (cursorVisible) {
             try {
-               Field f = TextView.class.getDeclaredField("mCursorDrawableRes");
+                Field f = TextView.class.getDeclaredField("mCursorDrawableRes");
                 f.setAccessible(true);
                 f.set(editText, mCursorDrawable);
             } catch (Exception ignored) {
@@ -314,7 +311,6 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
         }
     }
 
-
     @Override
     public void onFocusChange(View view, boolean b) {
         if (b) {
@@ -324,12 +320,10 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
 
     @Override
     public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
     }
 
     @Override
     public void onTextChanged(CharSequence s, int start, int before, int count) {
-
     }
 
     @Override
@@ -448,7 +442,6 @@ public class VerificationCodeView extends LinearLayout implements TextWatcher, V
             }
         }
     }
-
 
     public class AsteriskPasswordTransformationMethod extends PasswordTransformationMethod {
         @Override

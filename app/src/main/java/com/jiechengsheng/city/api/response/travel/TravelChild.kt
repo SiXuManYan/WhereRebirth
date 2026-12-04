@@ -7,7 +7,6 @@ import java.util.*
  * https://api.jcstest.com/travelapi/v2/travels?category_id=205&search_input=&lat=14.6631685&lng=120.588784
  */
 class TravelChild {
-
     var id = 0
     var image = ArrayList<String>()
     var name = ""
@@ -18,6 +17,4 @@ class TravelChild {
     var tags = ArrayList<String>()
     var comments_count = 0
     var distance = ""
-
-
 }

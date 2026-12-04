@@ -29,9 +29,7 @@ public class HotelPayBean implements Parcelable {
     public String orderId;
     public String trade_no;
 
-
     public HotelPayBean() {
-
     }
 
     protected HotelPayBean(Parcel in) {

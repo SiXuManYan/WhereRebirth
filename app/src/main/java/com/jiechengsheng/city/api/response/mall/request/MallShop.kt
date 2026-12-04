@@ -7,14 +7,14 @@ import android.os.Parcelable
  * Created by Wangsw  2022/1/24 10:48.
  *
  */
-class MallShop(): Parcelable {
-
+class MallShop() : Parcelable {
     var id = 0
 
-    var title =  ""
-    var image =  ""
-    var logo =  ""
-    var desc =  ""
+    var title = ""
+    var image = ""
+    var logo = ""
+    var desc = ""
+
     /** 店铺状态（0-关闭，1-正常） */
     var status = 1
 
@@ -25,7 +25,7 @@ class MallShop(): Parcelable {
     var address = ""
 
     /** 资质 */
-    var qualification:String? = ""
+    var qualification: String? = ""
 
     /** 客服名称 */
     var nickname = ""
@@ -74,6 +74,4 @@ class MallShop(): Parcelable {
             return arrayOfNulls(size)
         }
     }
-
-
 }

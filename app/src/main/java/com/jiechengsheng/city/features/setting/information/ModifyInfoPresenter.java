@@ -22,7 +22,6 @@ import okhttp3.RequestBody;
  * Created by Wangsw  2021/2/4 12:00.
  */
 public class ModifyInfoPresenter extends BaseMvpPresenter {
-
     private ModifyInfoView mView;
 
     public ModifyInfoPresenter(ModifyInfoView baseMvpView) {
@@ -31,14 +30,12 @@ public class ModifyInfoPresenter extends BaseMvpPresenter {
     }
 
     public void uploadFile(String fileDirPath, String nickName) {
-
         // 参照 https://blog.csdn.net/zhijiandedaima/article/details/84587291
         File file = new File(fileDirPath);
         RequestBody requestFile = RequestBody.create(MediaType.parse("image/jpg"), file);
         MultipartBody.Part body = MultipartBody.Part.createFormData("file", file.getName(), requestFile);
         String type = "1";
         RequestBody description = RequestBody.create(MediaType.parse("multipart/form-data"), type);
-
 
         requestApi(mRetrofit.uploadFile(description, body), new BaseMvpObserver<UploadFileResponse>(mView) {
             @Override
@@ -47,12 +44,8 @@ public class ModifyInfoPresenter extends BaseMvpPresenter {
 
                 mView.uploadFileSuccess(link);
                 modifyInfo(link, nickName);
-
             }
-
         });
-
-
     }
 
     public void modifyInfo(String link, String nickName) {
@@ -77,6 +70,4 @@ public class ModifyInfoPresenter extends BaseMvpPresenter {
             }
         });
     }
-
-
 }

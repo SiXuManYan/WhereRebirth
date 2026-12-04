@@ -14,33 +14,28 @@ public class VersionResponse {
     }
     */
 
-
     /**
      * 新版本号
      */
-    public String  new_version = "";
+    public String new_version = "";
 
     /**
      * 下载url
      */
-    public String  download_url = "";
+    public String download_url = "";
 
     /**
      * 更新描述
      */
-    public String  update_desc = "";
+    public String update_desc = "";
 
     /**
      * 是否为强制更新（true:是，false:否）
      */
-    public boolean  is_force_install;
+    public boolean is_force_install;
 
     /**
      * 显示状态（true:显示，false:不显示）
      */
-    public boolean  status;
-
-
-
-
+    public boolean status;
 }

@@ -24,11 +24,6 @@ public class BannerResponse implements BaseBannerInfo {
 
     public String h5_link;
 
-
-
-
-
-
     @Override
     public Object getXBannerUrl() {
         return src;

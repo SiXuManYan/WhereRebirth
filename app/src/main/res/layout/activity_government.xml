@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_45"
@@ -25,7 +24,6 @@
             android:layout_marginEnd="@dimen/dp_8"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_black" />
-
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -60,7 +58,6 @@
                 android:textColorHint="@color/grey_999999"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -71,9 +68,7 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_close_circle" />
 
-
         </RelativeLayout>
-
 
     </RelativeLayout>
 
@@ -105,18 +100,15 @@
         tools:listitem="@layout/item_store_third_category"
         tools:visibility="visible" />
 
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
 
         <fragment
             android:id="@+id/map"
             android:name="com.google.android.gms.maps.SupportMapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-
 
         <!--
 
@@ -160,7 +152,6 @@
 
             </LinearLayout>
 
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
@@ -172,7 +163,6 @@
                 android:layout_height="wrap_content" />
 
         </LinearLayout>
-
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/bottom_sheet_rv"
@@ -187,8 +177,6 @@
             tools:itemCount="1"
             tools:listitem="@layout/item_mechanism" />
 
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
 
 </LinearLayout>

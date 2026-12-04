@@ -39,7 +39,6 @@
             android:textSize="@dimen/sp_15"
             tools:text="James James James James James James " />
 
-
         <LinearLayout
             android:id="@+id/star_ll"
             android:layout_width="wrap_content"
@@ -65,7 +64,6 @@
                 app:rsv_strokeWidth="0dp" />
         </LinearLayout>
 
-
         <LinearLayout
             android:id="@+id/score_ll"
             android:layout_width="match_parent"
@@ -84,7 +82,6 @@
                 android:textSize="@dimen/sp_16"
                 android:textStyle="bold"
                 tools:text="4.5" />
-
 
             <TextView
                 android:id="@+id/score_retouch_tv"
@@ -107,7 +104,6 @@
                 tools:text="170条评论" />
 
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/distance_ll"
@@ -147,7 +143,6 @@
 
         </LinearLayout>
 
-
         <LinearLayout
             android:id="@+id/tag_ll"
             android:layout_width="match_parent"
@@ -170,9 +165,7 @@
                 android:textSize="@dimen/sp_12"
                 tools:text="tab" />
 
-
         </LinearLayout>
-
 
         <TextView
             android:id="@+id/price_tv"
@@ -184,8 +177,6 @@
             android:textSize="@dimen/sp_12"
             tools:text="6666666666666" />
 
-
     </LinearLayout>
-
 
 </LinearLayout>

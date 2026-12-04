@@ -34,7 +34,8 @@ import com.jiechengsheng.city.view.XBanner.XBanner
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import pl.droidsonroids.gif.GifImageView
+import pl.droidsonroids.gif.GifImageView
+
 import com.jiechengsheng.city.databinding.ActivityTravelHomeBinding
 import android.view.ViewGroup
 
@@ -42,10 +43,9 @@ import android.view.ViewGroup
  * Created by Wangsw  2021/9/13 11:14.
  * 旅游首页
  */
-class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeView, SwipeRefreshLayout.OnRefreshListener {
-
+class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeView,
+    SwipeRefreshLayout.OnRefreshListener {
     private lateinit var binding: ActivityTravelHomeBinding
-
 
     private var categories: ArrayList<Int> = ArrayList()
 
@@ -59,7 +59,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
     private lateinit var mModuleAdapter: TravelModuleAdapter
 
     override fun isStatusDark() = true
-
 
     override fun getLayoutId() = R.layout.activity_travel_home
 
@@ -81,7 +80,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
                 if (category.nativeIsWebType) {
                     WebViewActivity.navigation(this@TravelHomeActivity, Html5Url.TOURISM_MANAGEMENT_URL)
                 } else {
-
                     when (category.type) {
                         1 -> {
                             // 酒店
@@ -89,13 +87,12 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
                                 putInt(Constant.PARAM_CATEGORY_ID, childId)
                             })
                         }
+
                         2 -> {
                             TravelMapActivity.navigation(this@TravelHomeActivity, childId)
                         }
                     }
                 }
-
-
             }
         }
 
@@ -107,7 +104,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
             }
             adapter = mModuleAdapter
         }
-
     }
 
     private fun initScroll() {
@@ -120,7 +116,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
             }
         })
         binding.swipeLayout.postDelayed({ binding.swipeLayout.isEnabled = false }, 200)
-
     }
 
     /** 轮播图 */
@@ -133,9 +128,15 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
             .setUpIndicatorSize(6, 6)
             .setIndicatorGravity(XBanner.INDICATOR_CENTER)
             .setImageLoader(object : AbstractUrlLoader() {
-                override fun loadImages(context: Context, url: String, image: ImageView) = GlideUtil.load(context, url, image, 4)
+                override fun loadImages(context: Context, url: String, image: ImageView) =
+                    GlideUtil.load(context, url, image, 4)
 
-                override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) =
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) =
                     GlideUtil.load(context, url, gifImageView, 4)
             })
     }
@@ -180,28 +181,33 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
                     HomeRecommendResponse.MODULE_TYPE_1_HOTEL -> {
                         val dialog = JcsCalendarDialog()
                         dialog.initCalendar()
-                        HotelDetailActivity2.navigation(this@TravelHomeActivity, data.id, dialog.startBean, dialog.endBean)
-
+                        HotelDetailActivity2.navigation(
+                            this@TravelHomeActivity,
+                            data.id,
+                            dialog.startBean,
+                            dialog.endBean
+                        )
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_2_SERVICE -> {
                         startActivity(MechanismActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_ID, data.id)
                         })
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_3_FOOD -> {
                         startActivity(RestaurantDetailActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_ID, data.id)
                         })
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_4_TRAVEL -> {
                         TravelDetailActivity.navigation(this@TravelHomeActivity, data.id)
                     }
                 }
-
             }
         }
     }
-
 
     override fun initData() {
         presenter = TravelHomePresenter(this)
@@ -212,15 +218,11 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
     }
 
     override fun bindListener() {
-
     }
-
 
     override fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>) {
         binding.topBanner.setImageUrls(bannerUrls)
         binding.topBanner.setBannerPageListener(object : XBanner.BannerPageListener {
-
-
             override fun onBannerDragging(item: Int) = Unit
 
             override fun onBannerIdle(item: Int) = Unit
@@ -229,7 +231,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
                 val data = response[item]
                 BusinessUtils.handleBannerClick(this@TravelHomeActivity, data)
             }
-
         }).start()
     }
 
@@ -256,7 +257,6 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
         presenter.getRecommendList()
     }
 
-
     override fun onPause() {
         super.onPause()
         binding.topBanner?.pause()
@@ -271,6 +271,4 @@ class TravelHomeActivity : BaseMvpActivity<TravelHomePresenter>(), TravelHomeVie
         super.onResume()
         binding.topBanner?.startPlayIfNeeded()
     }
-
-
 }

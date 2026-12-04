@@ -14,7 +14,8 @@ import com.jiechengsheng.city.features.refund.add.verify.RefundBindVerifyActivit
 import com.jiechengsheng.city.utils.Constant
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
+import org.greenrobot.eventbus.ThreadMode
+
 import com.jiechengsheng.city.databinding.ActivityRefundChannelBankFormBinding
 import android.view.ViewGroup
 
@@ -24,7 +25,6 @@ import android.view.ViewGroup
  */
 @Deprecated("新版绑定退款渠道不必区分银行和第三方")
 class BankChannelFormActivity : BaseActivity() {
-
     private lateinit var binding: ActivityRefundChannelBankFormBinding
 
     /** 渠道名 */
@@ -42,7 +42,6 @@ class BankChannelFormActivity : BaseActivity() {
     /** 账号 */
     private var accountNumber = ""
 
-
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val bundle = it.data?.extras ?: return@registerForActivityResult
         when (it.resultCode) {
@@ -51,18 +50,16 @@ class BankChannelFormActivity : BaseActivity() {
                 bankAllName = bundle.getString(Constant.PARAM_BANK_ALL_NAME, "")
                 binding.selectBankTv.text = bankAllName
             }
-
         }
-
     }
-
 
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_refund_channel_bank_form
 
     override fun initView() {
-        binding = ActivityRefundChannelBankFormBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityRefundChannelBankFormBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initExtra()
         binding.userNameEt.addTextChangedListener(
             afterTextChanged = {
@@ -76,7 +73,6 @@ class BankChannelFormActivity : BaseActivity() {
                 handleAlpha()
             }
         )
-
     }
 
     private fun initExtra() {
@@ -96,14 +92,18 @@ class BankChannelFormActivity : BaseActivity() {
         } else {
             binding.nextTv.alpha = 0.5f
         }
-
     }
 
     override fun initData() = Unit
 
     override fun bindListener() {
         binding.selectBankTv.setOnClickListener {
-            launcher.launch(Intent(this, BankListActivity::class.java).putExtra(Constant.PARAM_BANK_SHORT_NAME, bankShortName))
+            launcher.launch(
+                Intent(this, BankListActivity::class.java).putExtra(
+                    Constant.PARAM_BANK_SHORT_NAME,
+                    bankShortName
+                )
+            )
         }
 
         binding.nextTv.setOnClickListener {
@@ -140,5 +140,4 @@ class BankChannelFormActivity : BaseActivity() {
             }
         }
     }
-
 }

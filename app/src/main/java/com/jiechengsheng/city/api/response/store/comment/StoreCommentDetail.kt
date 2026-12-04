@@ -5,15 +5,12 @@ package com.jiechengsheng.city.api.response.store.comment
  *
  */
 class StoreCommentDetail {
-
-
     var id = 0
-    var star :Float= 0f
+    var star: Float = 0f
     var content = ""
     var merchant_review = ""
     var shop_title = ""
-    var shop_images  :ArrayList<String> = ArrayList()
+    var shop_images: ArrayList<String> = ArrayList()
 
-    var images :ArrayList<String> = ArrayList()
-
+    var images: ArrayList<String> = ArrayList()
 }

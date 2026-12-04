@@ -17,11 +17,10 @@ import com.jiechengsheng.city.utils.SPKey
  */
 interface MineView : BaseMvpView {
     fun bindUnreadMessageCount(totalCount: Int, systemCount: Int)
-    fun bindUserInfo( response: UserInfoResponse)
+    fun bindUserInfo(response: UserInfoResponse)
 }
 
 class MinePresenter(var view: MineView) : BaseMvpPresenter(view) {
-
     /**
      * 获取未读消息总数
      */
@@ -29,22 +28,17 @@ class MinePresenter(var view: MineView) : BaseMvpPresenter(view) {
         if (!User.isLogon()) {
             return
         }
-        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view,false) {
+        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view, false) {
             override fun onSuccess(response: UnReadMessage) {
                 val apiUnreadMessageCount = response.count
 
                 view.bindUnreadMessageCount(apiUnreadMessageCount, apiUnreadMessageCount)
-
-
             }
 
             override fun onError(e: Throwable) {
-                view.bindUnreadMessageCount(0,0)
+                view.bindUnreadMessageCount(0, 0)
             }
-
         })
-
-
     }
 
     /**
@@ -62,14 +56,11 @@ class MinePresenter(var view: MineView) : BaseMvpPresenter(view) {
         })
     }
 
-
-
     /**
      * 保存用户数据
      *
      */
     private fun saveData(response: UserInfoResponse) {
-
         // 邀请链接
         SPUtils.getInstance().put(SPKey.K_INVITE_LINK, response.invite_link)
 
@@ -92,14 +83,10 @@ class MinePresenter(var view: MineView) : BaseMvpPresenter(view) {
             .integral(response.integral)
             .rongData(response.rongData).build()
 
-
         val whereApp = Utils.getApp() as BaseApplication
         whereApp.database.userDao().addUser(user)
         User.update()
 
         // 刷新融云用户信息
-
     }
-
-
 }

@@ -15,20 +15,19 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.integral.activitys.child.IntegralChildFragment
 import com.jiechengsheng.city.features.integral.record.IntegralRecordActivity
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityActivityCenterBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/9/21 10:10.
  * 活动中心
  */
 class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), ActivityCenterView {
-
     private lateinit var binding: ActivityActivityCenterBinding
 
-
     private var tabTitles = ArrayList<IntegralTag>()
-
 
     override fun isStatusDark() = true
 
@@ -38,7 +37,6 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
 
     override fun getLayoutId() = R.layout.activity_activity_center
 
-
     override fun initView() {
         binding = ActivityActivityCenterBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
 
@@ -46,9 +44,7 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
         pagerAdapter = InnerPagerAdapter(supportFragmentManager, 0)
     }
 
-
     private fun initFilter() {
-
         mThirdAdapter = CenterTagAdapter()
         binding.tabRv.apply {
             adapter = mThirdAdapter
@@ -56,7 +52,6 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(8f), 0, 0))
         }
     }
-
 
     override fun bindTab(response: ArrayList<IntegralTag>) {
         mThirdAdapter.setNewInstance(response)
@@ -83,8 +78,6 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
                 category.nativeIsSelected = index == position
             }
             mThirdAdapter.notifyDataSetChanged()
-
-
         }
         binding.pager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
@@ -103,14 +96,11 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
         binding.recordTv.setOnClickListener {
             startActivity(IntegralRecordActivity::class.java)
         }
-
-
     }
 
     override fun bindIntegral(integral: String) {
         binding.balanceTv.text = integral
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -118,20 +108,16 @@ class ActivityCenterActivity : BaseMvpActivity<ActivityCenterPresenter>(), Activ
             EventCode.EVENT_REFRESH_INTEGRAL -> {
                 presenter.getUserInfo()
             }
+
             else -> {}
         }
-
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
-
         override fun getPageTitle(position: Int): CharSequence = tabTitles[position].title
 
         override fun getItem(position: Int): Fragment = IntegralChildFragment().apply { type = position }
 
         override fun getCount(): Int = tabTitles.size
     }
-
 }

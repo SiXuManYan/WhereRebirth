@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.mine.adapter
 
-
 import com.chad.library.adapter.base.BaseQuickAdapter
 import com.chad.library.adapter.base.viewholder.BaseViewHolder
 import com.jiechengsheng.city.R

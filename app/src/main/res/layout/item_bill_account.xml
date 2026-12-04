@@ -5,7 +5,6 @@
     android:background="@color/white"
     android:padding="@dimen/dp_16">
 
-
     <LinearLayout
         android:layout_toStartOf="@+id/edit_tv"
         android:layout_width="match_parent"
@@ -27,7 +26,6 @@
             android:textSize="@dimen/sp_11"
             android:textStyle="bold" />
 
-
         <TextView
             android:id="@+id/first_field_tv"
             android:layout_width="match_parent"
@@ -38,7 +36,6 @@
             android:text="@string/default_account"
             android:textColor="@color/black_333333"
             android:textSize="@dimen/sp_13" />
-
 
         <TextView
             android:id="@+id/second_field_tv"
@@ -53,8 +50,6 @@
 
     </LinearLayout>
 
-
-
     <TextView
         android:id="@+id/edit_tv"
         android:layout_width="@dimen/dp_48"
@@ -67,6 +62,5 @@
         android:text="@string/edit"
         android:textColor="@color/blue_377BFF"
         android:textSize="@dimen/sp_12" />
-
 
 </RelativeLayout>

@@ -18,15 +18,10 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class HotelRoomAdapter : BaseQuickAdapter<HotelRoomListResponse, BaseViewHolder>(R.layout.item_hotel_room) {
-    
-
     override fun convert(holder: BaseViewHolder, item: HotelRoomListResponse) {
-
-
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         loadImage(item, image_iv)
-
 
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         val room_desc_tv = holder.getView<TextView>(R.id.room_desc_tv)
@@ -38,20 +33,17 @@ class HotelRoomAdapter : BaseQuickAdapter<HotelRoomListResponse, BaseViewHolder>
 
         title_tv.text = item.name
         room_desc_tv.text = item.hotel_room_type
-        BusinessUtils.setNowPriceAndOldPrice(item.price,item.original_cost,price_tv,original_price_tv)
-        inventory_tv.text = context.getString(R.string.surplus_format , item.remain_room_num)
+        BusinessUtils.setNowPriceAndOldPrice(item.price, item.original_cost, price_tv, original_price_tv)
+        inventory_tv.text = context.getString(R.string.surplus_format, item.remain_room_num)
 
-
-        booking_tv.visibility =   if (item.room_show_status == 1) {
+        booking_tv.visibility = if (item.room_show_status == 1) {
             View.VISIBLE
-        }else {
+        } else {
             View.GONE
         }
 
-
-        initTag(item,tag_ll)
+        initTag(item, tag_ll)
     }
-
 
     /**
      * 图片
@@ -71,7 +63,10 @@ class HotelRoomAdapter : BaseQuickAdapter<HotelRoomListResponse, BaseViewHolder>
         }
 
         data.tags.forEach {
-            val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
             params.marginEnd = SizeUtils.dp2px(2f)
             val tv = TextView(context).apply {
                 layoutParams = params
@@ -85,6 +80,4 @@ class HotelRoomAdapter : BaseQuickAdapter<HotelRoomListResponse, BaseViewHolder>
             tag_ll.addView(tv)
         }
     }
-
-
 }

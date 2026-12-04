@@ -33,7 +33,6 @@ interface MallCartView : BaseMvpView,
     OnChildSelectClick,
     OnGroupSelectClick,
     OnChildReselectSkuClick {
-
     fun bindData(data: MutableList<MallCartGroup>, lastPage: Boolean)
     fun changeNumberSuccess()
     fun deleteSuccess()
@@ -49,13 +48,11 @@ interface MallCartView : BaseMvpView,
 
     /** 无失效商品 */
     fun bindExpiredEmpty()
-
 }
 
 class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int) {
-        requestApi(mRetrofit.mallCartList(page), object : BaseMvpObserver<PageResponse<MallCartGroup>>(view,page) {
+        requestApi(mRetrofit.mallCartList(page), object : BaseMvpObserver<PageResponse<MallCartGroup>>(view, page) {
             override fun onSuccess(response: PageResponse<MallCartGroup>) {
                 val isLastPage = response.lastPage == page
                 val data = response.data
@@ -70,18 +67,13 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
      */
     @SuppressLint("NotifyDataSetChanged")
     fun handleSelectAll(adapter: MallCartAdapter, select: Boolean) {
-
-
         val editMode = adapter.isEditMode
-
-
 
         adapter.data.forEachIndexed { index, it ->
 
             if (adapter.getItemViewType(index) == 1) {
                 return@forEachIndexed
             }
-
 
             if (editMode) {
                 it.nativeIsSelectEdit = select
@@ -107,14 +99,11 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
     fun getSelectedCount(adapter: MallCartAdapter): Int {
         var count = 0
 
-
-
         adapter.data.forEachIndexed { index, it ->
 
             if (adapter.getItemViewType(index) == 1) {
                 return@forEachIndexed
             }
-
 
             it.gwc.forEach { child ->
                 if (child.nativeIsSelect) {
@@ -125,10 +114,7 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
         return count
     }
 
-
     fun getSelectedData(adapter: MallCartAdapter): ArrayList<MallCartGroup> {
-
-
         val selectData: ArrayList<MallCartGroup> = ArrayList()
 
         adapter.data.forEachIndexed { index, it ->
@@ -142,7 +128,7 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
                 title = it.title
                 nativeIsSelect = true
                 delivery_fee = it.delivery_fee
-                nativeExpiredData =  ArrayList<MallExpired>()
+                nativeExpiredData = ArrayList<MallExpired>()
             }
 
             it.gwc.forEach { child ->
@@ -154,17 +140,14 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
             if (group.gwc.isNotEmpty()) {
                 selectData.add(group)
             }
-
         }
         return selectData
     }
-
 
     /**
      * 处理价格
      */
     fun handlePrice(adapter: MallCartAdapter): BigDecimal {
-
         var totalPrice: BigDecimal = BigDecimal.ZERO
         adapter.data.forEachIndexed { index, data ->
 
@@ -174,7 +157,6 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
 
             data.gwc.forEach {
                 if (it.nativeIsSelect && it.nativeEnable) {
-
                     val price = it.specs_info!!.price
 
                     val goodNum = it.good_num
@@ -190,22 +172,18 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
      * 修改购物车商品数量
      */
     fun changeCartNumber(cartId: Int, number: Int) {
-
         requestApi(mRetrofit.changeMallCartNumber(cartId, number), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
                 ToastUtils.showShort(StringUtils.getString(R.string.successful_operation))
                 view.changeNumberSuccess()
             }
-
         })
     }
-
 
     /**
      * 顶级是否全部选中
      */
     fun checkSelectAll(adapter: MallCartAdapter): Boolean {
-
         val editMode = adapter.isEditMode
 
         val result = ArrayList<Boolean>()
@@ -234,7 +212,7 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
      * 清空购物车
      * @param clear 0清空正常商品 1清空失效商品
      */
-    fun clearStoreCart(clear:Int) {
+    fun clearStoreCart(clear: Int) {
         requestApi(mRetrofit.clearMallCart(clear), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 ToastUtils.showShort(StringUtils.getString(R.string.successful_operation))
@@ -279,13 +257,11 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
         })
     }
 
-
     fun changeSku(cartId: Int, specsId: Int, number: Int, mallSpecs: MallSpecs) {
         requestApi(mRetrofit.changeMallSku(cartId, specsId, number), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.changeSkuSuccess(mallSpecs, number)
             }
-
         })
     }
 
@@ -302,10 +278,6 @@ class MallCartPresenter(private var view: MallCartView) : BaseMvpPresenter(view)
                 }
                 view.bindExpired(apply)
             }
-
         })
-
     }
-
-
 }

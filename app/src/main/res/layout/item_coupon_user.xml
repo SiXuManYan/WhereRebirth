@@ -22,7 +22,6 @@
         android:paddingStart="@dimen/dp_16"
         android:paddingEnd="@dimen/dp_16">
 
-
         <TextView
             android:id="@+id/type_tv"
             android:layout_width="wrap_content"
@@ -38,7 +37,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_11" />
 
-
         <TextView
             android:id="@+id/name_tv"
             android:layout_width="wrap_content"
@@ -51,7 +49,6 @@
             android:textSize="@dimen/sp_16"
             android:textStyle="bold"
             tools:text="优惠优惠券名称优惠券啊名称…" />
-
 
         <TextView
             android:id="@+id/time_tv"
@@ -79,7 +76,6 @@
             android:textSize="@dimen/sp_12"
             app:drawableEndCompat="@mipmap/ic_coupon_next" />
 
-
     </LinearLayout>
 
     <LinearLayout
@@ -90,7 +86,6 @@
         android:gravity="center"
         android:orientation="vertical"
         tools:background="@mipmap/ic_coupon_right_blue">
-
 
         <TextView
             android:id="@+id/price_tv"
@@ -113,7 +108,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14" />
 
-
         <TextView
             android:id="@+id/threshold_tv"
             android:layout_width="match_parent"
@@ -130,6 +124,5 @@
             android:textSize="@dimen/sp_11"
             tools:text="Full 65 asdasasdsad" />
     </LinearLayout>
-
 
 </LinearLayout>

@@ -4,10 +4,8 @@
     <string name="im_unavailable_message">The IM SDK has been removed, so messages cannot be sent at this time.</string>
     <string name="app_name">Where</string>
 
-
     <!-- Google 服务Api密钥 -->
     <string name="maps_api_key">YOUR_GOOGLE_MAPS_API_KEY</string>
-
 
     <string name="permission_rationale_location">Access to the location service is required to demonstrate the \'my location\' feature, which shows your current location on the map.</string>
     <string name="location_permission_denied">This sample requires location permission to enable the \'my location\' layer. Please try again and grant access to use the location.\nIf the permission has been permanently denied, it can be enabled from the System Settings > Apps > \'Google Maps API Demos\'.</string>
@@ -401,10 +399,7 @@
 2. In order to recommend content and display information to you based on your location, we may apply for location permissions from you.\n\n
 3. In order to help you call complaints or other consultation hotlines in the APP, we may apply for the call permission. This permission does not collect private information and is only used when you use the aforementioned functions.\n\n</string>
 
-
-
     <string name="use_agreement_content_last">6. The above permissions and sensitive permissions such as cameras, GPS, cameras, albums, microphones, storage space, etc. will not be enabled by default or forcibly to collect information. Only express authorization will be used for the realization of functions or services. You can refuse and Does not affect your continued use of Where.</string>
-
 
     <string name="personal_information_protection_guidelines_update">Dear user, thank you for trusting and using Where, we have formulated &#160;[User Agreement]&#160;[Disclaimer]&#160; and &#160;[Privacy Policy]&#160; in accordance with relevant laws , please read carefully and fully understand the relevant terms before you click to agree. \n\n
 Clicking the Agree button means that you have agreed to the above agreement and the following agreements. \n\n
@@ -420,7 +415,6 @@ Disclaimer\n\n
 This application does not guarantee the authenticity, accuracy, completeness and timeliness of the information, and users need to verify it by themselves and bear the risks and losses of use. This application does not represent government entities and does not assume responsibility for government actions. Not responsible for any legal issues arising from the use of this application. The ownership, operation rights and interpretation rights of this application belong to this application, and the content of this application shall not be used without written permission. \n\n
 CLOUDTECH ADVERTISING INC.
 </string>
-
 
     <string name="agree_and_continue">Agree and continue</string>
     <string name="disagree">Disagree</string>
@@ -579,7 +573,6 @@ CLOUDTECH ADVERTISING INC.
     <string name="status_to_use">To use</string>
     <string name="status_shops_confirming">Shops Confirming</string>
 
-
     <!-- 状态描述文字 -->
     <string name="store_status_desc_13">The transaction is closed and the platform has not received your payment.</string>
     <string name="store_status_desc_7">The transaction is failed and the platform has not received your payment.</string>
@@ -681,7 +674,6 @@ Gentleman must let go</string>
     <string name="comment_format">Comment&#160;&#160;%1$d</string>
 
     <string name="bills_payment">Bills Payment</string>
-
 
     <string name="bill_status_1">Confirming</string>
     <string name="bill_status_2">Paying</string>
@@ -1113,7 +1105,6 @@ Gentleman must let go</string>
     <string name="edu_level">Education Level</string>
     <string name="select_degree">Choose A Degree</string>
     <string name="choose_work_start_time">Select work start time</string>
-
 
     <string name="january">January</string>
     <string name="february">February</string>

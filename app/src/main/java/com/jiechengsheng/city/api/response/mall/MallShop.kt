@@ -18,22 +18,17 @@ class MallShopCategory {
     var level = ArrayList<MallShopCategory>()
 }
 
-
 class MallShopRecommend {
-
     var img = ""
-    var goods_id :Int ?= null
+    var goods_id: Int? = null
 
     /**
      * 跳转类型
      */
     var type = 0
-
 }
 
-
 class ShopRecommend : MultiItemEntity {
-
     companion object {
         var TYPE_CARD = 0
         var TYPE_BANNER = 1
@@ -41,15 +36,10 @@ class ShopRecommend : MultiItemEntity {
 
     var recommend = ArrayList<MallShopRecommend>()
 
-
     override val itemType: Int
         get() = if (recommend.size > 1) {
             TYPE_BANNER
         } else {
             TYPE_CARD
         }
-
-
 }
-
-

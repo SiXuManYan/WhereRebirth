@@ -8,13 +8,7 @@ import com.jiechengsheng.city.api.network.BaseMvpView
  *
  */
 interface CallChargesView : BaseMvpView {
-
 }
 
-
 class CallChargesPresenter(var view: CallChargesView) : BaseMvpPresenter(view) {
-
-
-
-
 }

@@ -8,15 +8,16 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.collection.city.CollectionFragment
 import com.jiechengsheng.city.features.collection.good.CollectionGoodFragment
-import com.jiechengsheng.city.features.collection.shop.CollectionShopFragment
+import com.jiechengsheng.city.features.collection.shop.CollectionShopFragment
+
 import com.jiechengsheng.city.databinding.ActitiyCollectionBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/11/16 15:48.
  * 我的收藏
  */
 class CollectionActivity : BaseMvpActivity<CollectionPresenter>(), CollectionView {
-
     private lateinit var binding: ActitiyCollectionBinding
 
     val TAB_TITLES =
@@ -39,7 +40,6 @@ class CollectionActivity : BaseMvpActivity<CollectionPresenter>(), CollectionVie
             adapter = InnerPagerAdapter(supportFragmentManager, 0)
         }
         binding.tabs.setViewPager(binding.pager)
-
     }
 
     override fun initData() = Unit
@@ -47,29 +47,26 @@ class CollectionActivity : BaseMvpActivity<CollectionPresenter>(), CollectionVie
     override fun bindListener() = Unit
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = TAB_TITLES[position]
 
         override fun getItem(position: Int): Fragment {
-
             return when (position) {
                 0, 1, 2 -> {
                     CollectionFragment().apply {
                         type = position + 1
                     }
                 }
+
                 3 -> {
                     CollectionGoodFragment()
                 }
+
                 else -> {
                     CollectionShopFragment()
                 }
             }
-
-
         }
 
         override fun getCount(): Int = TAB_TITLES.size
     }
-
 }

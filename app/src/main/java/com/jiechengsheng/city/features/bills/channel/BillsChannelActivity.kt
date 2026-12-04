@@ -16,23 +16,22 @@ import com.jiechengsheng.city.features.bills.charges.CallChargesActivity
 import com.jiechengsheng.city.features.bills.form.BillsFormActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityNoRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/6/8 15:28.
  * 水电网费缴费渠道列表
  */
 class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChannelView, OnItemClickListener {
-
     private lateinit var binding: ActivityNoRefreshListBinding
-
 
     /**
      * 账单类型（1-话费，2-水费，3-电费，4-网费）
      */
     private var billsType = 0
-
 
     /** 水电网费 */
     private lateinit var mCommonAdapter: BillsChannelAdapter
@@ -40,7 +39,7 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
     /** 话费 */
     private lateinit var mCallAdapter: CallChargesChannelAdapter
 
-    private lateinit var emptyView:EmptyView
+    private lateinit var emptyView: EmptyView
 
     override fun getLayoutId() = R.layout.activity_no_refresh_list
 
@@ -62,7 +61,6 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(this).apply {
             showEmptyDefault()
             addEmptyList(this)
@@ -77,19 +75,21 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
         }
 
         binding.recycler.apply {
-
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f),
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f),
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
 
         if (billsType == 1) {
             binding.recycler.adapter = mCallAdapter
             mCallAdapter.setEmptyView(emptyView)
-
         } else {
-            binding.recycler. adapter = mCommonAdapter
+            binding.recycler.adapter = mCommonAdapter
             mCommonAdapter.setEmptyView(emptyView)
         }
     }
@@ -100,7 +100,6 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
     }
 
     override fun bindListener() {
-
     }
 
     override fun bindCommonData(response: ArrayList<BillsChannel>) {
@@ -118,27 +117,23 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
     }
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         if (billsType == 1) {
-
             val data = mCallAdapter.data[position]
             CallChargesActivity.navigation(this, data)
         } else {
-
             val data = mCommonAdapter.data[position]
             if (!data.Status) {
                 ToastUtils.showShort(R.string.channel_not_supported)
                 return
             }
-            BillsFormActivity.navigation(this,
+            BillsFormActivity.navigation(
+                this,
                 data.BillerTag, data.Description,
                 data.ServiceCharge.toDouble(), data.FieldDetails,
-                billsType)
+                billsType
+            )
         }
-
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -150,8 +145,5 @@ class BillsChannelActivity : BaseMvpActivity<BillsChannelPresenter>(), BillsChan
                 finish()
             }
         }
-
     }
-
-
 }

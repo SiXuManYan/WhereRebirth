@@ -14,8 +14,6 @@ import java.util.*
  *
  */
 class CategoryEditPresenter(private var view: CategoryEditView) : BaseMvpPresenter(view) {
-
-
     fun getEditableCategory() {
         val deviceId = MD5Tool.getFakerAndroidUuid()
         requestApi(mRetrofit.getEditableCategory(deviceId), object : BaseMvpObserver<UserCategory>(view) {
@@ -25,18 +23,14 @@ class CategoryEditPresenter(private var view: CategoryEditView) : BaseMvpPresent
                 }
                 view.bindFollowData(response.follow)
                 view.bindUnFollowData(response.unfollow)
-
             }
         })
-
-
     }
 
     /**
      * 关注分类
      */
     fun followCategory(newFollow: MutableList<Category>) {
-
         val ids = ArrayList<Int>()
 
         newFollow.forEach {
@@ -49,11 +43,8 @@ class CategoryEditPresenter(private var view: CategoryEditView) : BaseMvpPresent
         }
         requestApi(mRetrofit.followCategory(request), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
-              view.followSuccess()
+                view.followSuccess()
             }
         })
-
     }
-
-
 }

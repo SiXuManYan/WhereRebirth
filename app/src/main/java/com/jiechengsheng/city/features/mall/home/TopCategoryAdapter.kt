@@ -11,14 +11,10 @@ import com.jiechengsheng.city.api.response.mall.MallCategory
  *
  */
 class TopCategoryAdapter : BaseQuickAdapter<MallCategory, BaseViewHolder>(R.layout.item_address_time) {
-
-
     override fun convert(holder: BaseViewHolder, item: MallCategory) {
-
         val time_tv = holder.getView<CheckedTextView>(R.id.time_tv)
 
         time_tv.text = item.name
         time_tv.isChecked = item.nativeIsSelected
-
     }
 }

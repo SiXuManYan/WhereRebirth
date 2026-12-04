@@ -15,10 +15,7 @@ interface RestaurantHomeView : BaseMvpView,
     GoogleMap.OnMyLocationButtonClickListener,
     GoogleMap.OnMyLocationClickListener,
     GoogleMap.OnMarkerClickListener,
-    GoogleMap.OnInfoWindowClickListener
-{
-
-
+    GoogleMap.OnInfoWindowClickListener {
     fun bindList(data: MutableList<RestaurantResponse>, isLastPage: Boolean)
     fun bindMakerList(response: MutableList<RestaurantResponse>)
 }

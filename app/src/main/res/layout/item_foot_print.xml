@@ -9,7 +9,6 @@
     android:paddingStart="@dimen/dp_15"
     android:paddingEnd="@dimen/dp_15">
 
-
     <ImageView
         android:id="@+id/image_iv"
         android:layout_width="@dimen/dp_98"
@@ -42,6 +41,5 @@
         android:textColor="@color/grey_999999"
         android:textSize="@dimen/sp_11"
         tools:text="Ivana,Cagayan Valley" />
-
 
 </RelativeLayout>

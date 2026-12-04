@@ -6,15 +6,16 @@ import androidx.fragment.app.FragmentPagerAdapter
 import com.blankj.utilcode.util.StringUtils
 import com.jiechengsheng.city.R
 import com.jiechengsheng.city.base.BaseActivity
-import com.jiechengsheng.city.features.footprint.child.CityFootprintFragment
+import com.jiechengsheng.city.features.footprint.child.CityFootprintFragment
+
 import com.jiechengsheng.city.databinding.ActitiyCollectionBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/11/16 15:48.
  * 我的足迹
  */
 class FootprintActivity : BaseActivity() {
-
     private lateinit var binding: ActitiyCollectionBinding
 
     val TAB_TITLES =
@@ -35,7 +36,6 @@ class FootprintActivity : BaseActivity() {
             adapter = InnerPagerAdapter(supportFragmentManager, 0)
         }
         binding.tabs.setViewPager(binding.pager)
-
     }
 
     override fun initData() = Unit
@@ -43,19 +43,14 @@ class FootprintActivity : BaseActivity() {
     override fun bindListener() = Unit
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = TAB_TITLES[position]
 
         override fun getItem(position: Int): Fragment {
-
             return CityFootprintFragment().apply {
                 type = position
             }
-
-
         }
 
         override fun getCount(): Int = TAB_TITLES.size
     }
-
 }

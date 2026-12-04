@@ -4,7 +4,6 @@ package com.jiechengsheng.city.base;
  * Created by Administrator on 2016/11/29.
  */
 
-
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
@@ -14,11 +13,9 @@ import android.widget.TextView;
 import com.jiechengsheng.city.R;
 
 public class CustomProgressDialog extends ProgressDialog {
-
     private final Context mContext;
     private final String mLoadingTip;
     private TextView mLoadingTv;
-
 
     public CustomProgressDialog(Context context, String content) {
         super(context, R.style.dialog);
@@ -29,9 +26,7 @@ public class CustomProgressDialog extends ProgressDialog {
             this.mLoadingTip = content;
         }
         setCanceledOnTouchOutside(false);
-
     }
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +38,6 @@ public class CustomProgressDialog extends ProgressDialog {
 
     protected void initData() {
         mLoadingTv.setText(mLoadingTip);
-
     }
 
     public void setContent(String str) {
@@ -53,6 +47,4 @@ public class CustomProgressDialog extends ProgressDialog {
     protected void initView() {
         mLoadingTv = (TextView) findViewById(R.id.progress_tv);
     }
-
-
 }

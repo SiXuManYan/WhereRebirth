@@ -5,11 +5,9 @@ package com.jiechengsheng.city.api.request.account;
  * 第三方登录请求
  */
 public class ThreePartyLoginRequest {
-
     public static final int TYPE_FACEBOOK = 1;
     public static final int TYPE_GOOGLE = 2;
     public static final int TYPE_TWITTER = 3;
-
 
     /**
      * 登录类型（1：Facebook，2：Google，3：Twitter）

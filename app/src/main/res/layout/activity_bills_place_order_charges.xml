@@ -7,14 +7,12 @@
     android:background="@color/grey_F5F5F5"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         app:middleTitle="@string/pay_bills" />
-
 
     <RelativeLayout
         android:id="@+id/content_rl"
@@ -25,7 +23,6 @@
         android:layout_marginEnd="@dimen/dp_15"
         android:layout_marginBottom="@dimen/dp_15"
         android:background="@drawable/shape_gradient_bills_place_order">
-
 
         <TextView
             android:layout_width="wrap_content"
@@ -38,7 +35,6 @@
             android:text="@string/place_money_title"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14" />
-
 
         <TextView
             android:id="@+id/php"
@@ -53,7 +49,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14"
             android:textStyle="bold" />
-
 
         <TextView
             android:id="@+id/total_money_tv"
@@ -73,8 +68,6 @@
 
     </RelativeLayout>
 
-
-
     <TextView
         android:id="@+id/user_hint_tv"
         android:layout_width="match_parent"
@@ -87,8 +80,7 @@
         android:textSize="@dimen/sp_12"
         android:textColor="@color/grey_666666"
         tools:text="The account recharge does not meet the discount conditions or exceeds the discount limit, and cannot enjoy more discounts"
-        android:layout_height="wrap_content"/>
-
+        android:layout_height="wrap_content" />
 
     <RelativeLayout
         android:id="@+id/discount_rl"
@@ -108,7 +100,6 @@
             android:layout_centerVertical="true"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_discount" />
-
 
         <TextView
             android:id="@+id/discount_tv"
@@ -136,9 +127,7 @@
             android:textSize="@dimen/sp_14"
             tools:text="-$100.0" />
 
-
     </RelativeLayout>
-
 
     <RelativeLayout
         android:id="@+id/coupon_rl"
@@ -158,7 +147,6 @@
             android:layout_centerVertical="true"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_coupon" />
-
 
         <TextView
             android:layout_width="wrap_content"
@@ -185,9 +173,7 @@
             app:drawableEndCompat="@mipmap/ic_arrow_right_gray"
             tools:text="-$100.0" />
 
-
     </RelativeLayout>
-
 
     <TextView
         android:layout_width="match_parent"
@@ -199,7 +185,6 @@
         android:text="@string/payment_channels"
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_14" />
-
 
     <TextView
         android:id="@+id/channel_tv"
@@ -214,7 +199,6 @@
         android:textSize="@dimen/sp_14"
         tools:text="中国移动" />
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_72"
@@ -224,7 +208,6 @@
         android:orientation="vertical"
         android:paddingStart="@dimen/dp_15"
         android:paddingEnd="@dimen/dp_15">
-
 
         <TextView
             android:layout_width="wrap_content"
@@ -247,9 +230,7 @@
             android:textSize="@dimen/sp_14"
             tools:text="01765656565" />
 
-
     </LinearLayout>
-
 
     <TextView
         android:id="@+id/hint_tv"
@@ -275,6 +256,5 @@
         android:textColor="@color/white"
         android:textSize="@dimen/sp_18"
         android:textStyle="bold" />
-
 
 </LinearLayout>

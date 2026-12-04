@@ -28,16 +28,16 @@ import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.features.search.SearchAllActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityMallSecondBinding
+
 /**
  * Created by Wangsw  2021/12/3 15:30.
  * 閺傛壆澧楅崯鍡楃厔娴滃瞼楠囬崚妤勩€?
  */
 class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondView {
-
     private lateinit var binding: ActivityMallSecondBinding
-
 
     /** 瑜版挸澧犳い鐢告桨鐎电懓绨查惃鍕癌缁狙冨瀻缁?*/
     private var categoryId = 0
@@ -47,11 +47,9 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
     /** 閸熷棗鎼ч崚妤勩€?*/
     private lateinit var mAdapter: MallRecommendAdapter
 
-
     lateinit var mThirdCategoryAdapter: ThirdCategoryFilterAdapter
 
     companion object {
-
         fun navigation(context: Context, categoryId: Int) {
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_CATEGORY_ID, categoryId)
@@ -81,7 +79,6 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
 
     @SuppressLint("NotifyDataSetChanged")
     private fun initCategoryFilter() {
-
         mThirdCategoryAdapter = ThirdCategoryFilterAdapter().apply {
             setOnItemClickListener { _, _, position ->
                 // 缁涙盯鈧?
@@ -108,7 +105,6 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(this)
         emptyView.showEmptyDefault()
         addEmptyList(emptyView)
@@ -165,7 +161,6 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
             if (binding.mallFilter.filterComplexCtv.isChecked || binding.mallFilter.filterPriceDownCtv.isChecked || binding.mallFilter.filterPriceUpCtv.isChecked) {
                 binding.complexTv.isChecked = true
             }
-
         }
 
         // 缂佺厧鎮?
@@ -186,7 +181,6 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
             binding.mallFilter.filterPriceDownCtv.isChecked = false
             binding.mallFilter.filterPriceUpCtv.isChecked = false
             binding.complexTv.isChecked = true
-
         }
 
         // 娴犻攱鐗搁梽宥呯碍
@@ -264,7 +258,6 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
             }
             presenter.getMallList(goodRequest)
         }
-
     }
 
     override fun bindData(data: MutableList<MallGood>, lastPage: Boolean) {
@@ -293,13 +286,12 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
         }
     }
 
-
     private lateinit var filterDialog: FixedHeightBottomSheetDialog
 
     private fun showOtherFilterDialog() {
-
         if (!::filterDialog.isInitialized) {
-            filterDialog = FixedHeightBottomSheetDialog(this, R.style.bottom_sheet_edit, ScreenUtils.getScreenHeight() * 70 / 100)
+            filterDialog =
+                FixedHeightBottomSheetDialog(this, R.style.bottom_sheet_edit, ScreenUtils.getScreenHeight() * 70 / 100)
             val view = LayoutInflater.from(this).inflate(R.layout.dialog_mall_other_filter, null)
             filterDialog.setContentView(view)
 
@@ -340,6 +332,4 @@ class MallSecondActivity : BaseMvpActivity<MallSecondPresenter>(), MallSecondVie
         }
         filterDialog.show()
     }
-
-
 }

@@ -15,26 +15,22 @@ import com.jiechengsheng.city.api.response.mall.request.MallShop
  * Created by Wangsw  2022/1/19 17:22.
  *
  */
-interface MallShopHomeView :BaseMvpView {
-    fun bindDetail(response: MallShop){}
+interface MallShopHomeView : BaseMvpView {
+    fun bindDetail(response: MallShop) {}
     fun collectionHandleSuccess(collectionStatus: Boolean)
-
 }
 
-class MallShopHomePresenter(private var view: MallShopHomeView):BaseMvpPresenter(view){
-
+class MallShopHomePresenter(private var view: MallShopHomeView) : BaseMvpPresenter(view) {
     /**
      * 店铺详情
      */
-    fun getDetail(shopId :Int){
-        requestApi(mRetrofit.mallShopDetail(shopId),object :BaseMvpObserver<MallShop>(view){
+    fun getDetail(shopId: Int) {
+        requestApi(mRetrofit.mallShopDetail(shopId), object : BaseMvpObserver<MallShop>(view) {
             override fun onSuccess(response: MallShop) {
                 view.bindDetail(response)
             }
         })
     }
-
-
 
     fun collection(shopId: Int, follow_bt: Button) {
         follow_bt.isClickable = false
@@ -76,7 +72,7 @@ class MallShopHomePresenter(private var view: MallShopHomeView):BaseMvpPresenter
     }
 }
 
-class CollectionHandle{
+class CollectionHandle {
     var fansCount = 0
 
     /** 收藏状态（0：未收藏，1：已收藏） */

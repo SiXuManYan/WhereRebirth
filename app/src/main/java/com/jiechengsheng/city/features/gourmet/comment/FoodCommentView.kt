@@ -9,6 +9,4 @@ import com.jiechengsheng.city.api.response.hotel.HotelComment
  */
 interface FoodCommentView : BaseMvpView {
     fun bindCommentData(data: MutableList<HotelComment>, isLastPage: Boolean)
-
-
 }

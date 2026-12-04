@@ -23,7 +23,6 @@
         android:layout_height="@dimen/dp_65"
         android:layout_toEndOf="@+id/avatar_iv">
 
-
         <TextView
             android:id="@+id/title_tv"
             android:layout_width="match_parent"
@@ -35,14 +34,12 @@
             android:textSize="@dimen/sp_13"
             tools:text="@tools:sample/lorem/random" />
 
-
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginTop="@dimen/dp_5"
             android:scrollbars="none">
-
 
             <LinearLayout
                 android:id="@+id/tag_ll"
@@ -79,7 +76,6 @@
                     android:textSize="@dimen/sp_11"
                     tools:text="tang tang zka tang tang zka tang tang zka tang tang zka" />
 
-
             </LinearLayout>
         </HorizontalScrollView>
 
@@ -97,14 +93,12 @@
 
     </RelativeLayout>
 
-
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_12"
         android:layout_below="@+id/avatar_iv"
         android:scrollbars="none">
-
 
         <LinearLayout
             android:id="@+id/child_container_ll"
@@ -124,11 +118,8 @@
 
             <include layout="@layout/item_store_search_child" />
 
-
         </LinearLayout>
 
-
     </HorizontalScrollView>
-
 
 </RelativeLayout>

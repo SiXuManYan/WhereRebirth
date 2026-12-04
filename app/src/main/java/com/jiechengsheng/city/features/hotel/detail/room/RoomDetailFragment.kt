@@ -21,19 +21,17 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
 import com.shuyu.gsyvideoplayer.GSYVideoManager
 import java.math.BigDecimal
-import java.util.*
-import com.jiechengsheng.city.databinding.FragmentHotelRoomBinding
+import java.util.*
 
+import com.jiechengsheng.city.databinding.FragmentHotelRoomBinding
 
 /**
  * Created by Wangsw  2021/10/12 10:41.
  *  房间详情
  */
 class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(), RoomDetailView {
-
     private var _binding: FragmentHotelRoomBinding? = null
     private val binding get() = _binding!!
-
 
     private var hotelId = 0
 
@@ -62,17 +60,13 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
     private lateinit var mStartDateBean: JcsCalendarAdapter.CalendarBean
     private lateinit var mEndDateBean: JcsCalendarAdapter.CalendarBean
 
-
     /** 轮播 */
     private lateinit var mMediaAdapter: DetailMediaAdapter
 
     /** 设施 */
     private lateinit var mFacilitiesAdapter: HotelFacilitiesAdapter
 
-
     companion object {
-
-
         fun newInstance(
             hotelName: String,
             hotelId: Int,
@@ -83,9 +77,8 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
             priceRange: String? = null,
             grade: String? = null,
             roomNumber: Int? = 1,
-            roomShowStatus:Int?=0
+            roomShowStatus: Int? = 0
         ): RoomDetailFragment {
-
             val fragment = RoomDetailFragment()
 
             val apply = Bundle().apply {
@@ -109,13 +102,9 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
 
             return fragment
         }
-
-
     }
 
-
     override fun getLayoutId() = R.layout.fragment_hotel_room
-
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         // 设置最大高度和展开高度
@@ -124,17 +113,14 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
         return FixedHeightBottomSheetDialog(requireContext(), theme, height)
     }
 
-
     override fun initView(parent: View) {
         _binding = FragmentHotelRoomBinding.bind(requireNotNull(view))
         initExtra()
         initMedia()
         initList()
-
     }
 
     private fun initExtra() {
-
         arguments?.apply {
             hotelName = getString(Constant.PARAM_NAME, "")
             hotelId = getInt(Constant.PARAM_HOTEL_ID)
@@ -145,7 +131,7 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
             roomNumber = getInt(Constant.PARAM_ROOM_NUMBER)
             mStartDateBean = getSerializable(Constant.PARAM_START_DATE) as JcsCalendarAdapter.CalendarBean
             mEndDateBean = getSerializable(Constant.PARAM_END_DATE) as JcsCalendarAdapter.CalendarBean
-            roomStatus =  getInt(Constant.PARAM_STATUS,0)
+            roomStatus = getInt(Constant.PARAM_STATUS, 0)
         }
         binding.nameTv.text = hotelName
         binding.titleNameTv.text = hotelName
@@ -156,9 +142,7 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
 //            View.GONE
 //        }
         // 2022-08-05 物理隐藏预订按钮
-
     }
-
 
     override fun initData() {
         presenter = RoomDetailPresenter(this)
@@ -175,9 +159,6 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
         _binding = null
     }
 
-    
-
-
     private fun initMedia() {
         mMediaAdapter = DetailMediaAdapter()
         PagerSnapHelper().attachToRecyclerView(binding.mediaRv)
@@ -190,14 +171,12 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val linearManager = recyclerView.layoutManager as LinearLayoutManager
                 val firstItemPosition: Int = linearManager.findFirstVisibleItemPosition()
                 val lastItemPosition: Int = linearManager.findLastVisibleItemPosition()
 
                 //大于0说明有播放
                 if (GSYVideoManager.instance().playPosition >= 0) {
-
                     //当前播放的位置
                     val position = GSYVideoManager.instance().playPosition
 
@@ -210,18 +189,12 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
                         GSYVideoManager.releaseAllVideos()
                         mMediaAdapter.notifyDataSetChanged()
                     }
-
                 }
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     binding.pointView.onPageSelected(firstItemPosition)
                 }
-
-
             }
-
-
         })
-
     }
 
     private fun initList() {
@@ -232,16 +205,14 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
         }
         binding.facilityRv.adapter = mFacilitiesAdapter
         binding.facilityRv.isNestedScrollingEnabled = true
-
     }
 
     override fun bindDetail(response: RoomDetail, mediaList: ArrayList<MediaData>) {
-
         // 轮播
         mMediaAdapter.setNewInstance(mediaList)
         binding.pointView.setPointCount(mediaList.size)
         if (mediaList.isNotEmpty()) {
-          roomImage =   mediaList[0].src
+            roomImage = mediaList[0].src
         }
 
         hotelRoomType = response.hotel_room_type
@@ -262,7 +233,6 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
         } else {
             getString(R.string.not_cancelable)
         }
-
     }
 
     override fun bindListener() {
@@ -270,7 +240,6 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
             dismissAllowingStateLoss()
         }
         binding.bookingTv.setOnClickListener {
-
             HotelBookActivity.navigation(
                 requireContext(),
                 hotelRoomId = roomId,
@@ -282,15 +251,11 @@ class RoomDetailFragment : BaseBottomSheetDialogFragment<RoomDetailPresenter>(),
                 hotelName = hotelName,
                 cancelable = binding.noteTv.text.toString(),
                 roomNumber = roomNumber,
-                roomImage= roomImage,
+                roomImage = roomImage,
                 startDate = mStartDateBean,
                 endDate = mEndDateBean
             )
             dismissAllowingStateLoss()
         }
-
-
     }
-
-
 }

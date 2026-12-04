@@ -26,8 +26,6 @@ import java.util.concurrent.TimeUnit
  * Created by Wangsw  2021/2/1 16:14.
  */
 class BindPhonePresenter(private val mView: BindPhoneView) : BaseMvpPresenter(mView) {
-
-
     lateinit var platformName: String
 
     /**
@@ -126,7 +124,6 @@ class BindPhonePresenter(private val mView: BindPhoneView) : BaseMvpPresenter(mV
             invite_code = inviteCode
         }
         requestApi(mRetrofit.bindPhone(request), object : BaseMvpObserver<LoginResponse>(mView) {
-
             override fun onSuccess(response: LoginResponse) {
                 handleThirdRegisterSuccess(response)
             }
@@ -138,14 +135,11 @@ class BindPhonePresenter(private val mView: BindPhoneView) : BaseMvpPresenter(mV
         // 清空邀请码
         SPUtils.getInstance().put(SPKey.K_INVITE_CODE, "")
         getUserInfo()
-
     }
 
     private fun getUserInfo() {
-
         requestApi(mRetrofit.userInfo, object : BaseMvpObserver<UserInfoResponse>(mView) {
             override fun onSuccess(response: UserInfoResponse) {
-
                 // 邀请链接
                 SPUtils.getInstance().put(SPKey.K_INVITE_LINK, response.invite_link)
 
@@ -169,7 +163,6 @@ class BindPhonePresenter(private val mView: BindPhoneView) : BaseMvpPresenter(mV
                     .integral(response.integral)
                     .rongData(response.rongData).build()
 
-
                 val whereApp = Utils.getApp() as BaseApplication
                 whereApp.database.userDao().addUser(user)
                 User.update()
@@ -180,7 +173,5 @@ class BindPhonePresenter(private val mView: BindPhoneView) : BaseMvpPresenter(mV
                 mView.bindSuccess()
             }
         })
-
     }
-
 }

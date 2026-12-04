@@ -13,7 +13,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class StoreCommentImageAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.item_comment_store_image) {
-
     var singleLineImage = false
 
     override fun convert(holder: BaseViewHolder, item: String) {
@@ -25,7 +24,5 @@ class StoreCommentImageAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layo
             child_iv.layoutParams = layoutParams
         }
         GlideUtil.load(context, item, child_iv, 5)
-
     }
-
 }

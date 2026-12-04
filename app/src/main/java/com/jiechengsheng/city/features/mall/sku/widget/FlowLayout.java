@@ -7,7 +7,6 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 
-
 import com.jiechengsheng.city.R;
 
 import java.util.ArrayList;
@@ -61,7 +60,7 @@ public class FlowLayout extends ViewGroup {
         super(context, attrs);
 
         TypedArray a = context.getTheme().obtainStyledAttributes(
-                attrs, R.styleable.FlowLayout, 0, 0);
+            attrs, R.styleable.FlowLayout, 0, 0);
         try {
             mFlow = a.getBoolean(R.styleable.FlowLayout_flow, DEFAULT_FLOW);
             try {
@@ -104,7 +103,7 @@ public class FlowLayout extends ViewGroup {
         int rowSize = widthSize - getPaddingLeft() - getPaddingRight();
         boolean allowFlow = widthMode != MeasureSpec.UNSPECIFIED && mFlow;
         int childSpacing = mChildSpacing == SPACING_AUTO && widthMode == MeasureSpec.UNSPECIFIED
-                ? 0 : mChildSpacing;
+            ? 0 : mChildSpacing;
         float tmpSpacing = childSpacing == SPACING_AUTO ? 0 : childSpacing;
 
         for (int i = 0; i < childCount; i++) {
@@ -129,7 +128,7 @@ public class FlowLayout extends ViewGroup {
             if (allowFlow && rowWidth + childWidth > rowSize) { // Need flow to next row
                 // Save parameters for current row
                 mHorizontalSpacingForRow.add(
-                        getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
+                    getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
                 mChildNumForRow.add(childNumInRow);
                 mHeightForRow.add(maxChildHeightInRow);
                 if (mHorizontalSpacingForRow.size() <= mMaxRows) {
@@ -154,19 +153,19 @@ public class FlowLayout extends ViewGroup {
             // row.
             if (mHorizontalSpacingForRow.size() >= 1) {
                 mHorizontalSpacingForRow.add(
-                        mHorizontalSpacingForRow.get(mHorizontalSpacingForRow.size() - 1));
+                    mHorizontalSpacingForRow.get(mHorizontalSpacingForRow.size() - 1));
             } else {
                 mHorizontalSpacingForRow.add(
-                        getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
+                    getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
             }
         } else if (mChildSpacingForLastRow != SPACING_UNDEFINED) {
             // For SPACING_AUTO and specific DP values, apply them to the spacing strategy.
             mHorizontalSpacingForRow.add(
-                    getSpacingForRow(mChildSpacingForLastRow, rowSize, rowWidth, childNumInRow));
+                getSpacingForRow(mChildSpacingForLastRow, rowSize, rowWidth, childNumInRow));
         } else {
             // For SPACING_UNDEFINED, apply childSpacing to the spacing strategy for the last row.
             mHorizontalSpacingForRow.add(
-                    getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
+                getSpacingForRow(childSpacing, rowSize, rowWidth, childNumInRow));
         }
 
         mChildNumForRow.add(childNumInRow);
@@ -187,7 +186,7 @@ public class FlowLayout extends ViewGroup {
         measuredHeight += getPaddingTop() + getPaddingBottom();
         int rowNum = Math.min(mHorizontalSpacingForRow.size(), mMaxRows);
         float rowSpacing = mRowSpacing == SPACING_AUTO && heightMode == MeasureSpec.UNSPECIFIED
-                ? 0 : mRowSpacing;
+            ? 0 : mRowSpacing;
         if (rowSpacing == SPACING_AUTO) {
             if (rowNum > 1) {
                 mAdjustedRowSpacing = (heightSize - measuredHeight) / (rowNum - 1);
@@ -199,9 +198,9 @@ public class FlowLayout extends ViewGroup {
             mAdjustedRowSpacing = rowSpacing;
             if (rowNum > 1) {
                 measuredHeight = heightMode == MeasureSpec.UNSPECIFIED
-                        ? ((int) (measuredHeight + mAdjustedRowSpacing * (rowNum - 1)))
-                        : (Math.min((int) (measuredHeight + mAdjustedRowSpacing * (rowNum - 1)),
-                        heightSize));
+                    ? ((int) (measuredHeight + mAdjustedRowSpacing * (rowNum - 1)))
+                    : (Math.min((int) (measuredHeight + mAdjustedRowSpacing * (rowNum - 1)),
+                    heightSize));
             }
         }
 
@@ -244,11 +243,11 @@ public class FlowLayout extends ViewGroup {
                 int childHeight = child.getMeasuredHeight();
                 if (mRtl) {
                     child.layout(x - marginRight - childWidth, y + marginTop,
-                            x - marginRight, y + marginTop + childHeight);
+                        x - marginRight, y + marginTop + childHeight);
                     x -= childWidth + spacing + marginLeft + marginRight;
                 } else {
                     child.layout(x + marginLeft, y + marginTop,
-                            x + marginLeft + childWidth, y + marginTop + childHeight);
+                        x + marginLeft + childWidth, y + marginTop + childHeight);
                     x += childWidth + spacing + marginLeft + marginRight;
                 }
             }
@@ -383,6 +382,6 @@ public class FlowLayout extends ViewGroup {
 
     private float dpToPx(float dp) {
         return TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics());
+            TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics());
     }
 }

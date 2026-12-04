@@ -14,4 +14,3 @@
     android:text="@string/classification"
     android:textColor="@color/selector_grey_blue"
     android:textSize="@dimen/sp_12" />
-

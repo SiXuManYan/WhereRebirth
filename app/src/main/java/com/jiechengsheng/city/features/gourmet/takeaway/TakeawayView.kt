@@ -7,6 +7,6 @@ import com.jiechengsheng.city.api.response.gourmet.takeaway.TakeawayDetailRespon
  * Created by Wangsw  2021/4/25 10:04.
  *
  */
-interface TakeawayView :BaseMvpView {
+interface TakeawayView : BaseMvpView {
     fun bindData(data: TakeawayDetailResponse)
 }

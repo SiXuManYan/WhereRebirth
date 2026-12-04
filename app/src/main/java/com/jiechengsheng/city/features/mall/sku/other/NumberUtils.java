@@ -8,7 +8,6 @@ import java.text.DecimalFormat;
  */
 
 public class NumberUtils {
-
     public static String formatNumber(double value) {
         return String.format("%.2f", value);
     }

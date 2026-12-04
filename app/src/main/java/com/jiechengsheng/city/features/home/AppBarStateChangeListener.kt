@@ -7,10 +7,8 @@ import kotlin.math.abs
  * Created by Wangsw  2021/8/11 15:10.
  *
  */
- abstract class AppBarStateChangeListener : AppBarLayout.OnOffsetChangedListener {
-
+abstract class AppBarStateChangeListener : AppBarLayout.OnOffsetChangedListener {
     enum class State {
-
         /**
          * 展开
          */
@@ -21,14 +19,12 @@ import kotlin.math.abs
          */
         COLLAPSED,
 
-
         IDLE
     }
 
     private var mCurrentState = State.IDLE
 
     override fun onOffsetChanged(appBarLayout: AppBarLayout, verticalOffset: Int) {
-
         when {
             verticalOffset == 0 -> {
                 if (mCurrentState != State.EXPANDED) {
@@ -36,12 +32,14 @@ import kotlin.math.abs
                     onStateChanged(appBarLayout, mCurrentState, verticalOffset)
                 }
             }
+
             abs(verticalOffset) >= appBarLayout.totalScrollRange -> {
                 if (mCurrentState != State.COLLAPSED) {
                     mCurrentState = State.COLLAPSED
                     onStateChanged(appBarLayout, mCurrentState, verticalOffset)
                 }
             }
+
             else -> {
                 if (mCurrentState != State.IDLE) {
                     mCurrentState = State.IDLE
@@ -51,7 +49,5 @@ import kotlin.math.abs
         }
     }
 
-   abstract  fun onStateChanged(appBarLayout: AppBarLayout, expanded: State, verticalOffset: Int)
-
-
+    abstract fun onStateChanged(appBarLayout: AppBarLayout, expanded: State, verticalOffset: Int)
 }

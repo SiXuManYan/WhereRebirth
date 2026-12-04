@@ -44,8 +44,6 @@ import java.util.List;
  * 酒店搜索页面
  */
 public class SearchActivity extends BaseActivity {
-
-
     public static final String EXT_SELECT_SEARCH = "select_search";
     private static final String EXT_CITY_ID = "cityId";
     private static final String EXT_CATEGORY_ID = "categoryId";
@@ -126,14 +124,13 @@ public class SearchActivity extends BaseActivity {
         // 根据SearchTag，设置 EditText#hint
         deployEtHint();
 
-
         MyLayoutManager layout1 = new MyLayoutManager();
         //必须，防止recyclerview高度为wrap时测量item高度0
         layout1.setAutoMeasureEnabled(true);
         mSearchHotRv.setLayoutManager(layout1);
 
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(SearchActivity.this,
-                LinearLayoutManager.VERTICAL, false);
+            LinearLayoutManager.VERTICAL, false);
         mRecommendSearchRv.setLayoutManager(linearLayoutManager);
         initSearchHistory();
 
@@ -216,12 +213,10 @@ public class SearchActivity extends BaseActivity {
         mSearchEt.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -271,8 +266,6 @@ public class SearchActivity extends BaseActivity {
             b.putInt(Constant.PARAM_ID, item.getId());
             startActivity(MechanismActivity.class, b);
         }
-
-
     }
 
     private void onClearClicked(View view) {
@@ -324,7 +317,6 @@ public class SearchActivity extends BaseActivity {
 
             SearchHistoryUtils.saveSearchHistory(SearchActivity.this, mSearchTag, text);
         }
-
     }
 
     private void searchYellowPage(String text) {
@@ -381,7 +373,7 @@ public class SearchActivity extends BaseActivity {
 
     public void hideKeyboard(View view) {
         InputMethodManager manager = (InputMethodManager) view.getContext()
-                .getSystemService(Context.INPUT_METHOD_SERVICE);
+            .getSystemService(Context.INPUT_METHOD_SERVICE);
         manager.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 }

@@ -8,7 +8,6 @@ import java.math.BigDecimal
  * 售后详情
  */
 class RefundDetail {
-
     var id = 0
 
     /**
@@ -39,16 +38,12 @@ class RefundDetail {
     /**
      * 	退款单号
      */
-    var trade_no :Double = 0.0
+    var trade_no: Double = 0.0
 
     var cancel_images: ArrayList<String> = ArrayList()
-
-
 }
 
-
 class RefundDetailMall {
-
     var id = 0
 
     /**
@@ -79,15 +74,12 @@ class RefundDetailMall {
     /**
      * 	退款单号
      */
-    var trade_no  = ""
+    var trade_no = ""
 
     var cancel_images: ArrayList<String> = ArrayList()
-
-
 }
 
 class RefundDetailShop {
-
     /**
      * 联系电话
      */
@@ -98,5 +90,4 @@ class RefundDetailShop {
      */
     var contact_name = ""
     var address = ""
-
 }

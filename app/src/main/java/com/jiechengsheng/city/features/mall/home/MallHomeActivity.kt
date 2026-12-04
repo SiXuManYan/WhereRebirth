@@ -13,15 +13,16 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.mall.cart.MallCartActivity
 import com.jiechengsheng.city.features.mall.home.child.MallHomeChildFragment
 import com.jiechengsheng.city.features.search.SearchAllActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityMallHomeBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/11/30 16:22.
  * 商城首页
  */
 class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
-
     private lateinit var binding: ActivityMallHomeBinding
 
     private lateinit var mAdapter: TopCategoryAdapter
@@ -38,7 +39,6 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
     }
 
     private fun initTop() {
-
         mAdapter = TopCategoryAdapter().apply {
             setOnItemClickListener { _, _, position ->
                 val selectCategory = mAdapter.data[position]
@@ -53,7 +53,6 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             adapter = mAdapter
         }
-
     }
 
     private fun showFilter(show: Boolean) {
@@ -63,10 +62,8 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
         } else {
             binding.topCategoryLl.visibility = View.GONE
             binding.allIv.setImageResource(R.mipmap.ic_down_black)
-
         }
     }
-
 
     override fun initData() {
         presenter = MallHomePresenter(this)
@@ -74,7 +71,6 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
     }
 
     override fun bindListener() {
-
         binding.cartIv.setOnClickListener {
             startActivityAfterLogin(MallCartActivity::class.java)
         }
@@ -90,25 +86,20 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
         binding.dismissView.setOnClickListener {
             showFilter(false)
         }
-
     }
 
-
     override fun bindCategory(response: ArrayList<MallCategory>, titles: ArrayList<String>) {
-
         if (response.isEmpty()) {
             return
         }
         firstCategory.clear()
         firstCategory.addAll(response)
 
-
         binding.pagerVp.offscreenPageLimit = response.size
         binding.pagerVp.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
 
             override fun onPageSelected(position: Int) {
-
             }
 
             override fun onPageScrollStateChanged(state: Int) = Unit
@@ -123,9 +114,7 @@ class MallHomeActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
         mAdapter.setNewInstance(firstCategory)
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = firstCategory[position].name
 
         override fun getItem(position: Int): Fragment = MallHomeChildFragment().apply {

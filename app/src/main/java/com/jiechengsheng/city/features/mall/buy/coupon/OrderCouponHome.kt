@@ -15,30 +15,28 @@ import com.jiechengsheng.city.base.BaseEvent
 import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseBottomSheetDialogFragment
 import com.jiechengsheng.city.base.mvp.FixedHeightBottomSheetDialog
-import com.jiechengsheng.city.features.mall.buy.coupon.child.OrderCouponFragment
+import com.jiechengsheng.city.features.mall.buy.coupon.child.OrderCouponFragment
+
 import com.jiechengsheng.city.databinding.FragmentOrderCouponHomeBinding
+
 /**
  * Created by Wangsw  2022/3/9 14:38.
  *
  */
 class OrderCouponHomeFragment : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>(), OrderCouponHomeView {
-
     private var _binding: FragmentOrderCouponHomeBinding? = null
     private val binding get() = _binding!!
 
     var alreadySelectedCouponId: Int? = 0
 
-
     /** 所有商品(可用平台券) */
     var goodsJsonStr: String? = null
-
 
     /** 具体店铺商品(店铺券) */
     var shopGoodsJson: String? = null
 
     /** 店铺id (店铺券)*/
     var shopId: Int? = null
-
 
     val titles =
         arrayOf(StringUtils.getString(R.string.available), StringUtils.getString(R.string.unavailable))
@@ -66,8 +64,6 @@ class OrderCouponHomeFragment : BaseBottomSheetDialogFragment<OrderCouponHomePre
         _binding = null
     }
 
-    
-
     override fun bindListener() {
         binding.closeIv.setOnClickListener {
             dismiss()
@@ -75,11 +71,9 @@ class OrderCouponHomeFragment : BaseBottomSheetDialogFragment<OrderCouponHomePre
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = titles[position]
 
         override fun getItem(position: Int): Fragment {
-
             val apply = OrderCouponFragment().apply {
                 listType = position + 1
                 selectedCouponId = alreadySelectedCouponId
@@ -90,10 +84,8 @@ class OrderCouponHomeFragment : BaseBottomSheetDialogFragment<OrderCouponHomePre
                 // 获取店铺券时使用
                 shopGoodsJson = this@OrderCouponHomeFragment.shopGoodsJson
                 shopId = this@OrderCouponHomeFragment.shopId
-
             }
             return apply
-
         }
 
         override fun getCount(): Int = titles.size
@@ -103,17 +95,15 @@ class OrderCouponHomeFragment : BaseBottomSheetDialogFragment<OrderCouponHomePre
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
             EventCode.EVENT_SELECTED_PLATFORM_COUPON,
-            EventCode.EVENT_SELECTED_SHOP_COUPON, -> {
+            EventCode.EVENT_SELECTED_SHOP_COUPON,
+                -> {
                 dismiss()
             }
+
             else -> {}
         }
-
-
     }
-
 }
-
 
 interface OrderCouponHomeView : BaseMvpView
 

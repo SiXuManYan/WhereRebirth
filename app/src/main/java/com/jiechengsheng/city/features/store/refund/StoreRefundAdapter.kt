@@ -12,7 +12,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class StoreRefundAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.item_refund_image) {
-
     var hideDelete = false
 
     override fun convert(holder: BaseViewHolder, item: String) {
@@ -23,6 +22,5 @@ class StoreRefundAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.ite
         if (hideDelete) {
             delete_iv.visibility = View.GONE
         }
-
     }
 }

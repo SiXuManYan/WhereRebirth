@@ -13,14 +13,15 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.account.login.LoginActivity
 import com.jiechengsheng.city.features.order.OrderChildFragment
 import com.jiechengsheng.city.features.order.refund.RefundOrderFragment
-import com.jiechengsheng.city.storage.entity.User
+import com.jiechengsheng.city.storage.entity.User
+
 import com.jiechengsheng.city.databinding.FragmentOrderParentBinding
+
 /**
  * Created by Wangsw  2021/7/30 10:57.
  *
  */
 class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
-
     private var _binding: FragmentOrderParentBinding? = null
     private val binding get() = _binding!!
 
@@ -56,10 +57,7 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
         binding.orderEmpty.apply {
             hideEmptyContainer()
         }
-
-
     }
-
 
     override fun initData() {
         presenter = OrderPresenter(this)
@@ -69,8 +67,6 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.getTabs(true)
@@ -102,9 +98,7 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
             binding.tabsType.mTitles.addAll(titles)
             binding.tabsType.notifyDataSetChanged()
         }
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -115,27 +109,26 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
 
                 presenter.getTabs(isInit)
             }
+
             EventCode.EVENT_SIGN_OUT -> {
                 binding.loginRl.visibility = View.VISIBLE
             }
+
             EventCode.EVENT_REFRESH_ORDER_LIST,
             EventCode.EVENT_ORDER_COMMIT_SUCCESS,
-            -> {
+                -> {
                 presenter.getTabs(false)
             }
+
             else -> {
             }
         }
-
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = mType[position].title
 
         override fun getItem(position: Int): Fragment {
-
-
             val typeValue = mType[position].type
 
             return if (typeValue == 6) {
@@ -144,8 +137,6 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
             } else {
                 OrderChildFragment.getInstance(typeValue)
             }
-
-
         }
 
         override fun getCount(): Int = mType.size
@@ -158,9 +149,6 @@ class OrderFragment : BaseMvpFragment<OrderPresenter>(), OrderView {
                 presenter.getTabs(true)
                 binding.orderEmpty.visibility = View.GONE
             }
-
         }
     }
-
-
 }

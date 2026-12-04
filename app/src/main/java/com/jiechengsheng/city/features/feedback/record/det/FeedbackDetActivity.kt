@@ -10,15 +10,16 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.feedback.form.FeedBackPostPresenter
 import com.jiechengsheng.city.features.feedback.form.FeedBackPostView
 import com.jiechengsheng.city.features.store.refund.StoreRefundAdapter
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityFeedbackDetailBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/14 13:47.
  * 意见详情
  */
 class FeedbackDetActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPostView {
-
     private lateinit var binding: ActivityFeedbackDetailBinding
 
     var image = ArrayList<String>()
@@ -31,8 +32,12 @@ class FeedbackDetActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPo
     override fun getLayoutId() = R.layout.activity_feedback_detail
 
     companion object {
-        fun navigation(context: Context, image: ArrayList<String>? = ArrayList(), content: String? = "", phone: String? = "") {
-
+        fun navigation(
+            context: Context,
+            image: ArrayList<String>? = ArrayList(),
+            content: String? = "",
+            phone: String? = ""
+        ) {
             val bundle = Bundle().apply {
                 putStringArrayList(Constant.PARAM_IMAGE, image)
                 putString(Constant.PARAM_CONTENT, content)
@@ -49,13 +54,11 @@ class FeedbackDetActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPo
         }
     }
 
-
     override fun initView() {
         binding = ActivityFeedbackDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initExtra()
         initImage()
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -66,7 +69,6 @@ class FeedbackDetActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPo
             content = it.getString(Constant.PARAM_CONTENT, "")
             phone = it.getString(Constant.PARAM_PHONE, "")
         }
-
     }
 
     private fun initImage() {
@@ -86,12 +88,8 @@ class FeedbackDetActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPo
         binding.contentTv.text = content
         binding.phoneTv.text = phone
         mImageAdapter.setNewInstance(image)
-
     }
 
     override fun bindListener() {
-
     }
-
-
 }

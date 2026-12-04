@@ -22,17 +22,17 @@ import com.jiechengsheng.city.features.bills.place.phone.PhonePlaceOrderActivity
 import com.jiechengsheng.city.utils.CacheUtil
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.PermissionUtils
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityCallChargesBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/6/15 16:55.
  * 话费充值
  */
 class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallChargesView, OnItemClickListener {
-
     private lateinit var binding: ActivityCallChargesBinding
-
 
     private var channelName = ""
 
@@ -48,7 +48,6 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
     var count = 0;
 
     companion object {
-
         fun navigation(context: Context, data: CallChargeChannel) {
             val bundle = Bundle().apply {
                 putParcelable(Constant.PARAM_DATA, data)
@@ -78,7 +77,6 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
 
         val phone = CacheUtil.getShareDefault().getString(Constant.SP_CHARGES_PHONE, "")
         binding.phoneEt.setText(phone)
-
     }
 
     private fun initExtra() {
@@ -94,9 +92,7 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
         }
     }
 
-
     private fun initList() {
-
         mAdapter = CallChargesChanelItemAdapter().apply {
             setOnItemClickListener(this@CallChargesActivity)
         }
@@ -118,17 +114,14 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
                 }
             }
         )
-
     }
 
     override fun initData() {
         presenter = CallChargesPresenter(this)
-
     }
 
     override fun bindListener() {
         binding.connectIv.setOnClickListener {
-
             PermissionUtils.permissionAny(this, {
                 if (it) {
                     val uri: Uri = ContactsContract.Contacts.CONTENT_URI
@@ -137,10 +130,7 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
                 } else {
                     AppUtils.launchAppDetailsSettings()
                 }
-
-
             }, Manifest.permission.READ_CONTACTS)
-
         }
 
         binding.nextTv.setOnClickListener {
@@ -161,45 +151,43 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
             when (channelName) {
                 Constant.CHANNEL_DITO -> {
                     if (!dito.contains(index04)) {
-                        ToastUtils.showShort(R.string.channel_hint_format , channelName)
+                        ToastUtils.showShort(R.string.channel_hint_format, channelName)
                         return@setOnClickListener
                     }
                 }
+
                 Constant.CHANNEL_GLOBE -> {
-                    if (!globe.contains(index04) ) {
-                        ToastUtils.showShort(R.string.channel_hint_format , channelName)
+                    if (!globe.contains(index04)) {
+                        ToastUtils.showShort(R.string.channel_hint_format, channelName)
                         return@setOnClickListener
                     }
-                    if (globeBan.contains(index05)){
-                        ToastUtils.showShort(R.string.channel_hint_format , "Prepaid Globe")
+                    if (globeBan.contains(index05)) {
+                        ToastUtils.showShort(R.string.channel_hint_format, "Prepaid Globe")
                         return@setOnClickListener
                     }
                 }
+
                 Constant.CHANNEL_SMART -> {
                     if (!smart.contains(index04)) {
-                        ToastUtils.showShort(R.string.channel_hint_format , channelName)
+                        ToastUtils.showShort(R.string.channel_hint_format, channelName)
                         return@setOnClickListener
                     }
                 }
             }
 
             PhonePlaceOrderActivity.navigation(this, phone, selectItem)
-
         }
     }
-
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         val data = mAdapter.data[position]
         selectItem = data
 
-
         mAdapter.data.forEach {
             it.isChecked = it == data
         }
         mAdapter.notifyDataSetChanged()
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
@@ -209,12 +197,9 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
             val contacts = getPhoneContacts(uri!!)
 
             contacts?.let {
-
                 val replace = contacts[1]?.replace(" ", "")
                 binding.phoneEt.setText(replace)
             }
-
-
         } else {
             super.onActivityResult(requestCode, resultCode, intent)
         }
@@ -222,7 +207,6 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
 
     @SuppressLint("Range")
     private fun getPhoneContacts(uri: Uri): Array<String?>? {
-
         val contact = arrayOfNulls<String>(2)
         val cr = contentResolver
         // 取得电话本中开始一项的光标
@@ -234,11 +218,13 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
             contact[0] = cursor.getString(nameFieldColumnIndex)
             // 号码
             val ContactId = cursor.getString(cursor.getColumnIndex(ContactsContract.Contacts._ID))
-            val phone = cr.query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            val phone = cr.query(
+                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
                 null,
                 ContactsContract.CommonDataKinds.Phone.CONTACT_ID + "=" + ContactId,
                 null,
-                null)
+                null
+            )
             if (phone != null) {
                 phone.moveToFirst()
                 contact[1] = phone.getString(phone.getColumnIndex(ContactsContract.CommonDataKinds.Phone.NUMBER))
@@ -250,6 +236,4 @@ class CallChargesActivity : BaseMvpActivity<CallChargesPresenter>(), CallCharges
         }
         return contact
     }
-
-
 }

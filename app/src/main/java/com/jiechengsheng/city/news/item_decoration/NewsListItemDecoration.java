@@ -19,10 +19,8 @@ import androidx.recyclerview.widget.RecyclerView;
  * create by zyf on 2021/1/18 11:23 下午
  */
 public class NewsListItemDecoration extends BaseItemDecoration {
-
     private final int mDividerHeight = 10;
     private final Paint mPaint;
-
 
     public NewsListItemDecoration() {
         mPaint = new Paint();
@@ -33,7 +31,7 @@ public class NewsListItemDecoration extends BaseItemDecoration {
     @Override
     public void getItemOffsets(@NonNull @NotNull Rect outRect, @NonNull @NotNull View view, @NonNull @NotNull RecyclerView parent, @NonNull @NotNull RecyclerView.State state) {
         int position = parent.getChildAdapterPosition(view);
-        if (position > 0){
+        if (position > 0) {
             outRect.top = getPxFromDp(parent.getContext(), 10);
         }
     }
@@ -49,10 +47,10 @@ public class NewsListItemDecoration extends BaseItemDecoration {
             for (int i = 0; i < childCount; i++) {
                 final View child = parent.getChildAt(i);
                 final RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) child
-                        .getLayoutParams();
+                    .getLayoutParams();
                 // divider的top 应该是 item的bottom 加上 marginBottom 再加上 Y方向上的位移
                 final int top = child.getBottom() + params.bottomMargin +
-                        Math.round(ViewCompat.getTranslationY(child));
+                    Math.round(ViewCompat.getTranslationY(child));
                 // divider的bottom就是top加上divider的高度了
                 final int bottom = (int) (top + mDividerHeight);
                 c.drawRect(left, top, right, bottom, mPaint);

@@ -17,9 +17,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 商城 轮播图 （二级分类）
  */
 class MallHomeChildBannerAdapter : BaseQuickAdapter<MallBannerCategory, BaseViewHolder>(R.layout.item_mall_banner) {
-
     override fun convert(holder: BaseViewHolder, item: MallBannerCategory) {
-
         val first_ll = holder.getView<LinearLayout>(R.id.container_first_ll)
 
         item.childItem.forEachIndexed { index, category ->
@@ -27,26 +25,20 @@ class MallHomeChildBannerAdapter : BaseQuickAdapter<MallBannerCategory, BaseView
                 bindChild(first_ll, index, category)
             }
         }
-
     }
 
     private fun bindChild(childContainer: LinearLayout, index: Int, category: MallCategory) {
-
         val child = childContainer.getChildAt(index)
 
         val image_iv = child.findViewById<ImageView>(R.id.image_iv)
         val content_tv = child.findViewById<TextView>(R.id.content_tv)
 
-        GlideUtil.load(context, category.icon, image_iv,1)
+        GlideUtil.load(context, category.icon, image_iv, 1)
         content_tv.text = category.name
 
         child.visibility = View.VISIBLE
         child.setOnClickListener {
             MallSecondActivity.navigation(context, category.id)
         }
-
-
     }
-
-
 }

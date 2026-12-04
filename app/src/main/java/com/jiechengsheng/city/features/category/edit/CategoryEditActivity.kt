@@ -12,7 +12,8 @@ import com.jiechengsheng.city.features.category.CategoryAdapter2
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import org.greenrobot.eventbus.EventBus
-import java.util.*
+import java.util.*
+
 import com.jiechengsheng.city.databinding.ActivityCategoryEditBinding
 import android.view.ViewGroup
 
@@ -21,9 +22,7 @@ import android.view.ViewGroup
  * 分类编辑页
  */
 class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryEditView {
-
     private lateinit var binding: ActivityCategoryEditBinding
-
 
     private lateinit var mSelectedAdapter: CategoryAdapter2
     private lateinit var mUnSelectedAdapter: CategoryAdapter2
@@ -38,9 +37,7 @@ class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryE
      */
     var newCutCategory = ArrayList<Category>()
 
-
     override fun getLayoutId() = R.layout.activity_category_edit
-
 
     override fun initView() {
         binding = ActivityCategoryEditBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -74,7 +71,6 @@ class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryE
 
                 this.removeAt(position)
             }
-
         }
         mUnSelectedAdapter = CategoryAdapter2().apply {
             setEmptyView(EmptyView(this@CategoryEditActivity).apply {
@@ -124,9 +120,7 @@ class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryE
         }
     }
 
-
     override fun isStatusDark(): Boolean = false
-
 
     override fun initData() {
         presenter = CategoryEditPresenter(this)
@@ -150,11 +144,10 @@ class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryE
         }
     }
 
-    override fun bindFollowData(follow: ArrayList<Category>){
+    override fun bindFollowData(follow: ArrayList<Category>) {
         mSelectedAdapter.setNewInstance(follow)
         binding.swipeLayout.isRefreshing = false
     }
-
 
     override fun bindUnFollowData(unFollow: ArrayList<Category>) {
         mUnSelectedAdapter.setNewInstance(unFollow)
@@ -177,5 +170,4 @@ class CategoryEditActivity : BaseMvpActivity<CategoryEditPresenter>(), CategoryE
         binding.swipeLayout.isRefreshing = false
         super.onError(errorResponse)
     }
-
 }

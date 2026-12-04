@@ -13,15 +13,12 @@ import com.jiechengsheng.city.api.response.category.Category
  * 三级分类
  */
 class ThirdCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_store_third_category) {
-
     override fun convert(holder: BaseViewHolder, item: Category) {
-
         val third_category = holder.getView<CheckedTextView>(R.id.third_category)
         third_category.apply {
             text = item.name
             isChecked = item.nativeIsSelected
         }
-
 
         val layoutParams = third_category.layoutParams
         if (layoutParams is ViewGroup.MarginLayoutParams) {
@@ -31,7 +28,5 @@ class ThirdCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout
                 layoutParams.marginStart = 0
             }
         }
-
-
     }
 }

@@ -23,9 +23,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  */
 class CollectionGoodAdapter : BaseQuickAdapter<MallGoodCollection, BaseViewHolder>(R.layout.item_collection_mall_good),
     LoadMoreModule {
-
     override fun convert(holder: BaseViewHolder, item: MallGoodCollection) {
-
         val container = holder.getView<RelativeLayout>(R.id.child_container_rl)
         val goodIv = holder.getView<ImageView>(R.id.good_iv)
         val good_name_tv = holder.getView<TextView>(R.id.good_name_tv)
@@ -35,7 +33,7 @@ class CollectionGoodAdapter : BaseQuickAdapter<MallGoodCollection, BaseViewHolde
         val original_price_tv = holder.getView<TextView>(R.id.original_price_tv)
         val now_price_tv = holder.getView<TextView>(R.id.now_price_tv)
 
-        good_name_tv.text =  item.title
+        good_name_tv.text = item.title
 
         GlideUtil.load(context, item.image, goodIv, 4)
         val layoutParams = container.layoutParams as RecyclerView.LayoutParams
@@ -51,20 +49,22 @@ class CollectionGoodAdapter : BaseQuickAdapter<MallGoodCollection, BaseViewHolde
                 invalid_tv.visibility = View.VISIBLE
                 invalid_tv.text = StringUtils.getString(R.string.estore_goods_expired)
                 invalid_reason_tv.text = StringUtils.getString(R.string.estore_goods_expired_reason)
-                bottom_sw.displayedChild  = 1
+                bottom_sw.displayedChild = 1
                 good_name_tv.setTextColor(ColorUtils.getColor(R.color.grey_999999))
             }
+
             item.good_status == 0 -> {
                 // 已下架
                 invalid_tv.visibility = View.VISIBLE
                 invalid_tv.text = StringUtils.getString(R.string.estore_goods_removed)
                 invalid_reason_tv.text = StringUtils.getString(R.string.estore_goods_removed_reason)
-                bottom_sw.displayedChild  = 1
+                bottom_sw.displayedChild = 1
                 good_name_tv.setTextColor(ColorUtils.getColor(R.color.grey_999999))
             }
+
             else -> {
                 invalid_tv.visibility = View.GONE
-                bottom_sw.displayedChild  = 0
+                bottom_sw.displayedChild = 0
                 good_name_tv.setTextColor(ColorUtils.getColor(R.color.black_333333))
             }
         }
@@ -73,6 +73,5 @@ class CollectionGoodAdapter : BaseQuickAdapter<MallGoodCollection, BaseViewHolde
         val nowPrice = item.price
         val originalPrice = item.original_cost
         BusinessUtils.setNowPriceAndOldPrice(nowPrice, originalPrice, now_price_tv, original_price_tv)
-
     }
 }

@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -27,7 +26,6 @@
             android:layout_marginEnd="@dimen/dp_8"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_black" />
-
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -59,7 +57,6 @@
                 android:textColor="@color/black_333333"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -70,9 +67,7 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_close_circle" />
 
-
         </RelativeLayout>
-
 
     </RelativeLayout>
 
@@ -84,6 +79,5 @@
         android:minHeight="300dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_search_all" />
-
 
 </LinearLayout>

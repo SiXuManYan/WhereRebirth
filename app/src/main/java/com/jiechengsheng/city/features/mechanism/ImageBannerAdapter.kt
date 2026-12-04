@@ -11,7 +11,6 @@ import com.jiechengsheng.city.R
  *
  */
 class ImageBannerAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.media_item_image) {
-
     override fun convert(holder: BaseViewHolder, item: String) {
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         Glide.with(context).load(item).into(image_iv)

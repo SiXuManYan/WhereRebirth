@@ -6,7 +6,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -31,7 +30,6 @@
             android:text="@string/shopping_cart"
             android:textColor="@color/black_333333"
             android:textSize="@dimen/sp_17" />
-
 
         <ViewSwitcher
             android:id="@+id/right_vs"
@@ -66,9 +64,7 @@
                 android:textColor="@color/grey_666666"
                 android:textSize="@dimen/sp_14" />
 
-
         </ViewSwitcher>
-
 
     </RelativeLayout>
 
@@ -91,6 +87,5 @@
         android:id="@+id/pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
 
 </LinearLayout>

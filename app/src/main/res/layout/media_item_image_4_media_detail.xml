@@ -5,12 +5,10 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-
     <com.github.chrisbanes.photoview.PhotoView
         android:id="@+id/image_pv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:src="@tools:sample/backgrounds/scenic[3]" />
-
 
 </LinearLayout>

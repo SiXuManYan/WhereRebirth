@@ -17,18 +17,15 @@ public class DishDetailResponse {
             "rule": "规则"
     }*/
 
-    public int id  = 0;
-    public String title ;
-    public String image ;
-    public String sale_num ;
-    public BigDecimal price = BigDecimal.ZERO ;
+    public int id = 0;
+    public String title;
+    public String image;
+    public String sale_num;
+    public BigDecimal price = BigDecimal.ZERO;
     public BigDecimal original_price = BigDecimal.ZERO;
-    public String meals ;
-    public String rule ;
+    public String meals;
+    public String rule;
 
     /** 库存 0没有，空为无限大 */
     public String inventory = "";
-
-
-
 }

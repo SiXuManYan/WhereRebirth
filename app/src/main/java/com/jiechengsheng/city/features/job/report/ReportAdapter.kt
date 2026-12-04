@@ -11,10 +11,7 @@ import com.jiechengsheng.city.api.response.job.Report
  * 举报原因
  */
 class ReportAdapter : BaseQuickAdapter<Report, BaseViewHolder>(R.layout.item_report) {
-
-
     override fun convert(holder: BaseViewHolder, item: Report) {
-
         holder.setText(R.id.content_tv, item.title)
         val selected_iv = holder.getView<ImageView>(R.id.selected_iv)
 
@@ -23,8 +20,5 @@ class ReportAdapter : BaseQuickAdapter<Report, BaseViewHolder>(R.layout.item_rep
         } else {
             selected_iv.setImageResource(R.mipmap.ic_un_checked)
         }
-
     }
-
-
 }

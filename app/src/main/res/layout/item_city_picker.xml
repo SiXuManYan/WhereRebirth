@@ -19,5 +19,4 @@
         tools:checked="true"
         tools:text="@tools:sample/cities" />
 
-
 </LinearLayout>

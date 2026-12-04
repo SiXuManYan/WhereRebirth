@@ -1,14 +1,15 @@
 package com.jiechengsheng.city.features.home;
 
 import androidx.annotation.NonNull;
+
 import java.util.concurrent.TimeUnit;
+
 import io.reactivex.Observable;
 import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 
 public class RxTimer {
-
     private Disposable mDisposable;
 
     /**
@@ -19,32 +20,32 @@ public class RxTimer {
      */
     public void timer(long milliSeconds, final RxAction rxAction) {
         Observable.timer(milliSeconds, TimeUnit.MILLISECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(new Observer<Long>() {
-                    @Override
-                    public void onSubscribe(@NonNull Disposable disposable) {
-                        mDisposable = disposable;
-                    }
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(new Observer<Long>() {
+                @Override
+                public void onSubscribe(@NonNull Disposable disposable) {
+                    mDisposable = disposable;
+                }
 
-                    @Override
-                    public void onNext(@NonNull Long number) {
-                        if (rxAction != null) {
-                            rxAction.action(number);
-                        }
+                @Override
+                public void onNext(@NonNull Long number) {
+                    if (rxAction != null) {
+                        rxAction.action(number);
                     }
+                }
 
-                    @Override
-                    public void onError(@NonNull Throwable e) {
-                        //取消订阅
-                        cancel();
-                    }
+                @Override
+                public void onError(@NonNull Throwable e) {
+                    //取消订阅
+                    cancel();
+                }
 
-                    @Override
-                    public void onComplete() {
-                        //取消订阅
-                        cancel();
-                    }
-                });
+                @Override
+                public void onComplete() {
+                    //取消订阅
+                    cancel();
+                }
+            });
     }
 
     /**
@@ -55,30 +56,28 @@ public class RxTimer {
      */
     public void interval(long milliSeconds, final RxAction rxAction) {
         Observable.interval(milliSeconds, TimeUnit.MILLISECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(new Observer<Long>() {
-                    @Override
-                    public void onSubscribe(@NonNull Disposable disposable) {
-                        mDisposable = disposable;
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(new Observer<Long>() {
+                @Override
+                public void onSubscribe(@NonNull Disposable disposable) {
+                    mDisposable = disposable;
+                }
+
+                @Override
+                public void onNext(@NonNull Long number) {
+                    if (rxAction != null) {
+                        rxAction.action(number);
                     }
+                }
 
-                    @Override
-                    public void onNext(@NonNull Long number) {
-                        if (rxAction != null) {
-                            rxAction.action(number);
-                        }
-                    }
+                @Override
+                public void onError(@NonNull Throwable e) {
+                }
 
-                    @Override
-                    public void onError(@NonNull Throwable e) {
-
-                    }
-
-                    @Override
-                    public void onComplete() {
-
-                    }
-                });
+                @Override
+                public void onComplete() {
+                }
+            });
     }
 
     /**

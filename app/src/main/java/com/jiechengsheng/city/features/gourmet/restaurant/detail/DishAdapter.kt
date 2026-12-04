@@ -17,7 +17,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 堂食菜品
  */
 class DishAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.item_dish) {
-
     override fun convert(holder: BaseViewHolder, item: DishResponse) {
         val dish_name_tv = holder.getView<TextView>(R.id.dish_name_tv)
         val sales_tv = holder.getView<TextView>(R.id.sales_tv)
@@ -47,6 +46,5 @@ class DishAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.item
             now_price_tv.setTextColor(ColorUtils.getColor(R.color.grey_b7b7b7))
             buy_tv.setBackgroundResource(R.drawable.shape_orange_radius_15_gray)
         }
-
     }
 }

@@ -26,7 +26,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 
-
 /**
  * An interaction behavior plugin for a child view of {@link CoordinatorLayout} to make it work as
  * a bottom sheet.
@@ -34,12 +33,10 @@ import java.lang.ref.WeakReference;
  *  @see <a href="https://github.com/carlos-mg89/TopSheetBehavior">TopSheetBehavior</a>
  */
 public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
-
     /**
      * Callback for monitoring events about bottom sheets.
      */
     public abstract static class TopSheetCallback {
-
         /**
          * Called when the bottom sheet changes its state.
          *
@@ -114,12 +111,12 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
     public TopSheetBehavior(Context context, AttributeSet attrs) {
         super(context, attrs);
         TypedArray a = context.obtainStyledAttributes(attrs,
-                com.google.android.material.R.styleable.BottomSheetBehavior_Layout);
+            com.google.android.material.R.styleable.BottomSheetBehavior_Layout);
         setPeekHeight(a.getDimensionPixelSize(
-                com.google.android.material.R.styleable.BottomSheetBehavior_Layout_behavior_peekHeight, 0));
+            com.google.android.material.R.styleable.BottomSheetBehavior_Layout_behavior_peekHeight, 0));
         setHideable(a.getBoolean(com.google.android.material.R.styleable.BottomSheetBehavior_Layout_behavior_hideable, false));
         setSkipCollapsed(a.getBoolean(com.google.android.material.R.styleable.BottomSheetBehavior_Layout_behavior_skipCollapsed,
-                false));
+            false));
         a.recycle();
         ViewConfiguration configuration = ViewConfiguration.get(context);
         mMaximumVelocity = configuration.getScaledMaximumFlingVelocity();
@@ -204,7 +201,7 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
                     mTouchingScrollingChild = true;
                 }
                 mIgnoreEvents = mActivePointerId == MotionEvent.INVALID_POINTER_ID &&
-                        !parent.isPointInChildBounds(child, initialX, mInitialY);
+                    !parent.isPointInChildBounds(child, initialX, mInitialY);
                 break;
         }
         if (!mIgnoreEvents && mViewDragHelper.shouldInterceptTouchEvent(event)) {
@@ -215,9 +212,9 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
         // happening over the scrolling content as nested scrolling logic handles that case.
         View scroll = mNestedScrollingChildRef.get();
         return action == MotionEvent.ACTION_MOVE && scroll != null &&
-                !mIgnoreEvents && mState != STATE_DRAGGING &&
-                !parent.isPointInChildBounds(scroll, (int) event.getX(), (int) event.getY()) &&
-                Math.abs(mInitialY - event.getY()) > mViewDragHelper.getTouchSlop();
+            !mIgnoreEvents && mState != STATE_DRAGGING &&
+            !parent.isPointInChildBounds(scroll, (int) event.getX(), (int) event.getY()) &&
+            Math.abs(mInitialY - event.getY()) > mViewDragHelper.getTouchSlop();
     }
 
     @Override
@@ -253,8 +250,8 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
 
     @Override
     public boolean onStartNestedScroll(
-            @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View directTargetChild,
-            @NonNull View target, int nestedScrollAxes, @ViewCompat.NestedScrollType int type
+        @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View directTargetChild,
+        @NonNull View target, int nestedScrollAxes, @ViewCompat.NestedScrollType int type
     ) {
         mLastNestedScrollDy = 0;
         mNestedScrolled = false;
@@ -263,8 +260,8 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
 
     @Override
     public void onNestedPreScroll(
-            @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View target,
-            int dx, int dy, @NonNull int[] consumed, @ViewCompat.NestedScrollType int type
+        @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View target,
+        int dx, int dy, @NonNull int[] consumed, @ViewCompat.NestedScrollType int type
     ) {
         View scrollingChild = mNestedScrollingChildRef.get();
         if (target != scrollingChild) {
@@ -303,8 +300,8 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
 
     @Override
     public void onStopNestedScroll(
-            @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View target,
-            @ViewCompat.NestedScrollType int type
+        @NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View target,
+        @ViewCompat.NestedScrollType int type
     ) {
         if (child.getTop() == mMaxOffset) {
             setStateInternal(STATE_EXPANDED);
@@ -347,9 +344,9 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
     public boolean onNestedPreFling(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V child, @NonNull View target,
                                     float velocityX, float velocityY) {
         return target == mNestedScrollingChildRef.get() &&
-                (mState != STATE_EXPANDED ||
-                        super.onNestedPreFling(coordinatorLayout, child, target,
-                                velocityX, velocityY));
+            (mState != STATE_EXPANDED ||
+                super.onNestedPreFling(coordinatorLayout, child, target,
+                    velocityX, velocityY));
     }
 
     /**
@@ -412,7 +409,7 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
         if (mViewRef == null) {
             // The view is not laid out yet; modify mState and let onLayoutChild handle it later
             if (state == STATE_COLLAPSED || state == STATE_EXPANDED ||
-                    (mHideable && state == STATE_HIDDEN)) {
+                (mHideable && state == STATE_HIDDEN)) {
                 mState = state;
             }
             return;
@@ -498,7 +495,6 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
     }
 
     private final ViewDragHelper.Callback mDragCallback = new ViewDragHelper.Callback() {
-
         @Override
         public boolean tryCaptureView(@NonNull View child, int pointerId) {
             if (mState == STATE_DRAGGING) {
@@ -555,7 +551,7 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
             if (mViewDragHelper.settleCapturedViewAt(releasedChild.getLeft(), top)) {
                 setStateInternal(STATE_SETTLING);
                 ViewCompat.postOnAnimation(releasedChild,
-                        new SettleRunnable(releasedChild, targetState));
+                    new SettleRunnable(releasedChild, targetState));
             } else {
                 setStateInternal(targetState);
             }
@@ -588,13 +584,12 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
                 mCallback.onSlide(bottomSheet, (float) (top - mMinOffset) / mPeekHeight);
             } else {
                 mCallback.onSlide(bottomSheet,
-                        (float) (top - mMinOffset) / ((mMaxOffset - mMinOffset)));
+                    (float) (top - mMinOffset) / ((mMaxOffset - mMinOffset)));
             }
         }
     }
 
     private class SettleRunnable implements Runnable {
-
         private final View mView;
 
         @State
@@ -636,17 +631,17 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
         }
 
         public static final Creator<SavedState> CREATOR = ParcelableCompat.newCreator(
-                new ParcelableCompatCreatorCallbacks<SavedState>() {
-                    @Override
-                    public SavedState createFromParcel(Parcel in, ClassLoader loader) {
-                        return new SavedState(in, loader);
-                    }
+            new ParcelableCompatCreatorCallbacks<SavedState>() {
+                @Override
+                public SavedState createFromParcel(Parcel in, ClassLoader loader) {
+                    return new SavedState(in, loader);
+                }
 
-                    @Override
-                    public SavedState[] newArray(int size) {
-                        return new SavedState[size];
-                    }
-                });
+                @Override
+                public SavedState[] newArray(int size) {
+                    return new SavedState[size];
+                }
+            });
     }
 
     /**
@@ -662,10 +657,10 @@ public class TopSheetBehavior<V extends View> extends CoordinatorLayout.Behavior
             throw new IllegalArgumentException("The view is not a child of CoordinatorLayout");
         }
         CoordinatorLayout.Behavior behavior = ((CoordinatorLayout.LayoutParams) params)
-                .getBehavior();
+            .getBehavior();
         if (!(behavior instanceof TopSheetBehavior)) {
             throw new IllegalArgumentException(
-                    "The view is not associated with TopSheetBehavior");
+                "The view is not associated with TopSheetBehavior");
         }
         return (TopSheetBehavior<V>) behavior;
     }

@@ -23,7 +23,8 @@ import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import org.greenrobot.eventbus.EventBus
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityMallOrderDetailBinding
 import android.view.ViewGroup
 
@@ -32,9 +33,7 @@ import android.view.ViewGroup
  * 新版商城订单详情
  */
 class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), MallOrderDetailView {
-
     private lateinit var binding: ActivityMallOrderDetailBinding
-
 
     override fun getLayoutId() = R.layout.activity_mall_order_detail
 
@@ -48,7 +47,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
     private var tel = ""
 
     override fun isStatusDark() = true
-
 
     override fun initView() {
         binding = ActivityMallOrderDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -68,13 +66,11 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
                             MallDetailActivity.navigation(this@MallOrderDetailActivity, itemData.good_id)
                         }
                     }
+
                     1 -> {
                         ToastUtils.showShort(R.string.product_delete)
                     }
-
                 }
-
-
             }
         }
         binding.goodRv.apply {
@@ -90,7 +86,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
     override fun initData() {
         presenter = MallOrderDetailPresenter(this)
         presenter.getOrderDetail(orderId)
-
     }
 
     override fun bindListener() {
@@ -100,7 +95,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
             }
         }
     }
-
 
     override fun bindData(data: MallOrderDetail) {
         binding.statusTv.text = presenter.getStatusText(data.order_status)
@@ -112,7 +106,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
 
         totalPrice = price
         binding.priceTv.text = getString(R.string.price_unit_format, price.toPlainString())
-
 
         // 商家服务
         binding.recipientInfoLl.visibility = View.VISIBLE
@@ -137,11 +130,9 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
             binding.payContainerLl.visibility = View.GONE
         }
 
-
         val shopName = data.shop_title
         val shopImage = data.shop_images
         binding.businessNameTv.text = shopName
-
 
         mAdapter.setNewInstance(data.goods)
 
@@ -163,7 +154,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
             binding.logisticsCompanyTv.text = getString(R.string.logistics_company_format, companyName)
             this.logistics = data.logistics
             binding.logisticsNumberTv.text = getString(R.string.logistics_number_format, logistics)
-
         } else {
             binding.logisticsContainerLl.visibility = View.GONE
         }
@@ -184,7 +174,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
         // 合计
         binding.totalPriceCopyTv.text = getString(R.string.price_unit_format, price.toPlainString())
 
-
         // 底部
         when (data.order_status) {
             1 -> {
@@ -203,9 +192,11 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
                     handlePay(data.id, price)
                 }
             }
+
             3 -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
+
             4 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
 
@@ -226,8 +217,8 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
                 }
                 handleLogistics(data.wl_url)
             }
-            5 -> {
 
+            5 -> {
                 val commentStatus = data.comment_status
                 val orderCommentStatus = data.order_comment_status
                 if (commentStatus == 1 && orderCommentStatus == 1) {
@@ -238,28 +229,26 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
                     binding.rightTv.setOnClickListener {
                         BatchCommentActivity.navigation2(this, orderId, mAdapter.data)
                     }
-
                 } else {
                     binding.bottomContainerRl.visibility = View.GONE
                 }
                 handleLogistics(data.wl_url)
             }
+
             8, 9, 10, 11, 12 -> {
                 // 新增了单独的售后详情页，订单详情不处理售后相关
 
                 binding.bottomContainerRl.visibility = View.GONE
-
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
         }
         binding.bottomV.visibility = binding.bottomContainerRl.visibility
-
     }
 
     private fun handleLogistics(wlUrl: String) {
-
         if (wlUrl.isNotBlank()) {
             binding.leftTv.visibility = View.VISIBLE
             binding.leftTv.setText(R.string.express_check)
@@ -269,8 +258,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
         } else {
             binding.leftTv.visibility = View.GONE
         }
-
-
     }
 
     private fun cancelOrder(orderId: Int) {
@@ -286,7 +273,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
                 dialogInterface.dismiss()
             }
             .create().show()
-
     }
 
     private fun handlePay(orderId: Int, price: BigDecimal) {
@@ -302,7 +288,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
         PayCounterActivity.navigation(this, PayUrlGet.MALL, orderIds, totalPrice.toPlainString())
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
         if (baseEvent == null) {
@@ -313,8 +298,8 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 presenter.getOrderDetail(orderId)
             }
-            else -> {
 
+            else -> {
             }
         }
     }
@@ -323,7 +308,6 @@ class MallOrderDetailActivity : BaseMvpActivity<MallOrderDetailPresenter>(), Mal
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         finish()
     }
-
 
     override fun confirmReceipt() {
         presenter.getOrderDetail(orderId)

@@ -9,5 +9,4 @@
         android:width="@dimen/dp_32"
         android:height="@dimen/dp_32" />
 
-
 </shape>

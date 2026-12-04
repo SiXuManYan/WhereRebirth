@@ -6,7 +6,6 @@ import android.util.AttributeSet;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
-
 import com.jiechengsheng.city.features.mall.sku.bean.Sku;
 import com.jiechengsheng.city.features.mall.sku.bean.SkuAttribute;
 import com.jiechengsheng.city.features.mall.sku.utils.ViewUtils;
@@ -86,7 +85,7 @@ public class SkuSelectScrollView extends SkuMaxHeightScrollView implements SkuIt
             SkuItemLayout itemLayout = new SkuItemLayout(getContext());
             itemLayout.setId(ViewUtils.generateViewId());
             itemLayout.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ));
             itemLayout.buildItemLayout(index++, entry.getKey(), entry.getValue());
             itemLayout.setListener(this);
@@ -169,14 +168,11 @@ public class SkuSelectScrollView extends SkuMaxHeightScrollView implements SkuIt
                     itemLayout.optionItemViewEnableStatus(attributeValue);
                 }
             }
-
-
         }
     }
 
     private void optionLayoutEnableStatusMultipleProperties() {
         for (int i = 0; i < skuContainerLayout.getChildCount(); i++) {
-
             SkuItemLayout itemLayout = (SkuItemLayout) skuContainerLayout.getChildAt(i);
             // 遍历sku列表
             for (int j = 0; j < skuList.size(); j++) {
@@ -189,7 +185,6 @@ public class SkuSelectScrollView extends SkuMaxHeightScrollView implements SkuIt
                     return;
                 }
 
-
                 // 遍历选中信息列表
                 for (int k = 0; k < selectedAttributeList.size(); k++) {
                     // i = k，跳过当前属性，避免多次设置是否可点击
@@ -201,7 +196,7 @@ public class SkuSelectScrollView extends SkuMaxHeightScrollView implements SkuIt
                     // 选中信息列表中不包含当前sku的属性，则sku组合不存在，设置为不可点击
                     // 库存为0，设置为不可点击
                     if (!selectedAttributeList.get(k).getValue().equals(attrList.get(k).getValue())
-                            || sku.stockQuantity == 0) {
+                        || sku.stockQuantity == 0) {
                         flag = true;
                         break;
                     }
@@ -307,7 +302,7 @@ public class SkuSelectScrollView extends SkuMaxHeightScrollView implements SkuIt
      */
     private boolean isSameSkuAttribute(SkuAttribute previousAttribute, SkuAttribute nextAttribute) {
         return previousAttribute.getKey().equals(nextAttribute.getKey())
-                && previousAttribute.getValue().equals(nextAttribute.getValue());
+            && previousAttribute.getValue().equals(nextAttribute.getValue());
     }
 
     @Override

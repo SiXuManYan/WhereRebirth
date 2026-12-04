@@ -8,7 +8,6 @@ import java.util.List;
  * create by zyf on 2021/2/26 10:25 下午
  */
 public class MerchantSettledInfoResponse {
-
     /**
      * id : 15
      * first_name : james

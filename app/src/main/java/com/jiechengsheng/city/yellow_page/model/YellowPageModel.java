@@ -24,18 +24,15 @@ import io.reactivex.functions.BiFunction;
  * create by zyf on 2021/1/3 11:03 AM
  */
 public class YellowPageModel extends BaseModel {
-
-
     /**
      * @param categoryId 分类id集合
      * @param search     查询字段
      */
     public void getMechanismList2(
-            int page,
-            String categoryId,
-            String search,
-            BaseObserver<PageResponse<MechanismResponse>> observer) {
-
+        int page,
+        String categoryId,
+        String search,
+        BaseObserver<PageResponse<MechanismResponse>> observer) {
         LatLng latLng = CacheUtil.getSafeSelectLatLng();
         String areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "");
 
@@ -51,7 +48,6 @@ public class YellowPageModel extends BaseModel {
 //        dealResponse(mRetrofit.getMechanismListById2(page, categoryId, search, latLng.latitude, latLng.longitude), observer);
         dealResponse(mRetrofit.getMechanismListById3(page, categoryId, search, lat, lng, areaId, null), observer);
     }
-
 
     /**
      * 根据一个分类id集合，获得对应的分类数据
@@ -72,8 +68,6 @@ public class YellowPageModel extends BaseModel {
     }
 
     public void getInitData(String categoryIds, BaseObserver<YellowPageZipResponse> observer) {
-
-
         LatLng latLng = CacheUtil.getSafeSelectLatLng();
         String areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "");
 
@@ -87,10 +81,9 @@ public class YellowPageModel extends BaseModel {
 //            lng = null;
         }
 
-
         // 获取机构列表
         Observable<JcsResponse<PageResponse<MechanismResponse>>> mechanismListByIdObservable
-                = mRetrofit.getMechanismListById3(1, categoryIds, "", lat, lng, areaId, null);
+            = mRetrofit.getMechanismListById3(1, categoryIds, "", lat, lng, areaId, null);
         // 获取一级分类
         Observable<JcsResponse<List<CategoryResponse>>> categoriesObservable = mRetrofit.getAllChildCategories(1, categoryIds);
 
@@ -140,5 +133,4 @@ public class YellowPageModel extends BaseModel {
             return categories;
         }
     }
-
 }

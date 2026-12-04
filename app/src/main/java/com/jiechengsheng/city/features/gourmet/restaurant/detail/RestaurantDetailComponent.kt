@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.gourmet.restaurant.detail
 
-
 import com.google.gson.JsonElement
 import com.jiechengsheng.city.api.network.BaseMvpObserver
 import com.jiechengsheng.city.api.network.BaseMvpPresenter
@@ -11,12 +10,10 @@ import com.jiechengsheng.city.api.response.other.CartNumberResponse
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.CacheUtil
 
-
 /**
  * Created by Wangsw  2021/4/1 10:28.
  */
 interface RestaurantDetailView : BaseMvpView {
-
     fun bindData(response: RestaurantDetailResponse)
 
     fun collectionHandleSuccess(collectionStatus: Boolean)
@@ -27,18 +24,16 @@ interface RestaurantDetailView : BaseMvpView {
  * Created by Wangsw  2021/4/1 10:28.
  */
 class RestaurantDetailPresenter(private val view: RestaurantDetailView) : BaseMvpPresenter(view) {
-
     fun getDetail(restaurantId: Int) {
         val latLng = CacheUtil.getSafeSelectLatLng()
-        requestApi(mRetrofit.getRestaurantDetail(restaurantId, latLng.latitude, latLng.longitude),
+        requestApi(
+            mRetrofit.getRestaurantDetail(restaurantId, latLng.latitude, latLng.longitude),
             object : BaseMvpObserver<RestaurantDetailResponse>(view) {
-                 override fun onSuccess(response: RestaurantDetailResponse) {
-
+                override fun onSuccess(response: RestaurantDetailResponse) {
                     view.bindData(response)
                 }
             })
     }
-
 
     fun collection(restaurantId: Int) {
         val request = CollectionRestaurantRequest()
@@ -60,7 +55,7 @@ class RestaurantDetailPresenter(private val view: RestaurantDetailView) : BaseMv
         })
     }
 
-    fun getCartCount(){
+    fun getCartCount() {
         if (!User.isLogon()) {
             return
         }
@@ -70,5 +65,4 @@ class RestaurantDetailPresenter(private val view: RestaurantDetailView) : BaseMv
             }
         })
     }
-
 }

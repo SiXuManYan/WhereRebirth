@@ -17,7 +17,6 @@
         android:scaleType="centerCrop"
         tools:src="@tools:sample/avatars" />
 
-
     <TextView
         android:id="@+id/good_name_tv"
         android:layout_width="match_parent"
@@ -29,10 +28,5 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
-
-
-
-
-
 
 </RelativeLayout>

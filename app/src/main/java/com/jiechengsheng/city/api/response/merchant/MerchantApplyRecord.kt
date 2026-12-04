@@ -5,10 +5,10 @@ package com.jiechengsheng.city.api.response.merchant
  *
  */
 class MerchantApplyRecord {
-    var id  = 0
+    var id = 0
 
     /**  审核状态 1：待审核，2：审核通过，3：审核未通过 */
-    var is_verify  = 0
-    var mer_name  = ""
-    var created_at  = ""
+    var is_verify = 0
+    var mer_name = ""
+    var created_at = ""
 }

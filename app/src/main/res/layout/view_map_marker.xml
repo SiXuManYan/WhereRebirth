@@ -8,4 +8,4 @@
     android:paddingBottom="@dimen/dp_10"
     android:textSize="@dimen/sp_11"
     android:textColor="@color/blue_4C9EF2"
-    xmlns:android="http://schemas.android.com/apk/res/android"/>
+    xmlns:android="http://schemas.android.com/apk/res/android" />

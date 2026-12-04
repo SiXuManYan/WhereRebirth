@@ -7,7 +7,6 @@ import java.math.BigDecimal
  *
  */
 class StoreOrderInfoResponse {
-
     /**
      * 订单信息
      */
@@ -17,12 +16,9 @@ class StoreOrderInfoResponse {
      * 总价
      */
     var total_price: BigDecimal = BigDecimal.ZERO
-
 }
 
-
 class StoreOrders {
-
     /**
      * 订单id
      */
@@ -32,5 +28,4 @@ class StoreOrders {
      * 	订单号
      */
     var trade_no = ""
-
 }

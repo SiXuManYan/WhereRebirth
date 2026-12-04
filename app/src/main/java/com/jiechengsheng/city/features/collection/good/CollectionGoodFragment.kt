@@ -15,21 +15,21 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.mall.detail.MallDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2021/12/28 10:58.
  * 商品收藏
  */
 class CollectionGoodFragment : BaseMvpFragment<CollectionGoodPresenter>(), CollectionGoodView, OnItemClickListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: CollectionGoodAdapter
     private lateinit var emptyView: EmptyView
-
 
     override fun getLayoutId() = R.layout.fragment_refresh_list
 
@@ -71,8 +71,6 @@ class CollectionGoodFragment : BaseMvpFragment<CollectionGoodPresenter>(), Colle
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.getData(page)
@@ -118,8 +116,6 @@ class CollectionGoodFragment : BaseMvpFragment<CollectionGoodPresenter>(), Colle
         }
         MallDetailActivity.navigation(requireContext(), itemData.good_id)
     }
-
-
 }
 
 interface CollectionGoodView : BaseMvpView {
@@ -127,17 +123,16 @@ interface CollectionGoodView : BaseMvpView {
 }
 
 class CollectionGoodPresenter(private var view: CollectionGoodView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int) {
-        requestApi(mRetrofit.collectionGoodList(page), object : BaseMvpObserver<PageResponse<MallGoodCollection>>(view,page) {
-            override fun onSuccess(response: PageResponse<MallGoodCollection>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
+        requestApi(
+            mRetrofit.collectionGoodList(page),
+            object : BaseMvpObserver<PageResponse<MallGoodCollection>>(view, page) {
+                override fun onSuccess(response: PageResponse<MallGoodCollection>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-            }
-
-        })
-
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
 }

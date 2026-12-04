@@ -17,10 +17,7 @@ import com.jiechengsheng.city.widget.NumberView2
  * 外卖菜品列表
  */
 class TakeawayAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.item_dish_takeaway) {
-
-
     var onSelectCountChange: OnSelectCountChange? = null
-
 
     var minGoodNum = 0
 
@@ -28,18 +25,15 @@ class TakeawayAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.
      * 用户选中数量更新监听
      */
     interface OnSelectCountChange {
-
         /**
          * 用户选中数量更新，重新计算金额和购物车数量
          * @param goodNum 更新后的数量
          * @param id 菜品id
          */
         fun selectCountChange(goodNum: Int, id: Int)
-
     }
 
     override fun convert(holder: BaseViewHolder, item: DishResponse) {
-
         holder.setText(R.id.dish_name_tv, item.title)
         holder.setText(R.id.sales_tv, StringUtils.getString(R.string.sale_format, item.sale_num))
         holder.setText(R.id.now_price_tv, StringUtils.getString(R.string.price_unit_format, item.price.toPlainString()))
@@ -51,7 +45,6 @@ class TakeawayAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.
         old_price_tv.text = builder
 
         GlideUtil.load(context, item.image, dish_iv, 4)
-
 
         val number_view = holder.getView<NumberView2>(R.id.number_view).apply {
             MIN_GOOD_NUM = minGoodNum
@@ -66,12 +59,7 @@ class TakeawayAdapter : BaseQuickAdapter<DishResponse, BaseViewHolder>(R.layout.
                     item.nativeSelectCount = goodNum
                     onSelectCountChange?.selectCountChange(goodNum, item.id)
                 }
-
             }
         }
-
-
     }
-
-
 }

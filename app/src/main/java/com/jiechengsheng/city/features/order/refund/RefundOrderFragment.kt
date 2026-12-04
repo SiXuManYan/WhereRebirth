@@ -15,18 +15,19 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.mall.refund.order.MallRefundInfoActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentOrderChildBinding
+
 /**
  * Created by Wangsw  2022/3/26 10:41.
  *
  */
-class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrderView, SwipeRefreshLayout.OnRefreshListener,
+class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrderView,
+    SwipeRefreshLayout.OnRefreshListener,
     OnLoadMoreListener, OnItemClickListener {
-
     private var _binding: FragmentOrderChildBinding? = null
     private val binding get() = _binding!!
-
 
     private lateinit var emptyView: EmptyView
 
@@ -45,41 +46,36 @@ class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrder
             addEmptyList(this)
         }
 
-
         mAdapter = RefundOrderAdapter().apply {
             setEmptyView(emptyView)
             loadMoreModule.isAutoLoadMore = true
             loadMoreModule.isEnableLoadMoreIfNotFullPage = false
             loadMoreModule.setOnLoadMoreListener(this@RefundOrderFragment)
             setOnItemClickListener(this@RefundOrderFragment)
-
         }
-
 
         binding.recyclerView.apply {
             adapter = mAdapter
 
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.white),
-                SizeUtils.dp2px(32f),
-                SizeUtils.dp2px(15f),
-                SizeUtils.dp2px(15f)))
-
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.white),
+                    SizeUtils.dp2px(32f),
+                    SizeUtils.dp2px(15f),
+                    SizeUtils.dp2px(15f)
+                )
+            )
         }
-
-
     }
 
     override fun initData() {
         presenter = RefundOrderPresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun bindListener() = Unit
 
@@ -104,7 +100,6 @@ class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrder
     }
 
     override fun bindList(toMutableList: MutableList<RefundOrder>, lastPage: Boolean) {
-
         if (binding.swipeLayout != null) {
             binding.swipeLayout.isRefreshing = false
         }
@@ -134,7 +129,6 @@ class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrder
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
-
         if (baseEvent == null) {
             return
         }
@@ -142,19 +136,22 @@ class RefundOrderFragment : BaseMvpFragment<RefundOrderPresenter>(), RefundOrder
         when (baseEvent.code) {
             EventCode.EVENT_LOGIN_SUCCESS,
             EventCode.EVENT_ORDER_COMMIT_SUCCESS,
-            -> {
+                -> {
                 onRefresh()
             }
+
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 if (isViewCreated) {
                     onRefresh()
                 }
             }
+
             EventCode.EVENT_SIGN_OUT -> {
                 if (isViewCreated) {
                     mAdapter.setNewInstance(null)
                 }
             }
+
             else -> {
             }
         }

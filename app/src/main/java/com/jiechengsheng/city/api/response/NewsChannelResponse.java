@@ -12,7 +12,6 @@ import java.util.List;
  * create by zyf on 2021/1/18 9:25 下午
  */
 public class NewsChannelResponse extends BaseNode implements Serializable {
-
     /**
      * id : 4
      * name : 美食
@@ -28,7 +27,7 @@ public class NewsChannelResponse extends BaseNode implements Serializable {
      * （1：已关注）（2：未关注）
      */
     @SerializedName("follow_status")
-    private int followStatus ;
+    private int followStatus;
 
     /**
      * 从网络拉取的都是可编辑的

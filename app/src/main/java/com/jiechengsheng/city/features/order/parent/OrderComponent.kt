@@ -17,30 +17,24 @@ interface OrderView : BaseMvpView {
 }
 
 class OrderPresenter(private var view: OrderView) : BaseMvpPresenter(view) {
-
-
     fun getTabs(isInit: Boolean) {
         if (!User.isLogon()) {
             return
         }
         requestApi(mRetrofit.orderTabs, object : BaseMvpObserver<ArrayList<OrderTabResponse>>(view) {
             override fun onSuccess(response: ArrayList<OrderTabResponse>) {
-
                 val titles: ArrayList<String> = ArrayList()
                 response.forEach {
                     it.title = it.title + "(" + it.count + ")"
-                    titles.add( it.title)
+                    titles.add(it.title)
                 }
-                view.bindTab(response, titles,isInit)
+                view.bindTab(response, titles, isInit)
             }
 
             override fun onError(errorResponse: ErrorResponse?) {
                 super.onError(errorResponse)
                 view.getTabError()
-
             }
-
         })
     }
-
 }

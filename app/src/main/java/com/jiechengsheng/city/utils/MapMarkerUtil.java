@@ -141,7 +141,7 @@ public class MapMarkerUtil {
             banTextViewHorizontallyScrolling(view);
             view.destroyDrawingCache();
             view.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
             Bitmap bitmap = view.getDrawingCache();
             return bitmap != null ? bitmap.copy(Bitmap.Config.ARGB_8888, false) : null;
@@ -212,7 +212,6 @@ public class MapMarkerUtil {
                     // 存储marker
                     mCurrentMarker = marker;
                 }
-
             }
         }
 
@@ -240,12 +239,11 @@ public class MapMarkerUtil {
                 descriptors.setSelectedBitmapDescriptor(getSelectView(markerView));
                 descriptors.setUnselectedBitmapDescriptor(getUnselectedView(markerView));
 
-
                 MarkerOptions option = new MarkerOptions()
-                        .position(latLng)
-                        .icon(descriptors.getUnselectedBitmapDescriptor())
-                        .zIndex(4)
-                        .draggable(false);//是否可以拖动
+                    .position(latLng)
+                    .icon(descriptors.getUnselectedBitmapDescriptor())
+                    .zIndex(4)
+                    .draggable(false);//是否可以拖动
 
                 // 将第一个设置为选中状态
                 if (i == mCurrentPosition) {
@@ -295,15 +293,11 @@ public class MapMarkerUtil {
         mMechanismsForMap.addAll(mechanismResponses);
     }
 
-
-
-
     public void selectMarker(int position) {
         if (isSingleMarker) {
             return;
         }
         if (mMarkersOnMap != null && mMarkersOnMap.size() >= position) {
-
             Marker marker = mMarkersOnMap.get(position);
             if (mCurrentMarker != null && mCurrentMarker.getTag() == marker.getTag()) {
                 // 已经被选中了，什么都不需要执行
@@ -361,10 +355,10 @@ public class MapMarkerUtil {
         markerBitmapDescriptors.setUnselectedBitmapDescriptor(getUnselectedView(markerView));
 
         MarkerOptions option = new MarkerOptions()
-                .position(latLng)
-                .icon(markerBitmapDescriptors.getSelectedBitmapDescriptor())
-                .zIndex(4)
-                .draggable(false);//是否可以拖动
+            .position(latLng)
+            .icon(markerBitmapDescriptors.getSelectedBitmapDescriptor())
+            .zIndex(4)
+            .draggable(false);//是否可以拖动
 
         markerBitmapDescriptors.setSelected(true);
 
@@ -385,7 +379,7 @@ public class MapMarkerUtil {
         }
     }
 
-    public interface IMapData{
+    public interface IMapData {
         String getName();
 
         List<String> getImages();

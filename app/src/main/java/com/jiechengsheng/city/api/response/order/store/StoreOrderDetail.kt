@@ -9,8 +9,6 @@ import java.math.BigDecimal
  * 商城订单详情
  */
 class StoreOrderDetail {
-
-
     /** 订单ID */
     var id = 0
 
@@ -53,7 +51,6 @@ class StoreOrderDetail {
     /** 电话（自提时） */
     var phone = ""
 
-
     /** 地址信息（配送时） */
     var address: StoreOrderAddress? = null
 
@@ -74,7 +71,6 @@ class StoreOrderDetail {
 
     /** 评论状态（1-未评论，2-已评论，3-已超时） */
     var comment_status = 0
-
 }
 
 /**
@@ -87,12 +83,10 @@ class StoreOrderAddress {
     var contact_number = ""
 }
 
-
 /**
  * 	商家信息
  */
 class StoreOrderShop {
-
     var id = 0
     var title = ""
     var images: ArrayList<String> = ArrayList()
@@ -104,19 +98,14 @@ class StoreOrderShop {
      * IM聊天开启状态（1：开启，2：关闭）
      */
     var im_status = 0
-
 }
 
-
 class StoreOrderShopGoods() : Parcelable {
-
-
     /** 商品id */
     var id = 0
 
     /** 商品名称 */
     var title: String? = ""
-
 
     var images: ArrayList<String> = ArrayList()
     var good_num = 0
@@ -153,6 +142,4 @@ class StoreOrderShopGoods() : Parcelable {
             return arrayOfNulls(size)
         }
     }
-
-
 }

@@ -18,14 +18,15 @@ import com.jiechengsheng.city.news.NewsVideoActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2021/11/16 16:13.
  * 收藏列表
  */
 class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionView, OnItemClickListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
@@ -66,7 +67,6 @@ class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionVie
             adapter = mAdapter
             addItemDecoration(DividerDecoration(Color.WHITE, SizeUtils.dp2px(15f), 0, 0))
         }
-
     }
 
     override fun initData() {
@@ -77,8 +77,6 @@ class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionVie
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun bindListener() = Unit
 
@@ -116,11 +114,9 @@ class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionVie
     }
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val collection = mAdapter.data[position]
 
         when (mAdapter.getItemViewType(position)) {
-
             MyCollection.TYPE_HOTEL -> {
                 collection.hotel?.let {
                     val dialog = JcsCalendarDialog()
@@ -128,26 +124,31 @@ class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionVie
                     HotelDetailActivity2.navigation(requireContext(), it.id, dialog.startBean, dialog.endBean)
                 }
             }
+
             MyCollection.TYPE_TRAVEL -> {
                 collection.travel?.let {
                     TravelDetailActivity.navigation(requireContext(), it.id)
                 }
             }
+
             MyCollection.TYPE_GENERAL -> {
                 collection.general?.let {
                     MechanismActivity.navigation(requireContext(), it.id)
                 }
             }
+
             MyCollection.TYPE_RESTAURANT -> {
                 collection.restaurant?.let {
                     RestaurantDetailActivity.navigation(requireContext(), it.id)
                 }
             }
+
             MyCollection.TYPE_STORE -> {
                 collection.estore?.let {
-                   // StoreDetailActivity.navigation(requireContext(), it.id)
+                    // StoreDetailActivity.navigation(requireContext(), it.id)
                 }
             }
+
             MyCollection.TYPE_NEWS -> {
                 collection.news?.let {
                     if (it.content_type == 1) {
@@ -162,10 +163,6 @@ class CollectionFragment : BaseMvpFragment<CollectionPresenter>(), CollectionVie
                     }
                 }
             }
-
         }
-
-
     }
-
 }

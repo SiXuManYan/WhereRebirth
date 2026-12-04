@@ -15,9 +15,7 @@ import com.jiechengsheng.city.utils.SPKey;
  * create by zyf on 2021/3/11 11:15 下午
  */
 public class ConvenienceServiceSearchModel extends BaseModel {
-
     public void getMechanismList(int page, String categoryId, String searchInput, BaseObserver<PageResponse<MechanismResponse>> observer) {
-
         LatLng latLng = CacheUtil.getSafeSelectLatLng();
         String areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "");
 
@@ -30,6 +28,6 @@ public class ConvenienceServiceSearchModel extends BaseModel {
 //            lat = null;
 //            lng = null;
         }
-        dealResponse(mRetrofit.getMechanismListById3(page, categoryId, searchInput, lat, lng, areaId,null), observer);
+        dealResponse(mRetrofit.getMechanismListById3(page, categoryId, searchInput, lat, lng, areaId, null), observer);
     }
 }

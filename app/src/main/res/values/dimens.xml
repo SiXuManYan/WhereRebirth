@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
-
-
-
     <!---->
     <!-- Your custom size defind by references, can be writted in anywhere, any module, any values/*.xml, for example: -->
 
@@ -174,7 +170,6 @@
     <dimen name="dp_500">500dp</dimen>
     <dimen name="dp_550">550dp</dimen>
 
-
     <!-- sp -->
     <!-- font size,you can add if there is no one -->
     <dimen name="sp_6">6sp</dimen>
@@ -198,6 +193,5 @@
     <dimen name="sp_28">28sp</dimen>
     <dimen name="sp_30">30sp</dimen>
     <dimen name="sp_32">32sp</dimen>
-
 
 </resources>

@@ -5,9 +5,7 @@ package com.jiechengsheng.city.api.request.payment
  *
  */
 class PayUrlGet {
-
     companion object {
-
         // 模块（hotel: 酒店、eat_in_food: 堂食菜品、take_out_food: 餐厅外卖、bill_pay: 支付账单、estore: Estore）
         var HOTEL = "hotel"
         var RESTAURANT = "eat_in_food"
@@ -24,9 +22,7 @@ class PayUrlGet {
          * 令牌支付
          */
         var TOKENIZED_PAYMENT = "TOKENIZED_PAYMENT"
-
     }
-
 
     var module: String = ""
 
@@ -43,9 +39,7 @@ class PayUrlGet {
      * 支付渠道编码
      */
     var channel_code = ""
-
 }
-
 
 class PayUrl {
     /**
@@ -54,7 +48,6 @@ class PayUrl {
      */
     var redirectUrl = ""
 }
-
 
 class PayStatus {
     var pay_status = false

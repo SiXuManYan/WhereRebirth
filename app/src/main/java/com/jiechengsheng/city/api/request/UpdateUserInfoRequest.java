@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/1/10 12:34 上午
  */
 public class UpdateUserInfoRequest {
-
     @SerializedName("nickname")
     private String nickname;
     @SerializedName("avatar")

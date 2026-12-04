@@ -7,25 +7,21 @@ import java.math.BigDecimal
  * 酒店准备下单
  */
 class HotelOrderCommitResponse {
-
     /**
      * 	订单信息
      */
     var order: HotelOrderCommitOrder? = null
 
-
     /**
      * 	订单总价格
      */
     var total_price: BigDecimal = BigDecimal.ZERO
-
 }
 
 /**
  * 	订单信息
  */
 class HotelOrderCommitOrder {
-
     /**
      * ID
      */

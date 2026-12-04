@@ -16,15 +16,12 @@ import org.jetbrains.annotations.NotNull;
  * 系统消息列表
  */
 public class SystemMessageAdapter extends BaseQuickAdapter<SystemMessageResponse, BaseViewHolder> implements LoadMoreModule {
-
     public SystemMessageAdapter() {
         super(R.layout.item_message_system_notification);
     }
 
     @Override
     protected void convert(@NotNull BaseViewHolder holder, SystemMessageResponse data) {
-
-
         ImageView is_read_iv = holder.getView(R.id.is_read_iv);
 
         holder.setText(R.id.title_tv, data.title);
@@ -43,11 +40,5 @@ public class SystemMessageAdapter extends BaseQuickAdapter<SystemMessageResponse
         } else {
             is_read_iv.setVisibility(View.GONE);
         }
-
-
-
-
     }
-
-
 }

@@ -5,7 +5,6 @@
     <!-- 填充的颜色 -->
     <solid android:color="@color/red_FF4934" />
 
-
     <!-- android:radius 圆角的半径 -->
     <corners android:radius="20dp" />
 

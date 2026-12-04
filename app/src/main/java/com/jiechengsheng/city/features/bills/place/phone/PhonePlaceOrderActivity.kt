@@ -27,7 +27,8 @@ import com.jiechengsheng.city.features.bills.place.coupon.BillCouponHome
 import com.jiechengsheng.city.features.payment.counter.PayCounterActivity
 import com.jiechengsheng.city.utils.CacheUtil
 import com.jiechengsheng.city.utils.Constant
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityBillsPlaceOrderChargesBinding
 import android.view.ViewGroup
 
@@ -36,9 +37,7 @@ import android.view.ViewGroup
  * 话费充值下单
  */
 class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePlaceOrderView {
-
     private lateinit var binding: ActivityBillsPlaceOrderChargesBinding
-
 
     var phone = ""
 
@@ -46,16 +45,12 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
 
     private var finalPrice = ""
 
-
     /** 优惠券id */
     private var currentCouponId = 0
 
-
     private lateinit var mSelectedCouponDialog: BillCouponHome
 
-
     companion object {
-
         fun navigation(context: Context, phone: String, selectItem: CallChargeChannelItem) {
             val bundle = Bundle().apply {
                 putString(Constant.PARAM_PHONE, phone)
@@ -70,17 +65,16 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_bills_place_order_charges
 
     override fun initView() {
-        binding = ActivityBillsPlaceOrderChargesBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityBillsPlaceOrderChargesBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         BarUtils.setStatusBarColor(this, Color.WHITE)
         initExtra()
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -95,7 +89,6 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
                 // binding.totalMoneyTv.text = item.Denomination
                 binding.channelTv.text = item.TelcoName
             }
-
         }
     }
 
@@ -112,7 +105,6 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
         }
 
         binding.couponRl.setOnClickListener {
-
             mSelectedCouponDialog.apply {
                 alreadySelectedCouponId = currentCouponId
                 module = BillCouponRequest.MODULE_PHONE
@@ -121,8 +113,6 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
             }
             mSelectedCouponDialog.show(supportFragmentManager, mSelectedCouponDialog.tag)
         }
-
-
     }
 
     override fun commitSuccess(response: HotelOrderCommitResponse) {
@@ -133,7 +123,6 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
 //        WebPayActivity.navigation(this, Constant.PAY_INFO_BILLS, orderIds)
         PayCounterActivity.navigation(this, PayUrlGet.BILL_PAY, orderIds, finalPrice)
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -151,9 +140,7 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
                 presenter.getBillsOrderDiscount(selectItem.Denomination, phone, currentCouponId)
             }
         }
-
     }
-
 
     override fun onError(errorResponse: ErrorResponse?) {
         dismissLoadingDialog()
@@ -167,7 +154,6 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
             .create().show()
     }
 
-
     override fun bindOrderDiscount(response: BillsOrderDiscount) {
         val price = response.price
         finalPrice = price
@@ -176,7 +162,8 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
         if (BigDecimal(response.discounts_price).compareTo(BigDecimal.ZERO) == 1) {
             binding.discountRl.visibility = View.VISIBLE
             binding.discountTv.text = response.discount
-            binding.discountPriceTv.text = StringUtils.getString(R.string.price_unit_discount_format, response.discounts_price)
+            binding.discountPriceTv.text =
+                StringUtils.getString(R.string.price_unit_discount_format, response.discounts_price)
         } else {
             binding.discountRl.visibility = View.GONE
         }
@@ -198,45 +185,33 @@ class PhonePlaceOrderActivity : BaseMvpActivity<PhonePlacePresenter>(), PhonePla
         } else {
             binding.couponRl.visibility = View.GONE
         }
-
-
     }
-
 }
-
 
 interface PhonePlaceOrderView : BaseMvpView {
     fun commitSuccess(response: HotelOrderCommitResponse)
 
     /** 设置折扣信息以及最终金额 */
     fun bindOrderDiscount(response: BillsOrderDiscount)
-
 }
 
 class PhonePlacePresenter(private var view: PhonePlaceOrderView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取折扣以及最终支付价格
      * @param oldPrice   原价
      * @param payAccount 充值手机号
      */
     fun getBillsOrderDiscount(oldPrice: String, payAccount: String, couponId: Int? = null) {
-
-        requestApi(mRetrofit.billsOrderDiscount(1, oldPrice, payAccount, couponId),
+        requestApi(
+            mRetrofit.billsOrderDiscount(1, oldPrice, payAccount, couponId),
             object : BaseMvpObserver<BillsOrderDiscount>(view) {
                 override fun onSuccess(response: BillsOrderDiscount) {
-
                     view.bindOrderDiscount(response)
                 }
-
             })
-
     }
 
-
     fun placeOrder(phone: String, selectItem: CallChargeChannelItem, finalPrice: String, couponId: Int) {
-
         if (finalPrice.isBlank()) {
             return
         }
@@ -256,11 +231,6 @@ class PhonePlacePresenter(private var view: PhonePlaceOrderView) : BaseMvpPresen
             override fun onSuccess(response: HotelOrderCommitResponse) {
                 view.commitSuccess(response)
             }
-
         })
-
     }
-
 }
-
-

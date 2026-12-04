@@ -28,7 +28,8 @@ import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import org.greenrobot.eventbus.EventBus
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityDelicacyOrderDetailBinding
 import android.view.ViewGroup
 
@@ -37,7 +38,6 @@ import android.view.ViewGroup
  * 美食订单详情
  */
 class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter>(), DelicacyOrderDetailView {
-
     private lateinit var binding: ActivityDelicacyOrderDetailBinding
 
     private var orderId = 0
@@ -47,7 +47,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
     private var alreadyComplaint = false
 
     override fun getLayoutId() = R.layout.activity_delicacy_order_detail
-
 
     /** 处理申诉 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -102,11 +101,9 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                 searchLauncher.launch(intent)
             }
         }
-
     }
 
     override fun bindDetail(it: FoodOrderDetail) {
-
         val goodData = it.good_data
         val restaurantData = it.restaurant_data
         val orderData = it.order_data
@@ -145,7 +142,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
             binding.payContainerLl.visibility = View.GONE
         }
 
-
         binding.businessNameTv.text = restaurantData.name
 
         GlideUtil.load(this, goodData.good_image, binding.imageIv, 4)
@@ -159,8 +155,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
         } else {
             binding.couponInfoLl.visibility = View.GONE
         }
-
-
 
         binding.complaintTv.visibility = if (status == 10) View.VISIBLE else View.GONE
         // 退款失败
@@ -176,7 +170,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
         // 处理状态描述文案
         binding.statusDescTv.text = BusinessUtils.getDelicacyOrderStatusDesc(status)
 
-
         // 处理底部
         when (status) {
             1 -> {
@@ -191,7 +184,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                 }
 
                 binding.leftTv.setOnClickListener {
-
                     AlertDialog.Builder(this)
                         .setTitle(R.string.prompt)
                         .setMessage(R.string.cancel_order_confirm)
@@ -201,25 +193,23 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                         }
                         .setNegativeButton(R.string.cancel) { dialogInterface, i -> dialogInterface.dismiss() }
                         .create().show()
-
                 }
 
                 binding.rightTv.setOnClickListener {
-
                     val orderIds = ArrayList<Int>()
                     orderIds.add(orderData.id)
-/*
-                    startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
-                        putDouble(Constant.PARAM_TOTAL_PRICE, price.toDouble())
-                        putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
-                        putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_FOOD)
-                    })
-*/
+                    /*
+                                        startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
+                                            putDouble(Constant.PARAM_TOTAL_PRICE, price.toDouble())
+                                            putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
+                                            putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_FOOD)
+                                        })
+                    */
 //                    WebPayActivity.navigation(this, Constant.PAY_INFO_FOOD, orderIds)
                     PayCounterActivity.navigation(this, PayUrlGet.RESTAURANT, orderIds, orderPrice.toPlainString())
-
                 }
             }
+
             5 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -233,12 +223,11 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                     doRefund(orderPrice)
                 }
             }
-            6 -> {
 
+            6 -> {
                 if (orderData.comment_status == 1) {
                     binding.bottomContainerRl.visibility = View.VISIBLE
                     binding.leftTv.apply {
-
                         visibility = View.GONE
                     }
                     binding.rightTv.apply {
@@ -255,8 +244,8 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                 } else {
                     binding.bottomContainerRl.visibility = View.GONE
                 }
-
             }
+
             7, 8, 9, 10 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -269,6 +258,7 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                 }
                 binding.rightTv.visibility = View.GONE
             }
+
             11 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -288,13 +278,12 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                     }
                 }
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
         }
         binding.bottomV.visibility = binding.bottomContainerRl.visibility
-
-
     }
 
     private fun doRefund(price: BigDecimal) {
@@ -306,7 +295,6 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
     override fun cancelSuccess() {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         presenter.getDetail(orderId)
-
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
@@ -316,10 +304,8 @@ class DelicacyOrderDetailActivity : BaseMvpActivity<DelicacyOrderDetailPresenter
                 // 退款成功
                 presenter.getDetail(orderId)
             }
+
             else -> {}
         }
-
-
     }
-
 }

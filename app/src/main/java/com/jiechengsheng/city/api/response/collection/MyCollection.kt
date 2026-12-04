@@ -8,9 +8,7 @@ import java.math.BigDecimal
  *
  */
 class MyCollection : MultiItemEntity {
-
     companion object {
-
         var TYPE_HOTEL = 1
         var TYPE_TRAVEL = 2
         var TYPE_NEWS = 3
@@ -51,7 +49,6 @@ class TravelCollection {
 }
 
 class NewsCollection {
-
     var id = 0
 
     /** 内容类型（1：图文，2：视频） */
@@ -67,13 +64,11 @@ class NewsCollection {
 }
 
 class Publisher {
-
     /** 发布者id */
     var id = 0
 
     /** 发布者昵称 */
     var nickname = ""
-
 }
 
 class GeneralCollection {
@@ -105,7 +100,6 @@ class MallGoodCollection {
     var price = BigDecimal.ZERO
     var original_cost = BigDecimal.ZERO
 
-
     /** 删除状态1已删除 0未删除 */
     var delete_status = 0
 
@@ -113,15 +107,9 @@ class MallGoodCollection {
     var good_status = 0
 }
 
-
 class MallShopCollection {
     var id = 0
     var shop_id = 0
     var title = ""
     var image = ""
-
 }
-
-
-
-

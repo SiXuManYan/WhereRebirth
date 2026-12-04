@@ -8,11 +8,8 @@ import com.jiechengsheng.city.api.network.BaseMvpView
  *
  */
 
-interface SkuView :BaseMvpView {
-
+interface SkuView : BaseMvpView {
 }
 
-
 class SkuPresenter(private var view: SkuView) : BaseMvpPresenter(view) {
-
 }

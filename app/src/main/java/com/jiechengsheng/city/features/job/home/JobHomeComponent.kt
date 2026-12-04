@@ -14,7 +14,6 @@ import com.jiechengsheng.city.api.response.job.Job
  */
 
 interface JobHomeView : BaseMvpView {
-
     /** 职位列表 */
     fun bindJobList(toMutableList: MutableList<Job>, lastPage: Boolean) {}
 
@@ -22,17 +21,14 @@ interface JobHomeView : BaseMvpView {
     fun bindJobCollectionList(toMutableList: MutableList<Job>, lastPage: Boolean) {}
 
     /** 申请列表、面试列表 */
-    fun bindAppliedOrInterviews(toMutableList: MutableList<Job>, lastPage: Boolean){}
+    fun bindAppliedOrInterviews(toMutableList: MutableList<Job>, lastPage: Boolean) {}
 }
 
 class JobHomePresenter(private var view: JobHomeView) : BaseMvpPresenter(view) {
-
-
     private var gson = Gson()
 
     /** 获取职位列表 */
     fun getJobList(page: Int, search: String? = null, selectedFilterData: FilterData? = null) {
-
         var salaryType: Int? = null
         var minSalary: String? = null
         var maxSalary: String? = null
@@ -47,35 +43,34 @@ class JobHomePresenter(private var view: JobHomeView) : BaseMvpPresenter(view) {
             if (it.minSalary.isNotBlank()) minSalary = it.minSalary
             if (it.maxSalary.isNotBlank()) maxSalary = it.maxSalary
 
-
             if (it.areas.isNotEmpty()) areaList = gson.toJson(it.areas)
             if (it.companyTypes.isNotEmpty()) companyType = gson.toJson(it.companyTypes)
             if (it.eduLevel.isNotEmpty()) educationLevel = gson.toJson(it.eduLevel)
             if (it.experienceLevel.isNotEmpty()) experience = gson.toJson(it.experienceLevel)
         }
 
+        requestApi(
+            mRetrofit.jobList(
+                page, search,
+                salaryType,
+                minSalary,
+                maxSalary,
+                areaList,
+                companyType,
+                educationLevel,
+                experience
 
-        requestApi(mRetrofit.jobList(page, search,
-            salaryType,
-            minSalary,
-            maxSalary,
-            areaList,
-            companyType,
-            educationLevel,
-            experience
-
-        ), object : BaseMvpObserver<PageResponse<Job>>(view) {
-            override fun onSuccess(response: PageResponse<Job>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                data.forEach {
-                    it.nativeListType = Job.TYPE_COMMON_JOB
+            ), object : BaseMvpObserver<PageResponse<Job>>(view) {
+                override fun onSuccess(response: PageResponse<Job>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    data.forEach {
+                        it.nativeListType = Job.TYPE_COMMON_JOB
+                    }
+                    view.bindJobList(data.toMutableList(), isLastPage)
                 }
-                view.bindJobList(data.toMutableList(), isLastPage)
-            }
-        })
+            })
     }
-
 
     /** 获取收藏职位列表 */
     fun getJobCollectionList(page: Int) {
@@ -91,15 +86,12 @@ class JobHomePresenter(private var view: JobHomeView) : BaseMvpPresenter(view) {
         })
     }
 
-
     /** 获取投递、面试列表 */
     fun getJobApplyOrInterviews(page: Int, type: Int) {
-
         requestApi(mRetrofit.jobCollectionList(page, type), object : BaseMvpObserver<PageResponse<Job>>(view, page) {
             override fun onSuccess(response: PageResponse<Job>) {
                 val isLastPage = response.lastPage == page
                 val data = response.data
-
 
                 data.forEach {
                     // 投递列表
@@ -120,11 +112,7 @@ class JobHomePresenter(private var view: JobHomeView) : BaseMvpPresenter(view) {
         })
     }
 
-
-
-
     private fun addTitle(data: MutableList<Job>) {
-
         val groupBy = data.groupBy { it.created_at }
 
         groupBy.forEach { group ->
@@ -141,6 +129,4 @@ class JobHomePresenter(private var view: JobHomeView) : BaseMvpPresenter(view) {
             data.add(indexOfFirst, titleEntity)
         }
     }
-
-
 }

@@ -13,8 +13,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
  * BottomSheetDialogFragment固定高度
  * @see <a href="https://www.jianshu.com/p/c339dd2e9ef8">BottomSheetDialogFragment固定高度</a>
  */
-class FixedHeightBottomSheetDialog(context: Context, theme: Int, private val fixedHeight: Int) : BottomSheetDialog(context, theme) {
-
+class FixedHeightBottomSheetDialog(context: Context, theme: Int, private val fixedHeight: Int) :
+    BottomSheetDialog(context, theme) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setPeekHeight(fixedHeight)

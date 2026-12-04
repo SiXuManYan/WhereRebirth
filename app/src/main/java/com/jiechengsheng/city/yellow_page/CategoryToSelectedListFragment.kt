@@ -15,8 +15,6 @@ import com.jiechengsheng.city.base.BaseFragment
  * create by zyf on 2021/1/3 8:06 PM
  */
 class CategoryToSelectedListFragment : BaseFragment() {
-
-
     private lateinit var mRecyclerView: RecyclerView
     private lateinit var mAdapter: Adapter
     private var mListener: OnItemClickListener? = null
@@ -53,9 +51,11 @@ class CategoryToSelectedListFragment : BaseFragment() {
 
     override fun bindListener() {
         mAdapter!!.setOnItemClickListener { baseQuickAdapter: BaseQuickAdapter<*, *>, view: View, position: Int ->
-            onItemClicked(baseQuickAdapter,
+            onItemClicked(
+                baseQuickAdapter,
                 view,
-                position)
+                position
+            )
         }
     }
 
@@ -68,11 +68,13 @@ class CategoryToSelectedListFragment : BaseFragment() {
                 mSelectPosition!![1] = null
                 mSelectPosition!![2] = null
             }
+
             LEVEL_SECOND -> {
                 // 存储二级分类选中状态，选择了哪个item，并重置下级分类的选择状态
                 mSelectPosition!![1] = position
                 mSelectPosition!![2] = null
             }
+
             LEVEL_THIRD ->                 // 存储三级分类选中状态，选择了哪个item
                 mSelectPosition!![2] = position
         }
@@ -196,10 +198,12 @@ class CategoryToSelectedListFragment : BaseFragment() {
                         "[10,17,21,27,94,114,209,226]"
                     } else selectFirstCate!!.id.toString()
                 }
+
                 LEVEL_SECOND -> {
                     val selectSecondCate = selectSecondCate
                     return selectSecondCate?.id?.toString() ?: ""
                 }
+
                 LEVEL_THIRD -> {
                     val selectThirdCate = selectThirdCate
                     return selectThirdCate?.id?.toString() ?: ""
@@ -228,15 +232,18 @@ class CategoryToSelectedListFragment : BaseFragment() {
         }
     }
 
-    internal inner class Adapter : BaseQuickAdapter<CategoryResponse, BaseViewHolder>(R.layout.item_category_to_selected_list) {
+    internal inner class Adapter :
+        BaseQuickAdapter<CategoryResponse, BaseViewHolder>(R.layout.item_category_to_selected_list) {
         override fun convert(baseViewHolder: BaseViewHolder, categoryResponse: CategoryResponse) {
             baseViewHolder.setText(R.id.categoryTitleTv, categoryResponse.name)
             var selectedPosition: Int? = null
             when (mLevel) {
                 LEVEL_FIRST ->                     // 获取一级分类选中的item索引
                     selectedPosition = mSelectPosition!![0]
+
                 LEVEL_SECOND ->                     // 获取二级分类选中的item索引
                     selectedPosition = mSelectPosition!![1]
+
                 LEVEL_THIRD ->                     // 获取三级分类选中的item索引
                     selectedPosition = mSelectPosition!![2]
             }

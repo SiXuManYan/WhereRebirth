@@ -5,8 +5,6 @@ package com.jiechengsheng.city.api.request.store
  * 提交商城评价
  */
 class StoreCommitComment {
-
-
     /**
      * "["ssssss","xxxxx"]"
      */
@@ -14,6 +12,4 @@ class StoreCommitComment {
     var content: String? = null
     var order_id: Int = 0
     var star: Int = 5
-
-
 }

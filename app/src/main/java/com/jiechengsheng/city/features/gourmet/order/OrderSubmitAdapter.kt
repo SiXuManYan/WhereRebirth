@@ -17,7 +17,6 @@ import java.math.BigDecimal
  *
  */
 class OrderSubmitAdapter : BaseQuickAdapter<Products, BaseViewHolder>(R.layout.item_order_submit) {
-
     override fun convert(holder: BaseViewHolder, item: Products) {
         val goodData = item.good_data
         val price = goodData.price
@@ -29,13 +28,13 @@ class OrderSubmitAdapter : BaseQuickAdapter<Products, BaseViewHolder>(R.layout.i
         holder.setText(R.id.count_tv, StringUtils.getString(R.string.pieces_format, goodNum))
         holder.setText(R.id.price_tv, StringUtils.getString(R.string.price_unit_format, total.toPlainString()))
 
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
 
         val options = RequestOptions.bitmapTransform(
-                GlideRoundedCornersTransform(4, GlideRoundedCornersTransform.CornerType.ALL))
-                .error(R.mipmap.ic_empty_gray)
-                .placeholder(R.mipmap.ic_empty_gray)
+            GlideRoundedCornersTransform(4, GlideRoundedCornersTransform.CornerType.ALL)
+        )
+            .error(R.mipmap.ic_empty_gray)
+            .placeholder(R.mipmap.ic_empty_gray)
         Glide.with(context).load(goodData.image).apply(options).into(image_iv)
     }
 }

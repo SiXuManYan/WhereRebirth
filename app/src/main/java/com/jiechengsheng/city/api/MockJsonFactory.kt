@@ -81,7 +81,13 @@ object MockJsonFactory {
         return response.actualTypeArguments.firstOrNull() ?: Any::class.java
     }
 
-    private fun valueFor(type: Type?, visiting: MutableSet<Type>, path: String, fieldName: String, index: Int): JsonElement {
+    private fun valueFor(
+        type: Type?,
+        visiting: MutableSet<Type>,
+        path: String,
+        fieldName: String,
+        index: Int
+    ): JsonElement {
         if (type == null || type == Any::class.java || type is TypeVariable<*>) return JsonObject()
         if (type is WildcardType) return valueFor(type.upperBounds.firstOrNull(), visiting, path, fieldName, index)
         if (type is GenericArrayType) return JsonArray().apply {
@@ -93,7 +99,12 @@ object MockJsonFactory {
                 repeat(LIST_SIZE) { add(valueFor(type.actualTypeArguments[0], visiting, path, fieldName, it)) }
             }
             if (Map::class.java.isAssignableFrom(raw)) return JsonObject().apply {
-                repeat(LIST_SIZE) { add("key_${it + 1}", valueFor(type.actualTypeArguments.getOrNull(1), visiting, path, fieldName, it)) }
+                repeat(LIST_SIZE) {
+                    add(
+                        "key_${it + 1}",
+                        valueFor(type.actualTypeArguments.getOrNull(1), visiting, path, fieldName, it)
+                    )
+                }
             }
             return objectFor(raw, visiting, path, fieldName, index, type)
         }
@@ -104,7 +115,14 @@ object MockJsonFactory {
             } else objectFor(clazz, visiting, path, fieldName, index, clazz)
     }
 
-    private fun objectFor(clazz: Class<*>, visiting: MutableSet<Type>, path: String, fieldName: String, index: Int, identity: Type): JsonElement {
+    private fun objectFor(
+        clazz: Class<*>,
+        visiting: MutableSet<Type>,
+        path: String,
+        fieldName: String,
+        index: Int,
+        identity: Type
+    ): JsonElement {
         if (visiting.contains(identity)) return JsonObject()
         visiting.add(identity)
         val result = JsonObject()
@@ -119,8 +137,10 @@ object MockJsonFactory {
             if (!Modifier.isStatic(field.modifiers) && !field.isSynthetic && !Modifier.isTransient(field.modifiers)) {
                 val name = field.getAnnotation(SerializedName::class.java)?.value ?: field.name
                 val resolvedType = resolveType(field.genericType, typeBindings)
-                result.add(name, specialField(name, resolvedType, visiting, path, index)
-                    ?: valueFor(resolvedType, visiting, path, name, index))
+                result.add(
+                    name, specialField(name, resolvedType, visiting, path, index)
+                        ?: valueFor(resolvedType, visiting, path, name, index)
+                )
             }
         }
         visiting.remove(identity)
@@ -128,7 +148,13 @@ object MockJsonFactory {
     }
 
     /** 处理分页、分类叶节点和状态字段中无法仅凭 JVM 类型推断的协议约定。 */
-    private fun specialField(name: String, type: Type, visiting: MutableSet<Type>, path: String, index: Int): JsonElement? {
+    private fun specialField(
+        name: String,
+        type: Type,
+        visiting: MutableSet<Type>,
+        path: String,
+        index: Int
+    ): JsonElement? {
         val key = name.lowercase()
         val n = index + 1
         return when {
@@ -140,8 +166,12 @@ object MockJsonFactory {
             key == "per_page" || key == "to" || key == "total" -> JsonPrimitive(LIST_SIZE)
             key == "data" && rawClass(type)?.let { Collection::class.java.isAssignableFrom(it) } == true ->
                 valueFor(type, visiting, path, name, index)
+
             key == "id" || key.endsWith("_id") -> if (isBoolean(type)) JsonPrimitive(false) else JsonPrimitive(n)
-            key.contains("status") || key == "type" -> if (isBoolean(type)) JsonPrimitive(false) else JsonPrimitive(index % 2 + 1)
+            key.contains("status") || key == "type" -> if (isBoolean(type)) JsonPrimitive(false) else JsonPrimitive(
+                index % 2 + 1
+            )
+
             else -> null
         }
     }
@@ -169,7 +199,9 @@ object MockJsonFactory {
             else -> when {
                 CharSequence::class.java.isAssignableFrom(clazz) -> JsonPrimitive(stringValue(key, path, n))
                 JsonElement::class.java.isAssignableFrom(clazz) -> JsonObject()
-                clazz.isEnum -> clazz.enumConstants?.firstOrNull()?.let { JsonPrimitive(it.toString()) } ?: JsonNull.INSTANCE
+                clazz.isEnum -> clazz.enumConstants?.firstOrNull()?.let { JsonPrimitive(it.toString()) }
+                    ?: JsonNull.INSTANCE
+
                 else -> null
             }
         }
@@ -197,11 +229,17 @@ object MockJsonFactory {
             key.contains("url") || key.contains("link") -> "file:///android_asset/mock/web/banner.html"
             key.contains("date") || key.endsWith("_at") || key.contains("time") -> DATE
             key.contains("address") -> addressValue(d)
-            key.contains("description") || key.contains("desc") || key.contains("content") || key.contains("remark") -> descriptionValue(d)
+            key.contains("description") || key.contains("desc") || key.contains("content") || key.contains("remark") -> descriptionValue(
+                d
+            )
+
             key.contains("name") || key.contains("title") || key.contains("nickname") -> nameValue(d, key, n)
             key.contains("grade") || key.contains("score") -> "4.5"
-            key.contains("price") || key.contains("amount") || key.contains("balance") || key.contains("cost") || key.contains("fee") ->
+            key.contains("price") || key.contains("amount") || key.contains("balance") || key.contains("cost") || key.contains(
+                "fee"
+            ) ->
                 String.format(Locale.ROOT, "%.2f", 299.0 + n * 100)
+
             key.contains("distance") -> String.format(Locale.ROOT, "%.1f km", 0.8 + n * 0.4)
             key.contains("comment") || key.contains("read") || key.contains("view") || key.contains("count") -> "${120 + n * 37}"
             key.contains("star") -> "4"
@@ -232,15 +270,21 @@ object MockJsonFactory {
         val c = "$path $key".lowercase()
         return when {
             c.contains("banner") -> "banner"
-            (c.contains("user") || c.contains("login") || c.contains("account") || c.contains("profile")) && !c.contains("cv") -> "user"
+            (c.contains("user") || c.contains("login") || c.contains("account") || c.contains("profile")) && !c.contains(
+                "cv"
+            ) -> "user"
+
             c.contains("hotel") || c.contains("room") -> "hotel"
             c.contains("food") || c.contains("restaurant") || c.contains("delicacy") || c.contains("gourmet") ||
                 c.contains("dish") || c.contains("takeaway") || c.contains("meal") -> "food"
+
             c.contains("travel") || c.contains("tourist") || c.contains("attraction") || c.contains("scenic") -> "travel"
             c.contains("mall") || c.contains("estore") || c.contains("goods") || c.contains("product") ||
                 c.contains("sku") || c.contains("coupon") || c.contains("shop") || c.contains("store") -> "mall"
+
             c.contains("job") || c.contains("cv") || c.contains("resume") || c.contains("employer") ||
                 c.contains("company") || c.contains("career") || c.contains("certificate") -> "job"
+
             c.contains("news") || c.contains("article") || c.contains("publisher") -> "news"
             c.contains("bill") || c.contains("charges") || c.contains("payment") -> "bills"
             else -> "city"
@@ -252,17 +296,51 @@ object MockJsonFactory {
         val isTitle = key.contains("title")
         return when (d) {
             "banner" -> listOf("Discover Bataan", "Taste of the Peninsula", "Stay by the Sea")[i % 3]
-            "hotel" -> listOf("Bataan Bay Resort", "Sea Breeze Hotel", "Casa Marina", "Mango Grove Inn", "The Peninsula Suites")[i % 5]
+            "hotel" -> listOf(
+                "Bataan Bay Resort",
+                "Sea Breeze Hotel",
+                "Casa Marina",
+                "Mango Grove Inn",
+                "The Peninsula Suites"
+            )[i % 5]
+
             "food" -> listOf("Seaside Grill", "Jollibee Balanga", "Cafe Bataan", "Mang Inasal", "Lola's Kitchen")[i % 5]
-            "travel" -> listOf("Mount Samat", "Las Casas Filipinas", "Five Fingers Cove", "Bataan National Park", "Balanga Wetland Park")[i % 5]
-            "mall" -> listOf("SM City Bataan", "Ayala Harbor Point", "Robinsons Balanga", "Bataan Public Market", "The Strip Mall")[i % 5]
+            "travel" -> listOf(
+                "Mount Samat",
+                "Las Casas Filipinas",
+                "Five Fingers Cove",
+                "Bataan National Park",
+                "Balanga Wetland Park"
+            )[i % 5]
+
+            "mall" -> listOf(
+                "SM City Bataan",
+                "Ayala Harbor Point",
+                "Robinsons Balanga",
+                "Bataan Public Market",
+                "The Strip Mall"
+            )[i % 5]
+
             "job" -> if (isTitle) {
-                listOf("Android Developer", "Marketing Specialist", "Customer Service Representative", "Accountant", "Operations Supervisor")[i % 5]
+                listOf(
+                    "Android Developer",
+                    "Marketing Specialist",
+                    "Customer Service Representative",
+                    "Accountant",
+                    "Operations Supervisor"
+                )[i % 5]
             } else {
                 listOf("Where Tech", "Bataan Digital", "Harbor Logistics", "Peninsula Foods", "Blue Coast Bank")[i % 5]
             }
+
             "news" -> if (key.contains("nickname") || key.contains("publisher")) {
-                listOf("Bataan News Desk", "Provincial Information Office", "Juan Dela Cruz", "Maria Santos", "Coast Guard Bataan")[i % 5]
+                listOf(
+                    "Bataan News Desk",
+                    "Provincial Information Office",
+                    "Juan Dela Cruz",
+                    "Maria Santos",
+                    "Coast Guard Bataan"
+                )[i % 5]
             } else {
                 listOf(
                     "Bataan launches coastal clean-up drive",
@@ -272,6 +350,7 @@ object MockJsonFactory {
                     "Provincial tourism arrivals hit new high",
                 )[i % 5]
             }
+
             "user" -> listOf("Juan Dela Cruz", "Maria Santos", "Where Demo")[i % 3]
             "bills" -> listOf("Electricity Bill", "Water Bill", "Internet Bill", "Phone Bill")[i % 4]
             "city" -> listOf("Balanga", "Bataan", "Mariveles", "Dinalupihan", "Hermosa", "Orani")[i % 6]
@@ -360,6 +439,7 @@ object MockJsonFactory {
             type.ownerType,
             type.actualTypeArguments.map { resolveType(it, bindings) }.toTypedArray()
         )
+
         is GenericArrayType -> ResolvedGenericArrayType(resolveType(type.genericComponentType, bindings))
         else -> type
     }
@@ -378,6 +458,21 @@ object MockJsonFactory {
         override fun getGenericComponentType(): Type = component
     }
 
-    private fun isImageKey(key: String) = listOf("image", "avatar", "icon", "logo", "cover", "photo", "picture", "thumb", "poster", "src", "banner", "gallery", "album").any(key::contains)
+    private fun isImageKey(key: String) = listOf(
+        "image",
+        "avatar",
+        "icon",
+        "logo",
+        "cover",
+        "photo",
+        "picture",
+        "thumb",
+        "poster",
+        "src",
+        "banner",
+        "gallery",
+        "album"
+    ).any(key::contains)
+
     private fun sanitize(value: String) = value.replace(Regex("[^A-Za-z0-9_]+"), "_")
 }

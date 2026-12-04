@@ -7,7 +7,6 @@ import java.math.BigDecimal
  * 商城商品列表
  */
 class MallGood {
-
     var id = 0
     var title = ""
     var main_image = ""
@@ -21,6 +20,4 @@ class MallGood {
 
     var shop_name = ""
     var shop_id = 0
-
-
 }

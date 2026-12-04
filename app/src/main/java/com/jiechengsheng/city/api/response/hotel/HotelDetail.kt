@@ -5,8 +5,6 @@ package com.jiechengsheng.city.api.response.hotel
  *
  */
 class HotelDetail {
-
-
     var id = 0
     var name = ""
     var start_business_time = ""
@@ -29,7 +27,6 @@ class HotelDetail {
     var im_status = 0
     var facebook_link = ""
 
-
     var desc = ""
     var images: ArrayList<String> = ArrayList()
     var facilities: ArrayList<Facilities> = ArrayList()
@@ -47,14 +44,12 @@ class HotelDetail {
     /**
      * 酒店星级
      */
-    var star_level =""
-
+    var star_level = ""
 
     var uuid = ""
     var mer_name = ""
 
-    var comments:ArrayList<HotelComment> = ArrayList()
-
+    var comments: ArrayList<HotelComment> = ArrayList()
 }
 
 class Facilities {

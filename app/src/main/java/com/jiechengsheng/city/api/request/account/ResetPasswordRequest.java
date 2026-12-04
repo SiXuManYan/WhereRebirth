@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.request.account;
  * 重置密码
  */
 public class ResetPasswordRequest {
-
     /**
      * 类型（1：手机号）
      */
@@ -21,10 +20,9 @@ public class ResetPasswordRequest {
      */
     public String type = "";
     public String phone = "";
-    public String email ;
+    public String email;
     public String verification_code = "";
     public String password = "";
-
 
     public static final class Builder {
         public String type = "";

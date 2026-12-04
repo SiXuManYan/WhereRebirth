@@ -1,0 +1,63 @@
+<code_scheme name="WhereRebirth" version="173">
+    <option name="LINE_SEPARATOR" value="&#10;" />
+    <option name="RIGHT_MARGIN" value="120" />
+    <JavaCodeStyleSettings>
+        <option name="ENABLE_JAVADOC_FORMATTING" value="false" />
+    </JavaCodeStyleSettings>
+    <JetCodeStyleSettings>
+        <option name="ALLOW_TRAILING_COMMA" value="false" />
+        <option name="ALLOW_TRAILING_COMMA_ON_CALL_SITE" value="false" />
+    </JetCodeStyleSettings>
+    <XML>
+        <option name="XML_KEEP_BLANK_LINES" value="1" />
+        <option name="XML_KEEP_LINE_BREAKS" value="true" />
+        <option name="XML_KEEP_WHITE_SPACES_INSIDE_CDATA" value="true" />
+        <option name="XML_ALIGN_ATTRIBUTES" value="false" />
+        <option name="XML_ATTRIBUTE_WRAP" value="0" />
+        <option name="XML_TEXT_WRAP" value="0" />
+        <option name="XML_KEEP_WHITESPACES_INSIDE" value="string,plurals,string-array,item" />
+    </XML>
+    <codeStyleSettings language="JAVA">
+        <option name="KEEP_LINE_BREAKS" value="true" />
+        <option name="KEEP_BLANK_LINES_IN_DECLARATIONS" value="1" />
+        <option name="KEEP_BLANK_LINES_IN_CODE" value="1" />
+        <option name="KEEP_BLANK_LINES_BEFORE_RBRACE" value="0" />
+        <option name="BLANK_LINES_AFTER_CLASS_HEADER" value="0" />
+        <option name="BLANK_LINES_AFTER_ANONYMOUS_CLASS_HEADER" value="0" />
+        <option name="BLANK_LINES_AROUND_CLASS" value="1" />
+        <option name="BLANK_LINES_AROUND_METHOD" value="1" />
+        <option name="BLANK_LINES_AROUND_METHOD_IN_INTERFACE" value="1" />
+        <option name="WRAP_COMMENTS" value="false" />
+        <indentOptions>
+            <option name="INDENT_SIZE" value="4" />
+            <option name="CONTINUATION_INDENT_SIZE" value="8" />
+            <option name="TAB_SIZE" value="4" />
+            <option name="USE_TAB_CHARACTER" value="false" />
+        </indentOptions>
+    </codeStyleSettings>
+    <codeStyleSettings language="kotlin">
+        <option name="KEEP_LINE_BREAKS" value="true" />
+        <option name="KEEP_BLANK_LINES_IN_DECLARATIONS" value="1" />
+        <option name="KEEP_BLANK_LINES_IN_CODE" value="1" />
+        <option name="KEEP_BLANK_LINES_BEFORE_RBRACE" value="0" />
+        <option name="BLANK_LINES_AFTER_CLASS_HEADER" value="0" />
+        <option name="BLANK_LINES_AFTER_ANONYMOUS_CLASS_HEADER" value="0" />
+        <option name="BLANK_LINES_AROUND_CLASS" value="1" />
+        <option name="BLANK_LINES_AROUND_METHOD" value="1" />
+        <option name="WRAP_COMMENTS" value="false" />
+        <indentOptions>
+            <option name="INDENT_SIZE" value="4" />
+            <option name="CONTINUATION_INDENT_SIZE" value="4" />
+            <option name="TAB_SIZE" value="4" />
+            <option name="USE_TAB_CHARACTER" value="false" />
+        </indentOptions>
+    </codeStyleSettings>
+    <codeStyleSettings language="XML">
+        <indentOptions>
+            <option name="INDENT_SIZE" value="4" />
+            <option name="CONTINUATION_INDENT_SIZE" value="4" />
+            <option name="TAB_SIZE" value="4" />
+            <option name="USE_TAB_CHARACTER" value="false" />
+        </indentOptions>
+    </codeStyleSettings>
+</code_scheme>

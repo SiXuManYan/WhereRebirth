@@ -17,8 +17,6 @@ import com.jiechengsheng.city.utils.CacheUtil;
  */
 @Entity(tableName = "table_user")
 public class User {
-
-
     private static User instance;
 
     public static synchronized User getInstance() {
@@ -51,7 +49,6 @@ public class User {
         instance = null;
     }
 
-
     @PrimaryKey
     @ColumnInfo(name = "id")
     public long id;
@@ -79,7 +76,6 @@ public class User {
 
     @ColumnInfo(name = "name")
     public String name;
-
 
     /**
      * "type": "账户类型（1：账户体系，2：第三方体系）",
@@ -128,9 +124,6 @@ public class User {
      */
     @ColumnInfo(name = "rong_data")
     public UserRongyunData rongData = new UserRongyunData();
-
-
-
 
     public static final class Builder {
         public long id;

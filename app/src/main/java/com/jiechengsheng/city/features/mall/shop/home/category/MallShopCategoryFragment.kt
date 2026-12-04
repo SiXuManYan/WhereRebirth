@@ -8,14 +8,15 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.api.response.mall.MallShopCategory
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/1/24 10:31.
  * 店铺详情分类
  */
 class MallShopCategoryFragment : BaseMvpFragment<MallShopCategoryPresenter>(), MallShopCategoryView {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
@@ -23,9 +24,7 @@ class MallShopCategoryFragment : BaseMvpFragment<MallShopCategoryPresenter>(), M
 
     private lateinit var mAdapter: MallShopCategoryAdapter
 
-
     companion object {
-
         fun newInstance(shopId: Int): MallShopCategoryFragment {
             val fragment = MallShopCategoryFragment()
 
@@ -56,15 +55,12 @@ class MallShopCategoryFragment : BaseMvpFragment<MallShopCategoryPresenter>(), M
 
     override fun initData() {
         presenter = MallShopCategoryPresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.getCategory(mShopId)

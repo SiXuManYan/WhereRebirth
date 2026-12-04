@@ -17,7 +17,6 @@ import java.io.File
 
 /** 校验通用分类入口、父子关联和两代 response bean，避免仅能反序列化的空白分类。 */
 class LocalMockCategoryResponsesTest {
-
     /** 分类只能使用约定的有/无子级枚举，叶节点必须有空数组。 */
     @Test
     fun everyCategoryHasValidChildrenAndUniqueId() {
@@ -57,14 +56,16 @@ class LocalMockCategoryResponsesTest {
     /** 分类页保留原有文案和图标，同时使用主树中的同域编号。 */
     @Test
     fun editableCategoryIdsStayInTheirOwnDomain() {
-        val roots = fixture(key = "getCategoriesList").getAsJsonArray("data").map { it.asJsonObject }.associateBy { it["id"].asInt }
+        val roots = fixture(key = "getCategoriesList").getAsJsonArray("data").map { it.asJsonObject }
+            .associateBy { it["id"].asInt }
         val editable = fixture(key = "getEditableCategory").getAsJsonObject("data")
         listOf("follow", "unfollow").forEach { group ->
             editable.getAsJsonArray(group).forEach { value ->
                 val category = value.asJsonObject
                 val canonical = roots.getValue(category["id"].asInt)
                 assertEquals(canonical["type"], category["type"])
-                val children = canonical.getAsJsonArray("child_categories").map { it.asJsonObject }.associateBy { it["id"].asInt }
+                val children =
+                    canonical.getAsJsonArray("child_categories").map { it.asJsonObject }.associateBy { it["id"].asInt }
                 category.getAsJsonArray("child_categories").forEach { child ->
                     assertEquals(child.asJsonObject["type"], children.getValue(child.asJsonObject["id"].asInt)["type"])
                 }

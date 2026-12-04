@@ -59,7 +59,6 @@ import java.util.regex.Pattern;
  * 业务逻辑相关工具类
  */
 public class FeaturesUtil {
-
     /**
      * 验证手机号格式
      *
@@ -85,7 +84,6 @@ public class FeaturesUtil {
         return false;
     }
 
-
     /**
      * 格式化手机号，中间4位加密
      *
@@ -102,24 +100,20 @@ public class FeaturesUtil {
         return account.replaceAll("(\\d{" + s + "})\\d{4}(\\d{4})", "$1****$2");
     }
 
-
     /**
      * 密码格式校验
      * 6~20位 数字+字母组合
      */
     public static boolean isWrongPasswordFormat(String password) {
-
         if (TextUtils.isEmpty(password) ||
-                password.length() < 8 || password.length() > 16 ||
-                !RegexUtils.isMatch(".*[a-zA-Z].*[0-9]|.*[0-9].*[a-zA-Z]", password)) {
-
+            password.length() < 8 || password.length() > 16 ||
+            !RegexUtils.isMatch(".*[a-zA-Z].*[0-9]|.*[0-9].*[a-zA-Z]", password)) {
             ToastUtils.showShort(R.string.password_length_error_hint);
             return true;
         }
 
         return false;
     }
-
 
     /**
      * edit text 切换至明文
@@ -132,7 +126,6 @@ public class FeaturesUtil {
      * edit text 切换至明文
      */
     public static void editOpen(EditText editText, ImageView imageView, @Nullable @DrawableRes Integer resId) {
-
         if (resId == null) {
             imageView.setImageResource(R.mipmap.ic_login_eye_open_white);
         } else {
@@ -141,7 +134,6 @@ public class FeaturesUtil {
         editText.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
         editText.setSelection(editText.getText().toString().length());
     }
-
 
     /**
      * edit text 切换至密文
@@ -163,14 +155,12 @@ public class FeaturesUtil {
         editText.setSelection(editText.getText().toString().length());
     }
 
-
     /**
      * 选择国家码
      *
      * @return
      */
     public static void getCountryPrefix(Context context, OnCountryCodeSelectListener onCountryCodeSelectListener) {
-
         String[] stringArray = StringUtils.getStringArray(R.array.country_prefix);
         // 默认菲律宾
         final String[] prefix = {stringArray[0]};
@@ -182,7 +172,6 @@ public class FeaturesUtil {
             ViewGroup parent = (ViewGroup) view.getParent();
             parent.setBackgroundResource(android.R.color.transparent);
         } catch (Exception ignored) {
-
         }
         view.findViewById(R.id.philippines_tv).setOnClickListener(v -> {
             onCountryCodeSelectListener.onCountryCodeSelect(stringArray[0]);
@@ -197,19 +186,14 @@ public class FeaturesUtil {
             dialog.dismiss();
         });
         dialog.show();
-
     }
 
-
     public interface OnCountryCodeSelectListener {
-
         void onCountryCodeSelect(String countryCode);
     }
 
     public static void handleMediaSelect(Activity activity, int mediaType, int max) {
-
         PermissionUtils.permissionAny(activity, granted -> {
-
             Set<MimeType> mimeTypes;
             if (mediaType == 0) {
                 mimeTypes = MimeType.ofAll();
@@ -220,27 +204,21 @@ public class FeaturesUtil {
 
             if (granted) {
                 Matisse.from(activity)
-                        .choose(mimeTypes)
-                        .countable(true)
-                        .maxSelectable(max)
-                        .theme(R.style.Matisse_Dracula)
-                        .thumbnailScale(0.87f)
-                        .imageEngine(new Glide4Engine())
-                        .forResult(Constant.REQUEST_MEDIA);
-
+                    .choose(mimeTypes)
+                    .countable(true)
+                    .maxSelectable(max)
+                    .theme(R.style.Matisse_Dracula)
+                    .thumbnailScale(0.87f)
+                    .imageEngine(new Glide4Engine())
+                    .forResult(Constant.REQUEST_MEDIA);
             } else {
                 ToastUtils.showShort(R.string.open_permission);
             }
-
-
         }, Manifest.permission.READ_EXTERNAL_STORAGE);
     }
 
-
     public static void handleMediaSelect4Fragment(Fragment fragment, int mediaType, int max) {
-
         PermissionUtils.permissionAny(fragment.getActivity(), granted -> {
-
             Set<MimeType> mimeTypes;
             if (mediaType == 0) {
                 mimeTypes = MimeType.ofAll();
@@ -251,19 +229,16 @@ public class FeaturesUtil {
 
             if (granted) {
                 Matisse.from(fragment)
-                        .choose(mimeTypes)
-                        .countable(true)
-                        .maxSelectable(max)
-                        .theme(R.style.Matisse_Dracula)
-                        .thumbnailScale(0.87f)
-                        .imageEngine(new Glide4Engine())
-                        .forResult(Constant.REQUEST_MEDIA);
-
+                    .choose(mimeTypes)
+                    .countable(true)
+                    .maxSelectable(max)
+                    .theme(R.style.Matisse_Dracula)
+                    .thumbnailScale(0.87f)
+                    .imageEngine(new Glide4Engine())
+                    .forResult(Constant.REQUEST_MEDIA);
             } else {
                 ToastUtils.showShort(R.string.open_permission);
             }
-
-
         }, Manifest.permission.READ_EXTERNAL_STORAGE);
     }
 
@@ -290,7 +265,6 @@ public class FeaturesUtil {
         return String.format(Html5Url.DISCLAIMER, getLanguage());
     }
 
-
     /**
      * 条款和条件
      *
@@ -300,7 +274,6 @@ public class FeaturesUtil {
         return String.format(Html5Url.CONDITION_AGREEMENT, getLanguage());
     }
 
-
     @NotNull
     private static String getLanguage() {
         String language = CacheUtil.getLanguageFromCache();
@@ -309,7 +282,6 @@ public class FeaturesUtil {
         }
         return language;
     }
-
 
     /**
      * @param color   关键字颜色
@@ -325,7 +297,7 @@ public class FeaturesUtil {
             int start = m.start();
             int end = m.end();
             s.setSpan(new ForegroundColorSpan(color), start, end,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return s;
     }
@@ -345,7 +317,7 @@ public class FeaturesUtil {
                 int start = m.start();
                 int end = m.end();
                 s.setSpan(new ForegroundColorSpan(color), start, end,
-                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
         return s;
@@ -355,7 +327,6 @@ public class FeaturesUtil {
      * 根据评分返回修饰词
      */
     public static String getGradeRetouchString(float grade) {
-
         String retouch = "";
 
         if (grade >= 3 && grade < 3.5) {
@@ -370,7 +341,6 @@ public class FeaturesUtil {
         return retouch;
     }
 
-
     public static void gotoGooglePlay(Context context) {
         try {
             Uri uri = Uri.parse("market://details?id=" + BuildConfig.APPLICATION_ID);
@@ -383,10 +353,8 @@ public class FeaturesUtil {
             if (e instanceof ActivityNotFoundException) {
                 ToastUtils.showShort(R.string.is_client_valid);
             }
-
         }
     }
-
 
     /**
      * 获取美食订单状态
@@ -438,7 +406,6 @@ public class FeaturesUtil {
                 text = StringUtils.getString(R.string.mine_reviews);
 //                textView.setTextColor(ColorUtils.getColor(R.color.yellow_FEAF26));
                 break;
-
 
             default:
                 break;
@@ -499,7 +466,6 @@ public class FeaturesUtil {
         }
         textView.setText(text);
     }
-
 
     /**
      * 获取商城订单状态
@@ -571,7 +537,6 @@ public class FeaturesUtil {
         textView.setTextColor(textColor);
     }
 
-
     public static float getSafeStarLevel(String levelStr) {
         float level = 0f;
         if (!TextUtils.isEmpty(levelStr)) {
@@ -584,7 +549,6 @@ public class FeaturesUtil {
     }
 
     public static void saveHistory(String input) {
-
         SPUtils shareDefault = CacheUtil.getShareDefault();
 
         String history = shareDefault.getString(SPKey.K_SEARCH_HISTORY, "");
@@ -593,14 +557,12 @@ public class FeaturesUtil {
     }
 
     public static ArrayList<String> getSearchHistory() {
-
         SPUtils shareDefault = CacheUtil.getShareDefault();
         String history = shareDefault.getString(SPKey.K_SEARCH_HISTORY, "");
 
         ArrayList<String> strings = new ArrayList<>();
 
         if (history.contains(",")) {
-
             String[] split = history.split(",");
             strings.addAll(Arrays.asList(split));
         }
@@ -612,13 +574,10 @@ public class FeaturesUtil {
     }
 
     public static String getNoWrapString(String old) {
-
         return old.replaceAll("\n", " ");
     }
 
-
     public static void startNaviGoogle(Context context, Float lat, Float lng) {
-
         if (isAvilible(context, "com.google.android.apps.maps")) {
             Uri gmmIntentUri = Uri.parse("google.navigation:q=" + lat + "," + lng);
             Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
@@ -647,10 +606,8 @@ public class FeaturesUtil {
         return packageNames.contains(packageName);
     }
 
-
     //假设拍照片保存在DCIM公共目录,为了查看方便，尽可能的将逻辑写在一个方法里
     public static Uri takePicture(Activity activity, int requestCode) {
-
         Uri mImageUri;
 
         String path = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath();
@@ -682,5 +639,4 @@ public class FeaturesUtil {
 
         return mImageUri;
     }
-
 }

@@ -12,33 +12,28 @@ import com.jiechengsheng.city.utils.CacheUtil
  *
  */
 interface MechanismChildView : BaseMvpView {
-
     fun bindData(response: MutableList<MechanismResponse>, isLastPage: Boolean, total: Int)
-
 }
 
-
 class MechanismChildPresenter(private var view: MechanismChildView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int, categoryId: String, search: String?) {
-
         val safeSelectLatLng = CacheUtil.getSafeSelectLatLng()
 
-
-        requestApi(mRetrofit.getMechanismList(
-            page,
-            categoryId,
-            null,
-            search,
-            safeSelectLatLng.latitude,
-            safeSelectLatLng.longitude
-        ), object : BaseMvpObserver<PageResponse<MechanismResponse>>(view,page) {
-            override fun onSuccess(response: PageResponse<MechanismResponse>) {
-                val total = response.total
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                view.bindData(data.toMutableList(), isLastPage, total)
-            }
-        })
+        requestApi(
+            mRetrofit.getMechanismList(
+                page,
+                categoryId,
+                null,
+                search,
+                safeSelectLatLng.latitude,
+                safeSelectLatLng.longitude
+            ), object : BaseMvpObserver<PageResponse<MechanismResponse>>(view, page) {
+                override fun onSuccess(response: PageResponse<MechanismResponse>) {
+                    val total = response.total
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    view.bindData(data.toMutableList(), isLastPage, total)
+                }
+            })
     }
 }

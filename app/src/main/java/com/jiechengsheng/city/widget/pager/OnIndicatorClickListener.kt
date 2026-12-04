@@ -5,7 +5,5 @@ package com.jiechengsheng.city.widget.pager
  *
  */
 interface OnIndicatorClickListener {
-
     fun onIndicatorClick(index: Int)
-
 }

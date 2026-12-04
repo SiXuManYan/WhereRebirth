@@ -338,7 +338,6 @@
     <string name="recommend_home">推荐</string>
     <string name="distance_format">&#60;&#160;%1$s&#160;km</string>
 
-
     <string name="new_version_hint_01">检测新版本，授权</string>
     <string name="new_version_hint_02">权限</string>
     <string name="new_version_hint_03">后即可安装</string>
@@ -394,7 +393,6 @@
     <string name="evaluation_go">去评价</string>
     <string name="more_evaluation">更多评价</string>
 
-
     <string name="use_agreement_content_0">尊敬的用户，感谢您信任并使用Where，我们依据相关法律制定了</string>
     <string name="use_agreement_content_1">&#160;《用户协议》</string>
     <string name="use_agreement_content_2">&#160;和&#160;</string>
@@ -404,7 +402,6 @@
 1. 在仅浏览时，为保障服务所需，我们会申请系统权限收集设备信息、日志信息，用于保障本地服务运行。并申请存储权限，用于浏览过程中缓存相关文件以及维护应用内版本升级。\n\n
 2. 为了基于您所在位置向你推荐内容、展示信息，我们可能会向您申请位置权限。\n\n
 3. 为帮助您在APP中拨打投诉电话或其他咨询热线，我们可能会申请拨打电话权限。该权限不会收集隐私信息，且仅在你使用前述功能时使用。\n\n</string>
-
 
     <string name="use_agreement_content_last">6. 上述权限以及摄像头、GPS、相机、相册、麦克风，存储空间、等敏感权限均不会默认或强制开启收集信息，只有经过明示授权才会为实现功能或服务时使用，您均可以拒绝且不影响你继续使用Where。</string>
     <string name="use_agreement_content_disclaimer">7. 免责声明\n\n
@@ -427,7 +424,6 @@ Where应用传达的政府信息以及新闻信息，与总部位于菲律宾巴
 本应用不保证信息的真实性、准确性、完整性和及时性，用户需自行核实并承担使用风险和损失。本应用不代表政府实体，不承担政府行为责任，不对因使用本应用而引起的任何法律问题承担责任。本应用所有权、运营权和解释权归本应用所有，未经书面许可，不得使用本应用内容。\n\n
 CLOUDTECH ADVERTISING INC.
     </string>
-
 
     <string name="agree_and_continue">同意并继续</string>
     <string name="disagree">不同意</string>
@@ -600,7 +596,6 @@ CLOUDTECH ADVERTISING INC.
     <string name="store_status_desc_11">商家已同意退货申请，请您联系商家，进行退货。</string>
     <string name="store_status_desc_12">商家拒绝了您的退货申请，请您联系客服或修改退货申请。</string>
 
-
     <string name="recipient_information">收货人信息</string>
     <string name="apply_return">申请退货</string>
     <string name="after_sale_details">查看售后详情</string>
@@ -621,7 +616,6 @@ CLOUDTECH ADVERTISING INC.
     <string name="bills_status_7">退款中</string>
     <string name="bills_status_8">退款成功</string>
     <string name="bills_status_9">退款失败</string>
-
 
     <!-- 账单表单 -->
     <string name="payment_details">账单详情</string>
@@ -914,7 +908,6 @@ Gentleman must let go</string>
 
     <string name="refunded_success">退款成功</string>
     <string name="refunded_canceled">取消售后</string>
-
 
     <string name="revise_refund">修改申请</string>
     <string name="cancel_refund">取消申请</string>
@@ -1268,7 +1261,6 @@ Gentleman must let go</string>
     <string name="confirm2">确定</string>
     <string name="legal_time">请正确填写时间</string>
     <string name="generate">生成</string>
-
 
     <string name="complete_personal">个人信息</string>
     <string name="complete_job">工作经历信息</string>

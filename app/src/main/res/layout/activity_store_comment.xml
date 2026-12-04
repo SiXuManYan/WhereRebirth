@@ -24,7 +24,6 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-
         <com.google.android.material.radiobutton.MaterialRadioButton
             android:id="@+id/all_rb"
             android:layout_width="wrap_content"
@@ -40,7 +39,6 @@
             android:text="@string/all_default"
             android:textColor="@color/selector_white_grey"
             android:textSize="@dimen/sp_13" />
-
 
         <com.google.android.material.radiobutton.MaterialRadioButton
             android:id="@+id/image_rb"
@@ -72,7 +70,6 @@
             android:textColor="@color/selector_white_grey"
             android:textSize="@dimen/sp_13" />
 
-
     </RadioGroup>
 
     <androidx.viewpager.widget.ViewPager
@@ -81,6 +78,5 @@
         android:layout_height="match_parent"
         android:background="@color/white"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
-
 
 </LinearLayout>

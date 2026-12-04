@@ -16,6 +16,6 @@
         android:textSize="@dimen/sp_14"
         tools:text="@tools:sample/cities"
         android:textColor="@color/selector_gray666_blue"
-        android:layout_height="@dimen/dp_48"/>
+        android:layout_height="@dimen/dp_48" />
 
 </LinearLayout>

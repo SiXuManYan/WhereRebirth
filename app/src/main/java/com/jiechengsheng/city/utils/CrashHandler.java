@@ -22,7 +22,6 @@ import java.util.Locale;
  * Created by Wangsw  2021/1/27 17:58.
  */
 public class CrashHandler implements Thread.UncaughtExceptionHandler {
-
     private static final String TAG = "CrashHandler";
     private static final boolean DEBUG = true;
 
@@ -36,7 +35,6 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
     private Context mContext;
 
     private CrashHandler() {
-
     }
 
     public static CrashHandler getInstance() {
@@ -56,7 +54,6 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
             uploadExceptionToServer()
 
             ;
-
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -68,11 +65,9 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
         } else {
             Process.killProcess(Process.myPid());
         }
-
     }
 
     private void dumpExceptionToSDCard(Throwable ex) throws IOException {
-
         if (!Environment.getExternalStorageState().equals(Environment.MEDIA_MOUNTED)) {
             if (DEBUG) {
                 Log.w(TAG, "sdcard unmounted,skip dump exception");
@@ -124,6 +119,5 @@ public class CrashHandler implements Thread.UncaughtExceptionHandler {
     }
 
     private void uploadExceptionToServer() {
-
     }
 }

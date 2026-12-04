@@ -12,17 +12,14 @@ import com.jiechengsheng.city.api.response.bills.BillStatus
 
 interface BillsRecommitResultView : BaseMvpView {
     fun bindStatus(response: BillStatus)
-
 }
 
 class BillsRecommitResultPresenter(private var view: BillsRecommitResultView) : BaseMvpPresenter(view) {
-
     fun getStatus(orderId: Int) {
         requestApi(mRetrofit.billsStatus(orderId), object : BaseMvpObserver<BillStatus>(view) {
             override fun onSuccess(response: BillStatus) {
                 view.bindStatus(response)
             }
-
         })
     }
 }

@@ -28,21 +28,18 @@ import org.greenrobot.eventbus.EventBus;
  * 忘记密码（密码重置）
  */
 public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresenter> implements PasswordResetView {
-
     private AppCompatEditText
-            phone_aet,
-            verify_code_aet,
-            password_aet;
-
+        phone_aet,
+        verify_code_aet,
+        password_aet;
 
     private TextView
-            get_verify_tv,
-            reset_tv,
-            country_tv;
+        get_verify_tv,
+        reset_tv,
+        country_tv;
 
     private ImageView password_rule_iv;
     private ImageView clear_verify_iv;
-
 
     /**
      * 是否为密文
@@ -54,7 +51,6 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
      * 默认 菲律宾+63前缀
      */
     private String mCountryPrefix = StringUtils.getStringArray(R.array.country_prefix)[0];
-
 
     @Override
     protected int getLayoutId() {
@@ -99,16 +95,13 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
         get_verify_tv.setOnClickListener(this::onVerifyGetClick);
         reset_tv.setOnClickListener(this::onResetClick);
 
-
         phone_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -125,8 +118,6 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
                     } else {
                         reset_tv.setAlpha(0.9f);
                     }
-
-
                 }
             }
         });
@@ -134,12 +125,10 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
         verify_code_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -151,7 +140,6 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
                 } else {
                     clear_verify_iv.setVisibility(View.VISIBLE);
 
-
                     String phone = phone_aet.getText().toString().trim();
                     String password = password_aet.getText().toString().trim();
 
@@ -160,23 +148,18 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
                     } else {
                         reset_tv.setAlpha(0.9f);
                     }
-
                 }
             }
         });
         clear_verify_iv.setOnClickListener(v -> verify_code_aet.setText(""));
 
-
-
         password_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -196,14 +179,10 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
                     } else {
                         reset_tv.setAlpha(0.9f);
                     }
-
                 }
             }
         });
-
-
     }
-
 
     private void onPasswordRuleClick(View view) {
         if (mIsCipherText) {
@@ -228,7 +207,6 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
         presenter.resetPassword(mCountryPrefix, account, verifyCode, newPassword);
     }
 
-
     /**
      * 选择国家开头
      */
@@ -248,7 +226,6 @@ public class PasswordResetActivity extends BaseMvpActivity<PasswordResetPresente
         String phone = phone_aet.getText().toString().trim();
         presenter.getVerifyCode(mCountryPrefix, phone, get_verify_tv);
     }
-
 
     @Override
     public void passwordResetSuccess() {

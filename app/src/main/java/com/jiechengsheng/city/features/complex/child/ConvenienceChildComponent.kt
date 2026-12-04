@@ -18,23 +18,20 @@ import com.jiechengsheng.city.utils.SPKey
 interface ConvenienceChildView : BaseMvpView {
     fun bindChildCategory(response: List<CategoryResponse>)
     fun bindList(data: MutableList<MechanismResponse>, lastPage: Boolean)
-
 }
 
 class ConvenienceChildPresenter(private var view: ConvenienceChildView) : BaseMvpPresenter(view) {
-
     fun getChildCategory(mCurrentCategoryId: String) {
-        requestApi(mRetrofit.getAllChildCategories(3, mCurrentCategoryId), object : BaseMvpObserver<List<CategoryResponse>>(view) {
-            override fun onSuccess(response: List<CategoryResponse>) {
-                view.bindChildCategory(response)
-            }
-
-        })
+        requestApi(
+            mRetrofit.getAllChildCategories(3, mCurrentCategoryId),
+            object : BaseMvpObserver<List<CategoryResponse>>(view) {
+                override fun onSuccess(response: List<CategoryResponse>) {
+                    view.bindChildCategory(response)
+                }
+            })
     }
 
-
-    fun getData(page: Int, categoryId: String,recommend :Int?) {
-
+    fun getData(page: Int, categoryId: String, recommend: Int?) {
         val latLng = CacheUtil.getSafeSelectLatLng()
         var areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "")
 
@@ -48,18 +45,13 @@ class ConvenienceChildPresenter(private var view: ConvenienceChildView) : BaseMv
 //            lng = null;
         }
 
-
-        requestApi(mRetrofit.getMechanismListById3(page,categoryId,"",lat,lng,areaId ,recommend),object :BaseMvpObserver<PageResponse<MechanismResponse>>(view){
-            override fun onSuccess(response: PageResponse<MechanismResponse>) {
-                val data = response.data
-                val isLastPage = response.lastPage == page
-                view.bindList(data.toMutableList(),isLastPage)
-
-
-            }
-
-        })
+        requestApi(mRetrofit.getMechanismListById3(page, categoryId, "", lat, lng, areaId, recommend),
+            object : BaseMvpObserver<PageResponse<MechanismResponse>>(view) {
+                override fun onSuccess(response: PageResponse<MechanismResponse>) {
+                    val data = response.data
+                    val isLastPage = response.lastPage == page
+                    view.bindList(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
-
 }

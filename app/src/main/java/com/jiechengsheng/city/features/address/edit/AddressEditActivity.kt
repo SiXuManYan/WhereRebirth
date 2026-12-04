@@ -16,7 +16,8 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.home.watcher.AfterTextChangeWatcher
 import com.jiechengsheng.city.features.city.CityPickerActivity
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityAddressEditBinding
 import android.view.ViewGroup
 
@@ -25,7 +26,6 @@ import android.view.ViewGroup
  * 收货地址编辑
  */
 class AddressEditActivity : BaseMvpActivity<AddressEditPresenter>(), AddressEditView {
-
     private lateinit var binding: ActivityAddressEditBinding
 
     private var mAddress: String? = null
@@ -45,7 +45,6 @@ class AddressEditActivity : BaseMvpActivity<AddressEditPresenter>(), AddressEdit
 
     override fun initView() {
         binding = ActivityAddressEditBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
-
     }
 
     override fun isStatusDark(): Boolean = true
@@ -99,23 +98,25 @@ class AddressEditActivity : BaseMvpActivity<AddressEditPresenter>(), AddressEdit
         binding.saveTv.setOnClickListener { handleSave() }
         binding.deleteTv.setOnClickListener { deleteAddress() }
         binding.cityTv.setOnClickListener {
-            launcher.launch(Intent(this, CityPickerActivity::class.java).putExtra(Constant.PARAM_HIDE_CURRENT_LOCATION,true))
+            launcher.launch(
+                Intent(this, CityPickerActivity::class.java).putExtra(
+                    Constant.PARAM_HIDE_CURRENT_LOCATION,
+                    true
+                )
+            )
         }
     }
-
 
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val bundle = it.data?.extras ?: return@registerForActivityResult
         when (it.resultCode) {
             Activity.RESULT_OK -> {
-                mAreaName = bundle.getString(Constant.PARAM_SELECT_AREA_NAME,"")
+                mAreaName = bundle.getString(Constant.PARAM_SELECT_AREA_NAME, "")
                 val areaId = bundle.getString(Constant.PARAM_SELECT_AREA_ID, "0")
                 mAreaId = areaId.toInt()
                 binding.cityTv.text = mAreaName
             }
-
         }
-
     }
 
     private fun checkEnable() {

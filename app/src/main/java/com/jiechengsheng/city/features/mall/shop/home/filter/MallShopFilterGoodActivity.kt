@@ -14,17 +14,13 @@ import com.jiechengsheng.city.utils.Constant
  * 商城店铺 筛选出商品列表
  */
 class MallShopFilterGoodActivity : BaseActivity() {
-
-
     /** 店铺分类Id */
     private var mCategoryId = 0
     private var mShopId = 0
     private var mCategoryName = ""
 
     companion object {
-
         fun navigation(context: Context, shopId: Int, categoryName: String, shopCategoryId: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_SHOP_ID, shopId)
                 putString(Constant.PARAM_CATEGORY_NAME, categoryName)
@@ -41,7 +37,6 @@ class MallShopFilterGoodActivity : BaseActivity() {
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_mall_shop_good
@@ -52,7 +47,6 @@ class MallShopFilterGoodActivity : BaseActivity() {
             mCategoryName = it.getString(Constant.PARAM_CATEGORY_NAME, "")
             mCategoryId = it.getInt(Constant.PARAM_CATEGORY_ID, 0)
         }
-
     }
 
     override fun initData() {
@@ -65,7 +59,6 @@ class MallShopFilterGoodActivity : BaseActivity() {
             transaction.add(R.id.fragment_container, fragment)
         }
         transaction.commit()
-
     }
 
     override fun bindListener() = Unit

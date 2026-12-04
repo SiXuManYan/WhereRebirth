@@ -17,14 +17,15 @@ import com.jiechengsheng.city.api.response.CityPickerResponse
 import com.jiechengsheng.city.base.mvp.BaseBottomSheetDialogFragment
 import com.jiechengsheng.city.base.mvp.FixedHeightBottomSheetDialog
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.DialogCvCityBinding
+
 /**
  * Created by Wangsw  2022/9/29 16:49.
  *
  */
 class CvCityFragment : BaseBottomSheetDialogFragment<CvCityPresenter>(), CvCityView {
-
     private var _binding: DialogCvCityBinding? = null
     private val binding get() = _binding!!
 
@@ -33,7 +34,6 @@ class CvCityFragment : BaseBottomSheetDialogFragment<CvCityPresenter>(), CvCityV
     private lateinit var mAdapter: CvCityAdapter
     private lateinit var emptyView: EmptyView
     var onSelectedCity: OnSelectedCity? = null
-
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
         FixedHeightBottomSheetDialog(requireContext(), theme, ScreenUtils.getScreenHeight() * 80 / 100)
@@ -64,10 +64,14 @@ class CvCityFragment : BaseBottomSheetDialogFragment<CvCityPresenter>(), CvCityV
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = manager
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-                1,
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.grey_F5F5F5),
+                    1,
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
     }
 
@@ -79,18 +83,13 @@ class CvCityFragment : BaseBottomSheetDialogFragment<CvCityPresenter>(), CvCityV
         } else {
             mAdapter.setNewInstance(lastCityData)
 
-
             val allData = mAdapter.data
             allData.forEach {
                 it.nativeIsSelected = it.id == (lastSelectedCityId.toString())
             }
             mAdapter.notifyDataSetChanged()
-
         }
-
     }
-
-    
 
     override fun onDestroyView() {
         super.onDestroyView()
@@ -112,33 +111,23 @@ class CvCityFragment : BaseBottomSheetDialogFragment<CvCityPresenter>(), CvCityV
 
         onSelectedCity?.onDismiss()
     }
-
-
-
 }
 
 interface OnSelectedCity {
     fun onSelectedCity(cityChild: CityPickerResponse.CityChild, allData: MutableList<CityPickerResponse.CityChild>)
     fun onDismiss()
-
 }
 
 interface CvCityView : BaseMvpView {
     fun bindData(toMutableList: MutableList<CityPickerResponse.CityChild>)
-
 }
 
-
 class CvCityPresenter(private var view: CvCityView) : BaseMvpPresenter(view) {
-
-
     fun getCityData() {
         requestApi(mRetrofit.getCityPickers("list"), object : BaseMvpObserver<CityPickerResponse>(view) {
             override fun onSuccess(response: CityPickerResponse) {
                 view.bindData(response.lists.toMutableList())
             }
-
         })
     }
-
 }

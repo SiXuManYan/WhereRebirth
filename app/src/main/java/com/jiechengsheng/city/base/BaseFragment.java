@@ -24,13 +24,11 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 public abstract class BaseFragment extends Fragment {
-
     protected boolean isViewCreated = false;
     protected boolean isViewVisible = false;
     protected boolean hasLoad = false;
     protected ArrayList<EmptyView> emptyViewList = new ArrayList<>();
     private LoadingView loadingDialog;
-
 
     @Nullable
     @Override
@@ -67,7 +65,6 @@ public abstract class BaseFragment extends Fragment {
         isViewVisible = isVisibleToUser;
 //        Log.d("BaseFragment", "setUserVisibleHint isVisibleToUser == " + isVisibleToUser);
         lazyLoad();
-
     }
 
     private void lazyLoad() {
@@ -76,7 +73,6 @@ public abstract class BaseFragment extends Fragment {
             loadOnVisible();
         }
     }
-
 
     // hide show
     @Override
@@ -103,7 +99,6 @@ public abstract class BaseFragment extends Fragment {
     protected abstract void initData();
 
     protected abstract void bindListener();
-
 
     protected void toActivity(Class<?> clazz) {
         startActivity(new Intent(getContext(), clazz));
@@ -142,14 +137,11 @@ public abstract class BaseFragment extends Fragment {
         return false;
     }
 
-
     /**
      * 延时加载
      */
     protected void loadOnVisible() {
-
     }
-
 
     protected final void startActivity(@NotNull Class<?> target) {
         startActivity(new Intent(requireContext(), target));
@@ -177,14 +169,12 @@ public abstract class BaseFragment extends Fragment {
         }
     }
 
-
     protected final void startActivityClearTop(@NotNull Class<?> target, @Nullable Bundle bundle) {
         if (bundle == null) {
             startActivity((new Intent(requireContext(), target)).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         } else {
             startActivity((new Intent(requireContext(), target)).putExtras(bundle).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         }
-
     }
 
     protected final void startActivityWithArgument(@NotNull Class<?> target, @NotNull String key, @NotNull Object value) {
@@ -206,7 +196,6 @@ public abstract class BaseFragment extends Fragment {
         } else {
             startActivityForResult((new Intent(requireContext(), target)).putExtras(bundle), requestCode);
         }
-
     }
 
     protected void addEmptyList(EmptyView view) {
@@ -214,7 +203,6 @@ public abstract class BaseFragment extends Fragment {
     }
 
     protected void showLoadingDialog() {
-
         try {
             if (loadingDialog == null) {
                 loadingDialog = new LoadingView.Builder(getContext()).setCancelable(true).create();
@@ -224,12 +212,8 @@ public abstract class BaseFragment extends Fragment {
                 loadingDialog.show();
             }
         } catch (Exception e) {
-
         }
-
-
     }
-
 
     protected void showLoadingDialog(boolean cancelable) {
         try {
@@ -240,9 +224,7 @@ public abstract class BaseFragment extends Fragment {
                 loadingDialog.show();
             }
         } catch (Exception ignored) {
-
         }
-
     }
 
     protected void dismissLoadingDialog() {
@@ -251,9 +233,6 @@ public abstract class BaseFragment extends Fragment {
                 loadingDialog.dismiss();
             }
         } catch (Exception e) {
-
         }
     }
-
-
 }

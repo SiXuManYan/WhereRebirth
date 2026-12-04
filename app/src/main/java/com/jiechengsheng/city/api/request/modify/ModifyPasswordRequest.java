@@ -5,10 +5,8 @@ package com.jiechengsheng.city.api.request.modify;
  * 修改密码
  */
 public class ModifyPasswordRequest {
-
     public String old_password = "";
     public String new_password = "";
-
 
     public static final class Builder {
         public String old_password = "";

@@ -22,13 +22,9 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 商城提交订单
  */
 class StoreOrderCommitAdapter : BaseQuickAdapter<StoreOrderCommitData, BaseViewHolder>(R.layout.item_order_commit) {
-
-
     override fun convert(holder: BaseViewHolder, item: StoreOrderCommitData) {
-
         val shop_name_tv = holder.getView<TextView>(R.id.shop_name_tv)
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
-
 
         val delivery_rl = holder.getView<RelativeLayout>(R.id.delivery_rl)
         val remark_rl = holder.getView<RelativeLayout>(R.id.remark_rl)
@@ -41,17 +37,16 @@ class StoreOrderCommitAdapter : BaseQuickAdapter<StoreOrderCommitData, BaseViewH
                 delivery_rl.visibility = View.GONE
                 remark_rl.visibility = View.GONE
             }
+
             2 -> {
                 delivery_rl.visibility = View.VISIBLE
                 remark_rl.visibility = View.VISIBLE
                 delivery_price_tv.text = StringUtils.getString(R.string.price_unit_format, item.delivery_fee.toString())
             }
-
         }
 
         child_container_ll.removeAllViews()
         item.goods.forEach {
-
             val child = LayoutInflater.from(context).inflate(R.layout.item_dishes_for_order_submit, null)
 
             val image_iv = child.findViewById<ImageView>(R.id.order_image_iv)
@@ -71,20 +66,15 @@ class StoreOrderCommitAdapter : BaseQuickAdapter<StoreOrderCommitData, BaseViewH
             child.layoutParams = layoutParams
         }
 
-
         remark_aet.addTextChangedListener(object : TextWatcher {
-
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = Unit
-
 
             override fun afterTextChanged(s: Editable?) {
                 val text = remark_aet.text.toString()
                 item.remark = text
             }
-
         })
-
     }
 }

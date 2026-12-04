@@ -17,16 +17,13 @@ interface MallHomeChildView : BaseMvpView {
     fun bindBannerData(result: ArrayList<MallBannerCategory>)
     fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>)
     fun bindRecommend(response: MutableList<MallGood>, isLastPage: Boolean)
-
 }
 
 class MallHomeChildPresenter(private var view: MallHomeChildView) : BaseMvpPresenter(view) {
-
     /**
      * 获取一级分类中的二级分类，用于轮播
      */
     fun handleBanner(targetFirstCategory: MallCategory) {
-
         val result: ArrayList<MallBannerCategory> = ArrayList()
 
         val page0 = MallBannerCategory()
@@ -101,7 +98,6 @@ class MallHomeChildPresenter(private var view: MallHomeChildView) : BaseMvpPrese
             if (index >= i * 15 && index < i * 16) {
                 page15.childItem.add(category)
             }
-
         }
 
         if (page0.childItem.isNotEmpty()) result.add(page0)
@@ -121,25 +117,20 @@ class MallHomeChildPresenter(private var view: MallHomeChildView) : BaseMvpPrese
         if (page14.childItem.isNotEmpty()) result.add(page14)
         if (page15.childItem.isNotEmpty()) result.add(page15)
         view.bindBannerData(result)
-
-
     }
 
     fun getRecommend(categoryId: Int, page: Int) {
+        requestApi(
+            mRetrofit.getMallRecommendGood(1, page, categoryId),
+            object : BaseMvpObserver<PageResponse<MallGood>>(view, page) {
+                override fun onSuccess(response: PageResponse<MallGood>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
 
-        requestApi(mRetrofit.getMallRecommendGood(1, page, categoryId), object : BaseMvpObserver<PageResponse<MallGood>>(view, page) {
-            override fun onSuccess(response: PageResponse<MallGood>) {
-
-                val isLastPage = response.lastPage == page
-                val data = response.data
-
-                view.bindRecommend(data.toMutableList(), isLastPage)
-
-
-            }
-        })
+                    view.bindRecommend(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
 
     /**
      * 获取顶部轮播图
@@ -159,5 +150,4 @@ class MallHomeChildPresenter(private var view: MallHomeChildView) : BaseMvpPrese
             }
         })
     }
-
 }

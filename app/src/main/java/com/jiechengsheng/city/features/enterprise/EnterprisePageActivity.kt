@@ -23,17 +23,17 @@ import com.jiechengsheng.city.features.search.SearchAllActivity
 import com.jiechengsheng.city.utils.CacheUtil
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityEnterprisePageBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/9/13 16:20.
  * 企业黄页
  */
 class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), EnterprisePageView {
-
     private lateinit var binding: ActivityEnterprisePageBinding
-
 
     /** 企业所有黄页一级分类id */
     val firstCategoryIds = ArrayList<Int>()
@@ -52,10 +52,7 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
     private lateinit var mThirdAdapter: EnterpriseThirdCategoryAdapter
     private lateinit var mAdapter: MechanismAdapter
 
-
     companion object {
-
-
         /** 推荐 */
         val TYPE_RECOMMEND = 1
 
@@ -69,8 +66,11 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
          *
          * @param currentCategoryId 当前选中的分类id（用于高亮）
          */
-        fun navigation(context: Context, allYellowPageFirstCategoryId: ArrayList<Int>? = null, currentCategoryId: Int? = null) {
-
+        fun navigation(
+            context: Context,
+            allYellowPageFirstCategoryId: ArrayList<Int>? = null,
+            currentCategoryId: Int? = null
+        ) {
             val first = ArrayList<Int>()
             if (!allYellowPageFirstCategoryId.isNullOrEmpty()) {
                 // 首页直接传递
@@ -79,7 +79,8 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
                 // 从sp中获取 黄页所有一级分类id
                 val firstIds = CacheUtil.getShareDefault().getString(Constant.SP_YELLOW_PAGE_ALL_FIRST_CATEGORY_ID, "")
                 if (!firstIds.isNullOrBlank()) {
-                    val fromJson = Gson().fromJson<ArrayList<Int>>(firstIds, object : TypeToken<ArrayList<Int>>() {}.type)
+                    val fromJson =
+                        Gson().fromJson<ArrayList<Int>>(firstIds, object : TypeToken<ArrayList<Int>>() {}.type)
                     first.addAll(fromJson)
                 }
             }
@@ -101,7 +102,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_enterprise_page
@@ -114,9 +114,7 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
         initContent()
     }
 
-
     private fun initExtra() {
-
         intent.extras?.let {
             val elements = it.getIntegerArrayList(Constant.PARAM_DATA)
             if (!elements.isNullOrEmpty()) {
@@ -124,14 +122,12 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
             }
             // 从分类页传递过来的二级分类，高亮
             currentCategoryId = it.getInt(Constant.PARAM_CATEGORY_ID, 0)
-
         }
     }
 
     /** 筛选项相关 */
     @SuppressLint("NotifyDataSetChanged")
     private fun initFilter() {
-
         // 一、二、三级分类列表
         mFirstAdapter = EnterpriseCategoryAdapter().apply {
             isFirstCategoryList = true
@@ -211,8 +207,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
             // 刷新列表
             selectedCategory(category, position, is2ndOr3rdCategory = true, ignoreVisibility = true)
         }
-
-
     }
 
     /**
@@ -229,8 +223,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
         is2ndOr3rdCategory: Boolean? = false,
         ignoreVisibility: Boolean? = false,
     ) {
-
-
         if (is2ndOr3rdCategory != null && is2ndOr3rdCategory && position == 0) {
             binding.categoryTv.text = category.parentName
         } else {
@@ -243,10 +235,7 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
         if (ignoreVisibility == null || !ignoreVisibility) {
             handleFilterVisibility(0)
         }
-
-
     }
-
 
     /** 内容列表 */
     private fun initContent() {
@@ -274,10 +263,7 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
             layoutManager = LinearLayoutManager(this@EnterprisePageActivity, LinearLayoutManager.VERTICAL, false)
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0))
         }
-
-
     }
-
 
     override fun initData() {
         presenter = EnterprisePagePresenter(this)
@@ -296,7 +282,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
 
         binding.categoryFilterLl.setOnClickListener {
             handleFilterVisibility(0)
-
         }
         binding.otherFilterLl.setOnClickListener {
             handleFilterVisibility(1)
@@ -315,17 +300,17 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
                     binding.otherFilterContentTv.setText(R.string.recommend_home)
                     onRefresh()
                 }
+
                 R.id.distance_rb -> {
                     recommend = TYPE_DISTANCE
                     binding.dismissView.performClick()
                     binding.otherFilterContentTv.setText(R.string.nearest)
                     onRefresh()
                 }
+
                 else -> {}
             }
         }
-
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -350,7 +335,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
 
             // 高亮
             if (firstPosition != 0) {
-
                 val data = mFirstAdapter.data
 
                 // 高亮所属一级分类
@@ -377,12 +361,8 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
                 } else {
                     binding.thirdCategoryRv.visibility = View.VISIBLE
                 }
-
             }
-
-
         }
-
     }
 
     override fun onRefresh() {
@@ -423,7 +403,6 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
         }
     }
 
-
     private fun handleFilterVisibility(currentPosition: Int) {
         if (binding.filterLl.visibility == View.GONE) {
             binding.filterLl.visibility = View.VISIBLE
@@ -435,13 +414,10 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
                 binding.categoryParentLl.visibility = View.GONE
                 binding.sortRg.visibility = View.VISIBLE
             }
-
         } else {
-
             if (binding.filterContentSw.getChildAt(currentPosition).visibility == View.VISIBLE) {
                 binding.filterLl.visibility = View.GONE
             } else {
-
                 if (currentPosition == 0) {
                     binding.categoryParentLl.visibility = View.VISIBLE
                     binding.sortRg.visibility = View.GONE
@@ -462,7 +438,5 @@ class EnterprisePageActivity : BaseMvpActivity<EnterprisePagePresenter>(), Enter
                 binding.thirdArrowIv.rotation = 180f
             }
         }
-
     }
-
 }

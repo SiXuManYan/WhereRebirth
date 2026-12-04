@@ -11,33 +11,29 @@ import com.jiechengsheng.city.api.response.mall.RefundChannel
  */
 interface RefundChannelView : BaseMvpView {
     fun bindChanel(data: ArrayList<RefundChannel>)
-
 }
 
 class RefundChannelPresenter(private var view: RefundChannelView) : BaseMvpPresenter(view) {
     fun getChannel() {
-
         requestApi(mRetrofit.refundChannel, object : BaseMvpObserver<ArrayList<RefundChannel>>(view) {
             override fun onSuccess(response: ArrayList<RefundChannel>) {
                 val addTitle = addTitle(response)
                 view.bindChanel(addTitle)
             }
-
         })
     }
 
-    private fun addTitle(response: ArrayList<RefundChannel>) :ArrayList<RefundChannel>{
+    private fun addTitle(response: ArrayList<RefundChannel>): ArrayList<RefundChannel> {
+        val finalData = ArrayList<RefundChannel>()
 
-        val finalData  = ArrayList<RefundChannel>()
+        val groupBy = response.groupBy { it.channel_category }
 
-        val groupBy = response.groupBy { it.channel_category  }
-
-        groupBy.forEach { group->
+        groupBy.forEach { group ->
             finalData.addAll(group.value)
         }
 
         // add title
-        groupBy.forEach { group->
+        groupBy.forEach { group ->
 
             val titleEntity = RefundChannel().apply {
                 channel_category = group.key
@@ -51,5 +47,4 @@ class RefundChannelPresenter(private var view: RefundChannelView) : BaseMvpPrese
         }
         return finalData
     }
-
 }

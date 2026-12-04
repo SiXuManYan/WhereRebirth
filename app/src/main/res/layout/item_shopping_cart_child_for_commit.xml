@@ -9,14 +9,12 @@
     android:paddingEnd="@dimen/dp_15"
     tools:background="@color/white">
 
-
     <ImageView
         android:id="@+id/image_iv"
         android:layout_width="@dimen/dp_56"
         android:layout_height="@dimen/dp_56"
         android:layout_marginEnd="@dimen/dp_8"
         tools:src="@tools:sample/avatars" />
-
 
     <TextView
         android:id="@+id/good_name_tv"
@@ -30,7 +28,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="商品名称" />
 
-
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -38,7 +35,6 @@
         android:layout_toEndOf="@+id/image_iv"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
 
         <TextView
             android:id="@+id/now_price_tv"
@@ -59,9 +55,7 @@
             android:visibility="gone"
             tools:text="$1000.00" />
 
-
     </LinearLayout>
-
 
     <TextView
         android:id="@+id/count_tv"
@@ -73,6 +67,5 @@
         android:textColor="@color/grey_999999"
         android:textSize="@dimen/sp_13"
         tools:text="x2" />
-
 
 </RelativeLayout>

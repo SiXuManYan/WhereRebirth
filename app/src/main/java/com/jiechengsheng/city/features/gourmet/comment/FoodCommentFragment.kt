@@ -9,17 +9,18 @@ import com.jiechengsheng.city.api.response.hotel.HotelComment
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.hotel.comment.child.HotelCommentAdapter
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2021/5/27 16:05.
  *  美食、商城评论列表
  */
-class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodCommentView, OnLoadMoreListener, SwipeRefreshLayout.OnRefreshListener {
-
+class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodCommentView, OnLoadMoreListener,
+    SwipeRefreshLayout.OnRefreshListener {
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
-
 
     /** 餐厅id */
     private var restaurant_id: String = ""
@@ -32,7 +33,6 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
     private lateinit var emptyView: EmptyView
 
     companion object {
-
         /**
          * 美食评论
          * @param restaurantId 餐厅id
@@ -47,9 +47,6 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
             fragment.arguments = bundle
             return fragment
         }
-
-
-
     }
 
     override fun getLayoutId() = R.layout.fragment_refresh_list
@@ -86,10 +83,7 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
         _binding = null
     }
 
-    
-
     override fun bindListener() {
-
     }
 
     override fun onRefresh() {
@@ -97,7 +91,6 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
         page = Constant.DEFAULT_FIRST_PAGE
         loadOnVisible()
     }
-
 
     override fun onLoadMore() {
         page++
@@ -108,9 +101,6 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
         if (restaurant_id.isNotEmpty()) {
             presenter.getFoodCommentList(restaurant_id, page, listType)
         }
-
-
-
     }
 
     override fun bindCommentData(data: MutableList<HotelComment>, isLastPage: Boolean) {
@@ -140,5 +130,4 @@ class FoodCommentFragment : BaseMvpFragment<FoodCommentPresenter>(), FoodComment
             }
         }
     }
-
 }

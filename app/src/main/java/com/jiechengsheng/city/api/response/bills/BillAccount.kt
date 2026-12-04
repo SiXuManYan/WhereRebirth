@@ -8,7 +8,6 @@ import android.os.Parcelable
  *
  */
 class BillAccount() : Parcelable {
-
     var id = 0
 
     /** 第一行 */
@@ -47,13 +46,9 @@ class BillAccount() : Parcelable {
             return arrayOfNulls(size)
         }
     }
-
 }
 
-
 class BillAccountEdit {
-
-
     /** 第一行 */
     var first_field = ""
 
@@ -66,4 +61,3 @@ class BillAccountEdit {
     /** 1 自来水 2电力公司 3互联网 */
     var module = 0
 }
-

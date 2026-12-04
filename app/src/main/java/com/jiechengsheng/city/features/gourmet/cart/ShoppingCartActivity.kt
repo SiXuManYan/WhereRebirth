@@ -15,7 +15,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.NumberView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityShoppingCartBinding
 import android.view.ViewGroup
 
@@ -29,7 +30,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
     SwipeRefreshLayout.OnRefreshListener,
     NumberView.OnValueChangerListener,
     ShoppingCartAdapter.OnUserSelectListener {
-
     private lateinit var binding: ActivityShoppingCartBinding
 
     private lateinit var mAdapter: ShoppingCartAdapter
@@ -61,11 +61,10 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
         }
 
         binding.recyclerView.adapter = mAdapter
-        binding.recyclerView.addItemDecoration(DividerDecoration(
-            ColorUtils.getColor(R.color.grey_F5F5F5), 1, 0, 0
-        ).apply { setDrawHeaderFooter(true) })
-
-
+        binding.recyclerView.addItemDecoration(
+            DividerDecoration(
+                ColorUtils.getColor(R.color.grey_F5F5F5), 1, 0, 0
+            ).apply { setDrawHeaderFooter(true) })
     }
 
     override fun isStatusDark() = true
@@ -164,7 +163,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
             }
 
             startActivityAfterLogin(OrderSubmitActivity::class.java, Bundle().apply {
-
                 val selectedList = presenter.getSelectedList(mAdapter)
 
                 putSerializable(Constant.PARAM_DATA, selectedList)
@@ -172,7 +170,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
                 putString(Constant.PARAM_TOTAL_PRICE, totalPrice.toPlainString())
             })
         }
-
     }
 
     private fun changeSelectImage(selected: Boolean) {
@@ -181,7 +178,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
         } else {
             binding.allIv.setImageResource(R.mipmap.ic_un_checked)
         }
-
     }
 
     override fun onRefresh() {
@@ -193,7 +189,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
         page++
         presenter.getData(page)
     }
-
 
     override fun bindList(data: MutableList<ShoppingCartResponse>, lastPage: Boolean) {
         if (binding.swipeLayout.isRefreshing) {
@@ -223,17 +218,14 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
             }
         }
         getNowPrice()
-
     }
 
     override fun onNumberChange(cartId: Int, isAdd: Boolean, goodNum: Int) {
-
         // 重新计算价格
         getNowPrice()
 
         //
         presenter.changeCartNumber(cartId, isAdd)
-
     }
 
     override fun onTitleSelectClick(isSelected: Boolean) {
@@ -253,7 +245,6 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
         binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, toPlainString)
     }
 
-
     override fun onChildSelectClick(isSelected: Boolean) {
         getNowPrice()
 
@@ -269,5 +260,4 @@ class ShoppingCartActivity : BaseMvpActivity<ShoppingCartPresenter>(), ShoppingC
     override fun deleteSuccess() {
         onRefresh()
     }
-
 }

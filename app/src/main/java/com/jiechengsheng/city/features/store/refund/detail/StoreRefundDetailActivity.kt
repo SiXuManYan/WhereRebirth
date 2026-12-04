@@ -16,7 +16,8 @@ import com.jiechengsheng.city.features.store.order.detail.StoreOrderDetailAdapte
 import com.jiechengsheng.city.features.store.refund.StoreRefundActivity
 import com.jiechengsheng.city.features.store.refund.StoreRefundAdapter
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityStoreRefundDetailBinding
 import android.view.ViewGroup
 
@@ -25,7 +26,6 @@ import android.view.ViewGroup
  * 售后详情
  */
 class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(), StoreRefundDetailView {
-
     private lateinit var binding: ActivityStoreRefundDetailBinding
 
     private var orderId = 0
@@ -64,19 +64,15 @@ class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(),
             adapter = mImageAdapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         }
-
     }
 
     override fun initData() {
         presenter = StoreRefundDetailPresenter(this)
         presenter.getDetail(orderId)
-
     }
 
     override fun bindListener() {
-
         binding.changeTv.setOnClickListener {
-
             startActivity(StoreRefundActivity::class.java, Bundle().apply {
                 putParcelableArrayList(Constant.PARAM_DATA, ArrayList(mAdapter.data))
                 putInt(Constant.PARAM_ORDER_ID, orderId)
@@ -85,7 +81,6 @@ class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(),
                 putString(Constant.PARAM_DESCRIPTION, cancel_reason)
                 putStringArrayList(Constant.PARAM_SELECT_IMAGE, ArrayList(mImageAdapter.data))
             })
-
         }
 
         binding.cancelTv.setOnClickListener {
@@ -93,9 +88,7 @@ class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(),
         }
     }
 
-
     override fun bindDetail(data: RefundDetail) {
-
         if (data.status == 11) {
             data.shop?.let {
                 binding.addressLl.visibility = View.VISIBLE
@@ -123,18 +116,14 @@ class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(),
         binding.descTv.text = cancelReason
         cancel_reason = cancelReason
         mImageAdapter.setNewInstance(data.cancel_images)
-
     }
 
     override fun cancelSuccess() {
-
         // 取消成功,刷新列表和商城订单详情
         ToastUtils.showShort(getString(R.string.refund_cancel_request_success))
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         finish()
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -146,11 +135,9 @@ class StoreRefundDetailActivity : BaseMvpActivity<StoreRefundDetailPresenter>(),
                 // 修改售后申请成功
                 finish()
             }
-            else -> {
 
+            else -> {
             }
         }
     }
-
-
 }

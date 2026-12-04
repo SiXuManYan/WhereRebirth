@@ -11,11 +11,8 @@ import com.jiechengsheng.city.features.map.child.MechanismChildFragment
  *
  */
 class MechanismPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_SET_USER_VISIBLE_HINT) {
-
-
     var category: ArrayList<Category> = ArrayList()
-    var total_count_tv:TextView ? = null
-
+    var total_count_tv: TextView? = null
 
     override fun getPageTitle(position: Int): CharSequence = category[position].name
 

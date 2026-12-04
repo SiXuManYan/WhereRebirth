@@ -45,24 +45,17 @@ class Publisher {
     var avatar = ""
 }
 
-
 class TabEntity(var title: String, var selectedIcon: Int, var unSelectedIcon: Int) : CustomTabEntity {
-
-
     var titleStr = title
     var selectedResId = selectedIcon
     var unSelectedResId = unSelectedIcon
-
 
     override fun getTabTitle() = titleStr
 
     override fun getTabSelectedIcon() = selectedResId
 
     override fun getTabUnselectedIcon() = unSelectedResId
-
 }
-
-
 
 class HomeChild {
     var id = 0

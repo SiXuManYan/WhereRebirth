@@ -21,12 +21,18 @@ import java.util.*
  *
  */
 object ZxingUtil {
-
-
     fun createQRCodeBitmap(content: String?): Bitmap? {
-        return createQRCodeBitmap(content, SizeUtils.dp2px(130f), SizeUtils.dp2px(130f), "UTF-8", "L", "1", Color.BLACK, Color.WHITE)
+        return createQRCodeBitmap(
+            content,
+            SizeUtils.dp2px(130f),
+            SizeUtils.dp2px(130f),
+            "UTF-8",
+            "L",
+            "1",
+            Color.BLACK,
+            Color.WHITE
+        )
     }
-
 
     /**
      * 生成简单二维码
@@ -79,7 +85,8 @@ object ZxingUtil {
                 for (x in 0 until width) {
                     //bitMatrix.get(x,y)方法返回true是黑色色块，false是白色色块
                     if (bitMatrix[x, y]) {
-                        pixels[y * width + x] = colorBlack //黑色色块像素设置，可以通过传入不同的颜色实现彩色二维码，例如Color.argb(1,55,206,141)等设置不同的颜色。
+                        pixels[y * width + x] =
+                            colorBlack //黑色色块像素设置，可以通过传入不同的颜色实现彩色二维码，例如Color.argb(1,55,206,141)等设置不同的颜色。
                     } else {
                         pixels[y * width + x] = colorWhite // 白色色块像素设置
                     }
@@ -98,28 +105,27 @@ object ZxingUtil {
 //                "UTF-8","L","1", Color.BLACK,Color.WHITE));
     }
 
-
     /**
      * 给二维码图片加背景
      *
      */
     fun addBackground(foreground: Bitmap, background: Bitmap): Bitmap? {
-
         val bgWidth = background.width
         val bgHeight = background.height
         val fgWidth = foreground.width
         val fgHeight = foreground.height
-
 
         val newMap = Bitmap.createBitmap(bgWidth, bgHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(newMap)
 
         canvas.drawBitmap(background, 0f, 0f, null)
 
-        canvas.drawBitmap(foreground,
+        canvas.drawBitmap(
+            foreground,
             (bgWidth - fgWidth) / 2.toFloat(),
             ((bgHeight - fgHeight) * 3 / 5 + 10).toFloat(),
-            null)
+            null
+        )
 
         canvas.save()
         canvas.restore()
@@ -130,7 +136,6 @@ object ZxingUtil {
      * 通过bitmap 合成
      */
     fun getShareQR(content: String?, view: View): Bitmap? {
-
         val qrBitmap = createQRCodeBitmap(content)
 
         val bgBitmap = ConvertUtils.view2Bitmap(view)
@@ -142,9 +147,7 @@ object ZxingUtil {
         }
     }
 
-
     fun saveShareQr(content: String?, view: View) {
-
         val qrBitmap = createQRCodeBitmap(content)
 
         val qrIv = view.findViewById<ImageView>(R.id.qr_iv)
@@ -154,6 +157,4 @@ object ZxingUtil {
 
         ImageUtils.save2Album(qrBg, Bitmap.CompressFormat.JPEG, 50, true)
     }
-
-
 }

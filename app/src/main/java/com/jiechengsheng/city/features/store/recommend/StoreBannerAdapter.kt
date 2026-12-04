@@ -18,9 +18,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 商城 轮播图 （一级分类）
  */
 class StoreBannerAdapter : BaseQuickAdapter<StoryBannerCategory, BaseViewHolder>(R.layout.item_store_banner) {
-
     override fun convert(holder: BaseViewHolder, item: StoryBannerCategory) {
-
         val first_ll = holder.getView<LinearLayout>(R.id.container_first_ll)
         val second_ll = holder.getView<LinearLayout>(R.id.container_second_ll)
 
@@ -31,11 +29,9 @@ class StoreBannerAdapter : BaseQuickAdapter<StoryBannerCategory, BaseViewHolder>
                 bindChild(second_ll, index - 4, category)
             }
         }
-
     }
 
     private fun bindChild(childContainer: LinearLayout, index: Int, category: Category) {
-
         val child = childContainer.getChildAt(index)
 
         val child_parent_ll = child.findViewById<LinearLayout>(R.id.child_parent_ll)
@@ -46,14 +42,11 @@ class StoreBannerAdapter : BaseQuickAdapter<StoryBannerCategory, BaseViewHolder>
         content_tv.text = category.name
 
         child.setOnClickListener {
-
-            context.startActivity(Intent(context, StoreFilterActivity::class.java)
+            context.startActivity(
+                Intent(context, StoreFilterActivity::class.java)
                     .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    .putExtra(Constant.PARAM_PID, category.id))
+                    .putExtra(Constant.PARAM_PID, category.id)
+            )
         }
-
-
     }
-
-
 }

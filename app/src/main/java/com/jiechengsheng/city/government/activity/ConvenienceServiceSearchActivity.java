@@ -49,7 +49,6 @@ public class ConvenienceServiceSearchActivity extends BaseActivity implements On
 
     private EmptyView emptyView;
 
-
     public static void goTo(Activity activity, String categoryId, String input) {
         Intent intent = new Intent(activity, ConvenienceServiceSearchActivity.class);
         intent.putExtra(Constant.PARAM_NAME, input);
@@ -66,8 +65,8 @@ public class ConvenienceServiceSearchActivity extends BaseActivity implements On
 
         emptyView = new EmptyView(this);
         emptyView.setEmptyImage(R.mipmap.ic_empty_search);
-        emptyView.setEmptyMessage( R.string.empty_search);
-        emptyView.setEmptyHint( R.string.empty_search_hint);
+        emptyView.setEmptyMessage(R.string.empty_search);
+        emptyView.setEmptyHint(R.string.empty_search_hint);
 
         mRecycler = findViewById(R.id.recycler);
         mRecycler.addItemDecoration(new DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0));
@@ -77,8 +76,6 @@ public class ConvenienceServiceSearchActivity extends BaseActivity implements On
 
         mAdapter.setEmptyView(emptyView);
         mAdapter.getLoadMoreModule().setOnLoadMoreListener(this);
-
-
     }
 
     @Override
@@ -89,7 +86,6 @@ public class ConvenienceServiceSearchActivity extends BaseActivity implements On
 
     @Override
     protected void bindListener() {
-
         mSwipeLayout.setOnRefreshListener(this::onSwipeRefresh);
         mAdapter.setOnItemClickListener(this::onMechanismItemClicked);
     }
@@ -110,7 +106,6 @@ public class ConvenienceServiceSearchActivity extends BaseActivity implements On
      * 根据分类id获取机构信息
      */
     private void getMechanismList(int page) {
-
         mModel.getMechanismList(page, mCurrentCategoryId, mSearchInput, new BaseObserver<PageResponse<MechanismResponse>>() {
             @Override
             protected void onError(ErrorResponse errorResponse) {

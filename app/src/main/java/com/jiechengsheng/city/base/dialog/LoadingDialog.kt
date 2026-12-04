@@ -5,18 +5,13 @@ import android.view.Gravity
 import android.view.KeyEvent
 import com.jiechengsheng.city.R
 
-
 class LoadingDialog private constructor(context: Context) : BaseDialog(context, R.style.Dialog) {
-
-
     var animView: CommonProgressBar = findViewById(R.id.progress_cpb)
 
     init {
         window!!.attributes.gravity = Gravity.CENTER
         animView.startAnimator()
     }
-
-
 
     override fun getContentId() = R.layout.dialog_loading
 
@@ -26,7 +21,6 @@ class LoadingDialog private constructor(context: Context) : BaseDialog(context, 
     }
 
     class Builder(context: Context?) {
-
         private var dialog: LoadingDialog? = null
 
         init {

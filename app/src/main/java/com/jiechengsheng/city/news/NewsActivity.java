@@ -39,7 +39,6 @@ import com.shuyu.gsyvideoplayer.GSYVideoManager;
  */
 
 public class NewsActivity extends BaseActivity {
-
     private TabLayout mTabLayout;
     private ViewPager mViewPager;
     private NewsViewPagerAdapter mPagerAdapter;
@@ -83,7 +82,6 @@ public class NewsActivity extends BaseActivity {
         mModel.getNewsTabs(new BaseObserver<List<NewsChannelResponse>>() {
             @Override
             protected void onError(ErrorResponse errorResponse) {
-
             }
 
             @Override
@@ -122,7 +120,6 @@ public class NewsActivity extends BaseActivity {
      * 根据 mTabs 的数据配制 TabLayout 和 ViewPager
      */
     private void deployTabAndViewPager() {
-
         for (int i = 0; i < mTabs.size(); i++) {
             NewsChannelResponse response = mTabs.get(i);
             mTabLayout.addTab(mTabLayout.newTab().setText(response.getName()));
@@ -151,7 +148,6 @@ public class NewsActivity extends BaseActivity {
 
             @Override
             public void onSuccess(@NotNull NewsAtyModel.UpdateFollowZipResponse updateFollowZipResponse) {
-
                 // 清空缓存数据
                 mNewsFragments.clear();
                 mTabLayout.removeAllTabs();
@@ -218,7 +214,6 @@ public class NewsActivity extends BaseActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable @org.jetbrains.annotations.Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RequestResultCode.RESULT_FOLLOW_TO_NEWS) {
-
             if (data != null) {
                 Serializable serializable = data.getSerializableExtra("dto");
                 if (serializable instanceof FollowAndUnfollowDTO) {
@@ -235,7 +230,6 @@ public class NewsActivity extends BaseActivity {
                     updateFollow();
                 }
             }
-
         }
     }
 

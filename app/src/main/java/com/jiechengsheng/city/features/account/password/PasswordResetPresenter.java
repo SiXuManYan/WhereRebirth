@@ -26,15 +26,12 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
  * Created by Wangsw  2021/1/30 10:33.
  */
 public class PasswordResetPresenter extends BaseMvpPresenter {
-
-
     private final PasswordResetView mView;
 
     public PasswordResetPresenter(PasswordResetView baseMvpView) {
         super(baseMvpView);
         mView = baseMvpView;
     }
-
 
     /**
      * 重置密码
@@ -56,20 +53,18 @@ public class PasswordResetPresenter extends BaseMvpPresenter {
             return;
         }
         ResetPasswordRequest request = ResetPasswordRequest.Builder.aResetPasswordRequest()
-                .phone(account)
-                .type(TYPE_PHONE)
-                .password(newPassword)
-                .verification_code(verifyCode)
-                .build();
+            .phone(account)
+            .type(TYPE_PHONE)
+            .password(newPassword)
+            .verification_code(verifyCode)
+            .build();
         requestApi(mRetrofit.resetPassword(request), new BaseMvpObserver<JsonElement>(mView) {
-
             @Override
             protected void onSuccess(JsonElement response) {
                 mView.passwordResetSuccess();
             }
         });
     }
-
 
     /**
      * 获取验证码
@@ -90,7 +85,6 @@ public class PasswordResetPresenter extends BaseMvpPresenter {
         requestApi(mRetrofit.getVerifyCode(request), new BaseMvpObserver<JsonElement>(mView) {
             @Override
             protected void onSuccess(JsonElement response) {
-
                 getVerifyTv.setClickable(false);
                 countdown(getVerifyTv, StringUtils.getString(R.string.get_again));
                 ToastUtils.showShort(R.string.verify_code_send_success);
@@ -100,11 +94,9 @@ public class PasswordResetPresenter extends BaseMvpPresenter {
             protected void onError(ErrorResponse errorResponse) {
                 super.onError(errorResponse);
                 getVerifyTv.setClickable(true);
-
             }
         });
     }
-
 
     /**
      * 倒计时
@@ -114,16 +106,14 @@ public class PasswordResetPresenter extends BaseMvpPresenter {
      */
     private void countdown(TextView countdownView, String defaultStr) {
         Flowable.intervalRange(0, Constant.WAIT_DELAYS, 0, 1, TimeUnit.SECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(aLong -> {
-                    String string = StringUtils.getString(R.string.count_down_format, Constant.WAIT_DELAYS - aLong);
-                    countdownView.setText(string);
-                })
-                .doOnComplete(() -> {
-                    countdownView.setText(defaultStr);
-                    countdownView.setClickable(true);
-                }).subscribe();
-
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnNext(aLong -> {
+                String string = StringUtils.getString(R.string.count_down_format, Constant.WAIT_DELAYS - aLong);
+                countdownView.setText(string);
+            })
+            .doOnComplete(() -> {
+                countdownView.setText(defaultStr);
+                countdownView.setClickable(true);
+            }).subscribe();
     }
-
 }

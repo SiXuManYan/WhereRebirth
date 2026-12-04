@@ -31,5 +31,4 @@
         android:textSize="@dimen/sp_12"
         tools:text="@tools:sample/full_names" />
 
-
 </LinearLayout>

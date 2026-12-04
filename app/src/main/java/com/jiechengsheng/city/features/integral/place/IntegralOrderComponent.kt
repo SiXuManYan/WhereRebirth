@@ -12,24 +12,18 @@ import com.jiechengsheng.city.api.response.integral.IntegralPlaceOrderResponse
  *
  */
 interface IntegralOrderView : BaseMvpView {
-    fun bindDetail(response: IntegralGoodDetail){}
-    fun submitSuccess(response: IntegralPlaceOrderResponse){}
-
+    fun bindDetail(response: IntegralGoodDetail) {}
+    fun submitSuccess(response: IntegralPlaceOrderResponse) {}
 }
 
-
 class IntegralOrderPresenter(private var view: IntegralOrderView) : BaseMvpPresenter(view) {
-
     fun getData(goodId: Int) {
-
-        requestApi(mRetrofit.getIntegralGoodDetail(goodId),object :BaseMvpObserver<IntegralGoodDetail>(view){
+        requestApi(mRetrofit.getIntegralGoodDetail(goodId), object : BaseMvpObserver<IntegralGoodDetail>(view) {
             override fun onSuccess(response: IntegralGoodDetail) {
                 view.bindDetail(response)
             }
-
         })
     }
-
 
     fun makeOrder(goodsId: Int, addressId: String? = null) {
         val apply = IntegralPlaceOrder().apply {
@@ -41,7 +35,6 @@ class IntegralOrderPresenter(private var view: IntegralOrderView) : BaseMvpPrese
             override fun onSuccess(response: IntegralPlaceOrderResponse) {
                 view.submitSuccess(response)
             }
-
         })
     }
 }

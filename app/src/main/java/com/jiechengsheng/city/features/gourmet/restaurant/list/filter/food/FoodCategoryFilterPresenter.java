@@ -10,7 +10,6 @@ import java.util.ArrayList;
  * Created by Wangsw  2021/3/30 11:35.
  */
 public class FoodCategoryFilterPresenter extends BaseMvpPresenter {
-
     private FoodCategoryFilterView view;
 
     public FoodCategoryFilterPresenter(FoodCategoryFilterView view) {
@@ -26,7 +25,6 @@ public class FoodCategoryFilterPresenter extends BaseMvpPresenter {
      * @param pidName
      */
     public void getCategoriesList(int pid, String pidName) {
-
         requestApi(mRetrofit.getCategoriesList(3, String.valueOf(pid), 1), new BaseMvpObserver<ArrayList<Category>>(view) {
             @Override
             protected void onSuccess(ArrayList<Category> response) {

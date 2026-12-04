@@ -10,12 +10,10 @@ import android.text.TextWatcher;
 public abstract class EmptyTextWatcher implements TextWatcher {
     @Override
     public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
     }
 
     @Override
     public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
     }
 
     @Override
@@ -23,14 +21,13 @@ public abstract class EmptyTextWatcher implements TextWatcher {
         String input = editable.toString().trim();
         if (TextUtils.isEmpty(input)) {
             onEtEmpty();
-        }else {
+        } else {
             onEtNotEmpty();
         }
     }
 
     protected abstract void onEtEmpty();
-    protected void onEtNotEmpty(){
 
+    protected void onEtNotEmpty() {
     }
-
 }

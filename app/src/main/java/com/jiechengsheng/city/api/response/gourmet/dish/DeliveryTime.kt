@@ -6,7 +6,6 @@ import java.util.*
  * Created by Wangsw  2021/4/27 17:04.
  */
 class DeliveryTime {
-
     /**
      * 立即配送时间
      */
@@ -19,7 +18,6 @@ class DeliveryTime {
 }
 
 class DeliveryTimeRetouch {
-
     var nativeSelected = false
     var time = ""
 }

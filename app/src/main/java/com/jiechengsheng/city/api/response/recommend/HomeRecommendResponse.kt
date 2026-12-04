@@ -8,7 +8,6 @@ import java.math.BigDecimal
  * 推荐
  */
 class HomeRecommendResponse : MultiItemEntity {
-
     companion object {
         const val MODULE_TYPE_1_HOTEL = 1
         const val MODULE_TYPE_2_SERVICE = 2
@@ -25,11 +24,6 @@ class HomeRecommendResponse : MultiItemEntity {
      * 模块类型（1：酒店，2：综合服务，3：餐厅，4：旅游景点）
      */
     var module_type: Int = 0
-
-
-
-
-
 
     var images = ArrayList<String>()
 
@@ -107,5 +101,4 @@ class HomeRecommendResponse : MultiItemEntity {
      * 原价
      */
     var original_cost: BigDecimal = BigDecimal.ZERO
-
 }

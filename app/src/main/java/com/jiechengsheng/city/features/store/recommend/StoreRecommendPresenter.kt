@@ -11,12 +11,9 @@ import com.jiechengsheng.city.api.response.store.StoreRecommend
  *
  */
 class StoreRecommendPresenter(val view: StoreRecommendView) : BaseMvpPresenter(view) {
-
-
     fun getBanner() {
         requestApi(mRetrofit.storeCategoryFirst, object : BaseMvpObserver<ArrayList<Category>>(view) {
             override fun onSuccess(response: ArrayList<Category>) {
-
                 val result: ArrayList<StoryBannerCategory> = ArrayList()
 
                 val page0 = StoryBannerCategory()
@@ -60,8 +57,6 @@ class StoreRecommendPresenter(val view: StoreRecommendView) : BaseMvpPresenter(v
                 }
 
                 view.bindBannerData(result)
-
-
             }
         })
     }

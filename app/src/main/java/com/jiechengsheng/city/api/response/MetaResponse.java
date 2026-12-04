@@ -4,7 +4,6 @@ package com.jiechengsheng.city.api.response;
  * create by zyf on 2020/12/28 10:53 PM
  */
 public class MetaResponse {
-
     /**
      * current_page : 1
      * from : 1

@@ -25,7 +25,6 @@ import com.jiechengsheng.city.view.MyLayoutManager
  * 职位列表
  */
 class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(Job.TYPE_COMMON_JOB, R.layout.item_job_home)
         addItemType(Job.TYPE_COLLETION_JOB, R.layout.item_job_home)
@@ -34,9 +33,7 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
         addItemType(Job.TYPE_TITLE, R.layout.item_foot_print_title)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: Job) {
-
         if (holder.itemViewType != Job.TYPE_TITLE) {
             holder.setText(R.id.company_tv, item.company)
             holder.setText(R.id.job_tv, item.job_title)
@@ -55,12 +52,14 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
             val tag_rv = holder.getView<RecyclerView>(R.id.tag_rv)
 
             val logoIv = holder.getView<ImageView>(R.id.logo_iv)
-            GlideUtil.load(context,
+            GlideUtil.load(
+                context,
                 item.logo,
                 logoIv,
                 24,
                 GlideRoundedCornersTransform.CornerType.ALL,
-                R.mipmap.ic_company_default_logo)
+                R.mipmap.ic_company_default_logo
+            )
 
             val mTagAdapter = JobTagAdapter()
             tag_rv.apply {
@@ -82,15 +81,13 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
             Job.TYPE_COLLETION_JOB -> convertCollectionStyle(holder, item)
             Job.TYPE_RECORD_APPLIED,
             Job.TYPE_RECORD_INTERVIEWS,
-            -> convertApplied(holder, item)
+                -> convertApplied(holder, item)
+
             Job.TYPE_TITLE -> {
                 convertTitle(holder, item)
             }
-
         }
-
     }
-
 
     private fun convertJobStyle(holder: BaseViewHolder, item: Job) {
         val jobClosedTv = holder.getView<TextView>(R.id.job_closed_tv)
@@ -99,19 +96,15 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
         jobRoot.setOnClickListener {
             JobDetailActivity.navigation(context, item.id, true)
         }
-
     }
 
-
     private fun convertCollectionStyle(holder: BaseViewHolder, item: Job) {
-
         val companyTv = holder.getView<TextView>(R.id.company_tv)
         val jobTv = holder.getView<TextView>(R.id.job_tv)
         val salaryTv = holder.getView<TextView>(R.id.salary_tv)
         val cityTv = holder.getView<TextView>(R.id.city_tv)
         val jobClosedTv = holder.getView<TextView>(R.id.job_closed_tv)
         val jobRoot = holder.getView<LinearLayout>(R.id.job_root_ll)
-
 
         val status = item.status
         jobRoot.setOnClickListener {
@@ -131,6 +124,7 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
                 salaryTv.setTextColor(ColorUtils.getColor(R.color.black_333333))
                 cityTv.setTextColor(ColorUtils.getColor(R.color.grey_666666))
             }
+
             Job.STATUS_CLOSED -> {
                 jobClosedTv.visibility = View.VISIBLE
                 companyTv.setTextColor(ColorUtils.getColor(R.color.grey_999999))
@@ -139,9 +133,7 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
                 cityTv.setTextColor(ColorUtils.getColor(R.color.grey_999999))
             }
         }
-
     }
-
 
     private fun convertApplied(holder: BaseViewHolder, item: Job) {
         val jobRoot = holder.getView<LinearLayout>(R.id.job_root_ll)
@@ -163,24 +155,28 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
                 statusTv.setText(R.string.job_status_applied)
                 statusTv.setTextColor(ColorUtils.getColor(R.color.blue_377BFF))
             }
+
             Job.STATUS_APPLIED_FAILED -> {
                 statusRl.setBackgroundResource(R.drawable.gradient_job_red)
                 statusIv.setImageResource(R.mipmap.ic_job_failed)
                 statusTv.setText(R.string.job_status_applied_failed)
                 statusTv.setTextColor(ColorUtils.getColor(R.color.orange_FF5837))
             }
+
             Job.STATUS_TO_INTERVIEWS -> {
                 statusRl.setBackgroundResource(R.drawable.gradient_job_blue)
                 statusIv.setImageResource(R.mipmap.ic_job_blue)
                 statusTv.setText(R.string.job_status_to_interviews)
                 statusTv.setTextColor(ColorUtils.getColor(R.color.blue_377BFF))
             }
+
             Job.STATUS_INTERVIEWS_SUCCEED -> {
                 statusRl.setBackgroundResource(R.drawable.gradient_job_green)
                 statusIv.setImageResource(R.mipmap.ic_job_green)
                 statusTv.setText(R.string.job_status_interviews_succeed)
                 statusTv.setTextColor(ColorUtils.getColor(R.color.color_green_2FD878))
             }
+
             Job.STATUS_INTERVIEWS_FAILED -> {
                 statusRl.setBackgroundResource(R.drawable.gradient_job_red)
                 statusIv.setImageResource(R.mipmap.ic_job_failed)
@@ -194,10 +190,7 @@ class JobHomeAdapter : BaseMultiItemQuickAdapter<Job, BaseViewHolder>(), LoadMor
         }
     }
 
-
     private fun convertTitle(holder: BaseViewHolder, item: Job) {
         holder.setText(R.id.title_tv, item.created_at)
     }
-
-
 }

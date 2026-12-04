@@ -7,7 +7,6 @@
     android:paddingStart="@dimen/dp_12"
     android:paddingEnd="@dimen/dp_12">
 
-
     <LinearLayout
         android:id="@+id/parent_ll"
         android:layout_width="wrap_content"
@@ -34,8 +33,6 @@
             android:textColor="@color/selector_grey999_blue"
             android:textSize="@dimen/sp_12" />
 
-
     </LinearLayout>
-
 
 </LinearLayout>

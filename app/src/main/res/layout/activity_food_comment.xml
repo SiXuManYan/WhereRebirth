@@ -57,7 +57,6 @@
             android:textColor="@color/selector_white_grey"
             android:textSize="@dimen/sp_13" />
 
-
         <com.google.android.material.radiobutton.MaterialRadioButton
             android:id="@+id/bad_reviews_rb"
             android:layout_width="@dimen/dp_0"
@@ -91,14 +90,11 @@
             android:textColor="@color/selector_white_grey"
             android:textSize="@dimen/sp_13" />
 
-
     </RadioGroup>
-
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
 
 </LinearLayout>

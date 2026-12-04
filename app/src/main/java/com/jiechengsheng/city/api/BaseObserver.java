@@ -16,8 +16,6 @@ import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.disposables.Disposable;
 
 public abstract class BaseObserver<T> implements Observer<JcsResponse<T>> {
-
-
     private final CompositeDisposable mCompositeDisposable;
 
     public BaseObserver() {
@@ -58,7 +56,6 @@ public abstract class BaseObserver<T> implements Observer<JcsResponse<T>> {
                 errorResponse.errMsg = tJcsResponse.getMessage();
             }
             onError(errorResponse);
-
         }
     }
 
@@ -68,7 +65,6 @@ public abstract class BaseObserver<T> implements Observer<JcsResponse<T>> {
         if (e instanceof IOException) {
             message = "Please check your network";
         }
-
 
         ErrorResponse errorResponse = deployErrorResponse(message);
         if (errorResponse == null) return;

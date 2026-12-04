@@ -22,7 +22,8 @@ import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.view.XBanner.AbstractUrlLoader
 import com.jiechengsheng.city.view.XBanner.XBanner
 import pl.droidsonroids.gif.GifImageView
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityStoreGoodDetailBinding
 import android.view.ViewGroup
 
@@ -31,7 +32,6 @@ import android.view.ViewGroup
  * 鍟嗗煄鍟嗗搧璇︽儏
  */
 class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), StoreGoodDetailView {
-
     private lateinit var binding: ActivityStoreGoodDetailBinding
 
     var good_id: Int = 0
@@ -67,7 +67,6 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
 
     var now_price: BigDecimal = BigDecimal.ZERO
 
-
     override fun getLayoutId() = R.layout.activity_store_good_detail
 
     override fun initView() {
@@ -88,21 +87,26 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
         }
         binding.llBanner.layoutParams = bannerParams
         binding.topBanner.setBannerTypes(XBanner.CIRCLE_INDICATOR)
-                .setTitleHeight(50)
-                .isAutoPlay(true)
-                .setDelay(5000)
-                .setUpIndicators(R.drawable.ic_selected, R.drawable.ic_unselected)
-                .setUpIndicatorSize(6, 6)
-                .setIndicatorGravity(XBanner.INDICATOR_CENTER)
-                .setImageLoader(object : AbstractUrlLoader() {
-                    override fun loadImages(context: Context, url: String, image: ImageView) {
-                        GlideUtil.load(context, url, image)
-                    }
+            .setTitleHeight(50)
+            .isAutoPlay(true)
+            .setDelay(5000)
+            .setUpIndicators(R.drawable.ic_selected, R.drawable.ic_unselected)
+            .setUpIndicatorSize(6, 6)
+            .setIndicatorGravity(XBanner.INDICATOR_CENTER)
+            .setImageLoader(object : AbstractUrlLoader() {
+                override fun loadImages(context: Context, url: String, image: ImageView) {
+                    GlideUtil.load(context, url, image)
+                }
 
-                    override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) {
-                        GlideUtil.load(context, url, gifImageView)
-                    }
-                })
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) {
+                    GlideUtil.load(context, url, gifImageView)
+                }
+            })
 
         binding.storeCart.numberView.apply {
             alwaysEnableCut = true
@@ -135,7 +139,6 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
         super.onPause()
         binding.topBanner.pause()
     }
-
 
     override fun bindListener() {
         binding.buyAfterTv.setOnClickListener {
@@ -172,7 +175,6 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
             if (!binding.storeCart.expressRb.isChecked && !binding.storeCart.selfRb.isChecked) {
                 ToastUtils.showShort(R.string.delivery_method_none)
                 return@setOnClickListener
-
             }
 
             val deliveryType = if (binding.storeCart.expressRb.isChecked) {
@@ -200,7 +202,6 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
                     delivery_type = deliveryType
                     delivery_fee = this@StoreGoodDetailActivity.delivery_fee
                     goods.add(goodInfo)
-
                 }
 
                 val appList: ArrayList<StoreOrderCommitData> = ArrayList()
@@ -214,13 +215,8 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
             } else {
                 presenter.addCart(good_id, goodNum, deliveryType)
             }
-
-
         }
-
-
     }
-
 
     override fun bindData(data: StoreGoodDetail) {
         val images = data.images
@@ -242,10 +238,12 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
                 binding.storeCart.expressRb.visibility = View.GONE
                 binding.storeCart.selfRb.visibility = View.VISIBLE
             }
+
             2 -> {
                 binding.storeCart.expressRb.visibility = View.VISIBLE
                 binding.storeCart.selfRb.visibility = View.GONE
             }
+
             3 -> {
                 binding.storeCart.expressRb.visibility = View.VISIBLE
                 binding.storeCart.selfRb.visibility = View.VISIBLE
@@ -258,7 +256,6 @@ class StoreGoodDetailActivity : BaseMvpActivity<StoreGoodDetailPresenter>(), Sto
         binding.storeCart.stockTv.text = getString(R.string.stock_format, inventory)
         binding.storeCart.numberView.MAX_GOOD_NUM = inventory
     }
-
 
     override fun addSuccess() {
         binding.storeCart.cartLl.visibility = View.GONE

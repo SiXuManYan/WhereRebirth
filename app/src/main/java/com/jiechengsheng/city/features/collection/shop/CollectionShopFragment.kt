@@ -15,25 +15,23 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.mall.shop.home.MallShopHomeActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/1/25 14:33.
  * 店铺收藏
  */
 class CollectionShopFragment : BaseMvpFragment<CollectionShopPresenter>(), CollectionShopView, OnItemClickListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
-
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: CollectionShopAdapter
     private lateinit var emptyView: EmptyView
 
-
     override fun getLayoutId() = R.layout.fragment_refresh_list
-
 
     override fun initView(view: View) {
         _binding = FragmentRefreshListBinding.bind(requireNotNull(view))
@@ -74,12 +72,9 @@ class CollectionShopFragment : BaseMvpFragment<CollectionShopPresenter>(), Colle
         _binding = null
     }
 
-    
-
     override fun loadOnVisible() {
         presenter.getData(page)
     }
-
 
     override fun bindListener() = Unit
 
@@ -118,24 +113,21 @@ class CollectionShopFragment : BaseMvpFragment<CollectionShopPresenter>(), Colle
     }
 }
 
-
 interface CollectionShopView : BaseMvpView {
     fun bindData(data: MutableList<MallShopCollection>, lastPage: Boolean)
 }
 
-
 class CollectionShopPresenter(private var view: CollectionShopView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int) {
-        requestApi(mRetrofit.collectionShopList(page), object : BaseMvpObserver<PageResponse<MallShopCollection>>(view,page) {
-            override fun onSuccess(response: PageResponse<MallShopCollection>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
+        requestApi(
+            mRetrofit.collectionShopList(page),
+            object : BaseMvpObserver<PageResponse<MallShopCollection>>(view, page) {
+                override fun onSuccess(response: PageResponse<MallShopCollection>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-            }
-
-        })
-
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
 }

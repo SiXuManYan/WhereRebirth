@@ -5,10 +5,7 @@ package com.jiechengsheng.city.api.response.order.tab
  *
  */
 class OrderTabResponse {
-
-    var title  = ""
-    var type  = 0
-    var count  = 0
-
-
+    var title = ""
+    var type = 0
+    var count = 0
 }

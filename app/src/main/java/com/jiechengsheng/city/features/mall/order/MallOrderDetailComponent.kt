@@ -26,11 +26,9 @@ interface MallOrderDetailView : BaseMvpView {
 
     /** 确认收货成功 */
     fun confirmReceipt()
-
 }
 
 class MallOrderDetailPresenter(private var view: MallOrderDetailView) : BaseMvpPresenter(view) {
-
     fun getOrderDetail(orderId: Int) {
         requestApi(mRetrofit.mallOrderDetail(orderId), object : BaseMvpObserver<MallOrderDetail>(view) {
             override fun onSuccess(response: MallOrderDetail) {
@@ -53,55 +51,62 @@ class MallOrderDetailPresenter(private var view: MallOrderDetailView) : BaseMvpP
      * */
 
     fun getStatusText(orderStatus: Int): String {
-
-
         return when (orderStatus) {
             1 -> {
                 StringUtils.getString(R.string.store_status_1)
             }
+
             2 -> {
                 StringUtils.getString(R.string.store_status_2)
             }
+
             3 -> {
                 StringUtils.getString(R.string.store_status_3)
             }
+
             4 -> {
                 StringUtils.getString(R.string.store_status_4_2)
             }
+
             5 -> {
                 StringUtils.getString(R.string.store_status_5)
             }
+
             6 -> {
                 StringUtils.getString(R.string.store_status_6)
             }
+
             7 -> {
                 StringUtils.getString(R.string.store_status_7)
             }
+
             8 -> {
                 StringUtils.getString(R.string.store_status_8)
             }
+
             9 -> {
                 StringUtils.getString(R.string.store_status_9)
             }
+
             10 -> {
                 StringUtils.getString(R.string.store_status_10)
             }
+
             11 -> {
                 StringUtils.getString(R.string.store_status_11)
             }
+
             12 -> {
                 StringUtils.getString(R.string.store_status_12)
             }
-            13->{
+
+            13 -> {
                 StringUtils.getString(R.string.store_status_13)
             }
 
             else -> ""
         }
-
-
     }
-
 
     /**
      *
@@ -116,59 +121,55 @@ class MallOrderDetailPresenter(private var view: MallOrderDetailView) : BaseMvpP
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_8)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             9 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_9)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             10 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_10)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             11 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_11)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             12 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_12)
                 status_desc_tv.visibility = View.VISIBLE
             }
-            13->{
+
+            13 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_13)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             else -> {
                 status_desc_tv.text = "__"
                 status_desc_tv.visibility = View.VISIBLE
             }
         }
-
     }
 
     fun cancelStoreOrder(orderId: Int) {
-
         requestApi(mRetrofit.cancelMallOrder(orderId), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.orderCancelSuccess()
             }
-
-
         })
-
-
     }
 
     /**
      * 确认收货
      */
     fun confirmReceipt(orderId: Int) {
-        requestApi(mRetrofit.confirmReceipt(orderId),object :BaseMvpObserver<JsonElement>(view){
+        requestApi(mRetrofit.confirmReceipt(orderId), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.confirmReceipt()
             }
-
         })
     }
-
-
-
 }

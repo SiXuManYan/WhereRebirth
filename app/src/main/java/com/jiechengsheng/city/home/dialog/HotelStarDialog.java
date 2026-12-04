@@ -19,7 +19,6 @@ import java.util.HashMap;
 import java.util.List;
 
 public class HotelStarDialog extends BaseDialog implements View.OnClickListener {
-
     private ImageView close;
     private TextView price_start_tv;
     private TextView ensureBtn;
@@ -32,7 +31,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
     private HashMap<TextView, PriceIntervalBean> priceBeans;
     private HashMap<TextView, StarBean> starBeans;
     private HashMap<TextView, ScoreBean> scoreBeans;
-
 
     private RangeSeekBar mSeekBar;
     private DecimalFormat mDecimalFormat;
@@ -52,7 +50,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
      */
     private PriceIntervalBean mPriceBeans = new PriceIntervalBean(0, 50, "₱ 0–5k", 0, 5000);
 
-
     /**
      * 选中的星级
      */
@@ -63,7 +60,7 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
 
     @Override
     protected boolean isBottom() {
-        return true ;
+        return true;
     }
 
     @Override
@@ -95,7 +92,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         mSeekBar = view.findViewById(R.id.seekBar);
         mSeekBar.setIndicatorTextDecimalFormat("0");
     }
-
 
     @Override
     protected void initData() {
@@ -138,9 +134,7 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         scoreBeans.put(score45, new ScoreBean(4.5f, getString(R.string.score_4_5_hint)));
 
         initCache();
-
     }
-
 
     @Override
     protected void bindListener() {
@@ -171,12 +165,10 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         mSeekBar.setOnRangeChangedListener(new OnRangeChangedListener() {
             @Override
             public void onRangeChanged(RangeSeekBar view, float leftValue, float rightValue, boolean isFromUser) {
-
             }
 
             @Override
             public void onStartTrackingTouch(RangeSeekBar view, boolean isLeft) {
-
             }
 
             @Override
@@ -192,7 +184,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
 
                 unSelectPrice(priceTvs);
 
-
                 float leftPrice = BigDecimalUtil.mul(leftProgress, 100).floatValue();
                 mPriceBeans.startPrice = Math.round(leftPrice);
 
@@ -200,7 +191,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
                 mPriceBeans.endPrice = Math.round(rightPrice);
 
                 mPriceBeans.priceShow = priceShow;
-
             }
         });
         mSeekBar.setProgress(0, 50);
@@ -232,10 +222,8 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
             return;
         }
 
-
         int size = temp.size();
         for (int j = 0; j < size; j++) {
-
             TextView tv = temp.get(j);
             if (tv != textView) {
                 tv.setSelected(false);
@@ -243,12 +231,10 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         }
     }
 
-
     private void unSelectPrice(List<TextView> temp) {
         if (temp == null) {
             return;
         }
-
 
         int size = temp.size();
         for (int j = 0; j < size; j++) {
@@ -256,7 +242,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
             tv.setSelected(false);
         }
     }
-
 
     @Override
     protected int getHeight() {
@@ -266,7 +251,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
     @Override
 
     public void onClick(View view) {
-
         int id = view.getId();
         if (id == R.id.ensureBtn) {
             StringBuilder callbackToShow = new StringBuilder(price_start_tv.getText());
@@ -287,13 +271,11 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
                 spUtils.put(Constant.SP_PRICE_SELECTED, -1);
             }
 
-
             if (cacheStarIndex != null) {
                 spUtils.put(Constant.SP_STAR_SELECTED, cacheStarIndex);
             } else {
                 spUtils.put(Constant.SP_STAR_SELECTED, -1);
             }
-
 
             if (cacheScoreIndex != null) {
                 spUtils.put(Constant.SP_SCORE_SELECTED, cacheScoreIndex);
@@ -301,11 +283,9 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
                 spUtils.put(Constant.SP_SCORE_SELECTED, -1);
             }
 
-
             dismiss();
             return;
         }
-
 
         if (view instanceof TextView) {
             boolean isSelected = view.isSelected();
@@ -334,7 +314,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
                     price_start_tv.setText(mPriceBeans.priceShow);
                     cachePriceIndex = null;
                 }
-
             }
 
             // 说明点击的是星级
@@ -359,7 +338,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
                     mScoreBean = new ScoreBean();
                     cacheScoreIndex = null;
                 }
-
             }
         }
     }
@@ -380,8 +358,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         if (cacheScoreSelectIndex != -1) {
             scoreTvs.get(cacheScoreSelectIndex).setSelected(true);
         }
-
-
     }
 
     public void setCallback(HotelStarCallback callback) {
@@ -405,11 +381,9 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
             scoreTvs.get(i).setSelected(false);
         }
         price_start_tv.setText("");
-
     }
 
     public static class PriceIntervalBean {
-
         public int startProgress;
         public int endProgress;
         public String priceShow = "";
@@ -417,7 +391,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
         public int endPrice;
 
         public PriceIntervalBean() {
-
         }
 
         public PriceIntervalBean(int startProgress, int endProgress, String priceShow, int startPrice, int endPrice) {
@@ -427,8 +400,6 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
             this.startPrice = startPrice;
             this.endPrice = endPrice;
         }
-
-
     }
 
     public static class StarBean {
@@ -469,6 +440,4 @@ public class HotelStarDialog extends BaseDialog implements View.OnClickListener 
          */
         void selectResult(PriceIntervalBean mPriceBeans, StarBean mSelectStartBean, ScoreBean mScoreBean);
     }
-
-
 }

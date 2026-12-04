@@ -16,7 +16,6 @@ import com.jiechengsheng.city.R
  * Created by Wangsw  2021/2/23 10:40.
  */
 class MessageView : LinearLayout {
-
     private var message_count_tv: TextView? = null
     private var message_iv: ImageView? = null
     private var message_container_rl: RelativeLayout? = null
@@ -34,10 +33,12 @@ class MessageView : LinearLayout {
         initView()
     }
 
-    constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context,
+    constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(
+        context,
         attrs,
         defStyleAttr,
-        defStyleRes) {
+        defStyleRes
+    ) {
         initView()
     }
 
@@ -77,13 +78,9 @@ class MessageView : LinearLayout {
         layoutParams.height = SizeUtils.dp2px(height)
     }
 
-     fun changeMessageCountSize(width: Float, height: Float) {
+    fun changeMessageCountSize(width: Float, height: Float) {
         val layoutParams = message_count_tv!!.layoutParams as ViewGroup.LayoutParams
         layoutParams.width = SizeUtils.dp2px(width)
         layoutParams.height = SizeUtils.dp2px(height)
     }
-
-
-
-
 }

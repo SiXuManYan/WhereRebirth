@@ -13,7 +13,6 @@
         android:background="@color/white"
         app:middleTitle="@string/report" />
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/content_rv"
         android:layout_width="match_parent"
@@ -21,7 +20,6 @@
         android:layout_above="@+id/bottom_v"
         android:layout_below="@+id/jcsTitle"
         tools:listitem="@layout/item_report" />
-
 
     <View
         android:id="@+id/bottom_v"
@@ -42,7 +40,6 @@
         android:paddingEnd="@dimen/dp_15"
         android:paddingBottom="@dimen/dp_10">
 
-
         <Button
             android:id="@+id/submit_tv"
             android:layout_width="match_parent"
@@ -58,6 +55,5 @@
             android:textStyle="bold" />
 
     </LinearLayout>
-
 
 </RelativeLayout>

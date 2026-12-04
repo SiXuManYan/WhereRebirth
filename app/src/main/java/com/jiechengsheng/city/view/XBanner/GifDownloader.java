@@ -26,6 +26,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import androidx.annotation.NonNull;
+
 import pl.droidsonroids.gif.GifDrawable;
 import pl.droidsonroids.gif.GifImageView;
 
@@ -36,7 +37,6 @@ import pl.droidsonroids.gif.GifImageView;
  */
 
 public class GifDownloader {
-
     private static final int CORE_POOL_SIZE = 5;
     private static final int MAX_POOL_SIZE = 10;
     private static final int THREAD_ALIVE_TIME = 10;
@@ -53,7 +53,6 @@ public class GifDownloader {
 
         @Override
         public Thread newThread(@NonNull Runnable r) {
-
             return new Thread(r, "Runnable #" + mCount.getAndIncrement());
         }
     };
@@ -89,12 +88,9 @@ public class GifDownloader {
 
             @Override
             void onLoading(long total, long current) {
-
-
                 int progress = (int) (current * 100 / total);
                 Log.d(LOG_TAG, "now the download of " + path + " has finished " + progress + "%");
                 showFirstFrame(newFile, gifImage.get());
-
             }
 
             @Override
@@ -123,7 +119,6 @@ public class GifDownloader {
                 Log.d(LOG_TAG, "image download failed");
             }
         });
-
     }
 
     /**
@@ -192,11 +187,9 @@ public class GifDownloader {
         //new Thread(mRunnable).start();  avoid using this method to create a thread,may reduce performance
         initThreadPool();
         threadExecutor.execute(mRunnable);
-
     }
 
     private static void initThreadPool() {
-
         if (threadExecutor == null) {
             threadExecutor = new ThreadPoolExecutor(CORE_POOL_SIZE, MAX_POOL_SIZE, THREAD_ALIVE_TIME, TimeUnit.SECONDS, new ArrayBlockingQueue<Runnable>(QUEUE_SIZE), THREAD_FACTORY);
         }
@@ -204,18 +197,15 @@ public class GifDownloader {
         Log.d(LOG_TAG, "thread size is " + threadExecutor.getPoolSize());
         Log.d(LOG_TAG, "tasks being executing count " + threadExecutor.getQueue().size());
         Log.d(LOG_TAG, "tasks run complete count " + threadExecutor.getCompletedTaskCount());
-
     }
 
     public static void shutdownThreadPool() {
         if (threadExecutor != null && !threadExecutor.isShutdown()) {
             threadExecutor.shutdown();
-
         }
     }
 
     private static long downloadToStream(String uri, final File targetFile, final AbstractDownLoadTask task, Handler handler) {
-
         HttpURLConnection httpURLConnection = null;
         BufferedInputStream bis = null;
         OutputStream outputStream = null;
@@ -262,7 +252,6 @@ public class GifDownloader {
                 final long finalFileLen = fileLen;
                 final long finalCurrCount = currCount;
 
-
                 String name = Thread.currentThread().getName();
                 int index = Integer.parseInt(name.substring(name.length() - 1));
                 int progress = (int) (finalCurrCount * 100 / finalFileLen);
@@ -283,7 +272,6 @@ public class GifDownloader {
                     task.onSuccess(targetFile);
                 }
             });
-
         } catch (Throwable e) {
             result = -1;
         } finally {
@@ -328,7 +316,6 @@ public class GifDownloader {
      * delete the given file or dir
      */
     private static boolean delete(File file) {
-
         if (file.isFile()) {
             return file.delete();
         }
@@ -357,7 +344,6 @@ public class GifDownloader {
      * automatically delete the gif cache
      */
     public static boolean autoDeleteGifCache(int sizeMB) {
-
         double size = FileSizeUtil.getFileOrFilesSize(deletePath, 3);
         Log.d(LOG_TAG, "the cache size is " + size + " MB");
         if (size >= sizeMB) {
@@ -400,5 +386,4 @@ public class GifDownloader {
 
         abstract void onFailure(Throwable e);
     }
-
 }

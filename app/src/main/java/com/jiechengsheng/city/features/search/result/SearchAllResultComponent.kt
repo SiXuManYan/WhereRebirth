@@ -11,12 +11,9 @@ import com.jiechengsheng.city.api.response.search.SearchResultResponse
  */
 interface SearchAllResultView : BaseMvpView {
     fun bindSearchResult(toMutableList: MutableList<SearchResultResponse>)
-
 }
 
 class SearchAllResultPresenter(private var view: SearchAllResultView) : BaseMvpPresenter(view) {
-
-
     /**
      * 搜索数据
      *
@@ -25,10 +22,8 @@ class SearchAllResultPresenter(private var view: SearchAllResultView) : BaseMvpP
     fun search(finalInput: String?) {
         requestApi(mRetrofit.getSearchResult(finalInput), object : BaseMvpObserver<List<SearchResultResponse>>(view) {
             override fun onSuccess(response: List<SearchResultResponse>) {
-
                 view.bindSearchResult(response.toMutableList())
             }
-
         })
     }
 }

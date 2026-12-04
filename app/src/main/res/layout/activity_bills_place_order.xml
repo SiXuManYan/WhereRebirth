@@ -7,14 +7,12 @@
     android:background="@color/grey_F5F5F5"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         app:middleTitle="@string/pay_bills" />
-
 
     <RelativeLayout
         android:id="@+id/content_rl"
@@ -27,7 +25,6 @@
         android:layout_marginBottom="@dimen/dp_15"
         android:background="@drawable/shape_gradient_bills_place_order">
 
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -39,7 +36,6 @@
             android:text="@string/place_money_title"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14" />
-
 
         <TextView
             android:id="@+id/php"
@@ -54,7 +50,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14"
             android:textStyle="bold" />
-
 
         <TextView
             android:id="@+id/total_money_tv"
@@ -84,7 +79,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-
             <TextView
                 android:id="@+id/user_hint_tv"
                 android:layout_width="match_parent"
@@ -98,7 +92,6 @@
                 android:visibility="gone"
                 tools:text="The account recharge does not meet the discount conditions or exceeds the discount limit, and cannot enjoy more discounts"
                 tools:visibility="visible" />
-
 
             <RelativeLayout
                 android:id="@+id/discount_rl"
@@ -118,7 +111,6 @@
                     android:layout_centerVertical="true"
                     android:scaleType="centerInside"
                     android:src="@mipmap/ic_discount" />
-
 
                 <TextView
                     android:id="@+id/discount_tv"
@@ -146,7 +138,6 @@
                     android:textSize="@dimen/sp_14"
                     tools:text="-$100.0" />
 
-
             </RelativeLayout>
 
             <RelativeLayout
@@ -167,7 +158,6 @@
                     android:layout_centerVertical="true"
                     android:scaleType="centerInside"
                     android:src="@mipmap/ic_coupon" />
-
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -194,9 +184,7 @@
                     app:drawableEndCompat="@mipmap/ic_arrow_right_gray"
                     tools:text="-$100.0" />
 
-
             </RelativeLayout>
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/content_rv"
@@ -235,6 +223,5 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </RelativeLayout>

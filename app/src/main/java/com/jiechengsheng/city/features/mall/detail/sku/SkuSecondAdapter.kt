@@ -12,7 +12,6 @@ import com.jiechengsheng.city.api.response.mall.MallAttributeValue
  *
  */
 class SkuSecondAdapter : BaseQuickAdapter<MallAttributeValue, BaseViewHolder>(R.layout.item_sku_second) {
-
     override fun convert(holder: BaseViewHolder, item: MallAttributeValue) {
         val valueTv = holder.getView<CheckedTextView>(R.id.sku_value_tv)
         valueTv.text = item.name
@@ -23,7 +22,5 @@ class SkuSecondAdapter : BaseQuickAdapter<MallAttributeValue, BaseViewHolder>(R.
             valueTv.isChecked = false
             valueTv.setTextColor(ColorUtils.getColor(R.color.grey_b7b7b7))
         }
-
-
     }
 }

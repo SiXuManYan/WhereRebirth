@@ -12,9 +12,7 @@ import com.jiechengsheng.city.api.response.category.Category
  * 二级分类列表
  */
 class SecondCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_second_category) {
-
     override fun convert(holder: BaseViewHolder, item: Category) {
-
         val second_category_ctv = holder.getView<CheckedTextView>(R.id.second_category_ctv)
 
         second_category_ctv.apply {
@@ -26,8 +24,5 @@ class SecondCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layou
                 Typeface.defaultFromStyle(Typeface.NORMAL)
             }
         }
-
     }
-
-
 }

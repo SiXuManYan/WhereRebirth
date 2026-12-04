@@ -67,12 +67,10 @@ public class EventCode {
      */
     public static final int EVENT_CUT_NEW_CATEGORY = 1014;
 
-
     /**
      * 刷新订单列表
      */
     public static final int EVENT_REFRESH_ORDER_LIST = 1015;
-
 
     /**
      * 水电支付成功
@@ -120,9 +118,7 @@ public class EventCode {
      */
     public static final int EVENT_REFRESH_CHILD = 1024;
 
-
     public static final int EVENT_REFRESH_LANGUAGE = 1025;
-
 
     public static final int EVENT_REFRESH_CHILD_START_DATE = 1026;
 
@@ -190,7 +186,6 @@ public class EventCode {
 
     public static final int EVENT_SCROLL_TO_TOP = 1048;
 
-
     /**
      * 刷新账单缴费账号记录
      */
@@ -207,7 +202,6 @@ public class EventCode {
     public static final int EVENT_MTJ_DURATION = 1051;
 
     public static final int EVENT_NAVIGATION_TO_JOB_INTERVIEWS = 1052;
-
 
     /**
      * 删除资格证书
@@ -238,5 +232,4 @@ public class EventCode {
      * 刷新令牌支付绑定状态
      */
     public static final int EVENT_REFRESH_PAY_TOKEN_BIND_STATUS = 1058;
-
 }

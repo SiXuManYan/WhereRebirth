@@ -11,11 +11,9 @@ import com.jiechengsheng.city.api.request.merchant.MerchantSettledData
  */
 interface MerchantSettledView : BaseMvpView {
     fun bindData(response: MerchantSettledData?)
-
 }
 
 class MerchantSettledPresenter(var view: MerchantSettledView) : BaseMvpPresenter(view) {
-
     fun getData() {
         requestApi(mRetrofit.merchantSettled, object : BaseMvpObserver<MerchantSettledData?>(view) {
             override fun onSuccess(response: MerchantSettledData?) {
@@ -23,5 +21,4 @@ class MerchantSettledPresenter(var view: MerchantSettledView) : BaseMvpPresenter
             }
         })
     }
-
 }

@@ -13,25 +13,18 @@ import java.math.BigDecimal
  *
  */
 class TakeawayPresenter(val view: TakeawayView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取详情页数据
      */
     fun getDetailData(restaurantId: String) {
-
         requestApi(mRetrofit.takeawayDetail(restaurantId), object : BaseMvpObserver<TakeawayDetailResponse>(view) {
             override fun onSuccess(response: TakeawayDetailResponse?) {
                 response?.let {
                     view.bindData(it)
-
                 }
             }
-
         })
-
     }
-
 
     /**
      * 计算价格
@@ -62,7 +55,6 @@ class TakeawayPresenter(val view: TakeawayView) : BaseMvpPresenter(view) {
     }
 
     fun getSelectedList(adapter: TakeawayAdapter): ArrayList<DishResponse> {
-
         val list = ArrayList<DishResponse>()
 
         adapter.data.forEach {
@@ -74,14 +66,12 @@ class TakeawayPresenter(val view: TakeawayView) : BaseMvpPresenter(view) {
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun clearCart(adapter: TakeawayAdapter){
+    fun clearCart(adapter: TakeawayAdapter) {
         val list = ArrayList<DishResponse>()
 
         adapter.data.forEach {
-           it.nativeSelectCount = 0
+            it.nativeSelectCount = 0
         }
         adapter.notifyDataSetChanged()
     }
-
-
 }

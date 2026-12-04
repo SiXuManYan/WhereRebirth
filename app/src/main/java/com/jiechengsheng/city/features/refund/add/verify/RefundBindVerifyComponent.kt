@@ -22,18 +22,14 @@ import java.util.concurrent.TimeUnit
  *
  */
 interface RefundBindVerifyView : BaseMvpView {
-
     /** 验证通过 */
     fun verified()
 
     /** 绑定成功 */
     fun bindSuccess()
-
 }
 
 class RefundBindVerifyPresenter(private var view: RefundBindVerifyView) : BaseMvpPresenter(view) {
-
-
     fun getVerifyCode(getVerifyTv: TextView, target_tv: TextView) {
         val user = User.getInstance()
         val apply = SendCodeRequest().apply {
@@ -54,9 +50,7 @@ class RefundBindVerifyPresenter(private var view: RefundBindVerifyView) : BaseMv
                 super.onError(errorResponse)
                 getVerifyTv.isClickable = true
             }
-
         })
-
     }
 
     /**
@@ -82,15 +76,22 @@ class RefundBindVerifyPresenter(private var view: RefundBindVerifyView) : BaseMv
     fun chekVerifyCode(verifyCode: String) {
         val user = User.getInstance()
 
-        requestApi(mRetrofit.checkVerifyCode(1, verifyCode, user.phone, null), object : BaseMvpObserver<JsonElement>(view) {
-            override fun onSuccess(response: JsonElement) {
-                view.verified()
-            }
-        })
+        requestApi(
+            mRetrofit.checkVerifyCode(1, verifyCode, user.phone, null),
+            object : BaseMvpObserver<JsonElement>(view) {
+                override fun onSuccess(response: JsonElement) {
+                    view.verified()
+                }
+            })
     }
 
-    fun bindRefundMethod(channelName: String, userName: String, accountNumber: String, channelCode: String , channelCategory: String) {
-
+    fun bindRefundMethod(
+        channelName: String,
+        userName: String,
+        accountNumber: String,
+        channelCode: String,
+        channelCategory: String
+    ) {
         val apply = RefundBindRequest().apply {
             name = channelName
             user_name = userName
@@ -103,8 +104,5 @@ class RefundBindVerifyPresenter(private var view: RefundBindVerifyView) : BaseMv
                 view.bindSuccess()
             }
         })
-
     }
-
-
 }

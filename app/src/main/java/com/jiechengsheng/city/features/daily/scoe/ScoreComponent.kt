@@ -14,19 +14,15 @@ import com.jiechengsheng.city.api.response.UserInfoResponse
 interface ScoreView : BaseMvpView {
     fun bindUserIntegral(integral: String)
     fun bindDetailData(data: List<IntegralDetailResponse>, lastPage: Boolean)
-
 }
 
-
 class ScorePresenter(private var view: ScoreView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取用户信息(获取积分)
      *
      * @param
      */
-     fun getUserInfo() {
+    fun getUserInfo() {
         requestApi(mRetrofit.userInfo, object : BaseMvpObserver<UserInfoResponse>(view) {
             override fun onSuccess(response: UserInfoResponse) {
                 view.bindUserIntegral(response.integral.toString())
@@ -34,17 +30,18 @@ class ScorePresenter(private var view: ScoreView) : BaseMvpPresenter(view) {
         })
     }
 
-
     /**
      * 积分明细列表
      */
     fun getIntegralDetailList(page: Int) {
-        requestApi(mRetrofit.getIntegralsDetailList(page), object : BaseMvpObserver<PageResponse<IntegralDetailResponse>>(view,page) {
-            override fun onSuccess(response: PageResponse<IntegralDetailResponse>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                view.bindDetailData(data, isLastPage)
-            }
-        })
+        requestApi(
+            mRetrofit.getIntegralsDetailList(page),
+            object : BaseMvpObserver<PageResponse<IntegralDetailResponse>>(view, page) {
+                override fun onSuccess(response: PageResponse<IntegralDetailResponse>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    view.bindDetailData(data, isLastPage)
+                }
+            })
     }
 }

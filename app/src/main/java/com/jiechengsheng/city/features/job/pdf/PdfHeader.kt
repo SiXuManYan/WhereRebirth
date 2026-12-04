@@ -13,15 +13,13 @@ import com.jiechengsheng.city.R
  *
  */
 class PdfHeader : LinearLayout {
-
-
     lateinit var name: TextView
     lateinit var age: TextView
     lateinit var info: TextView
     lateinit var phone: TextView
     lateinit var email: TextView
 
-     lateinit var avatar: ImageView
+    lateinit var avatar: ImageView
 
     constructor(context: Context?) : super(context) {
         initView()
@@ -35,17 +33,16 @@ class PdfHeader : LinearLayout {
         initView()
     }
 
-
-    constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context,
+    constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(
+        context,
         attrs,
         defStyleAttr,
-        defStyleRes) {
+        defStyleRes
+    ) {
         initView()
     }
 
-
     private fun initView() {
-
         val view = LayoutInflater.from(context).inflate(R.layout.view_pdf_header, this, true)
         name = view.findViewById(R.id.name_tv)
         age = view.findViewById(R.id.age_tv)
@@ -54,5 +51,4 @@ class PdfHeader : LinearLayout {
         email = view.findViewById(R.id.email_tv)
         avatar = view.findViewById(R.id.avatar_iv)
     }
-
 }

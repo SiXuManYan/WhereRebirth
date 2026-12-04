@@ -70,6 +70,4 @@ public class SearchHistoryUtils {
         editor.clear();
         editor.commit();
     }
-
 }
-

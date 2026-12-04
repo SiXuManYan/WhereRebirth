@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.request.store
  *  银行卡转账支付（上传支付信息）
  */
 class UpLoadPayAccountInfo {
-
     /**
      * 订单id
      * 参数示例：[1,2]
@@ -22,12 +21,8 @@ class UpLoadPayAccountInfo {
      */
     var bank_card_number = ""
 
-
     /**
      * 	收款方转账银行卡Id
      */
     var card_id = 0
-
-
-
 }

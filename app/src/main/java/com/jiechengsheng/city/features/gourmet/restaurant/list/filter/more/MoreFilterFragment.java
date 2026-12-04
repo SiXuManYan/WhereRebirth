@@ -23,7 +23,6 @@ import java.util.ArrayList;
  * 餐厅其他筛选
  */
 public class MoreFilterFragment extends BaseFragment {
-
     private AppCompatEditText startPriceEt, endPriceEt;
     private CheckBox takeawaySupportCb;
     private RadioGroup sort_rg;
@@ -51,7 +50,6 @@ public class MoreFilterFragment extends BaseFragment {
 
         resetTv = view.findViewById(R.id.reset_tv);
         confirmTv = view.findViewById(R.id.confirm_tv);
-
     }
 
     @Override
@@ -64,12 +62,10 @@ public class MoreFilterFragment extends BaseFragment {
         resetTv.setOnClickListener(this::onResetClick);
         confirmTv.setOnClickListener(this::onConfirmClick);
         sort_rg.setOnCheckedChangeListener(this::onSortChanged);
-
     }
 
     @SuppressLint("NonConstantResourceId")
     private void onSortChanged(RadioGroup radioGroup, int checkedId) {
-
         switch (checkedId) {
             case R.id.praise_rb:
                 moreFilter.sort = 2;
@@ -82,18 +78,13 @@ public class MoreFilterFragment extends BaseFragment {
                 break;
             default:
                 break;
-
         }
-
-
     }
-
 
     /**
      * 重置
      */
     private void onResetClick(View view) {
-
         // data
         moreFilter.sort = 1;
         moreFilter.per_price = null;
@@ -110,7 +101,6 @@ public class MoreFilterFragment extends BaseFragment {
 
         EventBus.getDefault().post(new BaseEvent<>(moreFilter));
     }
-
 
     /**
      * 确认
@@ -133,9 +123,7 @@ public class MoreFilterFragment extends BaseFragment {
         EventBus.getDefault().post(new BaseEvent<>(moreFilter));
     }
 
-
     public static class MoreFilter {
-
         /**
          * 人均价格
          */
@@ -150,7 +138,5 @@ public class MoreFilterFragment extends BaseFragment {
          * （必要参数）排序（1：智能排序，2：好评优先，3：销量优先，4：距离优先）
          */
         public int sort = 1;
-
     }
-
 }

@@ -13,15 +13,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.integral.detail.IntegralDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/9/21 14:40.
  *
  */
-class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), IntegralChildView, SwipeRefreshLayout.OnRefreshListener,
+class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), IntegralChildView,
+    SwipeRefreshLayout.OnRefreshListener,
     OnItemClickListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
@@ -30,7 +32,6 @@ class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), Integra
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: IntegralGoodAdapter
     private lateinit var emptyView: EmptyView
-
 
     override fun getLayoutId() = R.layout.fragment_refresh_list
 
@@ -47,8 +48,6 @@ class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), Integra
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     private fun initContent() {
         binding.swipeLayout.setOnRefreshListener(this)
@@ -67,16 +66,14 @@ class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), Integra
             setOnItemClickListener(this@IntegralChildFragment)
         }
 
-        val gridLayoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.VERTICAL,false)
+        val gridLayoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         val decoration = DividerDecoration(ColorUtils.getColor(R.color.transplant), SizeUtils.dp2px(16f), 0, 0)
         binding.recycler.apply {
             adapter = mAdapter
             layoutManager = gridLayoutManager
             addItemDecoration(decoration)
         }
-
     }
-
 
     override fun bindListener() = Unit
 
@@ -122,6 +119,4 @@ class IntegralChildFragment : BaseMvpFragment<IntegralChildPresenter>(), Integra
         }
         IntegralDetailActivity.navigation(requireContext(), integralGood.id)
     }
-
-
 }

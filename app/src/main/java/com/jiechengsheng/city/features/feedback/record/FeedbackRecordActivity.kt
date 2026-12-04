@@ -11,17 +11,17 @@ import com.jiechengsheng.city.features.feedback.form.FeedBackPostView
 import com.jiechengsheng.city.features.feedback.record.det.FeedbackDetActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/14 14:16.
  * 反馈记录
  */
 class FeedbackRecordActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPostView {
-
     private lateinit var binding: ActivityRefreshListBinding
-
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: FeedbackRecordAdapter
@@ -35,7 +35,6 @@ class FeedbackRecordActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBac
         mJcsTitle.setMiddleTitle(R.string.feedback_record)
 
         initList()
-
     }
 
     private fun initList() {
@@ -55,7 +54,6 @@ class FeedbackRecordActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBac
                 FeedbackDetActivity.navigation(this@FeedbackRecordActivity, item.image, item.content, item.tel)
             }
         }
-
 
         val gridLayoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         val decoration = DividerDecoration(ColorUtils.getColor(R.color.colorPrimary), 1, SizeUtils.dp2px(8f), 0)
@@ -104,8 +102,5 @@ class FeedbackRecordActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBac
                 loadMoreModule.loadMoreComplete()
             }
         }
-
     }
-
-
 }

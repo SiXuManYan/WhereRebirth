@@ -9,7 +9,6 @@ import java.util.Objects;
  * 分类
  */
 public class Category {
-
     public int id = 0;
     /**
      * 分类名称
@@ -49,7 +48,6 @@ public class Category {
      */
     public boolean nativeIsWebType = false;
 
-
     /**
      * 父级标题
      */
@@ -70,5 +68,3 @@ public class Category {
         return Objects.hash(id);
     }
 }
-
-

@@ -30,8 +30,6 @@ import java.util.List;
  * 堂食菜品
  */
 public class DishView extends LinearLayout {
-
-
     private LinearLayout container_ll;
     private RelativeLayout unfold_rl;
     private TextView unfold_tv;
@@ -66,8 +64,8 @@ public class DishView extends LinearLayout {
 
     private void initView() {
         options = RequestOptions.bitmapTransform(new GlideRoundedCornersTransform(4, GlideRoundedCornersTransform.CornerType.LEFT))
-                .error(R.mipmap.ic_empty_gray)
-                .placeholder(R.mipmap.ic_empty_gray);
+            .error(R.mipmap.ic_empty_gray)
+            .placeholder(R.mipmap.ic_empty_gray);
 
         View view = LayoutInflater.from(getContext()).inflate(R.layout.view_dish, this, true);
         container_ll = view.findViewById(R.id.container_ll);
@@ -75,7 +73,6 @@ public class DishView extends LinearLayout {
         unfold_tv = view.findViewById(R.id.unfold_tv);
         unfold_rl.setOnClickListener(this::unFoldClick);
     }
-
 
     public void setData(List<DishResponse> list, String restaurantId, String restaurantName) {
         mRestaurantId = restaurantId;
@@ -103,12 +100,9 @@ public class DishView extends LinearLayout {
         } else {
             unfold_rl.setVisibility(GONE);
         }
-
-
     }
 
     private void setItemData(DishResponse data, View view) {
-
         RelativeLayout child_container_rl = view.findViewById(R.id.child_container_rl);
         ImageView dishIv = view.findViewById(R.id.dish_iv);
         TextView dishNameTv = view.findViewById(R.id.dish_name_tv);
@@ -153,8 +147,5 @@ public class DishView extends LinearLayout {
             unfold_tv.setText(R.string.fold);
         }
         isUnfold = !isUnfold;
-
     }
-
-
 }

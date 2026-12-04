@@ -19,17 +19,17 @@ import com.jiechengsheng.city.features.feedback.home.CategoryQuestionAdapter
 import com.jiechengsheng.city.features.feedback.question.det.QuestionDetActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityFeedbackQuestionAndSearchResultBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/12 17:03.
  * 问题列表、搜索问题结果列表
  */
 class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnItemClickListener {
-
     private lateinit var binding: ActivityFeedbackQuestionAndSearchResultBinding
-
 
     private var categoryId = 0
     private var categoryName = ""
@@ -39,15 +39,12 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
     private lateinit var mAdapter: CategoryQuestionAdapter
     private lateinit var emptyView: EmptyView
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_feedback_question_and_search_result
 
     companion object {
-
         fun navigation(context: Context, categoryId: Int, categoryName: String) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, categoryId)
                 putString(Constant.PARAM_NAME, categoryName)
@@ -62,9 +59,7 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
             context.startActivity(intent)
         }
 
-
         fun navigation4Search(context: Context, searchName: String) {
-
             val bundle = Bundle().apply {
                 putString(Constant.PARAM_SEARCH, searchName)
             }
@@ -77,12 +72,12 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
             }
             context.startActivity(intent)
         }
-
-
     }
 
     override fun initView() {
-        binding = ActivityFeedbackQuestionAndSearchResultBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding = ActivityFeedbackQuestionAndSearchResultBinding.bind(
+            findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!
+        )
         BarUtils.setStatusBarColor(this, Color.WHITE)
         initContent()
     }
@@ -111,9 +106,6 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
             emptyView.setEmptyHint(R.string.empty_search_hint)
         }
 
-
-
-
         mAdapter = CategoryQuestionAdapter().apply {
             setEmptyView(emptyView)
             setOnItemClickListener(this@QuestionActivity)
@@ -126,8 +118,6 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
             layoutManager = gridLayoutManager
             addItemDecoration(decoration)
         }
-
-
     }
 
     override fun initData() {
@@ -152,5 +142,4 @@ class QuestionActivity : BaseMvpActivity<QuestionPresenter>(), QuestionView, OnI
         }
         mAdapter.setNewInstance(response)
     }
-
 }

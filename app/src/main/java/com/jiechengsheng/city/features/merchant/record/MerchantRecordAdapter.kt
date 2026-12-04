@@ -12,7 +12,8 @@ import com.jiechengsheng.city.api.response.merchant.MerchantApplyRecord
  * Created by Wangsw  2022/1/11 15:27.
  *
  */
-class MerchantRecordAdapter : BaseQuickAdapter<MerchantApplyRecord, BaseViewHolder>(R.layout.item_merchant_record), LoadMoreModule {
+class MerchantRecordAdapter : BaseQuickAdapter<MerchantApplyRecord, BaseViewHolder>(R.layout.item_merchant_record),
+    LoadMoreModule {
     override fun convert(holder: BaseViewHolder, item: MerchantApplyRecord) {
         holder.setText(R.id.name_tv, item.mer_name)
         holder.setText(R.id.time_tv, StringUtils.getString(R.string.application_time_format, item.created_at))
@@ -23,9 +24,11 @@ class MerchantRecordAdapter : BaseQuickAdapter<MerchantApplyRecord, BaseViewHold
             1 -> {
                 StringUtils.getString(R.string.wait_apply)
             }
+
             2 -> {
                 StringUtils.getString(R.string.examination_passed)
             }
+
             3 -> {
                 StringUtils.getString(R.string.examination_passed_not)
             }

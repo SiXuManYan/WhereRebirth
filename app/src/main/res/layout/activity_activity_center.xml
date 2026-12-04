@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -35,7 +34,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_17" />
 
-
         <TextView
             android:id="@+id/record_tv"
             android:layout_width="wrap_content"
@@ -54,7 +52,6 @@
             android:textSize="@dimen/sp_14" />
 
     </RelativeLayout>
-
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/bottom_cl"
@@ -80,7 +77,6 @@
                     android:layout_marginStart="@dimen/dp_31"
                     android:orientation="vertical">
 
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -99,9 +95,7 @@
                         android:textSize="@dimen/sp_32"
                         android:textStyle="bold" />
 
-
                 </LinearLayout>
-
 
                 <ImageView
                     android:layout_width="wrap_content"
@@ -109,9 +103,7 @@
                     android:layout_alignParentEnd="true"
                     android:src="@mipmap/ic_center_tag" />
 
-
             </RelativeLayout>
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/tab_rv"
@@ -122,9 +114,7 @@
                 android:paddingBottom="@dimen/dp_10"
                 tools:itemCount="1" />
 
-
         </com.google.android.material.appbar.AppBarLayout>
-
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/pager"
@@ -136,10 +126,4 @@
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-
 </LinearLayout>
-
-
-
-
-

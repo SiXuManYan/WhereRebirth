@@ -5,7 +5,5 @@ package com.jiechengsheng.city.api.response.other
  *
  */
 class CartNumberResponse {
-
     var nums = 0
-
 }

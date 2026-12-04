@@ -28,6 +28,7 @@ import com.jiechengsheng.city.utils.*
 import com.jiechengsheng.city.widget.pager.OnIndicatorClickListener
 import com.jiechengsheng.city.databinding.ActivitySplashBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/3/18 15:36.
  *
@@ -35,9 +36,7 @@ import android.view.ViewGroup
  * https://github.com/BoltsFramework/Bolts-Android?fbclid=IwAR2UEuo8f3OCQHvVnWtzbkgI-SpiacW6Dt24ZVHPPXaNVTUodH4tstKvpmA
  */
 class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
-
     private lateinit var binding: ActivitySplashBinding
-
 
     private var facebookIntent: Intent? = null
 
@@ -51,7 +50,6 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
         BarUtils.setStatusBarLightMode(this, false)
         BarUtils.subtractMarginTopEqualStatusBarHeight(findViewById(android.R.id.content))
         BarUtils.setNavBarVisibility(this, false)
-
 
         handleWebOpen()
 
@@ -78,44 +76,33 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
     }
 
     private fun handleWebOpen() {
-
         // 深链接启动：schemewhereh5://...?module=xx&id=yy
         val targetUrl: Uri? = intent.data
         if (targetUrl != null && !targetUrl.getQueryParameter("module").isNullOrBlank()) {
             Log.d("DeepLink", "targetUrl == $targetUrl")
             handleFaceBookIntent(targetUrl.getQueryParameter("module"), targetUrl.getQueryParameter("id"))
         } else {
-
             // 不是 applink启动. 获取邀请码
             if (intent.hasCategory(Intent.CATEGORY_BROWSABLE) || intent.hasCategory(Intent.CATEGORY_LAUNCHER)) {
-
                 val uri = intent.data ?: return
 
                 val whereCode = uri.getQueryParameter("whereCode")
                 if (whereCode.isNullOrBlank()) {
-
                     // 参数为空，读取剪切板中的内容
 //                    Handler(Looper.myLooper()!!).postDelayed({
 //                        presenter.handleClipboard()
 //                    }, 1000)
-
-
                 } else {
                     SPUtils.getInstance().put(SPKey.K_INVITE_CODE, whereCode)
                 }
             }
-
         }
-
-
     }
-
 
     private fun initPager() {
         val adapter = SplashAdapter()
         binding.pagerVp.adapter = adapter
         binding.pagerVp.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
 
             override fun onPageScrollStateChanged(state: Int) = Unit
@@ -128,7 +115,6 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
                 }
 
                 binding.pointView.onPageSelected(position)
-
             }
         })
     }
@@ -146,7 +132,6 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun initUserAgreement() {
-
         val userAgreement = getString(R.string.user_agreement)
         val disclaimer = getString(R.string.disclaimer)
         val privacyPolicy = getString(R.string.privacy_policy)
@@ -155,61 +140,64 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
         val sb = SpannableStringBuilder(getString(R.string.personal_information_protection_guidelines_update))
 
         // 用户协议
-        sb.setSpan(object : ClickableSpan() {
-            override fun onClick(p0: View) {
-                WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getUserAgreement())
-            }
+        sb.setSpan(
+            object : ClickableSpan() {
+                override fun onClick(p0: View) {
+                    WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getUserAgreement())
+                }
 
-            override fun updateDrawState(ds: TextPaint) {
-                ds.color = getColor(R.color.blue_4C9EF2)
-                ds.isUnderlineText = true
-            }
-
-        }, sb.indexOf(userAgreement), sb.indexOf(userAgreement) + userAgreement.length,
-            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE)
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = getColor(R.color.blue_4C9EF2)
+                    ds.isUnderlineText = true
+                }
+            }, sb.indexOf(userAgreement), sb.indexOf(userAgreement) + userAgreement.length,
+            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
 
         // 免责声明
-        sb.setSpan(object : ClickableSpan() {
-            override fun onClick(p0: View) {
-                WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getDisclaimer())
-            }
+        sb.setSpan(
+            object : ClickableSpan() {
+                override fun onClick(p0: View) {
+                    WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getDisclaimer())
+                }
 
-            override fun updateDrawState(ds: TextPaint) {
-                ds.color = getColor(R.color.blue_4C9EF2)
-                ds.isUnderlineText = true
-            }
-
-        }, sb.indexOf(disclaimer), sb.indexOf(disclaimer) + disclaimer.length,
-            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE)
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = getColor(R.color.blue_4C9EF2)
+                    ds.isUnderlineText = true
+                }
+            }, sb.indexOf(disclaimer), sb.indexOf(disclaimer) + disclaimer.length,
+            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
 
         // 隐私协议
-        sb.setSpan(object : ClickableSpan() {
-            override fun onClick(p0: View) {
-                WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getPrivacyPolicy())
-            }
+        sb.setSpan(
+            object : ClickableSpan() {
+                override fun onClick(p0: View) {
+                    WebViewActivity.navigation(this@SplashActivity, FeaturesUtil.getPrivacyPolicy())
+                }
 
-            override fun updateDrawState(ds: TextPaint) {
-                ds.color = getColor(R.color.blue_4C9EF2)
-                ds.isUnderlineText = true
-            }
-
-        }, sb.indexOf(privacyPolicy), sb.indexOf(privacyPolicy) + privacyPolicy.length,
-            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE)
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = getColor(R.color.blue_4C9EF2)
+                    ds.isUnderlineText = true
+                }
+            }, sb.indexOf(privacyPolicy), sb.indexOf(privacyPolicy) + privacyPolicy.length,
+            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
 
         // 巴丹新闻
-        sb.setSpan(object : ClickableSpan() {
-            override fun onClick(p0: View) {
-                WebViewActivity.navigation(this@SplashActivity, badanNews)
-            }
+        sb.setSpan(
+            object : ClickableSpan() {
+                override fun onClick(p0: View) {
+                    WebViewActivity.navigation(this@SplashActivity, badanNews)
+                }
 
-            override fun updateDrawState(ds: TextPaint) {
-                ds.color = getColor(R.color.blue_4C9EF2)
-                ds.isUnderlineText = true
-            }
-
-        }, sb.indexOf(badanNews), sb.indexOf(badanNews) + badanNews.length,
-            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE)
-
+                override fun updateDrawState(ds: TextPaint) {
+                    ds.color = getColor(R.color.blue_4C9EF2)
+                    ds.isUnderlineText = true
+                }
+            }, sb.indexOf(badanNews), sb.indexOf(badanNews) + badanNews.length,
+            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
 
         val isAgreeUserAgreement = CacheUtil.isAgreeUserAgreement()
         if (isAgreeUserAgreement) {
@@ -230,7 +218,6 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
                 .create()
             alertDialog.show()
 
-
             // 富文本可点击
             val message = alertDialog.findViewById<TextView>(android.R.id.message)
             if (message != null) {
@@ -239,8 +226,6 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
                 message.textSize = 14f
                 message.typeface = Typeface.defaultFromStyle(Typeface.BOLD)
             }
-
-
         }
     }
 
@@ -314,6 +299,4 @@ class SplashActivity : BaseMvpActivity<SplashPresenter>(), SplashView {
         }
         facebookIntent = BusinessUtils.getDeepLinksTargetIntent(module, moduleId, this)
     }
-
-
 }

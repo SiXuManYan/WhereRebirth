@@ -10,4 +10,3 @@
     android:textColor="@color/grey_666666"
     android:textSize="@dimen/sp_13"
     android:text="@string/empty_dish_hint" />
-

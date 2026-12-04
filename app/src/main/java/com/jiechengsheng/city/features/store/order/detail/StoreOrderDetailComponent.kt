@@ -24,15 +24,11 @@ interface StoreOrderDetailView : BaseMvpView {
     fun orderCancelSuccess()
 }
 
-
 /**
  * 商城订单详情
  */
 class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMvpPresenter(view) {
-
-
     fun getOrderDetail(orderId: Int) {
-
         requestApi(mRetrofit.getStoreOrderDetail(orderId), object : BaseMvpObserver<StoreOrderDetail>(view) {
             override fun onSuccess(response: StoreOrderDetail) {
                 view.bindData(response)
@@ -43,7 +39,6 @@ class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMv
             }
         })
     }
-
 
     /**
      * 订单状态，
@@ -56,15 +51,15 @@ class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMv
      * */
 
     fun getStatusText(deliveryType: Int, orderStatus: Int): String {
-
-
         return when (orderStatus) {
             1 -> {
                 StringUtils.getString(R.string.store_status_1)
             }
+
             2 -> {
                 StringUtils.getString(R.string.store_status_2)
             }
+
             3 -> {
                 if (deliveryType == 2) {
                     StringUtils.getString(R.string.store_status_3)
@@ -72,6 +67,7 @@ class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMv
                     ""
                 }
             }
+
             4 -> {
                 if (deliveryType == 2) {
                     StringUtils.getString(R.string.store_status_4_2)
@@ -79,35 +75,41 @@ class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMv
                     StringUtils.getString(R.string.store_status_4_1)
                 }
             }
+
             5 -> {
                 StringUtils.getString(R.string.store_status_5)
             }
+
             6 -> {
                 StringUtils.getString(R.string.store_status_6)
             }
+
             7 -> {
                 StringUtils.getString(R.string.store_status_13)
             }
+
             8 -> {
                 StringUtils.getString(R.string.store_status_8)
             }
+
             9 -> {
                 StringUtils.getString(R.string.store_status_9)
             }
+
             10 -> {
                 StringUtils.getString(R.string.store_status_10)
             }
+
             11 -> {
                 StringUtils.getString(R.string.store_status_11)
             }
+
             12 -> {
                 StringUtils.getString(R.string.store_status_12)
             }
 
             else -> ""
         }
-
-
     }
 
     /**
@@ -132,44 +134,43 @@ class StoreOrderDetailPresenter(private var view: StoreOrderDetailView) : BaseMv
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_13)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             8 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_8)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             9 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_9)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             10 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_10)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             11 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_11)
                 status_desc_tv.visibility = View.VISIBLE
             }
+
             12 -> {
                 status_desc_tv.text = StringUtils.getString(R.string.store_status_desc_12)
                 status_desc_tv.visibility = View.VISIBLE
             }
-            else ->{
+
+            else -> {
                 status_desc_tv.visibility = View.GONE
             }
         }
-
     }
 
     fun cancelStoreOrder(orderId: Int) {
-
         requestApi(mRetrofit.cancelStoreOrder(orderId), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.orderCancelSuccess()
             }
-
-
         })
-
-
     }
-
 }

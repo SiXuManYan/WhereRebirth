@@ -31,7 +31,6 @@ class LockableBottomSheetBehavior<V : View> : BottomSheetBehavior<V> {
     }
 
     companion object {
-
         fun <V : View> from(view: V): LockableBottomSheetBehavior<V> {
             val params = view.layoutParams
             require(params is CoordinatorLayout.LayoutParams) { "The view is not a child of CoordinatorLayout" }
@@ -40,12 +39,6 @@ class LockableBottomSheetBehavior<V : View> : BottomSheetBehavior<V> {
             return behavior as LockableBottomSheetBehavior<V>
         }
     }
-
-
-
-
-
-
 
     override fun onTouchEvent(parent: CoordinatorLayout, child: V, event: MotionEvent): Boolean {
         return if (swipeEnabled) {

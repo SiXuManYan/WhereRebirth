@@ -9,6 +9,5 @@ import java.util.List;
  * Created by Wangsw  2021/3/30 11:33.
  */
 public interface AreaFilterView extends BaseMvpView {
-
     void bindList(List<AreaResponse> response);
 }

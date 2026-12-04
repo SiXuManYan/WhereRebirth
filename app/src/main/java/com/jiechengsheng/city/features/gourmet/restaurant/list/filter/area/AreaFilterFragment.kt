@@ -17,8 +17,6 @@ import com.jiechengsheng.city.base.BaseEvent
  * 餐厅商业区筛选
  */
 class AreaFilterFragment : BaseMvpFragment<AreaFilterPresenter?>(), AreaFilterView, OnItemClickListener {
-
-
     private lateinit var mAdapter: AreaFilterAdapter
     private lateinit var mEmptyView: EmptyView
     private lateinit var contentRv: RecyclerView

@@ -7,15 +7,16 @@ import com.blankj.utilcode.util.StringUtils
 import com.jiechengsheng.city.R
 import com.jiechengsheng.city.base.BaseActivity
 import com.jiechengsheng.city.features.coupon.center.CouponCenterActivity
-import com.jiechengsheng.city.features.coupon.user.child.MyCouponFragment
+import com.jiechengsheng.city.features.coupon.user.child.MyCouponFragment
+
 import com.jiechengsheng.city.databinding.ActivityCardCouponBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/8/16 11:19.
  * 我的卡券
  */
 class MyCouponActivity : BaseActivity() {
-
     private lateinit var binding: ActivityCardCouponBinding
 
     val TAB_TITLES =
@@ -44,23 +45,17 @@ class MyCouponActivity : BaseActivity() {
         binding.couponCenter.setOnClickListener {
             startActivity(CouponCenterActivity::class.java)
         }
-
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = TAB_TITLES[position]
 
         override fun getItem(position: Int): Fragment {
-
             return MyCouponFragment().apply {
                 type = position + 1
             }
-
         }
 
         override fun getCount(): Int = TAB_TITLES.size
     }
-
-
 }

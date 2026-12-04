@@ -12,7 +12,6 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-
         <CheckedTextView
             android:id="@+id/sales_tv"
             android:layout_width="0dp"
@@ -39,7 +38,6 @@
             android:textColor="@color/selector_gray666_blue"
             android:textSize="@dimen/sp_13" />
 
-
         <LinearLayout
             android:id="@+id/price_rl"
             android:layout_width="0dp"
@@ -47,7 +45,6 @@
             android:layout_weight="5"
             android:gravity="center"
             android:orientation="horizontal">
-
 
             <CheckedTextView
                 android:id="@+id/price_tv"
@@ -61,7 +58,6 @@
                 android:textAlignment="center"
                 android:textColor="@color/selector_gray666_blue"
                 android:textSize="@dimen/sp_13" />
-
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -80,11 +76,9 @@
                     android:layout_height="wrap_content"
                     android:src="@mipmap/ic_down_store" />
 
-
             </LinearLayout>
 
         </LinearLayout>
-
 
     </LinearLayout>
 
@@ -92,7 +86,6 @@
         android:id="@+id/swipe_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/content_rv"
@@ -105,8 +98,5 @@
             tools:listitem="@layout/item_mall_recommend" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-
-
 
 </LinearLayout>

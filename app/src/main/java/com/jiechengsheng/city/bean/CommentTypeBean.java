@@ -1,7 +1,6 @@
 package com.jiechengsheng.city.bean;
 
 public class CommentTypeBean {
-
     /**
      * id : 1
      * name : 商务出差

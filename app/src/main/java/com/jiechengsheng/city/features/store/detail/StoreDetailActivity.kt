@@ -32,7 +32,8 @@ import com.jiechengsheng.city.view.XBanner.AbstractUrlLoader
 import com.jiechengsheng.city.view.XBanner.XBanner
 import org.greenrobot.eventbus.EventBus
 import pl.droidsonroids.gif.GifImageView
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityStoreDetailBinding
 import android.view.ViewGroup
 
@@ -41,7 +42,6 @@ import android.view.ViewGroup
  * 鍟嗗煄搴楅摵璇︽儏
  */
 class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetailView {
-
     private lateinit var binding: ActivityStoreDetailBinding
 
     private val pager: com.jiechengsheng.city.widget.NoScrollViewPager
@@ -54,7 +54,6 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
      * 閰嶉€佽垂
      */
     var delivery_fee: Float = 0f
-
 
     /**
      * 閰嶉€佹椂闂?
@@ -87,11 +86,8 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
      */
     private var collect_status = 0
 
-
     companion object {
-
         fun navigation(context: Context, id: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, id)
             }
@@ -106,14 +102,12 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
         }
     }
 
-
     override fun getLayoutId() = R.layout.activity_store_detail
 
     override fun isStatusDark() = true
 
     override fun initView() {
         binding = ActivityStoreDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
-
 
         val bannerParams = binding.llBanner.layoutParams.apply {
             height = ScreenUtils.getScreenWidth() * 206 / 375
@@ -131,7 +125,12 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
                     GlideUtil.load(context, url, image)
                 }
 
-                override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) {
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) {
                     GlideUtil.load(context, url, gifImageView)
                 }
             })
@@ -195,8 +194,6 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
             }
         }
 
-
-
         binding.storeCart.closeCartV.setOnClickListener {
             binding.storeCart.cartLl.visibility = View.GONE
         }
@@ -221,7 +218,6 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
             }
 
             val goodNum = binding.storeCart.numberView.goodNum
-
 
             val finalPrice = BigDecimalUtil.mul(now_price, BigDecimal(goodNum))
 
@@ -252,10 +248,7 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
                 binding.storeCart.cartLl.visibility = View.GONE
                 binding.storeCart.numberView.updateNumberJudgeMin(1)
             }
-
-
         }
-
 
         binding.likeIv.setOnClickListener {
             if (collect_status == 1) {
@@ -269,11 +262,9 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
             val url = String.format(Html5Url.SHARE_FACEBOOK, Html5Url.MODEL_E_STORE, shop_id)
             ShareUtil.shareLink(url, this@StoreDetailActivity)
         }
-
     }
 
     override fun bindDetail(data: StoreDetail) {
-
         binding.topBanner.setImageUrls(data.images).start()
         binding.titleTv.text = data.title
         shop_name = data.title
@@ -323,12 +314,9 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
 
         collect_status = data.collect_status
         setLikeImage()
-
     }
 
-
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 1) {
                 R.mipmap.ic_like_red_night
@@ -338,12 +326,8 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
         )
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
-
         override fun getPageTitle(position: Int): CharSequence? = TAB_TITLES[position]
-
 
         override fun getItem(position: Int): Fragment {
             return if (position == 0) {
@@ -356,12 +340,9 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
         override fun getCount(): Int = TAB_TITLES.size
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         val data = baseEvent.data
         if (data is StoreGoods) {
-
-
             binding.storeCart.numberView.apply {
                 updateNumber(1)
                 MAX_GOOD_NUM = data.inventory
@@ -372,22 +353,22 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
             now_price = data.price
             good_id = data.id
 
-
             if (data.images.isNotEmpty()) {
                 good_image = data.images[0]
             }
             good_name = data.title
-
 
             when (data.delivery_type) {
                 1 -> {
                     binding.storeCart.expressRb.visibility = View.GONE
                     binding.storeCart.selfRb.visibility = View.VISIBLE
                 }
+
                 2 -> {
                     binding.storeCart.expressRb.visibility = View.VISIBLE
                     binding.storeCart.selfRb.visibility = View.GONE
                 }
+
                 3 -> {
                     binding.storeCart.expressRb.visibility = View.VISIBLE
                     binding.storeCart.selfRb.visibility = View.VISIBLE
@@ -396,11 +377,9 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
 
             binding.storeCart.stockTv.text = getString(R.string.stock_format, data.inventory)
         }
-
     }
 
     override fun changeCollection(isCollection: Boolean) {
-
         collect_status = if (isCollection) {
             2
         } else {
@@ -409,5 +388,4 @@ class StoreDetailActivity : BaseMvpActivity<StoreDetailPresenter>(), StoreDetail
         setLikeImage()
         EventBus.getDefault().post(BaseEvent<String>(EventCode.EVENT_REFRESH_COLLECTION))
     }
-
 }

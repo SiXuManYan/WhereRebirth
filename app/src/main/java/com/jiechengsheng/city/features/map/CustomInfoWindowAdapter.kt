@@ -26,7 +26,6 @@ import com.jiechengsheng.city.R
  * 已经隐藏，使用时布局文件设置打开
  */
 class CustomInfoWindowAdapter(activity: AppCompatActivity) : GoogleMap.InfoWindowAdapter {
-
     private val contents: View = activity.layoutInflater.inflate(R.layout.custom_info_contents, null)
 
     /**
@@ -38,8 +37,7 @@ class CustomInfoWindowAdapter(activity: AppCompatActivity) : GoogleMap.InfoWindo
      * 自定义全部内容
      */
     override fun getInfoWindow(marker: Marker): View {
-
-        render(marker , contents)
+        render(marker, contents)
         return contents
     }
 
@@ -48,10 +46,5 @@ class CustomInfoWindowAdapter(activity: AppCompatActivity) : GoogleMap.InfoWindo
         if (marker.title != null) {
             title_tv.text = marker.title
         }
-
-
-
     }
-
-
 }

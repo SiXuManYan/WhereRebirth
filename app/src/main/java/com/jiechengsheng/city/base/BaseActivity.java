@@ -37,8 +37,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 public abstract class BaseActivity extends AppCompatActivity {
-
-
     protected JcsTitle mJcsTitle;
     private boolean mIsHasStatusBarColor = true;
     private LoadingView loadingDialog;
@@ -47,7 +45,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
 
         overridePendingTransition(R.anim.left_fade_in, R.anim.left_fade_out);
 
@@ -78,15 +75,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         initView();
         bindListener();
         initData();
-
-
     }
 
     /**
      * 修改根布局宽度，适配平板设备
      */
     private void adaptLandscapeTablet() {
-
         try {
             if (DeviceUtils.isTablet()) {
                 ContentFrameLayout rootView = findViewById(android.R.id.content);
@@ -99,11 +93,9 @@ public abstract class BaseActivity extends AppCompatActivity {
                     ((LinearLayout.LayoutParams) layoutParams).gravity = Gravity.CENTER_HORIZONTAL;
                 }
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     @Override
@@ -111,7 +103,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         super.onResume();
         changeStatusTextColor();
     }
-
 
     /**
      * 通过设置全屏，设置状态栏透明
@@ -125,7 +116,7 @@ public abstract class BaseActivity extends AppCompatActivity {
                 View decorView = window.getDecorView();
                 //两个 flag 要结合使用，表示让应用的主体内容占用系统状态栏的空间
                 int option = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
                 decorView.setSystemUiVisibility(option);
                 window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
                 //设置状态栏为透明，否则在部分手机上会呈现系统默认的浅灰色
@@ -166,7 +157,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     protected void afterJcsBack() {
-
     }
 
     protected void toActivity(Class<?> clazz) {
@@ -202,7 +192,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         return result;
     }
 
-
     protected void setStatusBar() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             getWindow().setStatusBarColor(getResources().getColor(getStatusBarColor()));//设置状态栏颜色
@@ -232,11 +221,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         setMargins(view, 0, getStatusBarHeight(), 0, 0);
     }
 
-
     protected boolean isStatusDark() {
         return false;
     }
-
 
     protected void showLoadingDialog() {
         try {
@@ -247,14 +234,10 @@ public abstract class BaseActivity extends AppCompatActivity {
                 loadingDialog.show();
             }
         } catch (Exception ignored) {
-
         }
-
     }
 
-
     protected void showLoadingDialog(boolean cancelable) {
-
         try {
             if (loadingDialog == null) {
                 loadingDialog = new LoadingView.Builder(this).setCancelable(true).create();
@@ -263,29 +246,22 @@ public abstract class BaseActivity extends AppCompatActivity {
                 loadingDialog.show();
             }
         } catch (Exception ignored) {
-
         }
-
     }
 
     protected void dismissLoadingDialog() {
-
         try {
             if (loadingDialog != null && loadingDialog.isShowing()) {
                 loadingDialog.dismiss();
             }
         } catch (Exception ignored) {
-
         }
-
     }
-
 
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(LocalLanguageUtil.getInstance().setLocal(newBase));
     }
-
 
     protected final void startActivity(@NotNull Class<?> target) {
         startActivity(new Intent(this, target));
@@ -295,14 +271,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         startActivity((new Intent(this, target)).putExtras(bundle));
     }
 
-
     protected final void startActivityClearTop(@NotNull Class<?> target, @Nullable Bundle bundle) {
         if (bundle == null) {
             startActivity((new Intent(this, target)).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         } else {
             startActivity((new Intent(this, target)).putExtras(bundle).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
         }
-
     }
 
     protected final void startActivityWithArgument(@NotNull Class<?> target, @NotNull String key, @NotNull Object value) {
@@ -344,7 +318,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
-
     /**
      * 收起
      *
@@ -353,7 +326,6 @@ public abstract class BaseActivity extends AppCompatActivity {
      */
     public boolean dispatchTouchEvent(@NotNull MotionEvent ev) {
         if (ev.getAction() == MotionEvent.ACTION_DOWN && getCurrentFocus() != null) {
-
             View currentFocus = getCurrentFocus();
 
             if (isShouldHideKeyboard(currentFocus, ev)) {
@@ -373,7 +345,6 @@ public abstract class BaseActivity extends AppCompatActivity {
      * 是否需要隐藏软键盘
      */
     private boolean isShouldHideKeyboard(View view, MotionEvent event) {
-
         if (!(view instanceof EditText)) {
             return false;
         } else {
@@ -386,7 +357,6 @@ public abstract class BaseActivity extends AppCompatActivity {
             return event.getX() <= (float) left || event.getX() >= (float) right || event.getY() <= (float) top || event.getY() >= (float) bottom;
         }
     }
-
 
     protected void addEmptyList(EmptyView view) {
         this.emptyViewList.add(view);

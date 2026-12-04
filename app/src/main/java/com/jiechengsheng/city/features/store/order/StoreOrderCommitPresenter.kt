@@ -16,8 +16,6 @@ import java.math.BigDecimal
  *
  */
 class StoreOrderCommitPresenter(private var view: StoreOrderCommitView) : BaseMvpPresenter(view) {
-
-
     /**
      * 计算价格
      */
@@ -37,11 +35,7 @@ class StoreOrderCommitPresenter(private var view: StoreOrderCommitView) : BaseMv
         return totalPrice
     }
 
-
-
     fun orderCommit(data: ArrayList<StoreOrderCommitData>, addressId: String?, phone: String) {
-
-
         // 商品
         val commitGoodList: ArrayList<StoreOrderCommitShop> = ArrayList()
 
@@ -59,9 +53,7 @@ class StoreOrderCommitPresenter(private var view: StoreOrderCommitView) : BaseMv
                 })
             }
             commitGoodList.add(shop)
-
         }
-
 
         // 提交
         val apply = StoreOrderCommit().apply {
@@ -75,17 +67,12 @@ class StoreOrderCommitPresenter(private var view: StoreOrderCommitView) : BaseMv
                 address_id = addressId
             }
             goods = Gson().toJson(commitGoodList)
-
         }
 
         requestApi(mRetrofit.storeOrderCommit(apply), object : BaseMvpObserver<StoreOrderInfoResponse>(view) {
             override fun onSuccess(response: StoreOrderInfoResponse) {
                 view.commitSuccess(response)
             }
-
-
         })
     }
-
-
 }

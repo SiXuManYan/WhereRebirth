@@ -28,9 +28,9 @@ import com.jiechengsheng.city.widget.list.DividerDecoration
  * Created by Wangsw  2022/6/11 13:36.
  * 缴费记录
  */
-class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecordView, SwipeRefreshLayout.OnRefreshListener,
+class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecordView,
+    SwipeRefreshLayout.OnRefreshListener,
     OnLoadMoreListener, OnItemClickListener, OnItemChildClickListener {
-
     private var page = Constant.DEFAULT_FIRST_PAGE
 
     private lateinit var binding: ActivityRefreshListBinding
@@ -65,12 +65,15 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
         }
         binding.recycler.apply {
             adapter = mAdapter
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f),
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f),
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
-
     }
 
     override fun initData() {
@@ -79,7 +82,6 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
     }
 
     override fun bindListener() {
-
     }
 
     override fun onRefresh() {
@@ -98,7 +100,6 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
         startActivity(BillsOrderDetailActivity::class.java, Bundle().apply {
             putInt(Constant.PARAM_ORDER_ID, billsRecord.id)
         })
-
     }
 
     override fun bindList(toMutableList: MutableList<BillsRecord>, lastPage: Boolean) {
@@ -131,26 +132,27 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
     }
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val billsRecord = mAdapter.data[position]
         val orderId = billsRecord.id
 
         when (view.id) {
             R.id.cancel_tv -> {
-                ComplexRefundActivity.navigation(this,
+                ComplexRefundActivity.navigation(
+                    this,
                     orderId,
                     billsRecord.refund_price.toPlainString(),
                     billsRecord.total_price.toPlainString(),
-                    ComplexRefundPresenter.TYPE_BILL)
+                    ComplexRefundPresenter.TYPE_BILL
+                )
             }
-            R.id.resubmit_tv -> {
 
+            R.id.resubmit_tv -> {
                 presenter.recommit(orderId, billsRecord.order_type)
             }
+
             else -> {}
         }
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -162,7 +164,6 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
                 onRefresh()
             }
         }
-
     }
 
     override fun recommitSuccess(orderId: Int) {
@@ -170,6 +171,4 @@ class BillsRecordActivity : BaseMvpActivity<BillsRecordPresenter>(), BillsRecord
             putInt(Constant.PARAM_ORDER_ID, orderId)
         })
     }
-
-
 }

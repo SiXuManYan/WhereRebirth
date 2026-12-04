@@ -6,4 +6,3 @@
     android:layout_height="@dimen/dp_106"
     android:scaleType="centerCrop"
     tools:src="@tools:sample/backgrounds/scenic" />
-

@@ -12,19 +12,19 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.store.refund.StoreRefundAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
-import com.zhihu.matisse.Matisse
+import com.zhihu.matisse.Matisse
+
 import com.jiechengsheng.city.databinding.ActivityFeedbackPostBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/13 16:33.
  * 意见反馈表单
  */
 class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackPostView {
-
     private lateinit var binding: ActivityFeedbackPostBinding
 
     private lateinit var mImageAdapter: StoreRefundAdapter
-
 
     override fun isStatusDark() = true
 
@@ -34,8 +34,6 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
         binding = ActivityFeedbackPostBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         BarUtils.setStatusBarColor(this, Color.WHITE)
         initImage()
-
-
     }
 
     private fun initImage() {
@@ -54,18 +52,16 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         }
 
-        binding.contentEt.addTextChangedListener (afterTextChanged = {
+        binding.contentEt.addTextChangedListener(afterTextChanged = {
             val trim = it.toString().trim()
             if (trim.isBlank()) {
                 binding.commitTv.isClickable = false
                 binding.commitTv.alpha = 0.5f
-            }else {
+            } else {
                 binding.commitTv.isClickable = true
                 binding.commitTv.alpha = 1.0f
             }
-
         })
-
     }
 
     override fun initData() {
@@ -84,7 +80,6 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
         }
 
         binding.commitTv.setOnClickListener {
-
             val content = binding.contentEt.text.toString().trim()
             val phone = binding.phoneEt.text.toString().trim()
 
@@ -98,7 +93,6 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
             }
             presenter.postFeedback(content, phone, null)
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -112,7 +106,6 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
         }
     }
 
-
     override fun commitSuccess() {
         ToastUtils.showShort(R.string.question_click_hint)
         finish()
@@ -122,6 +115,4 @@ class FeedBackPostActivity : BaseMvpActivity<FeedBackPostPresenter>(), FeedBackP
         super.onError(errorResponse)
         binding.commitTv.isClickable = true
     }
-
-
 }

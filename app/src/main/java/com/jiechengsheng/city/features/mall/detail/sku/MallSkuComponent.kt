@@ -13,17 +13,13 @@ import com.jiechengsheng.city.api.response.mall.SkuDataSource
  *
  */
 interface MallSkuView : BaseMvpView {
-
 }
 
 interface MallSkuSelectResult {
     fun selectResult(mallSpecs: MallSpecs, goodNum: Int)
-
 }
 
 class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取所有用户选中的项目
      * 颜色：黑
@@ -45,13 +41,11 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
         return value
     }
 
-
     /**
      * 筛选出符合条件的SKU集合
      * // 当前行
      */
     fun getTargetResult(source: SkuDataSource, alreadySelect: ArrayList<MallAttributeValue>): ArrayList<MallSpecs> {
-
         val specs = ArrayList<MallSpecs>()
 
         source.specs.forEach { ms ->
@@ -89,7 +83,6 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
     }
 
     fun getResultValue(matchSpecsList: ArrayList<MallSpecs>): ArrayList<String> {
-
         // 所有符合条件的属性值
         val targetAttrs = ArrayList<String>()
         targetAttrs.clear()
@@ -102,7 +95,6 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
 
         return targetAttrs
     }
-
 
     /**
      * 所有用户选中的值
@@ -121,9 +113,7 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
 
     // #################################         ###############################
 
-
     fun getAllSelectedItem2(mAdapter: SkuFirstAdapter): ArrayList<MallAttributeValue> {
-
         val result = ArrayList<MallAttributeValue>()
 
         mAdapter.data.forEachIndexed { index, group ->
@@ -137,14 +127,15 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
         return result
     }
 
-
     /**
      * 筛选出所有符合条件的SKU结果，单独筛选最后结果去重
      * @param skuSource   sku 数据源 list
      * @param allSelected 已选中的属性 list
      */
-    fun getSkuResultList(skuSource: ArrayList<MallSpecs>, allSelected: ArrayList<MallAttributeValue>): ArrayList<MallSpecs> {
-
+    fun getSkuResultList(
+        skuSource: ArrayList<MallSpecs>,
+        allSelected: ArrayList<MallAttributeValue>
+    ): ArrayList<MallSpecs> {
         // 最终结果去重
         val result = ArrayList<MallSpecs>()
 
@@ -164,7 +155,6 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
                 result.add(sourceItem)
             }
         }
-
 
         return distinctList(result)
     }
@@ -189,7 +179,6 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
         currentItem: MallAttributeValue?,
         allSelectedItem: ArrayList<MallAttributeValue>
     ) {
-
         mAdapter.data.forEach { uiGroup ->
 
             // 颜色 使用结果集筛选全部
@@ -205,13 +194,13 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
                 value.nativeEnable = enabled
             }
 
-
             if (currentItem != null && uiGroup.key != currentItem.key && hasSelectedGroup(uiGroup)) {
                 uiGroup.value.forEachIndexed { index, value ->
                     var enabled = false
 
                     // 获取去除当前选项的SKU结果集，用作互斥筛选
-                    val tempSkuResult = getSkuResultList(resultSkuList, getOtherSelectedItem(allSelectedItem, currentItem))
+                    val tempSkuResult =
+                        getSkuResultList(resultSkuList, getOtherSelectedItem(allSelectedItem, currentItem))
 
                     tempSkuResult.forEach { sku ->
                         sku.specs.forEach {
@@ -222,22 +211,20 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
                     }
                     value.nativeEnable = enabled
                 }
-
             }
-
         }
         mAdapter.notifyDataSetChanged()
     }
 
-
-    fun getOtherSelectedItem( allSelectedItem: ArrayList<MallAttributeValue>,currentItem : MallAttributeValue):ArrayList<MallAttributeValue>{
-
+    fun getOtherSelectedItem(
+        allSelectedItem: ArrayList<MallAttributeValue>,
+        currentItem: MallAttributeValue
+    ): ArrayList<MallAttributeValue> {
         val temp = ArrayList<MallAttributeValue>()
         temp.addAll(allSelectedItem)
         temp.remove(currentItem)
         return temp
     }
-
 
     /**
      * 当前组是否有选中元素
@@ -251,8 +238,5 @@ class MallSkuPresenter(private var view: MallSkuView) : BaseMvpPresenter(view) {
         }
 
         return hasSelected
-
     }
-
-
 }

@@ -8,7 +8,6 @@ import java.math.BigDecimal
  *
  */
 class HotelOrderDetail {
-
     /**
      * 订单数据
      */
@@ -28,12 +27,9 @@ class HotelOrderDetail {
      * 房间数据
      */
     var room_data: HotelRoomData? = null
-
-
 }
 
 class HotelOrderData {
-
     val error_reason = ""
     var id = 0
     var trade_no = ""
@@ -52,12 +48,9 @@ class HotelOrderData {
 
     /** 评论状态（1-未评论，2-已评论，3-已超时） */
     var comment_status = 0
-
 }
 
-
 class HotelData {
-
     var id = 0
     var name = ""
     var images: ArrayList<String> = ArrayList()
@@ -70,11 +63,9 @@ class HotelData {
 
     /** IM开启状态（1：开启，2：关闭） */
     var im_status = 0
-
 }
 
 class HotelRoomData {
-
     var name = ""
     var room_num = 0
 
@@ -101,12 +92,4 @@ class HotelRoomData {
 
     /** 入住天数 */
     var days = 0
-
-
 }
-
-
-
-
-
-

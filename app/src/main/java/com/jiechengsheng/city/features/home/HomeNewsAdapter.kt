@@ -11,14 +11,11 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.api.response.home.NewsList
 import com.jiechengsheng.city.utils.image.GlideRoundedCornersTransform
 
-
 /**
  * Created by Wangsw  2021/4/14 14:14.
  *
  */
 class HomeNewsAdapter : BaseQuickAdapter<NewsList, BaseViewHolder>(R.layout.item_home_news) {
-
-
     var newHeight: Int = 0
 
     init {
@@ -26,7 +23,6 @@ class HomeNewsAdapter : BaseQuickAdapter<NewsList, BaseViewHolder>(R.layout.item
     }
 
     override fun convert(holder: BaseViewHolder, data: NewsList) {
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val content_tv = holder.getView<TextView>(R.id.content_tv)
         val publisher_tv = holder.getView<TextView>(R.id.publisher_tv)
@@ -38,7 +34,8 @@ class HomeNewsAdapter : BaseQuickAdapter<NewsList, BaseViewHolder>(R.layout.item
 //        image_iv.layoutParams = apply
 
         // 图片
-        val options = RequestOptions.bitmapTransform(GlideRoundedCornersTransform(4, GlideRoundedCornersTransform.CornerType.ALL))
+        val options =
+            RequestOptions.bitmapTransform(GlideRoundedCornersTransform(4, GlideRoundedCornersTransform.CornerType.ALL))
                 .error(R.mipmap.ic_empty_gray)
                 .placeholder(R.mipmap.ic_empty_gray)
 
@@ -53,6 +50,4 @@ class HomeNewsAdapter : BaseQuickAdapter<NewsList, BaseViewHolder>(R.layout.item
         }
         time_tv.text = data.created_at
     }
-
-
 }

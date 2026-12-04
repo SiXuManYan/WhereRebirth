@@ -8,8 +8,6 @@ import java.io.Serializable
  *
  */
 class MediaData : MultiItemEntity, Serializable {
-
-
     override val itemType: Int get() = type
 
     /**
@@ -29,9 +27,7 @@ class MediaData : MultiItemEntity, Serializable {
      */
     var cover = ""
 
-
     companion object {
-
         @kotlin.jvm.JvmField
         var VIDEO: Int = 0
 
@@ -44,7 +40,6 @@ class MediaData : MultiItemEntity, Serializable {
         @kotlin.jvm.JvmField
         val VIDEO_FOR_MEDIA_DETAIL = 3
 
-
         /** 横向图片 */
         var HORIZONTAL_IMAGE = 4
 
@@ -53,8 +48,5 @@ class MediaData : MultiItemEntity, Serializable {
 
         /** 查看更多 */
         var HORIZONTAL_IMAGE_LOOK_MORE = 6
-
     }
-
-
 }

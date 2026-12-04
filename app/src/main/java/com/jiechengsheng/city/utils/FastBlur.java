@@ -6,9 +6,7 @@ import android.graphics.Bitmap;
  * Created by paveld on 3/6/14.
  */
 public class FastBlur {
-
     public static Bitmap doBlur(Bitmap sentBitmap, int radius, boolean canReuseInBitmap) {
-
         // Stack Blur v1.0 from
         // http://www.quasimondo.com/StackBlurForCanvas/StackBlurDemo.html
         //
@@ -108,7 +106,6 @@ public class FastBlur {
             stackpointer = radius;
 
             for (x = 0; x < w; x++) {
-
                 r[yi] = dv[rsum];
                 g[yi] = dv[gsum];
                 b[yi] = dv[bsum];

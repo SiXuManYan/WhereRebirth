@@ -15,7 +15,6 @@ import io.reactivex.Observable;
  * create by zyf on 2021/1/18 9:26 下午
  */
 public class NewsAtyModel extends BaseModel {
-
     public void getNewsTabs(BaseObserver<List<NewsChannelResponse>> observer) {
         dealResponse(mRetrofit.getNewsTabs(), observer);
     }

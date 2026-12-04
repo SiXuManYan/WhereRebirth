@@ -10,7 +10,6 @@ import pl.droidsonroids.gif.GifImageView;
  */
 
 public class GifImageLoader implements ImageLoader {
-
     /**
      * Default gif loader
      */
@@ -21,8 +20,5 @@ public class GifImageLoader implements ImageLoader {
 
     @Override
     public void loadImages(Context context, String url, ImageView image) {
-
     }
-
-
 }

@@ -26,7 +26,6 @@ import org.greenrobot.eventbus.ThreadMode;
  * 确认新手机号
  */
 public class NewPhoneActivity extends BaseActivity {
-
     private TextView country_tv;
     private AppCompatEditText phone_aet;
     /**
@@ -89,7 +88,6 @@ public class NewPhoneActivity extends BaseActivity {
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
         int code = baseEvent.code;
         switch (code) {
             case EventCode.EVENT_REFRESH_USER_INFO:
@@ -100,6 +98,4 @@ public class NewPhoneActivity extends BaseActivity {
                 break;
         }
     }
-
-
 }

@@ -19,13 +19,10 @@ interface PayInfoView : BaseMvpView {
 }
 
 class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
-
-
     /**
      * 商城支付
      */
     fun upLoadPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         val apply = UpLoadPayAccountInfo().apply {
             order_ids = Gson().toJson(orderIds)
             bank_card_account = accountName
@@ -37,21 +34,18 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
-
 
     /**
      * 水电支付
      */
     fun upLoadBillsPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         if (orderIds.isEmpty()) {
             return
         }
 
         val apply = UpLoadBillsPayAccountInfo().apply {
-            order_id =  orderIds[0]
+            order_id = orderIds[0]
             bank_card_account = accountName
             bank_card_number = accountNumber
             card_id = id
@@ -61,15 +55,12 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
-
 
     /**
      * 美食支付
      */
     fun upLoadFoodPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         val apply = UpLoadPayAccountInfo().apply {
             order_ids = Gson().toJson(orderIds)
             bank_card_account = accountName
@@ -81,20 +72,18 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
 
     /**
      * 外卖支付
      */
     fun upLoadTakeawayPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         if (orderIds.isEmpty()) {
             return
         }
 
         val apply = UpLoadBillsPayAccountInfo().apply {
-            order_id =  orderIds[0]
+            order_id = orderIds[0]
             bank_card_account = accountName
             bank_card_number = accountNumber
             card_id = id
@@ -104,20 +93,18 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
 
     /**
      * 酒店支付
      */
     fun upLoadHotelPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         if (orderIds.isEmpty()) {
             return
         }
 
         val apply = UpLoadBillsPayAccountInfo().apply {
-            order_id =  orderIds[0]
+            order_id = orderIds[0]
             bank_card_account = accountName
             bank_card_number = accountNumber
             card_id = id
@@ -127,15 +114,12 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
-
 
     /**
      * 新版商城支付
      */
     fun upLoadMallPayAccountInfo(orderIds: ArrayList<Int>, accountName: String, accountNumber: String, id: Int) {
-
         if (orderIds.isEmpty()) {
             return
         }
@@ -151,14 +135,5 @@ class PayInfoPresenter(private var view: PayInfoView) : BaseMvpPresenter(view) {
                 view.paySuccess()
             }
         })
-
     }
-
-
-
-
-
-
-
 }
-

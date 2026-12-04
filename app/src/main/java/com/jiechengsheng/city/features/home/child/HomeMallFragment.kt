@@ -18,24 +18,23 @@ import com.jiechengsheng.city.features.home.child.header.OnChildCategoryClick
 import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentHomeChildBinding
+
 /**
  * Created by Wangsw  2022/6/22 11:56.
  * 首页estore
  */
 class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, OnChildCategoryClick {
-
     private var _binding: FragmentHomeChildBinding? = null
     private val binding get() = _binding!!
-
 
     /** 轮播图 */
     var banner = ArrayList<BannerResponse>()
 
     /** 子分类 */
     var category = ArrayList<MallCategory>()
-
 
     private lateinit var mHeader: HomeChildHeader
 
@@ -50,7 +49,6 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
     private lateinit var mAdapter: MallRecommendAdapter
 
     companion object {
-
         fun newInstance(banner: ArrayList<BannerResponse>, category: ArrayList<MallCategory>): HomeMallFragment {
             val fragment = HomeMallFragment()
             fragment.banner.addAll(banner)
@@ -58,7 +56,6 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
             return fragment
         }
     }
-
 
     override fun getLayoutId() = R.layout.fragment_home_child
 
@@ -69,12 +66,10 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(requireContext()).apply {
             showEmptyDefault()
             addEmptyList(this)
         }
-
 
         mAdapter = MallRecommendAdapter().apply {
             setEmptyView(emptyView)
@@ -95,7 +90,6 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
         }
     }
 
-
     private fun initHeader() {
         mHeader = HomeChildHeader(this@HomeMallFragment.requireActivity())
         mAdapter.addHeaderView(mHeader)
@@ -108,7 +102,6 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
         presenter = HomeChildPresenter(this)
         page = Constant.DEFAULT_FIRST_PAGE
         loadData()
-
     }
 
     override fun onDestroyView() {
@@ -116,14 +109,9 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
         _binding = null
     }
 
-    
-
-
     override fun bindListener() = Unit
 
-
     private fun loadData() = presenter.getMallRecommend(categoryId, page)
-
 
     override fun bindMallRecommend(data: MutableList<MallGood>, lastPage: Boolean) {
         val loadMoreModule = mAdapter.loadMoreModule
@@ -150,16 +138,13 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
         }
     }
 
-
     override fun onChildCategoryClick(category: MallCategory) {
         page = Constant.DEFAULT_FIRST_PAGE
         categoryId = category.id
         loadData()
     }
 
-
     override fun onError(errorResponse: ErrorResponse?) {
-
         val errCode = errorResponse?.getErrCode()
         if (errCode == null || errCode <= 0) {
             ToastUtils.showLong(errorResponse?.getErrMsg())
@@ -176,8 +161,8 @@ class HomeMallFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, O
             EventCode.EVENT_SCROLL_TO_TOP -> {
                 binding.homeChildRv.scrollToPosition(0)
             }
+
             else -> {}
         }
-
     }
 }

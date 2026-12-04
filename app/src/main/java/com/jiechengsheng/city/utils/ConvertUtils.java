@@ -10,7 +10,6 @@ import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 
 public class ConvertUtils {
-
     public static <T> Map<String, Object> convertToMap(T bean) {
         Map<String, Object> returnMap = new HashMap<>();
         Class type = bean.getClass();

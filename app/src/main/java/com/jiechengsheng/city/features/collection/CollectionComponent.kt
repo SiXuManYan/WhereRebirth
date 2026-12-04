@@ -8,10 +8,7 @@ import com.jiechengsheng.city.api.network.BaseMvpView
  *
  */
 interface CollectionView : BaseMvpView {
-
 }
 
-
 class CollectionPresenter(private var view: CollectionView) : BaseMvpPresenter(view) {
-
 }

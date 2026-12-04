@@ -5,7 +5,4 @@
 
     <corners android:radius="@dimen/dp_3" />
 
-
-
-
 </shape>

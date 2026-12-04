@@ -11,7 +11,6 @@ import com.jiechengsheng.city.R
  *
  */
 class MallOrderFooter(context: Context) : LinearLayout(context) {
-
     init {
         initView()
     }
@@ -19,5 +18,4 @@ class MallOrderFooter(context: Context) : LinearLayout(context) {
     private fun initView() {
         val view: View = LayoutInflater.from(context).inflate(R.layout.widget_number_2, this, true)
     }
-
 }

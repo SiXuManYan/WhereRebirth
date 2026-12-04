@@ -27,11 +27,10 @@ class MallGoodListRequest {
     var recommend: Int? = null
 
     /** 优惠券id */
-    var coupon_id :Int ? = null
+    var coupon_id: Int? = null
 }
 
 enum class SortEnum {
-
     /** 降序 */
     desc,
 
@@ -43,5 +42,4 @@ class MallAddCart {
     var good_id = 0
     var good_num = 0
     var specs_id = 0
-
 }

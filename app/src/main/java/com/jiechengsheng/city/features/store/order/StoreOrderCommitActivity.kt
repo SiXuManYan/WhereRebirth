@@ -20,7 +20,8 @@ import com.jiechengsheng.city.features.address.AddressActivity
 import com.jiechengsheng.city.features.payment.counter.PayCounterActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityStoreOrderCommitBinding
 
 /**
@@ -28,12 +29,9 @@ import com.jiechengsheng.city.databinding.ActivityStoreOrderCommitBinding
  *  鍟嗗煄鎻愪氦璁㈠崟
  */
 class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), StoreOrderCommitView {
-
     private lateinit var binding: ActivityStoreOrderCommitBinding
 
-
     private var totalPrice: BigDecimal = BigDecimal.ZERO
-
 
     private var data: ArrayList<StoreOrderCommitData> = ArrayList()
 
@@ -41,7 +39,6 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
     var mSelectAddressData: AddressResponse? = null
 
     private lateinit var mAdapter: StoreOrderCommitAdapter
-
 
     /** 澶勭悊閫夋嫨鍦板潃 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -57,11 +54,11 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
             } else {
                 getString(R.string.lady)
             }
-            binding.addressNameTv.text = getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
+            binding.addressNameTv.text =
+                getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
             binding.phoneTv.text = selectData.contact_number
         }
     }
-
 
     override fun getLayoutId() = R.layout.activity_store_order_commit
 
@@ -74,7 +71,6 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
         }
 
         initContent()
-
     }
 
     private fun initContent() {
@@ -100,10 +96,7 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
                 binding.phoneRl.visibility = View.GONE
             }
         }
-
-
     }
-
 
     override fun isStatusDark() = true
 
@@ -113,14 +106,17 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
         binding.totalPriceTv.text = getString(R.string.price_unit_format, totalPrice.toPlainString())
     }
 
-
     override fun bindListener() {
         binding.addressLl.setOnClickListener {
-            searchLauncher.launch(Intent(this, AddressActivity::class.java).putExtra(Constant.PARAM_HANDLE_SELECT, true))
+            searchLauncher.launch(
+                Intent(this, AddressActivity::class.java).putExtra(
+                    Constant.PARAM_HANDLE_SELECT,
+                    true
+                )
+            )
         }
 
         binding.submitTv.setOnClickListener {
-
             if (data.isNotEmpty()) {
                 val phone = binding.phoneAet.text.toString().trim()
 
@@ -134,15 +130,11 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
                     return@setOnClickListener
                 }
                 presenter.orderCommit(data, mSelectAddressData?.id, phone)
-
             }
-
-
         }
     }
 
     override fun commitSuccess(response: StoreOrderInfoResponse) {
-
         val orderIds = ArrayList<Int>()
         response.orders.forEach {
             orderIds.add(it.id)
@@ -158,17 +150,13 @@ class StoreOrderCommitActivity : BaseMvpActivity<StoreOrderCommitPresenter>(), S
         PayCounterActivity.navigation(this, PayUrlGet.MALL, orderIds, totalPrice.toPlainString())
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         val code = baseEvent.code
         when (code) {
             EventCode.EVENT_CANCEL_PAY -> finish()
             else -> {
-
             }
         }
     }
-
-
 }

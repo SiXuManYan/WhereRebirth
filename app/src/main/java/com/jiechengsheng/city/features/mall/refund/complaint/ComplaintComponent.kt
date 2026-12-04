@@ -24,12 +24,9 @@ import okhttp3.RequestBody.Companion.toRequestBody
 interface ComplaintView : BaseMvpView {
     fun upLoadImageSuccess(arrayList: java.util.ArrayList<String>, orderId: Int, desc: String)
     fun applicationSuccess()
-
 }
 
 class ComplaintPresenter(private var view: ComplaintView) : BaseMvpPresenter(view) {
-
-
     var complaintType = 0
 
     fun upLoadImage(mImageAdapter: StoreRefundAdapter2, orderId: Int, desc: String) {
@@ -54,14 +51,9 @@ class ComplaintPresenter(private var view: ComplaintView) : BaseMvpPresenter(vie
 
         requestApi(mRetrofit.uploadMultiImages(description, map), object : BaseMvpObserver<UploadFileResponse2>(view) {
             override fun onSuccess(response: UploadFileResponse2) {
-
                 view.upLoadImageSuccess(response.link, orderId, desc)
             }
-
-
         })
-
-
     }
 
     /**
@@ -75,17 +67,16 @@ class ComplaintPresenter(private var view: ComplaintView) : BaseMvpPresenter(vie
         }
 
         when (complaintType) {
-
             ComplaintRequest.TYPE_MALL -> {
                 requestApi(mRetrofit.mallComplaint(apply), object : BaseMvpObserver<JsonElement>(view) {
                     override fun onSuccess(response: JsonElement?) {
                         view.applicationSuccess()
                     }
                 })
-
             }
+
             ComplaintRequest.TYPE_FOOD,
-            ComplaintRequest.TYPE_FOOD_TAKEAWAY ->{
+            ComplaintRequest.TYPE_FOOD_TAKEAWAY -> {
                 apply.type = complaintType
                 requestApi(mRetrofit.complaintFood(apply), object : BaseMvpObserver<JsonElement>(view) {
                     override fun onSuccess(response: JsonElement?) {
@@ -93,19 +84,16 @@ class ComplaintPresenter(private var view: ComplaintView) : BaseMvpPresenter(vie
                     }
                 })
             }
-            ComplaintRequest.TYPE_HOTEL->{
+
+            ComplaintRequest.TYPE_HOTEL -> {
                 requestApi(mRetrofit.complaintHotel(apply), object : BaseMvpObserver<JsonElement>(view) {
                     override fun onSuccess(response: JsonElement?) {
                         view.applicationSuccess()
                     }
                 })
             }
+
             else -> {}
         }
-
-
-
-
     }
-
 }

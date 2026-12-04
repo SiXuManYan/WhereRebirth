@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
  * 餐厅商业区筛选
  */
 public class AreaFilterAdapter extends BaseQuickAdapter<AreaResponse, BaseViewHolder> {
-
     public AreaFilterAdapter() {
         super(R.layout.item_restaurant_fiter);
     }

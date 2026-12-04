@@ -14,6 +14,4 @@ public class SkuViewDelegate {
     public void setListener(OnSkuListener listener) {
         this.listener = listener;
     }
-
-
 }

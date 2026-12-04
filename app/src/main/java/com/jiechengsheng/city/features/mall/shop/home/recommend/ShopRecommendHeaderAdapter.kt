@@ -20,25 +20,20 @@ import com.jiechengsheng.city.widget.pager.IndicatorView2
  *
  */
 class ShopRecommendHeaderAdapter : BaseMultiItemQuickAdapter<ShopRecommend, BaseViewHolder>() {
-
-
     init {
         addItemType(ShopRecommend.TYPE_CARD, R.layout.item_mall_shop_recommend_card)
         addItemType(ShopRecommend.TYPE_BANNER, R.layout.item_mall_shop_recommend_banner)
     }
 
     override fun convert(holder: BaseViewHolder, item: ShopRecommend) {
-
         if (holder.itemViewType == ShopRecommend.TYPE_BANNER) {
             bindBanner(holder, item)
-
         } else {
             bindCardImage(holder, item)
         }
     }
 
     private fun bindBanner(holder: BaseViewHolder, item: ShopRecommend) {
-
         val mMediaAdapter = ShopRecommendBannerAdapter()
         setOnItemClickListener { adapter, view, position ->
             val source = mMediaAdapter.data[position]
@@ -48,28 +43,23 @@ class ShopRecommendHeaderAdapter : BaseMultiItemQuickAdapter<ShopRecommend, Base
             }
         }
 
-
         val media_rv = holder.getView<RecyclerView>(R.id.media_rv)
         val point_view = holder.getView<IndicatorView2>(R.id.point_view)
 
-
         media_rv.apply {
-            layoutManager = LinearLayoutManager(this@ShopRecommendHeaderAdapter.context, LinearLayoutManager.HORIZONTAL, false)
+            layoutManager =
+                LinearLayoutManager(this@ShopRecommendHeaderAdapter.context, LinearLayoutManager.HORIZONTAL, false)
             adapter = mMediaAdapter
         }
         media_rv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val linearManager = recyclerView.layoutManager as LinearLayoutManager
                 val firstItemPosition: Int = linearManager.findFirstVisibleItemPosition()
 
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     point_view.onPageSelected(firstItemPosition)
                 }
-
             }
-
         })
 
         val pagerSnapHelper = PagerSnapHelper()
@@ -87,24 +77,16 @@ class ShopRecommendHeaderAdapter : BaseMultiItemQuickAdapter<ShopRecommend, Base
             GlideUtil.load(context, imageData.img, card_iv)
 
             card_iv.setOnClickListener {
-
                 val goodsId = imageData.goods_id
                 if (imageData.type == 1 && goodsId != null && goodsId != 0) {
                     MallDetailActivity.navigation(context, goodsId)
                 }
-
             }
-
         }
-
-
     }
-
 }
 
 class ShopRecommendBannerAdapter : BaseQuickAdapter<MallShopRecommend, BaseViewHolder>(R.layout.media_item_image) {
-
-
     override fun convert(holder: BaseViewHolder, item: MallShopRecommend) {
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         Glide.with(context).load(item.img).into(image_iv)
@@ -114,8 +96,5 @@ class ShopRecommendBannerAdapter : BaseQuickAdapter<MallShopRecommend, BaseViewH
                 MallDetailActivity.navigation(context, item.goods_id!!)
             }
         }
-
-
     }
-
 }

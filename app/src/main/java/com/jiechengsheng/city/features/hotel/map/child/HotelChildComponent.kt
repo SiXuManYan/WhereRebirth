@@ -19,14 +19,30 @@ interface HotelChildView : BaseMvpView, OnItemClickListener, OnLoadMoreListener 
 }
 
 class HotelChildPresenter(private var view: HotelChildView) : BaseMvpPresenter(view) {
-
-    fun getData(page: Int, search_input: String?, star_level: String?, hotel_type_ids: String?, price_range: String?, grade: String?) {
-
+    fun getData(
+        page: Int,
+        search_input: String?,
+        star_level: String?,
+        hotel_type_ids: String?,
+        price_range: String?,
+        grade: String?
+    ) {
         val instance = SPUtils.getInstance()
         val areaId = instance.getString(SPKey.SELECT_AREA_ID, "")
 
-        requestApi(mRetrofit.hotelChildList(page, areaId, null, null, search_input, star_level, hotel_type_ids, price_range, grade),
-            object : BaseMvpObserver<PageResponse<HotelHomeRecommend>>(view,page) {
+        requestApi(
+            mRetrofit.hotelChildList(
+                page,
+                areaId,
+                null,
+                null,
+                search_input,
+                star_level,
+                hotel_type_ids,
+                price_range,
+                grade
+            ),
+            object : BaseMvpObserver<PageResponse<HotelHomeRecommend>>(view, page) {
                 override fun onSuccess(response: PageResponse<HotelHomeRecommend>) {
                     val isLastPage = response.lastPage == page
                     val data = response.data
@@ -35,8 +51,6 @@ class HotelChildPresenter(private var view: HotelChildView) : BaseMvpPresenter(v
                     }
                     view.bindList(data.toMutableList(), isLastPage)
                 }
-
             })
     }
-
 }

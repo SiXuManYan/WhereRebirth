@@ -17,20 +17,16 @@ import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
-
 /**
  * Created by Wangsw  2022/3/26 14:02.
  *
  */
 interface BatchCommentView : BaseMvpView {
     fun commentSuccess()
-
 }
 
 class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresenter(view) {
-
     fun handleComment(mAdapter: BatchCommentAdapter, orderId: Int) {
-
         val requestBody = BatchComment().apply {
             order_id = orderId
         }
@@ -44,13 +40,11 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
             val imageList = item.nativeImage
 
             if (imageList.isNotEmpty()) {
-
                 imageList.forEach {
                     it.tempParentIndex = index
                     if (it.type == RefundImage.TYPE_EDIT) {
                         imageData.add(it)
                     }
-
                 }
             }
 
@@ -58,9 +52,7 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
         }
 
         upLoadImage(imageData, requestBody)
-
     }
-
 
     private fun getPartMap(imageData: ArrayList<RefundImage>): Map<String, RequestBody> {
         val map: HashMap<String, RequestBody> = HashMap()
@@ -78,7 +70,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
 
         return map
     }
-
 
     /**
      * 获取相册内的图片资源
@@ -98,7 +89,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
      */
     @SuppressLint("CheckResult")
     fun upLoadImage(nativeImageData: ArrayList<RefundImage>, requestBody: BatchComment) {
-
         if (nativeImageData.isEmpty()) {
             postComment(requestBody)
             return
@@ -108,33 +98,29 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
 
         val partMap = getPartMap(nativeImageData)
 
-        requestApi(mRetrofit.uploadMultiImages(description, partMap), object : BaseMvpObserver<UploadFileResponse2>(view) {
-            override fun onSuccess(response: UploadFileResponse2) {
+        requestApi(
+            mRetrofit.uploadMultiImages(description, partMap),
+            object : BaseMvpObserver<UploadFileResponse2>(view) {
+                override fun onSuccess(response: UploadFileResponse2) {
+                    val link = response.link
+                    if (link.size == nativeImageData.size) {
+                        nativeImageData.forEachIndexed { index, refundImage ->
+                            refundImage.tempRealImageUrl = link[index]
+                        }
 
-                val link = response.link
-                if (link.size == nativeImageData.size) {
+                        nativeImageData.forEachIndexed { index, refundImage ->
+                            val tempParentIndex = refundImage.tempParentIndex
+                            requestBody.goods_comments_temp[tempParentIndex].image.add(refundImage.tempRealImageUrl)
+                        }
 
-                    nativeImageData.forEachIndexed { index, refundImage ->
-                        refundImage.tempRealImageUrl = link[index]
+                        // 发布
+                        postComment(requestBody)
                     }
-
-                    nativeImageData.forEachIndexed { index, refundImage ->
-                        val tempParentIndex = refundImage.tempParentIndex
-                        requestBody.goods_comments_temp[tempParentIndex].image.add(refundImage.tempRealImageUrl)
-                    }
-
-                    // 发布
-                    postComment(requestBody)
                 }
-            }
-
-
-        })
-
+            })
     }
 
     private fun postComment(requestBody: BatchComment) {
-
         requestBody.goods_comments = Gson().toJson(requestBody.goods_comments_temp)
 
         requestApi(mRetrofit.batchComment(requestBody), object : BaseMvpObserver<JsonElement>(view) {
@@ -144,7 +130,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
         })
     }
 
-
     val imageData = ArrayList<RefundImage>()
 
     var requestBody = BatchComment()
@@ -153,7 +138,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
      * 分组上传
      */
     fun handleComment2(mAdapter: BatchCommentAdapter, orderId: Int) {
-
         requestBody.order_id = orderId
 
         // 处理图片
@@ -164,7 +148,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
             val imageList = item.nativeImage
 
             if (imageList.isNotEmpty()) {
-
                 imageList.forEach {
                     it.tempParentIndex = index
                     if (it.type == RefundImage.TYPE_EDIT) {
@@ -172,7 +155,6 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
                     }
                 }
             }
-
         }
 
         mAdapter.data.forEachIndexed { index, item ->
@@ -183,22 +165,16 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
             // 分组上传
             upLoadImageGroup(getImage(item.nativeImage))
         }
-
     }
 
-
-
     private fun getImage(nativeImageData: ArrayList<RefundImage>): ArrayList<RefundImage> {
-
         val image = ArrayList<RefundImage>()
         nativeImageData.forEach {
-
             if (it.type == RefundImage.TYPE_EDIT) {
                 image.add(it)
             }
         }
         return image
-
     }
 
     private fun getRequestImageSize(body: BatchComment): Int {
@@ -207,51 +183,38 @@ class BatchCommentPresenter(private var view: BatchCommentView) : BaseMvpPresent
             count += it.image.size
         }
         return count
-
-
     }
 
-
     private fun upLoadImageGroup(nativeImageData: ArrayList<RefundImage>) {
-
         if (nativeImageData.isEmpty() || getRequestImageSize(requestBody) == imageData.size) {
             postComment(requestBody)
             return
         }
 
-
         val description = "2".toRequestBody("multipart/form-data".toMediaType())
 
         val partMap = getPartMap(nativeImageData)
 
-        requestApi(mRetrofit.uploadMultiImages(description, partMap), object : BaseMvpObserver<UploadFileResponse2>(view) {
-            override fun onSuccess(response: UploadFileResponse2) {
+        requestApi(
+            mRetrofit.uploadMultiImages(description, partMap),
+            object : BaseMvpObserver<UploadFileResponse2>(view) {
+                override fun onSuccess(response: UploadFileResponse2) {
+                    val link = response.link
 
-                val link = response.link
+                    nativeImageData.forEachIndexed { index, refundImage ->
+                        refundImage.tempRealImageUrl = link[index]
+                    }
 
+                    nativeImageData.forEachIndexed { _, refundImage ->
+                        val tempParentIndex = refundImage.tempParentIndex
+                        requestBody.goods_comments_temp[tempParentIndex].image.add(refundImage.tempRealImageUrl)
+                    }
 
-                nativeImageData.forEachIndexed { index, refundImage ->
-                    refundImage.tempRealImageUrl = link[index]
+                    if (getRequestImageSize(requestBody) == imageData.size) {
+                        postComment(requestBody)
+                        return
+                    }
                 }
-
-                nativeImageData.forEachIndexed { _, refundImage ->
-                    val tempParentIndex = refundImage.tempParentIndex
-                    requestBody.goods_comments_temp[tempParentIndex].image.add(refundImage.tempRealImageUrl)
-                }
-
-                if (getRequestImageSize(requestBody) == imageData.size) {
-                    postComment(requestBody)
-                    return
-                }
-
-
-            }
-
-
-        })
-
+            })
     }
-
-
 }
-

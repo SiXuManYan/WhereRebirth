@@ -12,6 +12,6 @@ interface BaseMvpView {
      * @param errorResponse 错误信息返回
      */
     fun onError(errorResponse: ErrorResponse?)
-    fun showLoading(){}
-    fun hideLoading(){}
+    fun showLoading() {}
+    fun hideLoading() {}
 }

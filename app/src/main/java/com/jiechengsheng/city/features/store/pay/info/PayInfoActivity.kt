@@ -17,7 +17,8 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.store.pay.result.StorePayResultActivity
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityStorePayInfoBinding
 
 /**
@@ -26,7 +27,6 @@ import com.jiechengsheng.city.databinding.ActivityStorePayInfoBinding
  *  鍟嗗煄鏀粯銆傛按鐢垫敮浠?
  */
 class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
-
     private lateinit var binding: ActivityStorePayInfoBinding
 
     private var totalPrice: Double = 0.00
@@ -43,7 +43,6 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
      * 5 鏂扮増鍟嗗煄
      */
     private var useType = 0
-
 
     override fun isStatusDark() = true
 
@@ -76,12 +75,9 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
 
     override fun initData() {
         presenter = PayInfoPresenter(this)
-
     }
 
-
     override fun bindListener() {
-
         binding.paidTv.setOnClickListener {
             showVerifyDialog()
         }
@@ -92,7 +88,6 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
             BusinessUtils.copyText(this, binding.paymentAccountNumberTv.text.toString().trim())
         }
     }
-
 
     private fun showVerifyDialog() {
         val addressDialog = BottomSheetDialog(this, R.style.bottom_sheet_edit)
@@ -142,9 +137,7 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
             name_aet.setText("")
         }
 
-
         view.findViewById<TextView>(R.id.add_new_address_tv).setOnClickListener {
-
             val accountName = name_aet.text.toString().trim()
             val accountNumber = account_aet.text.toString().trim()
 
@@ -152,37 +145,38 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
                 return@setOnClickListener
             }
 
-
             when (useType) {
                 Constant.PAY_INFO_ESTORE -> {
                     presenter.upLoadPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 Constant.PAY_INFO_BILLS -> {
                     presenter.upLoadBillsPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 Constant.PAY_INFO_FOOD -> {
                     presenter.upLoadFoodPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 Constant.PAY_INFO_TAKEAWAY -> {
                     presenter.upLoadTakeawayPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 Constant.PAY_INFO_HOTEL -> {
                     presenter.upLoadHotelPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 Constant.PAY_INFO_MALL -> {
                     presenter.upLoadMallPayAccountInfo(orderIds, accountName, accountNumber, selectedChannel!!.id)
                 }
+
                 else -> {
                 }
             }
             addressDialog.dismiss()
-
-
         }
         addressDialog.show()
-
     }
-
 
     override fun paySuccess() {
         addressDialog?.let {
@@ -199,6 +193,4 @@ class PayInfoActivity : BaseMvpActivity<PayInfoPresenter>(), PayInfoView {
 
         finish()
     }
-
-
 }

@@ -10,13 +10,13 @@
         android:layout_height="wrap_content"
         app:middleTitle="@string/settled_type_title"
         app:layout_constraintTop_toTopOf="parent"
-        app:showBottomLine="true"/>
+        app:showBottomLine="true" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/settledTypeRecycler"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_0"
         app:layout_constraintTop_toBottomOf="@id/jcsTitle"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

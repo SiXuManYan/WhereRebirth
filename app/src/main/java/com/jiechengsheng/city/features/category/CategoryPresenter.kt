@@ -10,7 +10,6 @@ import com.jiechengsheng.city.utils.MD5Tool
  *
  */
 class CategoryPresenter(val view: CategoryView) : BaseMvpPresenter(view) {
-
     fun getCategoryList() {
         val deviceId = MD5Tool.getFakerAndroidUuid()
         requestApi(mRetrofit.getEditableCategory(deviceId), object : BaseMvpObserver<UserCategory>(view) {
@@ -21,8 +20,5 @@ class CategoryPresenter(val view: CategoryView) : BaseMvpPresenter(view) {
                 view.bindData(response.follow)
             }
         })
-
     }
-
-
 }

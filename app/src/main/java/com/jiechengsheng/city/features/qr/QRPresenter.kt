@@ -9,14 +9,12 @@ import com.jiechengsheng.city.api.response.gourmet.qr.QrResponse
  *
  */
 class QRPresenter(val view: QRView) : BaseMvpPresenter(view) {
-
-
     fun getQrDetail(orderId: String) {
         requestApi(mRetrofit.getQrDetail(orderId), object : BaseMvpObserver<QrResponse>(view) {
             override fun onSuccess(response: QrResponse?) {
-               response?.let {
-                   view.bindDetail(it)
-               }
+                response?.let {
+                    view.bindDetail(it)
+                }
             }
         })
     }

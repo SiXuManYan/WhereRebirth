@@ -22,7 +22,6 @@
             android:paddingBottom="@dimen/dp_10"
             android:src="@mipmap/ic_back_black" />
 
-
         <RelativeLayout
             android:id="@+id/search_rl"
             android:layout_width="match_parent"
@@ -32,7 +31,6 @@
             android:layout_toStartOf="@+id/cart_iv"
             android:layout_toEndOf="@+id/back_iv"
             android:background="@drawable/bg_search">
-
 
             <ImageView
                 android:id="@+id/searchIcon"
@@ -59,7 +57,6 @@
                 android:textColorHint="@color/grey_999999"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -73,7 +70,6 @@
                 tools:visibility="visible" />
 
         </RelativeLayout>
-
 
         <ImageView
             android:id="@+id/cart_iv"

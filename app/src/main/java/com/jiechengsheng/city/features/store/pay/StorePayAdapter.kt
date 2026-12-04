@@ -15,7 +15,6 @@ import com.jiechengsheng.city.api.response.store.PayChannel
  */
 class StorePayAdapter : BaseQuickAdapter<PayChannel, BaseViewHolder>(R.layout.item_store_pay_channel) {
     override fun convert(holder: BaseViewHolder, item: PayChannel) {
-
         val name_tv = holder.getView<CheckedTextView>(R.id.name_tv)
         val selected_iv = holder.getView<ImageView>(R.id.selected_iv)
         val container_rl = holder.getView<RelativeLayout>(R.id.container_rl)
@@ -28,9 +27,5 @@ class StorePayAdapter : BaseQuickAdapter<PayChannel, BaseViewHolder>(R.layout.it
             selected_iv.visibility = View.GONE
             container_rl.setBackgroundResource(R.drawable.shape_white_radius_4)
         }
-
-
     }
-
-
 }

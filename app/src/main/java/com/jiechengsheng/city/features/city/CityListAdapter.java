@@ -20,7 +20,6 @@ import java.util.List;
  * 城市列表适配器
  */
 public class CityListAdapter extends BaseAdapter {
-
     private final Context mContext;
     private LayoutInflater inflater;
     private List<CityResponse> mCities = new ArrayList<>();
@@ -63,7 +62,6 @@ public class CityListAdapter extends BaseAdapter {
         Integer integer = letterIndexes.get(letter);
         return integer == null ? -1 : integer;
     }
-
 
     @Override
     public int getCount() {
@@ -109,7 +107,7 @@ public class CityListAdapter extends BaseAdapter {
         }
         holder.name.setOnClickListener(v -> {
             if (onCityClickListener != null) {
-                onCityClickListener.onCityClick(city, cityId , response.lat,response.lng);
+                onCityClickListener.onCityClick(city, cityId, response.lat, response.lng);
             }
         });
         return view;
@@ -121,7 +119,6 @@ public class CityListAdapter extends BaseAdapter {
 
     public interface OnCityClickListener {
         void onCityClick(String name, String id, double lat, double lng);
-
     }
 
     public static class CityViewHolder {

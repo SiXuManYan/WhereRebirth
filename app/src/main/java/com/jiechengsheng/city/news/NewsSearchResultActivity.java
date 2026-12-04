@@ -9,11 +9,9 @@ import com.jiechengsheng.city.news.fragment.NewsFragment;
  * create by zyf on 2021/1/26 10:54 下午
  */
 public class NewsSearchResultActivity extends BaseActivity {
-
     public static final String K_INPUT = "input";
     private String mInput;
     private NewsFragment mNewsFragment;
-
 
     @Override
     protected void initView() {
@@ -29,7 +27,6 @@ public class NewsSearchResultActivity extends BaseActivity {
 
     @Override
     protected void bindListener() {
-
     }
 
     @Override

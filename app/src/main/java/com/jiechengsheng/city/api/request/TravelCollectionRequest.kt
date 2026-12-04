@@ -5,8 +5,5 @@ package com.jiechengsheng.city.api.request
  *
  */
 class TravelCollectionRequest {
-
     var travel_id = 0
-
-
 }

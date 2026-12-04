@@ -23,7 +23,6 @@ import java.math.BigDecimal
  *  酒店的 推荐、地图 以及Maker选中弹出 通用列表
  */
 class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(HotelHomeRecommend.CONTENT_TYPE_COMMON, R.layout.item_hotel_recommend)
         addItemType(HotelHomeRecommend.CONTENT_TYPE_CARD, R.layout.item_hotel_recommend_card)
@@ -50,7 +49,6 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
      * 酒店
      */
     private fun bindHotelView(holder: BaseViewHolder, data: HotelHomeRecommend) {
-
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         loadImage(data, image_iv)
@@ -66,7 +64,6 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
         // 评分
         val score_tv = holder.getView<TextView>(R.id.score_tv)
         score_tv.text = data.grade.toString()
-
 
         // 距离 地点
         holder.setText(R.id.location_tv, data.address.replace("\n", ""))
@@ -102,7 +99,6 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
         } else {
             price_ll.visibility = View.VISIBLE
         }
-
     }
 
     /**
@@ -116,7 +112,6 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
         GlideUtil.load(context, image, image_iv, 4)
     }
 
-
     private fun initTag(data: HotelHomeRecommend, tag_ll: LinearLayout) {
         tag_ll.removeAllViews()
         if (data.tags.isEmpty()) {
@@ -124,7 +119,10 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
         }
 
         data.tags.forEach {
-            val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
             params.marginEnd = SizeUtils.dp2px(2f)
             val tv = TextView(context).apply {
                 layoutParams = params
@@ -138,5 +136,4 @@ class HotelHomeRecommendAdapter : BaseMultiItemQuickAdapter<HotelHomeRecommend, 
             tag_ll.addView(tv)
         }
     }
-
 }

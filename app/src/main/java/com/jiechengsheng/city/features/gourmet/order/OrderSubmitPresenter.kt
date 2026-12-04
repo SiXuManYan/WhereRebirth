@@ -18,19 +18,13 @@ import java.math.BigDecimal
  *
  */
 class OrderSubmitPresenter(val view: OrderSubmitView) : BaseMvpPresenter(view) {
-
-
     fun submitOrder(allCart: MutableList<ShoppingCartResponse>, phoneStr: String) {
-
         val allProduct = getAllProduct(allCart)
 
-
-
-        if (phoneStr.length < 9 || phoneStr.length>15) {
+        if (phoneStr.length < 9 || phoneStr.length > 15) {
             ToastUtils.showShort(R.string.food_wrong_number)
             return
         }
-
 
         val goodIds = ArrayList<OrderSubmitChildRequest>()
 
@@ -49,22 +43,16 @@ class OrderSubmitPresenter(val view: OrderSubmitView) : BaseMvpPresenter(view) {
         }
 
         requestApi(mRetrofit.orderSubmit(request), object : BaseMvpObserver<FoodOrderSubmitData>(view) {
-
-
             override fun onSuccess(response: FoodOrderSubmitData) {
                 view.summitSuccess(response)
             }
         })
-
     }
 
-
     fun convertList(oldList: ArrayList<ShoppingCartResponse>): ArrayList<ShoppingCartResponse> {
-
         val data: ArrayList<ShoppingCartResponse> = ArrayList()
 
         oldList.forEach {
-
             it.contentType = ShoppingCartResponse.CONTENT_TYPE_COMMIT
             it.products.forEach { product ->
                 product.contentType = ShoppingCartResponse.CONTENT_TYPE_COMMIT
@@ -87,16 +75,11 @@ class OrderSubmitPresenter(val view: OrderSubmitView) : BaseMvpPresenter(view) {
         return totalPrice
     }
 
-
     fun getAllProduct(oldList: MutableList<ShoppingCartResponse>): ArrayList<Products> {
         val data: ArrayList<Products> = ArrayList()
         oldList.forEach {
             data.addAll(it.products)
         }
         return data
-
-
     }
-
-
 }

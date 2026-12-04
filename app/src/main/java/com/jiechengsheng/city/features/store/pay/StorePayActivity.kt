@@ -21,7 +21,8 @@ import com.jiechengsheng.city.features.store.order.StoreOrderCommitActivity
 import com.jiechengsheng.city.features.store.pay.info.PayInfoActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityStorePayBinding
 import android.view.ViewGroup
 
@@ -30,9 +31,7 @@ import android.view.ViewGroup
  * 商城支付
  */
 class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnItemClickListener {
-
     private lateinit var binding: ActivityStorePayBinding
-
 
     /**
      * 0 商城订单
@@ -49,7 +48,6 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
     private var selectedChannel: PayChannel? = null
 
     private lateinit var mAdapter: StorePayAdapter
-
 
     override fun isStatusDark() = true
 
@@ -85,26 +83,24 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
                     return false
                 }
             }
-            addItemDecoration(DividerDecoration(
-                getColor(R.color.colorPrimary), SizeUtils.dp2px(20f),
-                0, 0
-            ).apply { setDrawHeaderFooter(false) })
+            addItemDecoration(
+                DividerDecoration(
+                    getColor(R.color.colorPrimary), SizeUtils.dp2px(20f),
+                    0, 0
+                ).apply { setDrawHeaderFooter(false) })
         }
     }
 
     override fun initData() {
         presenter = StorePayPresenter(this)
         presenter.getPayChannel()
-
     }
-
 
     override fun bindData(response: ArrayList<PayChannel>) {
         mAdapter.setNewInstance(response)
     }
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         mAdapter.data.forEachIndexed { index, payChannel ->
             if (index == position) {
                 payChannel.nativeSelected = true
@@ -115,7 +111,6 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
         }
         mAdapter.notifyDataSetChanged()
     }
-
 
     override fun bindListener() {
         binding.payTv.setOnClickListener {
@@ -129,14 +124,12 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
                 putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
                 putInt(Constant.PARAM_TYPE, useType)
             })
-
         }
 
         mJcsTitle.setBackIvClickListener {
             onBackClick()
         }
     }
-
 
     private fun onBackClick() {
         AlertDialog.Builder(this)
@@ -155,7 +148,6 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
     }
 
     private fun handleNegative() {
-
         // 1.任务栈内存在各个提交订单activity时，跳转至订单列表
 
         val hotel = ActivityUtils.isActivityExistsInStack(HotelBookActivity::class.java)
@@ -165,12 +157,9 @@ class StorePayActivity : BaseMvpActivity<StorePayPresenter>(), StorePayView, OnI
         val mall = ActivityUtils.isActivityExistsInStack(MallOrderCommitActivity::class.java)
 
         if (hotel || food || takeaway || store || mall) {
-
             // 2.关闭各个类型的提交订单页
             EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_CANCEL_PAY))
             startActivity(OrderActivity::class.java)
         }
-
     }
-
 }

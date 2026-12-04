@@ -27,19 +27,17 @@ import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import org.greenrobot.eventbus.EventBus
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityStoreOrderDetailBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/6/26 11:15.
  *  商城订单详情
  */
 class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), StoreOrderDetailView {
-
     private lateinit var binding: ActivityStoreOrderDetailBinding
-
 
     private var orderId = 0
 
@@ -71,14 +69,11 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                 DividerDecoration(ColorUtils.getColor(R.color.white), SizeUtils.dp2px(10f), 0, 0)
             )
         }
-
-
     }
 
     override fun initData() {
         presenter = StoreOrderDetailPresenter(this)
         presenter.getOrderDetail(orderId)
-
     }
 
     override fun bindListener() {
@@ -88,9 +83,7 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
             }
             startActivity(intent)
         }
-
     }
-
 
     override fun bindData(data: StoreOrderDetail) {
         tel = data.phone
@@ -101,7 +94,6 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
         val price = data.price
         totalPrice = price.toDouble()
         binding.priceTv.text = getString(R.string.price_unit_format, price.toPlainString())
-
 
         // 商家服务
         if (data.delivery_type == 1) {
@@ -128,7 +120,6 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
             binding.remarkRl.visibility = View.VISIBLE
             binding.deliveryPriceTv.text = getString(R.string.price_unit_format, data.delivery_fee.toPlainString())
             binding.remarksValueTv.text = data.remark
-
         }
 
         // 支付信息
@@ -162,7 +153,6 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
             if (it.images.isNotEmpty()) {
                 shopImage = it.images[0]
             }
-
         }
 
         // 底部
@@ -183,6 +173,7 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                     handlePay(data.id, data.price)
                 }
             }
+
             3 -> {
                 if (data.delivery_type == 2) {
                     binding.bottomContainerRl.visibility = View.VISIBLE
@@ -197,6 +188,7 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                     binding.bottomContainerRl.visibility = View.GONE
                 }
             }
+
             4 -> {
                 if (data.delivery_type == 1) {
                     binding.bottomContainerRl.visibility = View.VISIBLE
@@ -211,6 +203,7 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                     binding.bottomContainerRl.visibility = View.GONE
                 }
             }
+
             5 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
 
@@ -224,7 +217,6 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                 if (commentStatus == 3) {
                     binding.rightTv.visibility = View.GONE
                 } else {
-
                     binding.rightTv.visibility = View.VISIBLE
 
                     if (commentStatus == 1) {
@@ -248,8 +240,8 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                         }
                     }
                 }
-
             }
+
             8, 9, 10, 11, 12 -> {
                 //  查看售后详情
                 if (data.aftersale_status == 2) {
@@ -264,8 +256,8 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                 } else {
                     binding.bottomContainerRl.visibility = View.GONE
                 }
-
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
@@ -285,7 +277,6 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
                 dialogInterface.dismiss()
             }
             .create().show()
-
     }
 
     private fun handlePay(orderId: Int, price: BigDecimal) {
@@ -301,20 +292,16 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
         PayCounterActivity.navigation(this, PayUrlGet.MALL, orderIds, totalPrice.toString())
     }
 
-
     /**
      * 申请售后
      */
     private fun doRefund() {
-
         startActivity(StoreRefundActivity::class.java, Bundle().apply {
             putParcelableArrayList(Constant.PARAM_DATA, ArrayList(mAdapter.data))
             putInt(Constant.PARAM_ORDER_ID, orderId)
             putDouble(Constant.PARAM_TOTAL_PRICE, totalPrice)
         })
-
     }
-
 
     /**
      * 查看售后详情
@@ -335,8 +322,8 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
             EVENT_REFRESH_ORDER_LIST -> {
                 presenter.getOrderDetail(orderId)
             }
-            else -> {
 
+            else -> {
             }
         }
     }
@@ -345,6 +332,4 @@ class StoreOrderDetailActivity : BaseMvpActivity<StoreOrderDetailPresenter>(), S
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         finish()
     }
-
-
 }

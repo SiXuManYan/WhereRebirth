@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:padding="@dimen/dp_16">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_42"
@@ -36,7 +35,6 @@
                 android:textSize="@dimen/sp_12"
                 android:textStyle="bold" />
 
-
             <CheckedTextView
                 android:id="@+id/all_num_tv"
                 android:layout_width="wrap_content"
@@ -53,9 +51,7 @@
                 android:textStyle="bold"
                 tools:text="(1)" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/newest_ll"
@@ -80,7 +76,6 @@
                 android:textSize="@dimen/sp_12"
                 android:textStyle="bold" />
 
-
             <CheckedTextView
                 android:id="@+id/newest_num_tv"
                 android:layout_width="wrap_content"
@@ -96,7 +91,6 @@
                 android:textSize="@dimen/sp_10"
                 android:textStyle="bold"
                 tools:text="(1)" />
-
 
         </LinearLayout>
 
@@ -123,7 +117,6 @@
                 android:textSize="@dimen/sp_12"
                 android:textStyle="bold" />
 
-
             <CheckedTextView
                 android:id="@+id/has_image_num_tv"
                 android:layout_width="wrap_content"
@@ -140,12 +133,9 @@
                 android:textStyle="bold"
                 tools:text="(1)" />
 
-
         </LinearLayout>
 
-
     </LinearLayout>
-
 
     <LinearLayout
         android:id="@+id/sort_rg"
@@ -164,7 +154,6 @@
             android:background="@drawable/shape_gray_radius_4"
             android:gravity="center"
             android:orientation="vertical">
-
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -202,7 +191,6 @@
 
             </LinearLayout>
 
-
             <CheckedTextView
                 android:id="@+id/star_five_num_tv"
                 android:layout_width="wrap_content"
@@ -212,9 +200,7 @@
                 android:textSize="@dimen/sp_10"
                 tools:text="(9)" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/star_four_ll"
@@ -229,7 +215,6 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
-
 
                 <ImageView
                     android:layout_width="@dimen/dp_11"
@@ -266,9 +251,7 @@
                 android:textSize="@dimen/sp_10"
                 tools:text="(9)" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/star_three_ll"
@@ -283,7 +266,6 @@
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
-
 
                 <ImageView
                     android:layout_width="@dimen/dp_11"
@@ -314,9 +296,7 @@
                 android:textSize="@dimen/sp_10"
                 tools:text="(9)" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/star_two_ll"
@@ -344,7 +324,6 @@
                     android:scaleType="centerInside"
                     android:src="@mipmap/ic_comment_star_yellow" />
 
-
             </LinearLayout>
 
             <CheckedTextView
@@ -355,7 +334,6 @@
                 android:textColor="@color/selector_gray666_blue"
                 android:textSize="@dimen/sp_10"
                 tools:text="(9)" />
-
 
         </LinearLayout>
 
@@ -389,11 +367,8 @@
                 android:textSize="@dimen/sp_10"
                 tools:text="(9)" />
 
-
         </LinearLayout>
 
-
     </LinearLayout>
-
 
 </LinearLayout>

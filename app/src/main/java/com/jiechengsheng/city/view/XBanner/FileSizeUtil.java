@@ -30,9 +30,7 @@ public class FileSizeUtil {
             e.printStackTrace();
         }
         return formetFileSize(blockSize, sizeType);
-
     }
-
 
     /**
      * get the size of a specific file
@@ -49,7 +47,6 @@ public class FileSizeUtil {
         return size;
     }
 
-
     /**
      * get the size of a specific directory
      */
@@ -65,7 +62,6 @@ public class FileSizeUtil {
         }
         return size;
     }
-
 
     /**
      * transform the size type for files

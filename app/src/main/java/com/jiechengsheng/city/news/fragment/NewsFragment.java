@@ -38,7 +38,6 @@ import com.shuyu.gsyvideoplayer.GSYVideoManager;
  * create by zyf
  */
 public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
-
     private final static String K_NEW_TAB_RESPONSE = "newTabResponse";
     private final static String K_NEW_INPUT = "input";
     private final static String K_IS_FIRST = "isFirst";
@@ -54,7 +53,7 @@ public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
     private String mInput;
     private int page = Constant.DEFAULT_FIRST_PAGE;
 
-    private EmptyView emptyView ;
+    private EmptyView emptyView;
 
     public static NewsFragment newInstance(NewsChannelResponse tabResponse, boolean isFirst) {
         Bundle args = new Bundle();
@@ -84,7 +83,6 @@ public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
             mInput = arguments.getString(K_NEW_INPUT);
             mIsFirst = arguments.getBoolean(K_IS_FIRST);
         }
-
 
         emptyView = new EmptyView(getContext());
         emptyView.showEmptyDefault();
@@ -153,7 +151,6 @@ public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
                             loadMoreModule.loadMoreComplete();
                         }
                     }
-
                 }
             });
         }

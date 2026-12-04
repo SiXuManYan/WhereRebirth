@@ -16,18 +16,18 @@ import com.jiechengsheng.city.features.map.MechanismAdapter
 import com.jiechengsheng.city.features.mechanism.MechanismActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityYellowPageSearchResultBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/9/3 14:57.
  * 企业黄页搜索结果
  */
 class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPresenter>(), YellowPageSearchResultView,
     OnItemClickListener, OnLoadMoreListener {
-
     private lateinit var binding: ActivityYellowPageSearchResultBinding
-
 
     private var search = ""
     private var categoryId = ""
@@ -40,9 +40,9 @@ class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPre
 
     override fun isStatusDark() = true
 
-
     override fun initView() {
-        binding = ActivityYellowPageSearchResultBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
+        binding =
+            ActivityYellowPageSearchResultBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         BarUtils.setStatusBarColor(this, ColorUtils.getColor(R.color.white))
         val bundle = intent.extras ?: return
         search = bundle.getString(Constant.PARAM_NAME, "")
@@ -67,8 +67,6 @@ class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPre
             DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0).apply {
                 setDrawHeaderFooter(true)
             })
-
-
     }
 
     override fun initData() {
@@ -84,11 +82,9 @@ class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPre
     override fun bindListener() {
         binding.backIv.setOnClickListener { finish() }
         binding.searchLl.setOnClickListener { finish() }
-
     }
 
     override fun bindData(response: MutableList<MechanismResponse>, isLastPage: Boolean) {
-
         val loadMoreModule = mAdapter.loadMoreModule
         if (response.isEmpty()) {
             if (page == Constant.DEFAULT_FIRST_PAGE) {
@@ -118,7 +114,5 @@ class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPre
         startActivity(MechanismActivity::class.java, Bundle().apply {
             putInt(Constant.PARAM_ID, data.id)
         })
-
     }
-
 }

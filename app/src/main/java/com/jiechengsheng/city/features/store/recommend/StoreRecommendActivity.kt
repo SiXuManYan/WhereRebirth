@@ -16,7 +16,8 @@ import com.jiechengsheng.city.features.store.cart.StoreCartActivity
 import com.jiechengsheng.city.features.store.detail.StoreDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.util.*
+import java.util.*
+
 import com.jiechengsheng.city.databinding.ActivityStoreListBinding
 import android.view.ViewGroup
 
@@ -25,7 +26,6 @@ import android.view.ViewGroup
  * estore 商城
  */
 class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), StoreRecommendView, OnItemClickListener {
-
     private lateinit var binding: ActivityStoreListBinding
 
     private lateinit var mBannerAdapter: StoreBannerAdapter
@@ -59,7 +59,6 @@ class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), Store
         }
 
         binding.bannerRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 val layoutManager = recyclerView.layoutManager
                 if (layoutManager is LinearLayoutManager) {
@@ -88,7 +87,6 @@ class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), Store
         presenter = StoreRecommendPresenter(this)
         presenter.getBanner()
         presenter.getRecommend()
-
     }
 
     override fun bindListener() {
@@ -96,8 +94,8 @@ class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), Store
             finish()
         }
         binding.searchLl.setOnClickListener {
-            startActivity(SearchAllActivity::class.java,Bundle().apply {
-                putInt(Constant.PARAM_TYPE , 5)
+            startActivity(SearchAllActivity::class.java, Bundle().apply {
+                putInt(Constant.PARAM_TYPE, 5)
             })
         }
         binding.cartIv.setOnClickListener {
@@ -105,9 +103,8 @@ class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), Store
         }
     }
 
-
     override fun bindRecommend(response: ArrayList<StoreRecommend>) =
-            mAdapter.setNewInstance(response)
+        mAdapter.setNewInstance(response)
 
     override fun bindBannerData(result: ArrayList<StoryBannerCategory>) {
         mBannerAdapter.setNewInstance(result)
@@ -119,8 +116,5 @@ class StoreRecommendActivity : BaseMvpActivity<StoreRecommendPresenter>(), Store
         startActivity(StoreDetailActivity::class.java, Bundle().apply {
             putInt(Constant.PARAM_ID, data.id)
         })
-
     }
-
-
 }

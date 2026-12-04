@@ -20,7 +20,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.FragmentOrderCouponBinding
 
 /**
@@ -29,7 +30,6 @@ import com.jiechengsheng.city.databinding.FragmentOrderCouponBinding
  *  平台优惠券或店铺优惠券
  */
 class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCouponView {
-
     private var _binding: FragmentOrderCouponBinding? = null
     private val binding get() = _binding!!
 
@@ -48,9 +48,7 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
     /** 店铺id (店铺券)*/
     var shopId: Int? = null
 
-
     var selectedCouponId: Int? = 0
-
 
     private lateinit var mAdapter: OrderCouponAdapter
     private lateinit var emptyView: EmptyView
@@ -66,7 +64,6 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
             addEmptyList(this)
         }
         headerView = LayoutInflater.from(requireContext()).inflate(R.layout.layout_order_coupon_header, null, false)
-
 
         mAdapter = OrderCouponAdapter().apply {
             listType = this@OrderCouponFragment.listType
@@ -91,7 +88,6 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
         } else {
             OrderCouponRequestType.TYPE_SHOP_COUPON
         }
-
     }
 
     override fun initData() {
@@ -103,28 +99,24 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
         _binding = null
     }
 
-    
-
     override fun loadOnVisible() {
         presenter.getData(listType, goodsJsonStr, selectedCouponId, shopGoodsJson, shopId)
     }
 
-
     override fun bindListener() {
         binding.confirmTv.setOnClickListener {
-
             when (requestType) {
                 OrderCouponRequestType.TYPE_PLATFORM_COUPON -> {
-                    EventBus.getDefault().post(BaseEvent<Int>(EventCode.EVENT_SELECTED_PLATFORM_COUPON, selectedCouponId))
+                    EventBus.getDefault()
+                        .post(BaseEvent<Int>(EventCode.EVENT_SELECTED_PLATFORM_COUPON, selectedCouponId))
                 }
+
                 OrderCouponRequestType.TYPE_SHOP_COUPON -> {
                     EventBus.getDefault().post(BaseEvent<Int>(EventCode.EVENT_SELECTED_SHOP_COUPON, selectedCouponId))
                 }
             }
-
         }
     }
-
 
     override fun bindData(data: MutableList<UserCoupon>) {
         if (data.isEmpty()) {
@@ -149,7 +141,6 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val userCoupon = mAdapter.data[position]
         if (listType == 1) {
             mAdapter.data.forEach {
@@ -162,12 +153,9 @@ class OrderCouponFragment : BaseMvpFragment<OrderCouponPresenter>(), OrderCoupon
             headerView.visibility = View.VISIBLE
             val hint = headerView.findViewById<TextView>(R.id.coupon_price_hint_tv)
             hint.text = getString(R.string.coupon_price_format, userCoupon.money)
-
         } else {
             ToastUtils.showShort(R.string.no_coupons_available)
         }
-
-
     }
 }
 
@@ -176,8 +164,6 @@ interface OrderCouponView : BaseMvpView, OnItemClickListener {
 }
 
 class OrderCouponPresenter(private var view: OrderCouponView) : BaseMvpPresenter(view) {
-
-
     fun getData(
         currentType: Int,
         goodsJson: String? = null,
@@ -185,7 +171,6 @@ class OrderCouponPresenter(private var view: OrderCouponView) : BaseMvpPresenter
         shopGoodsJson: String? = null,
         shopId: Int? = null,
     ) {
-
         val apply = MallOrderCoupon().apply {
             type = currentType
 
@@ -198,13 +183,11 @@ class OrderCouponPresenter(private var view: OrderCouponView) : BaseMvpPresenter
         }
 
         requestApi(mRetrofit.getOrderCoupon(apply), object : BaseMvpObserver<ArrayList<UserCoupon>?>(view) {
-
             override fun onSuccess(response: ArrayList<UserCoupon>?) {
-                if (response.isNullOrEmpty()){
+                if (response.isNullOrEmpty()) {
                     return
                 }
                 if (selectedCouponId != null && selectedCouponId != 0) {
-
                     response.forEach {
                         if (it.id == selectedCouponId) {
                             it.nativeSelected = true
@@ -216,7 +199,6 @@ class OrderCouponPresenter(private var view: OrderCouponView) : BaseMvpPresenter
             }
         })
     }
-
 }
 
 enum class OrderCouponRequestType {

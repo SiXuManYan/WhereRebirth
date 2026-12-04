@@ -10,19 +10,18 @@ import com.jiechengsheng.city.api.response.feedback.FeedbackCategoryAndQuestion
  *
  */
 
-interface FeedbackHomeView :BaseMvpView{
+interface FeedbackHomeView : BaseMvpView {
     fun bindView(response: ArrayList<FeedbackCategoryAndQuestion>)
-
 }
 
-class FeedbackHomePresenter(private var view:FeedbackHomeView ) :BaseMvpPresenter(view){
+class FeedbackHomePresenter(private var view: FeedbackHomeView) : BaseMvpPresenter(view) {
     fun feedbackCategory() {
-        requestApi(mRetrofit.feedbackCategory() , object :BaseMvpObserver<ArrayList<FeedbackCategoryAndQuestion>>(view){
-            override fun onSuccess(response: ArrayList<FeedbackCategoryAndQuestion>) {
-                view.bindView(response)
-            }
-
-        })
+        requestApi(
+            mRetrofit.feedbackCategory(),
+            object : BaseMvpObserver<ArrayList<FeedbackCategoryAndQuestion>>(view) {
+                override fun onSuccess(response: ArrayList<FeedbackCategoryAndQuestion>) {
+                    view.bindView(response)
+                }
+            })
     }
-
 }

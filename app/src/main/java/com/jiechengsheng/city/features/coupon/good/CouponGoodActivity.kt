@@ -10,17 +10,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.coupon.good.child.CouponGoodFragment
 import com.jiechengsheng.city.features.mall.home.MallHomePresenter
 import com.jiechengsheng.city.features.mall.home.MallHomeView
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActitiyCouponGoodBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/3/4 14:29.
  * 优惠券商品列表
  */
 class CouponGoodActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
-
     private lateinit var binding: ActitiyCouponGoodBinding
-
 
     /** 代金券id */
     private var couponId = 0
@@ -46,7 +46,6 @@ class CouponGoodActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
     }
 
     override fun bindListener() {
-
     }
 
     override fun bindCategory(response: ArrayList<MallCategory>, titles: ArrayList<String>) {
@@ -69,14 +68,10 @@ class CouponGoodActivity : BaseMvpActivity<MallHomePresenter>(), MallHomeView {
         innerPagerAdapter.notifyDataSetChanged()
         binding.pagerVp.adapter = innerPagerAdapter
         binding.tabsStl.setViewPager(binding.pagerVp, titles.toTypedArray())
-
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = firstCategory[position].name
-
 
         override fun getItem(position: Int): Fragment = CouponGoodFragment().apply {
             mCategoryId = firstCategory[position].id

@@ -14,7 +14,6 @@ import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.utils.SPKey
 
 class ModulesAdapter : BaseQuickAdapter<ModulesResponse, BaseViewHolder>(R.layout.item_home_modules) {
-
     override fun convert(holder: BaseViewHolder, item: ModulesResponse) {
         val context = holder.itemView.context
         val parent = holder.getView<LinearLayout>(R.id.moduleLayout)
@@ -27,7 +26,6 @@ class ModulesAdapter : BaseQuickAdapter<ModulesResponse, BaseViewHolder>(R.layou
             parent.layoutParams = params
         }
 
-
         GlideUtil.load(context, item.icon, holder.getView(R.id.modules_icon))
         modules_name.text = item.name
         modules_name.contentDescription = item.name
@@ -36,6 +34,5 @@ class ModulesAdapter : BaseQuickAdapter<ModulesResponse, BaseViewHolder>(R.layou
             // 存储企业黄页的一级分类id
             CacheUtil.cacheWithCurrentTimeByLanguage(SPKey.K_YELLOW_PAGE_FIRST_LEVEL_CATEGORY_ID, item.categories)
         }
-
     }
 }

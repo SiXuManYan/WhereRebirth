@@ -3,7 +3,6 @@
 
     <!--
 
-
     -->
     <gradient
         android:angle="180"
@@ -17,6 +16,5 @@
         android:color="@color/white" />
 
     <corners android:radius="@dimen/dp_12" />
-
 
 </shape>

@@ -52,26 +52,23 @@ import java.util.Objects;
  * 注册登录 + 密码登录
  */
 public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements LoginView {
-
-
     private TextView
 
-            country_tv,
-            login_type_tv,
-            get_verify_tv,
-            error_hint_tv,
-            forgot_password_tv,
-            title_tv;
+        country_tv,
+        login_type_tv,
+        get_verify_tv,
+        error_hint_tv,
+        forgot_password_tv,
+        title_tv;
 
     private Button login_tv;
-
 
     private CheckedTextView login_rule_tv;
 
     private AppCompatEditText
-            phone_aet,
-            verify_code_aet,
-            password_aet;
+        phone_aet,
+        verify_code_aet,
+        password_aet;
 
     private ImageView password_rule_iv;
 
@@ -129,14 +126,12 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
         clear_phone_iv = findViewById(R.id.clear_phone_iv);
         clear_verify_iv = findViewById(R.id.clear_verify_iv);
         login_tv = findViewById(R.id.login_tv);
-
     }
 
     @Override
     protected void initData() {
         presenter = new LoginPresenter(this);
-        presenter.context  = this;
-
+        presenter.context = this;
 
         // 默认菲律宾前缀
         country_tv.setText(getString(R.string.country_code_format, "63"));
@@ -148,49 +143,48 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
         String privacyPolicy = getString(R.string.login_rule_keyword_1);
         String disclaimer = getString(R.string.disclaimer_title);
 
-
         SpanUtils.with(login_rule_tv)
-                .append(defaultStr)
-                .append(userAgreement)
-                .setClickSpan(new ClickableSpan() {
-                    @Override
-                    public void onClick(@NonNull View widget) {
-                        WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getUserAgreement(),false);
-                    }
+            .append(defaultStr)
+            .append(userAgreement)
+            .setClickSpan(new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View widget) {
+                    WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getUserAgreement(), false);
+                }
 
-                    @Override
-                    public void updateDrawState(@NonNull TextPaint ds) {
-                        ds.setColor(Color.WHITE);
-                        ds.setUnderlineText(true);
-                    }
-                })
-                .append(disclaimer)
-                .setClickSpan(new ClickableSpan() {
-                    @Override
-                    public void onClick(@NonNull View widget) {
-                        WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getDisclaimer(),false);
-                    }
+                @Override
+                public void updateDrawState(@NonNull TextPaint ds) {
+                    ds.setColor(Color.WHITE);
+                    ds.setUnderlineText(true);
+                }
+            })
+            .append(disclaimer)
+            .setClickSpan(new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View widget) {
+                    WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getDisclaimer(), false);
+                }
 
-                    @Override
-                    public void updateDrawState(@NonNull TextPaint ds) {
-                        ds.setColor(Color.WHITE);
-                        ds.setUnderlineText(true);
-                    }
-                })
-                .append(and)
-                .append(privacyPolicy)
-                .setClickSpan(new ClickableSpan() {
-                    @Override
-                    public void onClick(@NonNull View widget) {
-                        WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getPrivacyPolicy(),false);
-                    }
+                @Override
+                public void updateDrawState(@NonNull TextPaint ds) {
+                    ds.setColor(Color.WHITE);
+                    ds.setUnderlineText(true);
+                }
+            })
+            .append(and)
+            .append(privacyPolicy)
+            .setClickSpan(new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View widget) {
+                    WebViewActivity.Companion.navigation(LoginActivity.this, FeaturesUtil.getPrivacyPolicy(), false);
+                }
 
-                    @Override
-                    public void updateDrawState(@NonNull TextPaint ds) {
-                        ds.setColor(Color.WHITE);
-                        ds.setUnderlineText(true);
-                    }
-                }).create();
+                @Override
+                public void updateDrawState(@NonNull TextPaint ds) {
+                    ds.setColor(Color.WHITE);
+                    ds.setUnderlineText(true);
+                }
+            }).create();
 
         // 离线演示默认使用密码登录，任意密码均可通过
         if (mIsVerifyMode) {
@@ -224,12 +218,10 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
         phone_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -248,21 +240,17 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
                     if (!mIsVerifyMode && !TextUtils.isEmpty(password)) {
                         login_tv.setAlpha(0.9f);
                     }
-
                 }
             }
         });
 
-
         password_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -278,9 +266,7 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
                         login_tv.setAlpha(0.9f);
                     }
                 }
-
             }
-
         });
 
         verify_code_aet.addTextChangedListener(new TextWatcher() {
@@ -309,10 +295,7 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
                 }
             }
         });
-
-
     }
-
 
     /**
      * 选择国家开头
@@ -322,7 +305,6 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
             mCountryPrefix = countryCode;
             country_tv.setText(getString(R.string.country_code_format, countryCode));
         });
-
     }
 
     /**
@@ -330,7 +312,6 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
      */
     private void onLoginTypeClick(View view) {
         if (mIsVerifyMode) {
-
             // 切换为密码登录
             login_mode_vs.setDisplayedChild(1);
             login_type_tv.setText(R.string.verify_login);
@@ -350,7 +331,6 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
      * 登录
      */
     private void onLoginClick(View view) {
-
         login_tv.setClickable(false);
 
         new Handler(getMainLooper()).postDelayed(() -> login_tv.setClickable(true), 1000);
@@ -399,14 +379,12 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
         startActivity(PasswordResetActivity.class, bundle);
     }
 
-
     @Override
     public void LoginSuccess() {
         EventBus.getDefault().post(new BaseEvent<>(EventCode.EVENT_LOGIN_SUCCESS));
         ToastUtils.showShort(getString(R.string.login_success));
         finish();
     }
-
 
     @Override
     public void guideRegister(String account, String verifyCode) {
@@ -446,10 +424,8 @@ public class LoginActivity extends BaseMvpActivity<LoginPresenter> implements Lo
         presenter.threePartyAuthorize(LoginPresenter.PLATFORM_GOOGLE);
     }
 
-
     @Override
     public void guideToAccountBind(ThreePartyAccount platformData, int loginType) {
-
         String userName = platformData.getUserName();
         String userId = platformData.getUserId();
         String userIcon = platformData.getUserIcon();

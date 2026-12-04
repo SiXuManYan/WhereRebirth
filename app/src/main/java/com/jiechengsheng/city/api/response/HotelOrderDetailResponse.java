@@ -3,7 +3,6 @@ package com.jiechengsheng.city.api.response;
 import java.util.List;
 
 public class HotelOrderDetailResponse {
-
     /**
      * id : 1
      * price : 200
@@ -278,6 +277,4 @@ public class HotelOrderDetailResponse {
     public void setImages(List<String> images) {
         this.images = images;
     }
-
-
 }

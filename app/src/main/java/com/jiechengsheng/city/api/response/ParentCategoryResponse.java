@@ -11,8 +11,6 @@ import java.util.List;
  * create by zyf on 2020/12/14 9:09 PM
  */
 public class ParentCategoryResponse extends BaseNode {
-
-
     /**
      * id : 1
      * name : 政府

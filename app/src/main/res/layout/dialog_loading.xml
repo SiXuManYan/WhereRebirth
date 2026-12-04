@@ -4,7 +4,6 @@
     android:layout_height="wrap_content"
     android:background="@drawable/shape_bg_loading_dialog">
 
-
     <com.jiechengsheng.city.base.dialog.CommonProgressBar
         android:id="@+id/progress_cpb"
         android:layout_width="wrap_content"

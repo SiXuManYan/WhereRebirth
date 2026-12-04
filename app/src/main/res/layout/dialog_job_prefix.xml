@@ -7,7 +7,6 @@
     android:orientation="vertical"
     tools:background="@color/transplant">
 
-
     <CheckedTextView
         android:id="@+id/first_tv"
         android:layout_width="match_parent"
@@ -57,6 +56,5 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_16"
         android:textStyle="bold" />
-
 
 </LinearLayout>

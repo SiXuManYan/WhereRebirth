@@ -6,7 +6,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_44"
@@ -19,7 +18,6 @@
             android:layout_centerVertical="true"
             android:src="@mipmap/ic_job_en" />
 
-
         <LinearLayout
             android:id="@+id/search_ll"
             android:layout_width="match_parent"
@@ -31,7 +29,6 @@
             android:orientation="horizontal"
             android:paddingStart="@dimen/dp_15"
             android:paddingEnd="@dimen/dp_15">
-
 
             <ImageView
                 android:layout_width="@dimen/dp_10"
@@ -53,9 +50,7 @@
                 android:textColor="@color/grey_BFBFBF"
                 android:textSize="@dimen/sp_12" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/right_ll"
@@ -78,7 +73,6 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_job_user" />
 
-
             <ImageView
                 android:id="@+id/filter_iv"
                 android:layout_width="wrap_content"
@@ -93,7 +87,6 @@
 
         </LinearLayout>
 
-
     </RelativeLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -102,14 +95,11 @@
         android:layout_height="match_parent"
         android:background="@color/white">
 
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
 
 </LinearLayout>

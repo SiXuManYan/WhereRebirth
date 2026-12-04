@@ -5,8 +5,6 @@ package com.jiechengsheng.city.api.request.hotel
  * 提交旅游评价
  */
 class TravelCommitComment {
-
-
     /**
      * "["ssssss","xxxxx"]"
      */
@@ -16,5 +14,4 @@ class TravelCommitComment {
     var travel_id: Int = 0
 
     var star_level: Int = 5
-
 }

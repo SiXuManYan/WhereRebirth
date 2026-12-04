@@ -5,12 +5,8 @@ package com.jiechengsheng.city.api.response.collection
  *
  */
 class StoreCollectionResponse {
-
-
     var id = 0
     var name = ""
     var address = ""
-    var images:ArrayList<String> = ArrayList()
-
-
+    var images: ArrayList<String> = ArrayList()
 }

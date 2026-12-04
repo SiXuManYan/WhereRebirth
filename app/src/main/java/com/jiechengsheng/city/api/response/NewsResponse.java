@@ -12,7 +12,6 @@ import java.util.List;
  * create by zyf on 2021/1/18 9:58 下午
  */
 public class NewsResponse implements MultiItemEntity, ISearchResponse {
-
     /**
      * id : 7
      * content_type : 1

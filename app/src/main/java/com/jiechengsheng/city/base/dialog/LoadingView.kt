@@ -5,18 +5,14 @@ import android.view.Gravity
 import android.view.KeyEvent
 import com.jiechengsheng.city.R
 
-
 class LoadingView private constructor(context: Context) : BaseDialog(context, R.style.DialogLight) {
-
     init {
         window!!.attributes.gravity = Gravity.CENTER
     }
 
     override fun getContentId() = R.layout.dialog_loading_view
 
-
     class Builder(context: Context?) {
-
         private var dialog: LoadingView? = null
 
         init {

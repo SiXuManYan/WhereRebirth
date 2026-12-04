@@ -17,9 +17,7 @@ import org.jetbrains.annotations.NotNull;
  * 搜索结果 adapter
  */
 public class SearchAllAdapter extends BaseQuickAdapter<SearchResultResponse, BaseViewHolder> {
-
     public String keyWord = "";
-
 
     public SearchAllAdapter() {
         super(R.layout.item_search_all);

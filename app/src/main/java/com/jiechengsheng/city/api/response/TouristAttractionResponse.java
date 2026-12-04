@@ -8,8 +8,7 @@ import java.util.List;
 /**
  * create by zyf on 2021/1/28 10:08 下午
  */
-public class TouristAttractionResponse implements MapMarkerUtil.IMapData{
-
+public class TouristAttractionResponse implements MapMarkerUtil.IMapData {
     /**
      * id : 101
      * image : ["https://whereoss.oss-accelerate.aliyuncs.com/images/AXN8j8v7zdwxYG5e7LitWz9Yz2CpfIDDAjG2RQyd.jpeg"]
@@ -188,16 +187,16 @@ public class TouristAttractionResponse implements MapMarkerUtil.IMapData{
     @Override
     public String toString() {
         return "TouristAttractionResponse{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", address='" + address + '\'' +
-                ", lat=" + lat +
-                ", lng=" + lng +
-                ", grade=" + grade +
-                ", commentsCount=" + commentsCount +
-                ", distance=" + distance +
-                ", image=" + image +
-                ", tags=" + tags +
-                '}';
+            "id=" + id +
+            ", name='" + name + '\'' +
+            ", address='" + address + '\'' +
+            ", lat=" + lat +
+            ", lng=" + lng +
+            ", grade=" + grade +
+            ", commentsCount=" + commentsCount +
+            ", distance=" + distance +
+            ", image=" + image +
+            ", tags=" + tags +
+            '}';
     }
 }

@@ -13,7 +13,6 @@ import com.jiechengsheng.city.features.gourmet.restaurant.list.filter.more.MoreF
  * Created by Wangsw  2021/3/30 11:06.
  */
 public class RestaurantPagerAdapter extends FragmentStatePagerAdapter {
-
     public int pid = 0;
     public String pidName = "";
 

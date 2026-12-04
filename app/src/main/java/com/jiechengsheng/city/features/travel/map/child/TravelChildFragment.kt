@@ -14,14 +14,16 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.travel.detail.TravelDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.SingleRecyclerViewBinding
+
 /**
  * Created by Wangsw  2021/10/18 9:53.
  * 旅游地图子列表
  */
-class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChildView, OnLoadMoreListener, OnItemClickListener {
-
+class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChildView, OnLoadMoreListener,
+    OnItemClickListener {
     private var _binding: SingleRecyclerViewBinding? = null
     private val binding get() = _binding!!
 
@@ -35,7 +37,6 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
 
     private lateinit var emptyView: EmptyView
     private lateinit var mAdapter: TravelChildAdapter
-
 
     override fun getLayoutId() = R.layout.single_recycler_view
 
@@ -58,16 +59,13 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
             DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0).apply {
                 setDrawHeaderFooter(true)
             })
-
     }
-
 
     override fun loadOnVisible() {
         if (isViewVisible) {
             presenter.getData(page, categoryId, searchInput)
         }
     }
-
 
     override fun initData() {
         presenter = TravelChildPresenter(this)
@@ -78,17 +76,13 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
         _binding = null
     }
 
-    
-
     override fun bindListener() {
-
     }
 
     override fun onLoadMore() {
         page++
         loadOnVisible()
     }
-
 
     override fun bindData(response: MutableList<TravelChild>, lastPage: Boolean) {
         val loadMoreModule = mAdapter.loadMoreModule
@@ -120,7 +114,6 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
         TravelDetailActivity.navigation(requireContext(), data.id)
     }
 
-
     override fun setUserVisibleHint(isVisibleToUser: Boolean) {
         super.setUserVisibleHint(isVisibleToUser)
 
@@ -128,7 +121,6 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
             loadOnVisible()
             needRefresh = false
         }
-
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
@@ -148,10 +140,6 @@ class TravelChildFragment : BaseMvpFragment<TravelChildPresenter>(), TravelChild
                 }
             }
             // 更新
-
-
         }
     }
-
-
 }

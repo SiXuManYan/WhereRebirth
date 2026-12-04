@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/2/26 8:19 下午
  */
 public class MerchantTypeResponse {
-
     /**
      * id : 1
      * name : 商业目录

@@ -7,7 +7,6 @@
     android:orientation="vertical"
     android:padding="@dimen/dp_16">
 
-
     <TextView
         android:id="@+id/title_tv"
         android:layout_width="match_parent"
@@ -24,6 +23,5 @@
         android:layout_width="wrap_content"
         android:layout_marginTop="@dimen/dp_8"
         android:layout_height="wrap_content" />
-
 
 </LinearLayout>

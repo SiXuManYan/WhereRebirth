@@ -1,8 +1,6 @@
 package com.jiechengsheng.city.widget.comment;
 
-
 public class StarViewBean {
-
     private int width;
 
     private int height;

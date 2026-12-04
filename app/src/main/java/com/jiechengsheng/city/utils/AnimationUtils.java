@@ -6,15 +6,11 @@ import android.view.animation.Animation.AnimationListener;
 import android.view.animation.RotateAnimation;
 import android.view.animation.ScaleAnimation;
 
-
 public class AnimationUtils {
-
-
     /**
      * 默认动画持续时间
      */
     public static final long DEFAULT_ANIMATION_DURATION = 400;
-
 
     /**
      * 获取一个旋转动画
@@ -31,14 +27,13 @@ public class AnimationUtils {
      */
     public static RotateAnimation getRotateAnimation(float fromDegrees, float toDegrees, int pivotXType, float pivotXValue, int pivotYType, float pivotYValue, long durationMillis, AnimationListener animationListener) {
         RotateAnimation rotateAnimation = new RotateAnimation(fromDegrees,
-                toDegrees, pivotXType, pivotXValue, pivotYType, pivotYValue);
+            toDegrees, pivotXType, pivotXValue, pivotYType, pivotYValue);
         rotateAnimation.setDuration(durationMillis);
         if (animationListener != null) {
             rotateAnimation.setAnimationListener(animationListener);
         }
         return rotateAnimation;
     }
-
 
     /**
      * 获取一个根据视图自身中心点旋转的动画
@@ -47,10 +42,9 @@ public class AnimationUtils {
      */
     public static RotateAnimation getRotateAnimationByCenter180(Animation.AnimationListener animationListener) {
         return getRotateAnimation(0f, 179f, Animation.RELATIVE_TO_SELF, 0.5f,
-                Animation.RELATIVE_TO_SELF, 0.5f, DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            Animation.RELATIVE_TO_SELF, 0.5f, DEFAULT_ANIMATION_DURATION,
+            animationListener);
     }
-
 
     /**
      * 获取一个根据视图自身中心点旋转的动画
@@ -59,10 +53,9 @@ public class AnimationUtils {
      */
     public static RotateAnimation getRotateAnimationByCenter360(Animation.AnimationListener animationListener) {
         return getRotateAnimation(180f, 360f, Animation.RELATIVE_TO_SELF, 0.5f,
-                Animation.RELATIVE_TO_SELF, 0.5f, DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            Animation.RELATIVE_TO_SELF, 0.5f, DEFAULT_ANIMATION_DURATION,
+            animationListener);
     }
-
 
     /**
      * 获取一个根据视图自身中心点旋转的动画
@@ -73,14 +66,9 @@ public class AnimationUtils {
      */
     public static RotateAnimation getRotateAnimationByCenter(long durationMillis, Animation.AnimationListener animationListener) {
         return getRotateAnimation(0f, 359f, Animation.RELATIVE_TO_SELF, 0.5f,
-                Animation.RELATIVE_TO_SELF, 0.5f, durationMillis,
-                animationListener);
+            Animation.RELATIVE_TO_SELF, 0.5f, durationMillis,
+            animationListener);
     }
-
-
-
-
-
 
     /**
      * 获取一个根据中心点旋转的动画
@@ -92,7 +80,6 @@ public class AnimationUtils {
         return getRotateAnimationByCenter(duration, null);
     }
 
-
     /**
      * 获取一个根据视图自身中心点旋转的动画
      *
@@ -101,9 +88,8 @@ public class AnimationUtils {
      */
     public static RotateAnimation getRotateAnimationByCenter(Animation.AnimationListener animationListener) {
         return getRotateAnimationByCenter(DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            animationListener);
     }
-
 
     /**
      * 获取一个根据中心点旋转的动画
@@ -113,7 +99,6 @@ public class AnimationUtils {
     public static RotateAnimation getRotateAnimationByCenter() {
         return getRotateAnimationByCenter(DEFAULT_ANIMATION_DURATION, null);
     }
-
 
     /**
      * 获取一个透明度渐变动画
@@ -133,7 +118,6 @@ public class AnimationUtils {
         return alphaAnimation;
     }
 
-
     /**
      * 获取一个透明度渐变动画
      *
@@ -146,7 +130,6 @@ public class AnimationUtils {
         return getAlphaAnimation(fromAlpha, toAlpha, durationMillis, null);
     }
 
-
     /**
      * 获取一个透明度渐变动画
      *
@@ -157,9 +140,8 @@ public class AnimationUtils {
      */
     public static AlphaAnimation getAlphaAnimation(float fromAlpha, float toAlpha, AnimationListener animationListener) {
         return getAlphaAnimation(fromAlpha, toAlpha, DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            animationListener);
     }
-
 
     /**
      * 获取一个透明度渐变动画
@@ -170,9 +152,8 @@ public class AnimationUtils {
      */
     public static AlphaAnimation getAlphaAnimation(float fromAlpha, float toAlpha) {
         return getAlphaAnimation(fromAlpha, toAlpha, DEFAULT_ANIMATION_DURATION,
-                null);
+            null);
     }
-
 
     /**
      * 获取一个由完全显示变为不可见的透明度渐变动画
@@ -185,7 +166,6 @@ public class AnimationUtils {
         return getAlphaAnimation(1.0f, 0.0f, durationMillis, animationListener);
     }
 
-
     /**
      * 获取一个由完全显示变为不可见的透明度渐变动画
      *
@@ -196,7 +176,6 @@ public class AnimationUtils {
         return getHiddenAlphaAnimation(durationMillis, null);
     }
 
-
     /**
      * 获取一个由完全显示变为不可见的透明度渐变动画
      *
@@ -205,9 +184,8 @@ public class AnimationUtils {
      */
     public static AlphaAnimation getHiddenAlphaAnimation(AnimationListener animationListener) {
         return getHiddenAlphaAnimation(DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            animationListener);
     }
-
 
     /**
      * 获取一个由完全显示变为不可见的透明度渐变动画
@@ -217,7 +195,6 @@ public class AnimationUtils {
     public static AlphaAnimation getHiddenAlphaAnimation() {
         return getHiddenAlphaAnimation(DEFAULT_ANIMATION_DURATION, null);
     }
-
 
     /**
      * 获取一个由不可见变为完全显示的透明度渐变动画
@@ -230,7 +207,6 @@ public class AnimationUtils {
         return getAlphaAnimation(0.0f, 1.0f, durationMillis, animationListener);
     }
 
-
     /**
      * 获取一个由不可见变为完全显示的透明度渐变动画
      *
@@ -241,7 +217,6 @@ public class AnimationUtils {
         return getAlphaAnimation(0.0f, 1.0f, durationMillis, null);
     }
 
-
     /**
      * 获取一个由不可见变为完全显示的透明度渐变动画
      *
@@ -250,9 +225,8 @@ public class AnimationUtils {
      */
     public static AlphaAnimation getShowAlphaAnimation(AnimationListener animationListener) {
         return getAlphaAnimation(0.0f, 1.0f, DEFAULT_ANIMATION_DURATION,
-                animationListener);
+            animationListener);
     }
-
 
     /**
      * 获取一个由不可见变为完全显示的透明度渐变动画
@@ -263,7 +237,6 @@ public class AnimationUtils {
         return getAlphaAnimation(0.0f, 1.0f, DEFAULT_ANIMATION_DURATION, null);
     }
 
-
     /**
      * 获取一个缩小动画
      *
@@ -273,14 +246,13 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getLessenScaleAnimation(long durationMillis, AnimationListener animationListener) {
         ScaleAnimation scaleAnimation = new ScaleAnimation(1.0f, 0.0f, 1.0f,
-                0.0f, ScaleAnimation.RELATIVE_TO_SELF,
-                ScaleAnimation.RELATIVE_TO_SELF);
+            0.0f, ScaleAnimation.RELATIVE_TO_SELF,
+            ScaleAnimation.RELATIVE_TO_SELF);
         scaleAnimation.setDuration(durationMillis);
         scaleAnimation.setAnimationListener(animationListener);
 
         return scaleAnimation;
     }
-
 
     /**
      * 获取一个缩小动画
@@ -290,9 +262,7 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getLessenScaleAnimation(long durationMillis) {
         return getLessenScaleAnimation(durationMillis, null);
-
     }
-
 
     /**
      * 获取一个缩小动画
@@ -302,10 +272,8 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getLessenScaleAnimation(AnimationListener animationListener) {
         return getLessenScaleAnimation(DEFAULT_ANIMATION_DURATION,
-                animationListener);
-
+            animationListener);
     }
-
 
     /**
      * 获取一个放大动画
@@ -316,13 +284,12 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getAmplificationAnimation(long durationMillis, AnimationListener animationListener) {
         ScaleAnimation scaleAnimation = new ScaleAnimation(0.0f, 1.0f, 0.0f,
-                1.0f, ScaleAnimation.RELATIVE_TO_SELF,
-                ScaleAnimation.RELATIVE_TO_SELF);
+            1.0f, ScaleAnimation.RELATIVE_TO_SELF,
+            ScaleAnimation.RELATIVE_TO_SELF);
         scaleAnimation.setDuration(durationMillis);
         scaleAnimation.setAnimationListener(animationListener);
         return scaleAnimation;
     }
-
 
     /**
      * 获取一个放大动画
@@ -333,9 +300,7 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getAmplificationAnimation(long durationMillis) {
         return getAmplificationAnimation(durationMillis, null);
-
     }
-
 
     /**
      * 获取一个放大动画
@@ -345,7 +310,6 @@ public class AnimationUtils {
      */
     public static ScaleAnimation getAmplificationAnimation(AnimationListener animationListener) {
         return getAmplificationAnimation(DEFAULT_ANIMATION_DURATION,
-                animationListener);
-
+            animationListener);
     }
 }

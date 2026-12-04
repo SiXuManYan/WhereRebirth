@@ -22,15 +22,16 @@ import com.jiechengsheng.city.features.web.WebViewActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.utils.image.GlideRoundedCornersTransform
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityCompanyBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/11/1 16:16.
  * 公司详情
  */
 class CompanyActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
-
     private lateinit var binding: ActivityCompanyBinding
 
     private var jobId = 0
@@ -78,11 +79,11 @@ class CompanyActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
                         }
                         MediaDetailActivity.navigationOnlyStringImage(this@CompanyActivity, position, photos, true)
                     }
+
                     CompanyPhoto.HORIZONTAL_IMAGE_LOOK_MORE -> {
                         viewMore()
                     }
                 }
-
             }
         }
         binding.photoRv.apply {
@@ -90,7 +91,6 @@ class CompanyActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
             layoutManager = LinearLayoutManager(this@CompanyActivity, LinearLayoutManager.HORIZONTAL, false)
             addItemDecoration(DividerDecoration(Color.WHITE, SizeUtils.dp2px(16f)))
         }
-
     }
 
     override fun initData() {
@@ -118,12 +118,18 @@ class CompanyActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
 
     override fun bindCompanyDetail(response: CompanyInfo, media: ArrayList<CompanyPhoto>) {
         companyId = response.id
-        GlideUtil.load(this, response.logo, binding.logoIv, 24, GlideRoundedCornersTransform.CornerType.ALL, R.mipmap.ic_company_default_logo)
+        GlideUtil.load(
+            this,
+            response.logo,
+            binding.logoIv,
+            24,
+            GlideRoundedCornersTransform.CornerType.ALL,
+            R.mipmap.ic_company_default_logo
+        )
         binding.companyNameTv.text = response.company_title
         binding.companyTypeTv.text = response.company_type
-        binding.companySizeTv.text = getString(R.string.company_size_format , response.company_size)
+        binding.companySizeTv.text = getString(R.string.company_size_format, response.company_size)
         binding.addressTv.text = response.address
-
 
         // 公司简介
         introduce = response.profile
@@ -156,18 +162,15 @@ class CompanyActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
         if (!website.isNullOrBlank()) {
             binding.mediaLl.visibility = View.VISIBLE
 
-            SpanUtils.with(binding.mediaTv).append(website).setClickSpan(object :ClickableSpan(){
+            SpanUtils.with(binding.mediaTv).append(website).setClickSpan(object : ClickableSpan() {
                 override fun onClick(widget: View) = WebViewActivity.navigation(this@CompanyActivity, website)
                 override fun updateDrawState(ds: TextPaint) {
                     ds.color = getColor(R.color.blue_4C9EF2)
                     ds.isUnderlineText = true
                 }
             }).create()
-        }else {
+        } else {
             binding.mediaLl.visibility = View.GONE
         }
-
     }
-
-
 }

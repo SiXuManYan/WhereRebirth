@@ -16,7 +16,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/channelTitleTv"/>
+        app:layout_constraintEnd_toStartOf="@id/channelTitleTv" />
 
     <TextView
         android:id="@+id/channelTitleTv"
@@ -44,6 +44,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:translationY="-5dp"
-        android:translationX="@dimen/dp_5"/>
+        android:translationX="@dimen/dp_5" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

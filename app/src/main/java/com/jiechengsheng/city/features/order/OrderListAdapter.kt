@@ -48,8 +48,6 @@ import com.jiechengsheng.city.widget.list.DividerDecoration
  * Created by Wangsw  2021/5/12 10:00.
  */
 open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseViewHolder>(), LoadMoreModule {
-
-
     init {
         addItemType(OrderListResponse.ORDER_TYPE_HOTEL_1, R.layout.item_order_list_hotel)
         addItemType(OrderListResponse.ORDER_TYPE_DINE_2, R.layout.item_order_list_food)
@@ -64,9 +62,7 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
     /** 订单超时，刷新列表 */
     var orderTimeOut: OrderTimeOut? = null
 
-
     override fun convert(holder: BaseViewHolder, item: OrderListResponse) {
-
         when (holder.itemViewType) {
             OrderListResponse.ORDER_TYPE_HOTEL_1 -> bindHotelItem(holder, item)
             OrderListResponse.ORDER_TYPE_DINE_2 -> bindFoodItem(holder, item)
@@ -76,13 +72,10 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
             else -> {
             }
         }
-
     }
-
 
     /** 酒店 */
     private fun bindHotelItem(holder: BaseViewHolder, item: OrderListResponse) {
-
         val modelData = item.model_data
         if (modelData == null) {
             return
@@ -152,10 +145,9 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                         ToastUtils.showShort(R.string.order_time_out)
                         orderTimeOut?.timeOutRefresh()
                     }
-
-
                 }
             }
+
             5 -> {
                 right_tv.visibility = View.VISIBLE
                 right_tv.visibility = View.VISIBLE
@@ -164,17 +156,15 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                     CommentPostActivity.navigation(context, 0, item.model_id, item.id)
                 }
             }
+
             else -> {
                 right_tv.visibility = View.GONE
             }
         }
-
     }
-
 
     /** 美食 */
     private fun bindFoodItem(holder: BaseViewHolder, item: OrderListResponse) {
-
         val modelData = item.model_data
         if (modelData == null) {
             return
@@ -213,7 +203,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
             .placeholder(R.mipmap.ic_empty_gray)
         Glide.with(context).load(modelData.food_image).apply(options).into(image_iv)
 
-
         first_tv.text = modelData.food_name
         second_tv.text = StringUtils.getString(R.string.quantity_format, modelData.good_num)
         third_tv.text = StringUtils.getString(R.string.total_price_format, item.price.toPlainString())
@@ -240,13 +229,16 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
 
 //                        WebPayActivity.navigation(context, Constant.PAY_INFO_FOOD, orderIds)
 
-                        PayCounterActivity.navigation(context, PayUrlGet.RESTAURANT, orderIds, item.price.toPlainString())
-
+                        PayCounterActivity.navigation(
+                            context,
+                            PayUrlGet.RESTAURANT,
+                            orderIds,
+                            item.price.toPlainString()
+                        )
                     } else {
                         ToastUtils.showShort(R.string.order_time_out)
                         orderTimeOut?.timeOutRefresh()
                     }
-
                 }
             }
 
@@ -265,19 +257,16 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                 } else {
                     right_tv.visibility = View.GONE
                 }
-
-
             }
+
             else -> {
                 right_tv.visibility = View.GONE
             }
         }
     }
 
-
     /** 外卖 */
     private fun bindTakeawayItem(holder: BaseViewHolder, item: OrderListResponse) {
-
         val modelData = item.model_data
         if (modelData == null) {
             return
@@ -327,13 +316,11 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
         val right_tv = holder.getView<TextView>(R.id.right_tv)
 
         when (status) {
-
             1 -> {
                 right_tv.visibility = View.VISIBLE
                 right_tv.text = StringUtils.getString(R.string.to_pay_2)
 
                 right_tv.setOnClickListener {
-
                     // 立即支付
                     val payTime = item.pay_time * 1000
                     if (System.currentTimeMillis() <= payTime) {
@@ -350,8 +337,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                         ToastUtils.showShort(R.string.order_time_out)
                         orderTimeOut?.timeOutRefresh()
                     }
-
-
                 }
             }
 
@@ -365,29 +350,23 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                         putInt(Constant.PARAM_RESTAURANT_ID, item.model_id)
                         putInt(Constant.PARAM_TYPE, 2)
                     })
-
                 }
             }
+
             else -> {
                 right_tv.visibility = View.GONE
             }
-
         }
-
-
     }
-
 
     /** 商城 */
     private fun bindStoreItem(holder: BaseViewHolder, item: OrderListResponse) {
-
         val modelData = item.model_data
         if (modelData == null) {
             return
         }
 
         val goods = modelData.goods
-
 
         // 标题
         holder.setText(R.id.name_tv, item.title)
@@ -413,8 +392,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
         )
             .error(R.mipmap.ic_empty_gray)
             .placeholder(R.mipmap.ic_empty_gray)
-
-
 
         if (goods.isNotEmpty()) {
             val goodImage = goods[0].good_image as ArrayList<String>
@@ -446,8 +423,8 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                     PayCounterActivity.navigation(context, PayUrlGet.MALL, orderIds, item.price.toPlainString())
                 }
             }
-            5 -> {
 
+            5 -> {
                 val shopName = item.title
                 var shopImage = ""
                 if (item.image.isNotEmpty()) {
@@ -484,23 +461,20 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                     }
                 }
             }
+
             12 -> {
                 right_tv.text = context.getString(R.string.cancel_application)
                 right_tv.visibility = View.GONE
             }
+
             else -> {
                 right_tv.visibility = View.GONE
-
             }
-
-
         }
     }
 
-
     /** mall 商城 */
     private fun bindMallItem(holder: BaseViewHolder, item: OrderListResponse) {
-
         val goodAdapter = MallGoodAdapter()
 
         val modelData = item.model_data
@@ -509,7 +483,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
         }
 
         val goods = modelData.goods
-
 
         // 标题
         val name_tv = holder.getView<TextView>(R.id.name_tv)
@@ -530,7 +503,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                 putInt(Constant.PARAM_ORDER_ID, item.id)
             })
         }
-
 
         // 底部
         val right_tv = holder.getView<TextView>(R.id.right_tv)
@@ -564,11 +536,10 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                         ToastUtils.showShort(R.string.order_time_out)
                         orderTimeOut?.timeOutRefresh()
                     }
-
                 }
             }
-            4 -> {
 
+            4 -> {
                 right_tv.text = context.getString(R.string.confirm_receipt)
                 right_tv.visibility = View.VISIBLE
                 right_tv.setOnClickListener {
@@ -583,8 +554,8 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                 } else {
                     left_tv.visibility = View.GONE
                 }
-
             }
+
             5 -> {
                 right_tv.visibility = View.GONE
                 val commentStatus = modelData.comment_status
@@ -600,15 +571,15 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                     right_tv.visibility = View.GONE
                 }
             }
+
             12 -> {
                 right_tv.text = context.getString(R.string.cancel_application)
                 right_tv.visibility = View.GONE
             }
+
             else -> {
                 right_tv.visibility = View.GONE
-
             }
-
         }
 
         // 商品相关
@@ -641,8 +612,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
                 addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(8f), 0, 0))
             }
         }
-
-
     }
 
     private fun startActivity(target: Class<*>, bundle: Bundle?) {
@@ -653,7 +622,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
         }
     }
 
-
     private fun startActivityAfterLogin(target: Class<*>, bundle: Bundle?) {
         val token = CacheUtil.getToken()
         if (TextUtils.isEmpty(token)) {
@@ -662,7 +630,6 @@ open class OrderListAdapter : BaseMultiItemQuickAdapter<OrderListResponse, BaseV
             startActivity(target, bundle)
         }
     }
-
 }
 
 interface ConfirmReceipt {
@@ -672,5 +639,3 @@ interface ConfirmReceipt {
 interface OrderTimeOut {
     fun timeOutRefresh()
 }
-
-

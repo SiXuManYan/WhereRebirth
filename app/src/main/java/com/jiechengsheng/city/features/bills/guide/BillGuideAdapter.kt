@@ -14,10 +14,9 @@ import com.jiechengsheng.city.utils.LocalLanguageUtil
  *
  */
 class BillGuideAdapter : PagerAdapter() {
-
     private lateinit var bgIv: ImageView
 
-     var itemClickListener: GuideItemClickListener? = null
+    var itemClickListener: GuideItemClickListener? = null
 
     override fun getCount() = 2
 
@@ -30,7 +29,6 @@ class BillGuideAdapter : PagerAdapter() {
     }
 
     override fun instantiateItem(container: ViewGroup, position: Int): Any {
-
         val view = LayoutInflater.from(container.context).inflate(R.layout.item_splash_bills, container, false)
         bgIv = view.findViewById(R.id.bg_iv)
 
@@ -44,7 +42,6 @@ class BillGuideAdapter : PagerAdapter() {
     }
 
     private fun initView(position: Int, context: Context) {
-
         val languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(context)
         if (languageLocale.language == "zh") {
             when (position) {
@@ -55,16 +52,11 @@ class BillGuideAdapter : PagerAdapter() {
             when (position) {
                 0 -> bgIv.setImageResource(R.mipmap.ic_bills_guide_00_all_en)
                 1 -> bgIv.setImageResource(R.mipmap.ic_bills_guide_01_all_en)
-
             }
         }
-
-
     }
-
 }
 
 interface GuideItemClickListener {
     fun pagerItemClick(position: Int)
-
 }

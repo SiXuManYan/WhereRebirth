@@ -13,24 +13,21 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.widget.ratingstar.OnChangeRatingByClickListener
 import com.zhihu.matisse.Matisse
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityCommentPostBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/8/17 17:25.
  * 美食评价
  */
 class FoodCommentPostActivity : BaseMvpActivity<FoodCommentPostPresenter>(), FoodCommentPostView {
-
     private lateinit var binding: ActivityCommentPostBinding
-
 
     private var orderId = 0
     private var restaurantId = 0
     private var type = 0
-
 
     private lateinit var mImageAdapter: StoreRefundAdapter
 
@@ -54,6 +51,7 @@ class FoodCommentPostActivity : BaseMvpActivity<FoodCommentPostPresenter>(), Foo
                     R.id.delete_iv -> {
                         mImageAdapter.removeAt(position)
                     }
+
                     else -> {
                     }
                 }
@@ -64,8 +62,6 @@ class FoodCommentPostActivity : BaseMvpActivity<FoodCommentPostPresenter>(), Foo
             adapter = mImageAdapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         }
-
-
     }
 
     override fun initData() {
@@ -85,7 +81,6 @@ class FoodCommentPostActivity : BaseMvpActivity<FoodCommentPostPresenter>(), Foo
             FeaturesUtil.handleMediaSelect(this, Constant.IMG, max)
         }
         binding.commitTv.setOnClickListener {
-
             val rating = binding.starView.rating.toInt()
             val content = binding.contentEt.text.toString().trim()
 
@@ -100,11 +95,8 @@ class FoodCommentPostActivity : BaseMvpActivity<FoodCommentPostPresenter>(), Foo
             override fun clickRatingResult(rating: Int) {
                 binding.commentValueTv.text = BusinessUtils.getCommentRatingText(rating)
             }
-
         }
-
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

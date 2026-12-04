@@ -16,14 +16,10 @@ interface MyCouponView : BaseMvpView, OnItemChildClickListener {
     fun bindData(data: MutableList<UserCoupon>, lastPage: Boolean)
 }
 
-
 class MyCouponPresenter(private var view: MyCouponView) : BaseMvpPresenter(view) {
     fun getData(page: Int, type: Int) {
-
         requestApi(mRetrofit.couponUser(page, type), object : BaseMvpObserver<PageResponse<UserCoupon>>(view, page) {
-
             override fun onSuccess(response: PageResponse<UserCoupon>) {
-
                 val isLastPage = response.lastPage == page
                 val data = response.data
                 data.forEach {
@@ -33,12 +29,10 @@ class MyCouponPresenter(private var view: MyCouponView) : BaseMvpPresenter(view)
                 view.bindData(data.toMutableList(), isLastPage)
             }
         })
-
     }
 
     /** 商家券按照商家名称分组 */
     private fun addTitle(data: MutableList<UserCoupon>) {
-
         val groupBy = data.groupBy { it.shop_name }
 
         groupBy.forEach { group ->
@@ -54,8 +48,5 @@ class MyCouponPresenter(private var view: MyCouponView) : BaseMvpPresenter(view)
                 data.add(indexOfFirst, titleEntity)
             }
         }
-
-
     }
-
 }

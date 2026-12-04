@@ -7,7 +7,6 @@ import java.util.ArrayList;
  * 酒店列表返回
  */
 public class HotelListResponse {
-
 /*
   {
                 "id": 79,
@@ -55,7 +54,4 @@ public class HotelListResponse {
     public String star_level = "";
 
     public ArrayList<String> tags = new ArrayList<>();
-
-
-
 }

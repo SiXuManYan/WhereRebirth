@@ -26,7 +26,6 @@ import java.util.concurrent.TimeUnit
  * 登录成功后在 Room 中写入本地演示用户，Mine 等页面可立即读取。
  */
 class LoginPresenter(private val mView: LoginView) : BaseMvpPresenter(mView) {
-
     companion object {
         const val PLATFORM_FACEBOOK = "Facebook"
         const val PLATFORM_GOOGLE = "Google"

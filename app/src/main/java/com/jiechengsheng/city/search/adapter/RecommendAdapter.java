@@ -20,10 +20,10 @@ import java.util.regex.Pattern;
  * create by zyf on 2021/1/31 2:34 下午
  */
 public class RecommendAdapter extends BaseQuickAdapter<ISearchResponse, BaseViewHolder> {
-
     public RecommendAdapter() {
         super(R.layout.item_recommendsearch);
     }
+
     private String mInputText = "";
 
     @Override

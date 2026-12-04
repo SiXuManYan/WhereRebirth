@@ -15,15 +15,20 @@ import java.net.URLDecoder
 
 /** 验证本地响应的参数处理、跨页边界、详情关联和生成兜底，不访问网络。 */
 class LocalMockResponsesTest {
-
     /** 页码变化时切片本地数据集，越界页不再返回首屏。 */
     @Test
     fun paginationReturnsDistinctPagesAndStopsAtTheEnd() {
         val fixture = fixture(key = "getNews").apply { getAsJsonObject("data").addProperty("per_page", 3) }.toString()
         val responses = LocalMockResponses { key -> if (key == "getNews") fixture else readFixture(key = key) }
-        val first = response(responses = responses, key = "getNews", path = "newsapi/v2/news?page=1").getAsJsonObject("data")
-        val second = response(responses = responses, key = "getNews", path = "newsapi/v2/news?page=2").getAsJsonObject("data")
-        val beyond = response(responses = responses, key = "getNews", path = "newsapi/v2/news?page=2147483647").getAsJsonObject("data")
+        val first =
+            response(responses = responses, key = "getNews", path = "newsapi/v2/news?page=1").getAsJsonObject("data")
+        val second =
+            response(responses = responses, key = "getNews", path = "newsapi/v2/news?page=2").getAsJsonObject("data")
+        val beyond = response(
+            responses = responses,
+            key = "getNews",
+            path = "newsapi/v2/news?page=2147483647"
+        ).getAsJsonObject("data")
         assertEquals(10, first["total"].asInt)
         assertEquals(4, first["last_page"].asInt)
         assertEquals(listOf(1, 2, 3), first.getAsJsonArray("data").map { it.asJsonObject["id"].asInt })
@@ -38,10 +43,14 @@ class LocalMockResponsesTest {
     /** 搜索只返回匹配记录，空结果的分页信息与数组保持一致。 */
     @Test
     fun searchFiltersBeforePagination() {
-        val matched = response(key = "getNews", path = "newsapi/v2/news?search_input=coastal&page=1").getAsJsonObject("data")
+        val matched =
+            response(key = "getNews", path = "newsapi/v2/news?search_input=coastal&page=1").getAsJsonObject("data")
         assertEquals(1, matched["total"].asInt)
         assertEquals(1, matched.getAsJsonArray("data")[0].asJsonObject["id"].asInt)
-        val empty = response(key = "getNews", path = "newsapi/v2/news?search_input=__no_local_match__&page=1").getAsJsonObject("data")
+        val empty = response(
+            key = "getNews",
+            path = "newsapi/v2/news?search_input=__no_local_match__&page=1"
+        ).getAsJsonObject("data")
         assertEquals(0, empty["total"].asInt)
         assertEquals(1, empty["last_page"].asInt)
         assertTrue(empty.getAsJsonArray("data").isEmpty)
@@ -67,8 +76,10 @@ class LocalMockResponsesTest {
         val records = fixture(key = "getNews").records().toList() +
             fixture(key = "getRecommendNews").getAsJsonArray("data").toList() +
             fixture(key = "getNewsListByInputAtSearch").records().toList() +
-            fixture(key = "getHomeNewsList").getAsJsonArray("data").flatMap { it.asJsonObject.getAsJsonArray("news_list").toList() } +
-            fixture(key = "getCollection").records().filter { it.asJsonObject["type"].asInt == 3 }.map { it.asJsonObject["news"] }
+            fixture(key = "getHomeNewsList").getAsJsonArray("data")
+                .flatMap { it.asJsonObject.getAsJsonArray("news_list").toList() } +
+            fixture(key = "getCollection").records().filter { it.asJsonObject["type"].asInt == 3 }
+                .map { it.asJsonObject["news"] }
         records.forEach { value ->
             val news = value.asJsonObject
             val id = news["id"].asInt
@@ -91,7 +102,8 @@ class LocalMockResponsesTest {
             records()[1].asJsonObject.addProperty("title", "<script>alert('demo')</script>")
         }.toString()
         val responses = LocalMockResponses { key -> if (key == "getNews") source else readFixture(key = key) }
-        val detail = response(responses = responses, key = "getNewsDetail", path = "newsapi/v2/news/2").getAsJsonObject("data")
+        val detail =
+            response(responses = responses, key = "getNewsDetail", path = "newsapi/v2/news/2").getAsJsonObject("data")
         val html = URLDecoder.decode(detail["article_link"].asString.substringAfter(','), "UTF-8")
         assertTrue(html.contains("&lt;script&gt;"))
         assertFalse(html.contains("<script>"))
@@ -133,7 +145,11 @@ class LocalMockResponsesTest {
     }
 
     /** 读取响应并保留来源断言，确保定制用例没有意外退回生成数据。 */
-    private fun response(key: String, path: String, responses: LocalMockResponses = LocalMockResponses(::readFixture)): JsonObject {
+    private fun response(
+        key: String,
+        path: String,
+        responses: LocalMockResponses = LocalMockResponses(::readFixture)
+    ): JsonObject {
         val result = responses.response(request(key = key, path = path))
         assertEquals("mock/api/$key.json", result.source)
         return JsonParser.parseString(result.json).asJsonObject

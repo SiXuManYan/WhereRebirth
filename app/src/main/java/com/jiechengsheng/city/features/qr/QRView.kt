@@ -9,6 +9,4 @@ import com.jiechengsheng.city.api.response.gourmet.qr.QrResponse
  */
 interface QRView : BaseMvpView {
     fun bindDetail(it: QrResponse)
-
-
 }

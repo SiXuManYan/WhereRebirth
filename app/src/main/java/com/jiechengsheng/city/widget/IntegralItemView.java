@@ -19,7 +19,6 @@ import com.jiechengsheng.city.api.response.SignListResponse;
  * 签到列表 item
  */
 public class IntegralItemView extends LinearLayout {
-
     private ImageView mBgIv;
     private TextView mContentTv;
 
@@ -27,7 +26,6 @@ public class IntegralItemView extends LinearLayout {
         super(context);
         initView();
     }
-
 
     public IntegralItemView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -48,9 +46,7 @@ public class IntegralItemView extends LinearLayout {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.widget_integral, this, true);
         mBgIv = view.findViewById(R.id.bg_iv);
         mContentTv = view.findViewById(R.id.content_tv);
-
     }
-
 
     public void setImageBg(boolean isSigned) {
         if (isSigned) {
@@ -59,7 +55,6 @@ public class IntegralItemView extends LinearLayout {
             mBgIv.setImageResource(R.drawable.shape_oval_integral_gray);
         }
     }
-
 
     public void setContent(int index, SignListResponse.DataBean data) {
         boolean isSigned = data.getSignStatus() == 1;

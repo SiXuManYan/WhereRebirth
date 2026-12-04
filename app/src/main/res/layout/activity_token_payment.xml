@@ -7,13 +7,11 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:middleTitle="@string/payment_confirmation_page" />
-
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -27,7 +25,6 @@
             android:paddingTop="@dimen/dp_40"
             android:paddingBottom="@dimen/dp_40">
 
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -36,14 +33,12 @@
                 android:textColor="@color/black_333333"
                 android:textSize="@dimen/sp_18" />
 
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="@dimen/dp_8"
                 android:orientation="horizontal">
-
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -55,7 +50,6 @@
                     android:textSize="@dimen/sp_18"
                     android:textStyle="bold" />
 
-
                 <TextView
                     android:id="@+id/amount_tv"
                     android:layout_width="wrap_content"
@@ -66,7 +60,6 @@
                     tools:text="100.00" />
 
             </LinearLayout>
-
 
             <TextView
                 android:id="@+id/channel_name_tv"
@@ -81,12 +74,10 @@
                 android:textSize="@dimen/sp_14"
                 tools:text="weixin" />
 
-
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1px"
                 android:layout_marginStart="@dimen/dp_16" />
-
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -103,7 +94,6 @@
                     android:textColor="@color/black_333333"
                     android:textSize="@dimen/sp_14" />
 
-
                 <TextView
                     android:id="@+id/balance_tv"
                     android:layout_width="wrap_content"
@@ -115,7 +105,6 @@
                     tools:text="000" />
 
             </RelativeLayout>
-
 
             <Button
                 android:id="@+id/pay_bt"
@@ -129,11 +118,8 @@
                 android:textAllCaps="false"
                 android:textColor="@color/white" />
 
-
         </LinearLayout>
 
-
     </androidx.core.widget.NestedScrollView>
-
 
 </LinearLayout>

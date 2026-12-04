@@ -10,12 +10,12 @@ import com.jiechengsheng.city.api.response.hotel.HotelComment
  *
  */
 class FoodCommentPresenter(val view: FoodCommentView) : BaseMvpPresenter(view) {
-
     /**
      * 美食评论列表
      */
     fun getFoodCommentList(restaurantId: String, page: Int, type: Int) {
-        requestApi(mRetrofit.getFoodCommentList(page, type, restaurantId),
+        requestApi(
+            mRetrofit.getFoodCommentList(page, type, restaurantId),
             object : BaseMvpObserver<PageResponse<HotelComment>>(view, page) {
                 override fun onSuccess(response: PageResponse<HotelComment>) {
                     val isLastPage = response.lastPage == page
@@ -24,6 +24,4 @@ class FoodCommentPresenter(val view: FoodCommentView) : BaseMvpPresenter(view) {
                 }
             })
     }
-
-
 }

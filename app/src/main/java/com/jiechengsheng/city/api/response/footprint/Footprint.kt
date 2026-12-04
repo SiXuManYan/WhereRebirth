@@ -8,18 +8,15 @@ import java.math.BigDecimal
  *
  */
 class Footprint : MultiItemEntity {
-
     companion object {
-
-        var TYPE_HOTEL  = 1
-        var TYPE_TRAVEL  = 2
-        var TYPE_NEWS  = 3
-        var TYPE_GENERAL  = 4
-        var TYPE_RESTAURANT  = 5
-        var TYPE_STORE  = 6
-        var TYPE_GOOD  = 7
+        var TYPE_HOTEL = 1
+        var TYPE_TRAVEL = 2
+        var TYPE_NEWS = 3
+        var TYPE_GENERAL = 4
+        var TYPE_RESTAURANT = 5
+        var TYPE_STORE = 6
+        var TYPE_GOOD = 7
         var TYPE_TITLE = 1000
-
     }
 
     var id = 0
@@ -33,17 +30,12 @@ class Footprint : MultiItemEntity {
 
     override val itemType: Int
         get() = type
-
-
 }
 
 class FootprintModule {
     var id = 0
     var title = ""
     var images: ArrayList<String> = ArrayList()
-    var price  = BigDecimal.ZERO
-    var original_cost  = BigDecimal.ZERO
-
+    var price = BigDecimal.ZERO
+    var original_cost = BigDecimal.ZERO
 }
-
-

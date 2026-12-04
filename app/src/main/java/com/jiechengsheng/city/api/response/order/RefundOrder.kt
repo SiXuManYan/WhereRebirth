@@ -5,16 +5,13 @@ package com.jiechengsheng.city.api.response.order
  *
  */
 class RefundOrder {
-
     var shop_id = 0
     var shop_title = ""
 
     var good_info = RefundOrderGood()
 
     var status = 0
-
 }
-
 
 class RefundOrderGood {
     var order_id = 0

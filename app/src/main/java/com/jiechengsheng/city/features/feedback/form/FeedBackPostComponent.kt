@@ -21,18 +21,13 @@ import okhttp3.RequestBody.Companion.toRequestBody
  * Created by Wangsw  2022/10/13 16:33.
  *
  */
-interface FeedBackPostView :BaseMvpView {
-    fun commitSuccess(){}
-    fun bindRecord(toMutableList: MutableList<FeedbackRecord>, lastPage: Boolean){}
-
+interface FeedBackPostView : BaseMvpView {
+    fun commitSuccess() {}
+    fun bindRecord(toMutableList: MutableList<FeedbackRecord>, lastPage: Boolean) {}
 }
 
-
-class FeedBackPostPresenter(private var view: FeedBackPostView):BaseMvpPresenter(view){
-
-
-    fun upLoadImage(contentStr: String, phone:String , imageUrls: ArrayList<String>) {
-
+class FeedBackPostPresenter(private var view: FeedBackPostView) : BaseMvpPresenter(view) {
+    fun upLoadImage(contentStr: String, phone: String, imageUrls: ArrayList<String>) {
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -52,13 +47,12 @@ class FeedBackPostPresenter(private var view: FeedBackPostView):BaseMvpPresenter
                 val link = response.link
                 val descImages = Gson().toJson(link)
 
-                postFeedback(contentStr  , phone , descImages)
+                postFeedback(contentStr, phone, descImages)
             }
         })
     }
 
-    fun postFeedback(contentStr: String, phone:String,  imageUrls: String?  ){
-
+    fun postFeedback(contentStr: String, phone: String, imageUrls: String?) {
         val apply = FeedbackPost().apply {
             images = imageUrls
             this.content = contentStr
@@ -68,24 +62,17 @@ class FeedBackPostPresenter(private var view: FeedBackPostView):BaseMvpPresenter
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
-
-
-
     }
 
     fun getRecord(page: Int) {
-        requestApi(mRetrofit.feedbackRecord(page ) ,object :BaseMvpObserver<PageResponse<FeedbackRecord>>(view){
+        requestApi(mRetrofit.feedbackRecord(page), object : BaseMvpObserver<PageResponse<FeedbackRecord>>(view) {
             override fun onSuccess(response: PageResponse<FeedbackRecord>) {
                 val isLastPage = response.lastPage == page
                 val data = response.data
 
                 view.bindRecord(data.toMutableList(), isLastPage)
             }
-
         })
     }
-
-
 }

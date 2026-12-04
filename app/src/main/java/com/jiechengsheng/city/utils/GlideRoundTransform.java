@@ -61,6 +61,5 @@ public class GlideRoundTransform extends BitmapTransformation {
 
     @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {
-
     }
 }

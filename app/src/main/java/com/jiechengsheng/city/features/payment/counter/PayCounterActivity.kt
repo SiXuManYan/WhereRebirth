@@ -28,17 +28,17 @@ import com.jiechengsheng.city.features.web.WebViewActivity
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityPayCounterBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2023/3/7 16:07.
  * 收银台
  */
 class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterView, OnItemChildClickListener {
-
     private lateinit var binding: ActivityPayCounterBinding
-
 
     /** 订单 Id */
     private var orderIds = java.util.ArrayList<Int>()
@@ -66,9 +66,7 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
 
     override fun getLayoutId() = R.layout.activity_pay_counter
 
-
     companion object {
-
         fun navigation(context: Context, moduleType: String, orderIds: ArrayList<Int>, amountToPaid: String) {
             val bundle = Bundle().apply {
                 putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
@@ -89,7 +87,6 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         }
     }
 
-
     override fun initView() {
         binding = ActivityPayCounterBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         overridePendingTransition(R.anim.bottom_in, R.anim.bottom_silent)
@@ -98,7 +95,6 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
     }
 
     private fun initExtra() {
-
         intent.extras?.let {
             val ids = it.getIntegerArrayList(Constant.PARAM_ORDER_IDS)
             if (!ids.isNullOrEmpty()) {
@@ -110,9 +106,7 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         }
     }
 
-
     private fun initContent() {
-
         mAdapter = PayCounterAdapter().apply {
             addChildClickViewIds(R.id.view_balance_tv, R.id.to_bind_tv, R.id.item_container_rl)
             setOnItemChildClickListener(this@PayCounterActivity)
@@ -124,8 +118,6 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
             layoutManager = manager
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(16f), 0, 0))
         }
-
-
     }
 
     override fun initData() {
@@ -139,9 +131,7 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         mAdapter.setNewInstance(response)
     }
 
-
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         lastSelectIndex = position
         val payCounter = mAdapter.data[position]
         val channelCode = payCounter.channel_code
@@ -153,28 +143,30 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
             R.id.item_container_rl -> {
                 if (payCounter.is_tokenized_pay && payCounter.is_auth) {
                     // 令牌支付
-                    TokenPaymentActivity.navigation(this,
+                    TokenPaymentActivity.navigation(
+                        this,
                         moduleType,
                         orderIds,
                         amountToPaid,
                         channelName,
-                        channelCode)
-
+                        channelCode
+                    )
                 } else {
                     // h5 支付
-                    WebPaymentActivity.navigation(this, moduleType,
+                    WebPaymentActivity.navigation(
+                        this, moduleType,
                         orderIds,
                         amountToPaid,
                         channelName,
-                        channelCode)
+                        channelCode
+                    )
                     finish()
                 }
-
             }
+
             else -> {}
         }
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -193,8 +185,8 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
     }
 
     override fun bindChannelBalance(response: PayCounterChannelDetail, channelName: String) {
-
-        BusinessUtils.showBalance(this,
+        BusinessUtils.showBalance(
+            this,
             title = getString(R.string.check_balance),
             channelName = channelName,
             balanceTitle = getString(R.string.balance),
@@ -204,10 +196,9 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         )
     }
 
-
     override fun bindListener() {
         mJcsTitle.setBackIvClickListener {
-            AlertDialog.Builder(this,R.style.GrayDialogTheme)
+            AlertDialog.Builder(this, R.style.GrayDialogTheme)
                 .setCancelable(false)
                 .setTitle(R.string.hint)
                 .setMessage(getString(R.string.give_up_payment_hint))
@@ -242,26 +233,22 @@ class PayCounterActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         when (baseEvent.code) {
             EventCode.EVENT_UNBIND_PAY_TOKEN_SUCCESS,
             EventCode.EVENT_REFRESH_PAY_TOKEN_BIND_STATUS,
-            -> {
+                -> {
                 onRefresh()
             }
+
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 finish()
             }
+
             else -> {}
         }
-
-
     }
-
 
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.bottom_silent, R.anim.bottom_out)
     }
 
-
     override fun onBackPressed() = Unit
-
-
 }

@@ -12,16 +12,11 @@ import com.jiechengsheng.city.api.response.category.Category
  * 企业黄页一二级分类筛选列表
  */
 class EnterpriseCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_enterprise_category) {
-
     var isFirstCategoryList = false
 
-
     override fun convert(holder: BaseViewHolder, item: Category) {
-
         val categoryTv = holder.getView<CheckedTextView>(R.id.category_ctv)
         val nativeIsSelected = item.nativeIsSelected
-
-
 
         categoryTv.apply {
             text = item.name

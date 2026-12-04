@@ -26,9 +26,7 @@ import org.greenrobot.eventbus.ThreadMode
  * 底部弹出
  */
 abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheetDialogFragment(), BaseMvpView {
-
     lateinit var presenter: T
-
 
     protected var isViewCreated = false
     protected var isViewVisible = false
@@ -36,8 +34,7 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
     private var lastClickTime = 0L
     private var clicked: HashSet<Int>? = null
 
-
-    private  var loadingDialog: LoadingView? = null
+    private var loadingDialog: LoadingView? = null
 
     abstract fun getLayoutId(): Int
     abstract fun initView(parent: View)
@@ -46,29 +43,26 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
 
     protected open fun loadOnVisible() = Unit
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //设置背景透明，显示出圆角的布局，否则会有白色底（框）
         setStyle(STYLE_NORMAL, R.style.CustomBottomSheetDialogThemeLight)
-
     }
 
-/*    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    /*    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
-        // 展开高度
-        view.viewTreeObserver.addOnGlobalLayoutListener {
-            val dialog = dialog as BottomSheetDialog?
-            val bottomSheet = dialog!!.findViewById<FrameLayout>(com.google.android.material.R.id.design_bottom_sheet) as FrameLayout
-            val behavior: BottomSheetBehavior<FrameLayout> = BottomSheetBehavior.from<FrameLayout>(bottomSheet)
-            // behavior.state = BottomSheetBehavior.STATE_EXPANDED
-            behavior.peekHeight =  SizeUtils.dp2px(500f)
-        }
-        super.onViewCreated(view, savedInstanceState)
-    }*/
+            // 展开高度
+            view.viewTreeObserver.addOnGlobalLayoutListener {
+                val dialog = dialog as BottomSheetDialog?
+                val bottomSheet = dialog!!.findViewById<FrameLayout>(com.google.android.material.R.id.design_bottom_sheet) as FrameLayout
+                val behavior: BottomSheetBehavior<FrameLayout> = BottomSheetBehavior.from<FrameLayout>(bottomSheet)
+                // behavior.state = BottomSheetBehavior.STATE_EXPANDED
+                behavior.peekHeight =  SizeUtils.dp2px(500f)
+            }
+            super.onViewCreated(view, savedInstanceState)
+        }*/
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-
         activity?.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         dialog?.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
 
@@ -76,7 +70,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-
         isViewCreated = true
         val eventBus = EventBus.getDefault()
         if (!eventBus.isRegistered(this)) {
@@ -92,13 +85,11 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         lazyLoad()
     }
 
-
     override fun setUserVisibleHint(isVisibleToUser: Boolean) {
         super.setUserVisibleHint(isVisibleToUser)
         isViewVisible = userVisibleHint
         lazyLoad()
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
@@ -117,7 +108,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         startActivity(Intent(requireContext().applicationContext, target).putExtras(bundle))
     }
 
-
     protected fun <T> startActivityForResultAfterLogin(target: Class<T>, bundle: Bundle, requestCode: Int) {
         if (User.isLogon()) {
             startActivityForResult(Intent(requireContext().applicationContext, target).putExtras(bundle), requestCode)
@@ -134,7 +124,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         }
     }
 
-
     protected fun <T> startActivityWithArgument(target: Class<T>, key: String, value: Any) {
         val bundle = Bundle()
         when (value) {
@@ -145,7 +134,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         startActivity(target, bundle)
     }
 
-
     protected fun <T> startActivityAfterLogin(target: Class<T>, bundle: Bundle) {
         if (User.isLogon()) {
             startActivity(target, bundle)
@@ -153,7 +141,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
             startActivity(LoginActivity::class.java)
         }
     }
-
 
     protected fun onOnceClick(view: View): Boolean {
         if (clicked == null) {
@@ -188,7 +175,6 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         }
     }
 
-
     protected open fun showLoadingDialog() {
         if (loadingDialog == null) {
             loadingDialog = LoadingView.Builder(context).setCancelable(true).create()
@@ -198,10 +184,7 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
                 it.show()
             }
         }
-
-
     }
-
 
     protected open fun showLoadingDialog(cancelable: Boolean) {
         if (loadingDialog == null) {
@@ -222,13 +205,9 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
         }
     }
 
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     open fun onEventReceived(baseEvent: BaseEvent<*>) {
-
-
     }
-
 
     override fun showLoading() {
         showLoadingDialog()
@@ -237,6 +216,4 @@ abstract class BaseBottomSheetDialogFragment<T : BaseMvpPresenter> : BottomSheet
     override fun hideLoading() {
         dismissLoadingDialog()
     }
-
-
 }

@@ -26,7 +26,6 @@
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_13" />
 
-
     <RelativeLayout
         android:id="@+id/current_location_rl"
         android:layout_width="match_parent"
@@ -43,7 +42,6 @@
             android:layout_centerVertical="true"
             android:layout_marginEnd="@dimen/dp_12"
             android:src="@mipmap/ic_select_location" />
-
 
         <TextView
             android:id="@+id/location_tv"
@@ -65,9 +63,7 @@
             android:textColor="@color/blue_377BFF"
             android:textSize="@dimen/sp_14" />
 
-
     </RelativeLayout>
-
 
     <RelativeLayout
         android:layout_width="match_parent"

@@ -9,7 +9,6 @@ import io.reactivex.processors.PublishProcessor
  * 代替广播发送和接收消息
  */
 object RxBus {
-
     private val processor by lazy { PublishProcessor.create<Any>().toSerialized() }
 
     /**

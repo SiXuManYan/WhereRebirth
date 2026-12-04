@@ -12,29 +12,21 @@ import java.util.*
  *
  */
 class WorkTimeAdapter : BaseQuickAdapter<WorkTime, BaseViewHolder>(R.layout.item_year) {
-
-
     override fun convert(holder: BaseViewHolder, item: WorkTime) {
         val time_tv = holder.getView<CheckedTextView>(R.id.time_tv)
 
         time_tv.text = item.name
         time_tv.isChecked = item.isSelected
     }
-
-
 }
 
-
 class WorkTime {
-
     var name = ""
     var isSelected = false
     var monthIndex = 0
-
 }
 
 object WorkTimeUtil {
-
     /**
      * 获取所有月份
      */
@@ -49,7 +41,6 @@ object WorkTimeUtil {
                 this.monthIndex = index
             })
         }
-
 
         allMonth[0].isSelected = true
 
@@ -84,6 +75,4 @@ object WorkTimeUtil {
         val month = StringUtils.getStringArray(R.array.month)
         return month[nowMonth]
     }
-
-
 }

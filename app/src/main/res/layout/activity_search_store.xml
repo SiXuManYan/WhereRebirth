@@ -13,7 +13,6 @@
         android:layout_marginBottom="@dimen/dp_5"
         android:background="@color/white">
 
-
         <ImageView
             android:id="@+id/back_iv"
             android:layout_width="@dimen/dp_20"
@@ -58,7 +57,6 @@
 
         </LinearLayout>
 
-
         <ImageView
             android:id="@+id/cart_iv"
             android:layout_width="wrap_content"
@@ -72,12 +70,10 @@
 
     </RelativeLayout>
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:listitem="@layout/item_store_search" />
-
 
 </LinearLayout>

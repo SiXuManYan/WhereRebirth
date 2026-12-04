@@ -26,7 +26,6 @@ import android.graphics.RectF;
  * 每一个要显示的star由一个StarModel类来表示，它持有一个星星的坐标信息并完成相应的计算
  */
 public class StarModel {
-
     public static final float DEFAULT_THICKNESS = 0.5f;
     public static final float MIN_THICKNESS = 0.3f;
     public static final float MAX_THICKNESS = 0.9f;
@@ -84,11 +83,11 @@ public class StarModel {
      * NOTE: In the "Standard Coordinate".) , first vertex is for top corner, in clockwise order.
      */
     private static final float[] starVertexes = new float[]{
-            -0.9511f, 0.3090f,         // E (left)
-            0.0000f, 1.0000f,         // A (top vertex)
-            0.9511f, 0.3090f,         // B (right)
-            0.5878f, -0.8090f,        // C (bottom right)
-            -0.5878f, -0.8090f,        // D (bottom left)
+        -0.9511f, 0.3090f,         // E (left)
+        0.0000f, 1.0000f,         // A (top vertex)
+        0.9511f, 0.3090f,         // B (right)
+        0.5878f, -0.8090f,        // C (bottom right)
+        -0.5878f, -0.8090f,        // D (bottom left)
     };
 
     /**
@@ -97,7 +96,7 @@ public class StarModel {
      * NOTE: In the　"Standard Coordinate"
      */
     private static final float aspectRatio
-            = (starVertexes[3] - starVertexes[7]) / (starVertexes[4] - starVertexes[0]);
+        = (starVertexes[3] - starVertexes[7]) / (starVertexes[4] - starVertexes[0]);
 
     /**
      * firstVertex is vertex: E (very left one)

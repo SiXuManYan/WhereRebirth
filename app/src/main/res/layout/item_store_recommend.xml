@@ -27,7 +27,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
 
-
     <TextView
         android:id="@+id/location_tv"
         android:layout_width="match_parent"
@@ -45,7 +44,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_4"
         android:scrollbars="none">
-
 
         <LinearLayout
             android:id="@+id/tag_ll"
@@ -82,9 +80,7 @@
                 android:textSize="@dimen/sp_11"
                 tools:text="tang tang zka tang tang zka tang tang zka tang tang zka" />
 
-
         </LinearLayout>
     </HorizontalScrollView>
-
 
 </LinearLayout>

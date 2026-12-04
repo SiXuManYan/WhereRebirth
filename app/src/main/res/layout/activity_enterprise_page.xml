@@ -54,9 +54,7 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_arrow_filter_black" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/other_filter_ll"
@@ -79,7 +77,6 @@
                 android:textColor="@color/selector_black_blue"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/thirdArrowIv"
                 android:layout_width="@dimen/dp_8"
@@ -89,7 +86,6 @@
                 android:src="@mipmap/ic_arrow_filter_black" />
 
         </LinearLayout>
-
 
     </LinearLayout>
 
@@ -103,7 +99,6 @@
         android:paddingBottom="@dimen/dp_10"
         android:visibility="gone"
         tools:visibility="visible" />
-
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/mechanismRefresh"
@@ -128,7 +123,6 @@
         android:visibility="gone"
         tools:visibility="visible">
 
-
         <FrameLayout
             android:id="@+id/filter_content_sw"
             android:layout_width="match_parent"
@@ -141,7 +135,6 @@
                 android:layout_height="@dimen/dp_400"
                 android:background="@color/white"
                 android:orientation="horizontal">
-
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/first_category_rv"
@@ -163,9 +156,7 @@
                     tools:listitem="@layout/item_enterprise_category"
                     tools:visibility="visible" />
 
-
             </LinearLayout>
-
 
             <!-- 其他 -->
             <RadioGroup
@@ -189,7 +180,6 @@
                     android:textColor="@color/selector_black_blue"
                     android:textSize="@dimen/sp_13" />
 
-
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
@@ -199,7 +189,6 @@
                     android:button="@null"
                     android:paddingStart="@dimen/dp_16"
                     android:paddingEnd="@dimen/dp_16" />
-
 
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:id="@+id/distance_rb"
@@ -213,12 +202,9 @@
                     android:textColor="@color/selector_black_blue"
                     android:textSize="@dimen/sp_13" />
 
-
             </RadioGroup>
 
-
         </FrameLayout>
-
 
         <View
             android:id="@+id/dismiss_view"
@@ -228,6 +214,5 @@
             android:background="@color/grey_666666" />
 
     </LinearLayout>
-
 
 </RelativeLayout>

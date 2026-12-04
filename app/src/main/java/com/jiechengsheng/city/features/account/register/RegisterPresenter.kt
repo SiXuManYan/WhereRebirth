@@ -22,7 +22,6 @@ import com.jiechengsheng.city.utils.SPKey
  * Created by Wangsw  2021/1/29 16:51.
  */
 class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mView) {
-
     lateinit var context: Context
 
     /**
@@ -31,8 +30,13 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
      * @param verifyCode  验证码
      * @param countryCode 国家码
      */
-    fun register(account: String?, verifyCode: String?, countryCode: String?, password: String, passwordConfirm: String) {
-
+    fun register(
+        account: String?,
+        verifyCode: String?,
+        countryCode: String?,
+        password: String,
+        passwordConfirm: String
+    ) {
         if (FeaturesUtil.isWrongPhoneNumber(countryCode, account)) {
             return
         }
@@ -46,7 +50,6 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
 
         val inviteCode = SPUtils.getInstance().getString(SPKey.K_INVITE_CODE, null)
 
-
         val build = RegisterRequest().apply {
             phone = account
             verification_code = verifyCode
@@ -56,15 +59,9 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
         }
 
         requestApi(mRetrofit.register(build), object : BaseMvpObserver<LoginResponse>(mView) {
-
             override fun onSuccess(response: LoginResponse) {
-
                 handleRegisterSuccess(response.token)
-
-
             }
-
-
         })
     }
 
@@ -75,15 +72,12 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
         getUserInfo()
     }
 
-
     /**
      * 获取用户信息
      */
     private fun getUserInfo() {
-
         requestApi(mRetrofit.userInfo, object : BaseMvpObserver<UserInfoResponse>(mView) {
             override fun onSuccess(response: UserInfoResponse) {
-
                 // 邀请链接
                 SPUtils.getInstance().put(SPKey.K_INVITE_LINK, response.invite_link)
 
@@ -107,7 +101,6 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
                     .integral(response.integral)
                     .rongData(response.rongData).build()
 
-
                 val whereApp = Utils.getApp() as BaseApplication
                 whereApp.database.userDao().addUser(user)
                 User.update()
@@ -119,6 +112,4 @@ class RegisterPresenter(private val mView: RegisterView) : BaseMvpPresenter(mVie
             }
         })
     }
-
-
 }

@@ -11,24 +11,17 @@ import com.jiechengsheng.city.api.response.store.comment.StoreCommentDetail
  */
 
 interface StoreCommentDetailView : BaseMvpView {
-
     fun bingDetail(response: StoreCommentDetail)
 }
 
-
 class StoreCommentDetailPresenter(private var view: StoreCommentDetailView) : BaseMvpPresenter(view) {
-
-
     fun getStoreComment(orderId: Int) {
-
         requestApi(mRetrofit.storeCommentDetail(orderId), object : BaseMvpObserver<StoreCommentDetail>(view) {
-
             override fun onSuccess(response: StoreCommentDetail) {
                 view.bingDetail(response)
             }
         })
     }
-
 
     fun getMallComment(commentId: Int) {
         requestApi(mRetrofit.mallCommentDetail(commentId), object : BaseMvpObserver<StoreCommentDetail>(view) {
@@ -36,7 +29,5 @@ class StoreCommentDetailPresenter(private var view: StoreCommentDetailView) : Ba
                 view.bingDetail(response)
             }
         })
-
     }
-
 }

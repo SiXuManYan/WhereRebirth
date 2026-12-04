@@ -24,18 +24,16 @@ import org.greenrobot.eventbus.EventBus;
  * 第三方登录的新用户绑定手机号
  */
 public class BindPhoneActivity extends BaseMvpActivity<BindPhonePresenter> implements BindPhoneView {
-
-
     private ImageView password_rule_iv;
 
     private TextView
-            get_verify_tv,
-            country_tv;
+        get_verify_tv,
+        country_tv;
 
     private AppCompatEditText
-            phone_aet,
-            verify_code_aet,
-            password_aet;
+        phone_aet,
+        verify_code_aet,
+        password_aet;
 
     /**
      * 是否为密文
@@ -109,14 +107,13 @@ public class BindPhoneActivity extends BaseMvpActivity<BindPhonePresenter> imple
     private void onPasswordRuleClick(View view) {
         if (mIsCipherText) {
             // 切换至明文
-            FeaturesUtil.editOpen(password_aet, password_rule_iv,R.mipmap.ic_login_eye_open_gray);
+            FeaturesUtil.editOpen(password_aet, password_rule_iv, R.mipmap.ic_login_eye_open_gray);
         } else {
             // 切换至密文
-            FeaturesUtil.editDismiss(password_aet, password_rule_iv,R.mipmap.ic_login_eye_close_gray);
+            FeaturesUtil.editDismiss(password_aet, password_rule_iv, R.mipmap.ic_login_eye_close_gray);
         }
         mIsCipherText = !mIsCipherText;
     }
-
 
     /**
      * 选择国家开头
@@ -129,7 +126,6 @@ public class BindPhoneActivity extends BaseMvpActivity<BindPhonePresenter> imple
     }
 
     private void onBindClick(View view) {
-
         String account = phone_aet.getText().toString().trim();
         String verifyCode = verify_code_aet.getText().toString().trim();
         String password = password_aet.getText().toString().trim();
@@ -138,8 +134,6 @@ public class BindPhoneActivity extends BaseMvpActivity<BindPhonePresenter> imple
 
     @Override
     public void bindSuccess() {
-
-
         ToastUtils.showShort(R.string.login_success);
         EventBus.getDefault().post(new BaseEvent<>(EventCode.EVENT_LOGIN_SUCCESS));
         finish();

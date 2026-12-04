@@ -15,6 +15,7 @@ import java.util.List;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.shuyu.gsyvideoplayer.GSYVideoManager;
 
 /**

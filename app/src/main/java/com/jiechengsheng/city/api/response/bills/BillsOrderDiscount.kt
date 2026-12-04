@@ -13,20 +13,17 @@ class BillsOrderDiscount {
     var price = ""
 
     /** 折扣价格 */
-    var discounts_price  = ""
+    var discounts_price = ""
 
     /** 折扣描述 */
     var discount = ""
 
     /** 用户提示 */
-    var hint  :String ? = null
-
+    var hint: String? = null
 
     /** 优惠券id */
     var coupon_id = 0
 
     /** 优惠券金额 */
     var coupon_price = ""
-
-
 }

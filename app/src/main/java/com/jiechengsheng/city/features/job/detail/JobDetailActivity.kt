@@ -32,7 +32,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.utils.ShareUtil
 import com.jiechengsheng.city.utils.image.GlideRoundedCornersTransform
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityJobDetailBinding
 
 /**
@@ -40,9 +41,7 @@ import com.jiechengsheng.city.databinding.ActivityJobDetailBinding
  *  鑱屼綅璇︽儏
  */
 class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
-
     private lateinit var binding: ActivityJobDetailBinding
-
 
     var jobId = 0
     var isCollect = false
@@ -59,10 +58,8 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
 
     override fun getLayoutId() = R.layout.activity_job_detail
 
-
     companion object {
         fun navigation(context: Context, jobId: Int, fromJobHome: Boolean? = false) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, jobId)
 
@@ -80,7 +77,6 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
             context.startActivity(intent)
         }
     }
-
 
     override fun initView() {
         binding = ActivityJobDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -120,14 +116,12 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         binding.companyRv.setOnClickListener {
             CompanyActivity.navigation(this, jobId)
         }
-
     }
 
     override fun bindDetail(response: JobDetail) {
         binding.jobTitleTv.text = response.job_title
         binding.dutyTv.text = response.duty
         binding.jobRqTv.text = response.requirement
-
 
         binding.salaryTv.text = response.salary
         binding.cityTv.text = response.city
@@ -136,7 +130,6 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         isCollect = response.is_collect
         setLikeImage()
 
-
         if (response.is_send) {
             setSendSuccessUi()
         } else {
@@ -144,7 +137,6 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
             binding.applyTv.alpha = 1.0f
             binding.applyTv.isClickable = true
             binding.applyTv.setOnClickListener {
-
                 if (!User.isLogon()) {
                     startActivity(LoginActivity::class.java)
                     return@setOnClickListener
@@ -163,12 +155,17 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         }
 
         response.company_info?.let {
-            GlideUtil.load(this, it.logo, binding.logoIv, 24, GlideRoundedCornersTransform.CornerType.ALL, R.mipmap.ic_company_default_logo)
+            GlideUtil.load(
+                this,
+                it.logo,
+                binding.logoIv,
+                24,
+                GlideRoundedCornersTransform.CornerType.ALL,
+                R.mipmap.ic_company_default_logo
+            )
             binding.companyNameTv.text = it.company_title
             binding.companyDescTv.text = it.profile
         }
-
-
     }
 
     private fun setSendSuccessUi() {
@@ -176,7 +173,6 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         binding.applyTv.alpha = 0.5f
         binding.applyTv.isClickable = false
     }
-
 
     override fun sendSuccess(response: JsonElement) {
         ToastUtils.showShort(R.string.successful_delivery)
@@ -192,9 +188,7 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         } else {
             ToastUtils.showShort(R.string.cancel_collection_success)
         }
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -202,17 +196,16 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
             EventCode.EVENT_LOGIN_SUCCESS -> {
                 presenter.getData(jobId)
             }
+
             EventCode.EVENT_REFRESH_CV_PROFILE,
             EventCode.EVENT_REFRESH_CV_EXPERIENCE,
-            -> {
+                -> {
                 needRefreshForCv = true
             }
 
             else -> {}
         }
-
     }
-
 
     override fun onResume() {
         super.onResume()
@@ -220,22 +213,17 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
             presenter.getData(jobId)
             needRefreshForCv = false
         }
-
     }
 
-
     private fun setLikeImage() {
-
         binding.collectIv.setImageResource(
             if (isCollect) {
-
                 R.mipmap.ic_like_red_night
             } else {
                 R.mipmap.ic_like_normal_night
             }
         )
     }
-
 
     private fun showDegree() {
         val timeDialog = BottomSheetDialog(this)
@@ -254,18 +242,13 @@ class JobDetailActivity : BaseMvpActivity<JobDetailPresenter>(), JobDetailView {
         }
         timeDialog.show()
     }
-
-
 }
-
 
 interface JobDetailView : BaseMvpView {
     fun bindDetail(response: JobDetail)
     fun sendSuccess(response: JsonElement)
     fun collectionResult(result: Boolean)
-
 }
-
 
 class JobDetailPresenter(var view: JobDetailView) : BaseMvpPresenter(view) {
     fun getData(jobId: Int) {
@@ -273,16 +256,13 @@ class JobDetailPresenter(var view: JobDetailView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: JobDetail) {
                 view.bindDetail(response)
             }
-
         })
     }
-
 
     /**
      * 鍙戦€佺畝鍘?锛?鐢宠鑱屼綅
      */
     fun sendCV(jobId: Int) {
-
         val apply = JobSendCv().apply {
             job_id = jobId
         }
@@ -315,8 +295,6 @@ class JobDetailPresenter(var view: JobDetailView) : BaseMvpPresenter(view) {
                 }
             })
         }
-
-
     }
 
     fun mtjClickHomeJob(jobId: Int) {
@@ -325,10 +303,7 @@ class JobDetailPresenter(var view: JobDetailView) : BaseMvpPresenter(view) {
         }
         requestApi(mRetrofit.mtjClickHomeJob(apply), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
-
             }
         })
-
     }
-
 }

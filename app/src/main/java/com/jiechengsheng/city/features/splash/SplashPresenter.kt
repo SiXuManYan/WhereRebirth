@@ -15,7 +15,6 @@ import java.util.*
  * Created by Wangsw  2021/3/18 16:14.
  */
 class SplashPresenter(private val view: SplashView) : BaseMvpPresenter(view) {
-
     val yellowPageAllCategories: Unit
         get() {
             val categoryIds: MutableList<Int> = ArrayList()
@@ -28,9 +27,9 @@ class SplashPresenter(private val view: SplashView) : BaseMvpPresenter(view) {
             categoryIds.add(209)
             categoryIds.add(226)
 
-
-            requestApi(mRetrofit.getAllChildCategories(1, categoryIds.toString()),
-                object : BaseMvpObserver<List<CategoryResponse>>(view,false) {
+            requestApi(
+                mRetrofit.getAllChildCategories(1, categoryIds.toString()),
+                object : BaseMvpObserver<List<CategoryResponse>>(view, false) {
                     override fun onSuccess(response: List<CategoryResponse>) {
                         if (CacheUtil.needUpdateBySpKeyByLanguage(SPKey.K_YELLOW_PAGE_CATEGORIES) == "" && response.size > 0) {
                             CacheUtil.cacheWithCurrentTimeByLanguage(SPKey.K_YELLOW_PAGE_CATEGORIES, response)
@@ -39,13 +38,11 @@ class SplashPresenter(private val view: SplashView) : BaseMvpPresenter(view) {
                 })
         }
 
-
     /**
      * 获取剪切板中的邀请码
      */
     fun handleClipboard() {
-
-      //  邀请链接，H5剪切板中数据格式（json字符串）：{"whereCode": "code"}
+        //  邀请链接，H5剪切板中数据格式（json字符串）：{"whereCode": "code"}
         val inviteJson = ClipboardUtils.getText().toString()
         if (inviteJson.isBlank()) {
             return
@@ -57,9 +54,8 @@ class SplashPresenter(private val view: SplashView) : BaseMvpPresenter(view) {
             if (whereCode.isNullOrBlank()) {
                 return
             }
-            SPUtils.getInstance().put(SPKey.K_INVITE_CODE , whereCode)
+            SPUtils.getInstance().put(SPKey.K_INVITE_CODE, whereCode)
         } catch (e: JsonSyntaxException) {
-
         }
         ClipboardUtils.copyText("")
     }

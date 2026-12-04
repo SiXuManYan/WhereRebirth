@@ -21,19 +21,16 @@ import org.greenrobot.eventbus.EventBus;
  * 修改密码
  */
 public class ModifyPasswordActivity extends BaseMvpActivity<ModifyPasswordPresenter> implements ModifyPasswordView {
-
-
     private AppCompatEditText
-            old_password_aet,
-            new_password_aet;
+        old_password_aet,
+        new_password_aet;
     private ImageView
-            new_password_rule_iv;
+        new_password_rule_iv;
 
     /**
      * 是否为密文
      */
     private boolean mOldIsCipherText = true;
-
 
     @Override
     protected int getLayoutId() {
@@ -78,13 +75,11 @@ public class ModifyPasswordActivity extends BaseMvpActivity<ModifyPasswordPresen
         mOldIsCipherText = !mOldIsCipherText;
     }
 
-
     private void onConfirmClick(View view) {
         String oldPassword = old_password_aet.getText().toString().trim();
         String newPassword = new_password_aet.getText().toString().trim();
         presenter.modifyPassword(oldPassword, newPassword);
     }
-
 
     @Override
     public void modifyPasswordSuccess() {

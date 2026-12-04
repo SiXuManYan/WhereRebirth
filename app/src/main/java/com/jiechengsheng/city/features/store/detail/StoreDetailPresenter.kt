@@ -11,20 +11,15 @@ import com.jiechengsheng.city.api.response.store.StoreDetail
  *
  */
 class StoreDetailPresenter(val view: StoreDetailView) : BaseMvpPresenter(view) {
-
-
     fun getDetail(id: Int) {
-
         requestApi(mRetrofit.getStoreDetail(id), object : BaseMvpObserver<StoreDetail>(view) {
             override fun onSuccess(response: StoreDetail) {
                 view.bindDetail(response)
             }
-
         })
     }
 
     fun collection(shopId: Int) {
-
         val apply = MallShopCollection().apply {
             shop_id = shopId
         }
@@ -46,6 +41,5 @@ class StoreDetailPresenter(val view: StoreDetailView) : BaseMvpPresenter(view) {
                 view.changeCollection(false)
             }
         })
-
     }
 }

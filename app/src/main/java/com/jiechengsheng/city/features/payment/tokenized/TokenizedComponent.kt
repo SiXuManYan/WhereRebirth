@@ -13,18 +13,12 @@ import com.jiechengsheng.city.api.response.pay.PayCounterChannel
  */
 
 interface TokenizedView : BaseMvpView {
-
     fun bindBoundList(data: MutableList<PayCounterChannel>?)
     fun unBindSuccess()
 }
 
-class TokenizedPresenter(private var view: TokenizedView) :BaseMvpPresenter(view){
-
-
-
-
+class TokenizedPresenter(private var view: TokenizedView) : BaseMvpPresenter(view) {
     fun getBoundList() {
-
         requestApi(mRetrofit.boundChannel, object : BaseMvpObserver<ArrayList<PayCounterChannel>>(view) {
             override fun onSuccess(response: ArrayList<PayCounterChannel>?) {
                 view.bindBoundList(response?.toMutableList())
@@ -33,7 +27,6 @@ class TokenizedPresenter(private var view: TokenizedView) :BaseMvpPresenter(view
     }
 
     fun unbindToken(channelCode: String) {
-
         val apply = PayChannelUnbind().apply {
             channel_code = channelCode
         }
@@ -42,9 +35,6 @@ class TokenizedPresenter(private var view: TokenizedView) :BaseMvpPresenter(view
             override fun onSuccess(response: JsonElement?) {
                 view.unBindSuccess()
             }
-
         })
-
     }
-
 }

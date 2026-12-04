@@ -1,6 +1,5 @@
 <resources>
 
-
     <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -17,7 +16,6 @@
         <item name="android:windowAnimationStyle">@style/ActivityAnimation</item>
     </style>
 
-
     <!--界面切换动画 （从左至右）-->
     <style name="ActivityAnimation">
         <item name="android:activityOpenEnterAnimation">@anim/left_fade_in</item>
@@ -32,7 +30,6 @@
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowDisablePreview">true</item>
     </style>
-
 
     <style name="mangoAppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <!-- Customize your theme here. -->
@@ -86,7 +83,6 @@
         <attr name="tabLineOffset" format="dimension" />
     </declare-styleable>
 
-
     <style name="hotel_star_tv">
         <item name="android:layout_width">@dimen/dp_78</item>
         <item name="android:layout_height">@dimen/dp_32</item>
@@ -98,7 +94,6 @@
         <item name="android:selectable">true</item>
         <item name="android:focusable">true</item>
     </style>
-
 
     <style name="hotel_star_tv_2">
         <item name="android:layout_width">wrap_content</item>
@@ -113,7 +108,6 @@
         <item name="android:focusable">true</item>
     </style>
 
-
     <style name="day_of_week">
         <item name="android:layout_width">@dimen/dp_0</item>
         <item name="android:layout_weight">1</item>
@@ -122,7 +116,6 @@
         <item name="android:textSize">@dimen/sp_12</item>
         <item name="android:gravity">center</item>
     </style>
-
 
     <!--toolbar的右边menu的字体颜色和大小-->
 
@@ -157,7 +150,6 @@
 
     </style>
 
-
     <style name="MyDialogStyle">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowFrame">@null</item>
@@ -176,7 +168,6 @@
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowIsFloating">true</item>
     </style>
-
 
     <!--dialog动画-->
     <style name="dialog_animation">
@@ -204,14 +195,12 @@
         <item name="android:backgroundDimEnabled">true</item>
     </style>
 
-
     <!-- BottomSheetDialog 不遮挡键盘  -->
     <style name="bottom_sheet_edit" parent="Theme.Design.Light.BottomSheetDialog">
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
-
 
     <style name="CustomBottomSheetDialogThemeLight" parent="Theme.Design.Light.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/CustomBottomSheetStyleLight</item>
@@ -225,7 +214,6 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowSoftInputMode">adjustPan</item>
     </style>
-
 
     <!--dialog默认-->
     <style name="Dialog" parent="@android:style/Theme.Dialog">
@@ -246,7 +234,6 @@
         <!--显示区域以外是否使用黑色半透明背景-->
         <item name="android:backgroundDimEnabled">true</item>
     </style>
-
 
     <!--dialog Light-->
     <style name="DialogLight" parent="@android:style/Theme.Dialog">
@@ -274,7 +261,6 @@
         <item name="android:windowExitAnimation">@anim/fade_out_to_bottom</item>
     </style>
 
-
     <style name="CommonBottomDialogStyle" parent="@android:style/Theme.Dialog">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
@@ -289,7 +275,6 @@
         <item name="android:windowFrame">@null</item>
         <item name="android:windowAnimationStyle">@style/CommonBottomDialogAnim</item>
 
-
     </style>
 
     <style name="CommonBottomDialogAnim" parent="android:Animation">
@@ -297,12 +282,10 @@
         <item name="android:windowExitAnimation">@anim/slide_out_to_bottom</item>
     </style>
 
-
     <style name="GrayDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
         <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonBlack</item>
     </style>
-
 
     <style name="JobAlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">
         <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
@@ -324,7 +307,6 @@
         <item name="android:textAllCaps">false</item>
     </style>
 
-
     <!-- Theme.AppCompat.Light is not a dialog theme -->
     <style name="DatePickerDialogTheme" parent="Theme.AppCompat.Light.Dialog">
         <item name="colorAccent">@color/color_1c1380</item>
@@ -341,7 +323,6 @@
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
-
     <style name="backContentDescription">
         <item name="contentDescription">@string/back</item>
     </style>
@@ -353,9 +334,9 @@
     <style name="filterContentDescription">
         <item name="contentDescription">@string/filter</item>
     </style>
+
     <style name="messageContentDescription">
         <item name="contentDescription">@string/message_center</item>
     </style>
-
 
 </resources>

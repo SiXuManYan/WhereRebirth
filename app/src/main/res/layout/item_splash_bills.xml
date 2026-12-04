@@ -7,13 +7,11 @@
     android:gravity="center_horizontal"
     android:orientation="vertical">
 
-
     <ImageView
         android:id="@+id/bg_iv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
         tools:src="@mipmap/ic_bills_guide_00_all_cn" />
-
 
 </LinearLayout>

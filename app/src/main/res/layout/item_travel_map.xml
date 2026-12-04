@@ -10,7 +10,6 @@
     android:paddingTop="@dimen/dp_0"
     android:paddingBottom="@dimen/dp_4">
 
-
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -21,7 +20,6 @@
             android:layout_height="@dimen/dp_153"
             android:scaleType="centerCrop"
             tools:src="@tools:sample/backgrounds/scenic[11]" />
-
 
         <TextView
             android:layout_width="wrap_content"
@@ -37,7 +35,6 @@
 
     </FrameLayout>
 
-
     <TextView
         android:id="@+id/title_tv"
         android:layout_width="match_parent"
@@ -49,7 +46,6 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
-
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -98,16 +94,11 @@
             tools:text="@string/distance_format" />
     </RelativeLayout>
 
-
-
-
-
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/dp_4"
         android:scrollbars="none">
-
 
         <LinearLayout
             android:id="@+id/tag_ll"
@@ -128,6 +119,5 @@
 
         </LinearLayout>
     </HorizontalScrollView>
-
 
 </LinearLayout>

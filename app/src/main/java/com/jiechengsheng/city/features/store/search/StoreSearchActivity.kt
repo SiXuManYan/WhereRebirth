@@ -16,15 +16,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.store.detail.StoreDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivitySearchStoreBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/6/4 15:58.
  * 商城搜索
  */
-class StoreSearchActivity : BaseMvpActivity<StoreSearchPresenter>(), StoreSearchView, OnLoadMoreListener, OnItemChildClickListener {
-
+class StoreSearchActivity : BaseMvpActivity<StoreSearchPresenter>(), StoreSearchView, OnLoadMoreListener,
+    OnItemChildClickListener {
     private lateinit var binding: ActivitySearchStoreBinding
 
     lateinit var mAdapter: StoreSearchAdapter
@@ -59,16 +61,19 @@ class StoreSearchActivity : BaseMvpActivity<StoreSearchPresenter>(), StoreSearch
             setOnLoadMoreListener(this@StoreSearchActivity)
             isAutoLoadMore = true
             isEnableLoadMoreIfNotFullPage = true
-
         }
 
         binding.recyclerView.apply {
             adapter = mAdapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f),
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f),
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
     }
 
@@ -120,10 +125,9 @@ class StoreSearchActivity : BaseMvpActivity<StoreSearchPresenter>(), StoreSearch
                     putInt(Constant.PARAM_ID, data.id)
                 })
             }
+
             else -> {
             }
         }
     }
-
-
 }

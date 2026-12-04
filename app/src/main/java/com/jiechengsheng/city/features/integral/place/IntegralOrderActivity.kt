@@ -23,19 +23,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.address.AddressActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityIntegralPlaceOrderBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2022/9/23 14:21.
  * 优惠券下单
  */
 class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), IntegralOrderView {
-
     private lateinit var binding: ActivityIntegralPlaceOrderBinding
-
 
     var goodId = 0
     var title = ""
@@ -52,9 +50,7 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
 
     override fun getLayoutId() = R.layout.activity_integral_place_order
 
-
     companion object {
-
         /**
          *       1：商品 其他：优惠券
          */
@@ -62,7 +58,6 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
             context: Context, goodId: Int, title: String,
             image: String, price: String, couponType: Int,
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, goodId)
                 putString(Constant.PARAM_TITLE, title)
@@ -81,7 +76,6 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
         }
     }
 
-
     /** 处理选择地址 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) {
@@ -96,11 +90,11 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
             } else {
                 getString(R.string.lady)
             }
-            binding.addressNameTv.text = getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
+            binding.addressNameTv.text =
+                getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
             binding.phoneTv.text = selectData.contact_number
         }
     }
-
 
     override fun initView() {
         binding = ActivityIntegralPlaceOrderBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -130,16 +124,19 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
         GlideUtil.load(this, image, binding.goodIv)
         binding.goodNameTv.text = title
         binding.payableTv.text = getString(R.string.points_format, price)
-
     }
 
     override fun bindListener() {
         binding.selectAddressRl.setOnClickListener {
-            searchLauncher.launch(Intent(this, AddressActivity::class.java).putExtra(Constant.PARAM_HANDLE_SELECT, true))
+            searchLauncher.launch(
+                Intent(this, AddressActivity::class.java).putExtra(
+                    Constant.PARAM_HANDLE_SELECT,
+                    true
+                )
+            )
         }
 
         binding.confirmTv.setOnClickListener {
-
             if (couponType == 1 && mSelectAddressData == null) {
                 ToastUtils.showShort(R.string.choose_shipping_address)
                 return@setOnClickListener
@@ -153,9 +150,7 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
         finish()
     }
 
-
     private fun showDialog() {
-
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         val inflater = LayoutInflater.from(this)
         val view: View = inflater.inflate(R.layout.dialog_integral_place_order, null)
@@ -183,7 +178,6 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
         }
 
         confirmTv.setOnClickListener {
-
             var addressId: String? = null
             mSelectAddressData?.let {
                 addressId = it.id
@@ -192,7 +186,5 @@ class IntegralOrderActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integra
             presenter.makeOrder(goodId, addressId)
             alertDialog.dismiss()
         }
-
     }
-
 }

@@ -4,7 +4,6 @@ public class ErrorResponse {
     public int errCode;
     public String errMsg;
 
-
     public int getErrCode() {
         return errCode;
     }

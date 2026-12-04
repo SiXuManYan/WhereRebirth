@@ -20,11 +20,9 @@ import com.jiechengsheng.city.utils.GlideUtil
  * Created by Wangsw  2021/6/7 15:55.
  * 商城搜索结果
  */
-class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.layout.item_store_search), LoadMoreModule {
-
-
+class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.layout.item_store_search),
+    LoadMoreModule {
     override fun convert(holder: BaseViewHolder, item: StoreRecommend) {
-
         val avatar_iv = holder.getView<ImageView>(R.id.avatar_iv)
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         val tag_ll = holder.getView<LinearLayout>(R.id.tag_ll)
@@ -44,7 +42,10 @@ class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.la
         tag_ll.removeAllViews()
         item.tags.forEach {
             val params =
-                LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
                     marginEnd = SizeUtils.dp2px(2f)
                 }
             val textView = TextView(context).apply {
@@ -61,27 +62,22 @@ class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.la
 
         // child
         bindChild(holder, item)
-
-
     }
 
     private fun bindChild(holder: BaseViewHolder, item: StoreRecommend) {
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
         child_container_ll.removeAllViews()
 
-
         item.goods.forEachIndexed { index, it ->
 
             val child = LayoutInflater.from(context).inflate(R.layout.item_store_search_child, null)
             child_container_ll.addView(child)
-
 
             val child_ll = child.findViewById<LinearLayout>(R.id.child_ll)
             val image_iv = child.findViewById<ImageView>(R.id.image_iv)
             val good_title_tv = child.findViewById<TextView>(R.id.good_title_tv)
             val now_price_tv = child.findViewById<TextView>(R.id.now_price_tv)
             val old_price_tv = child.findViewById<TextView>(R.id.old_price_tv)
-
 
             // 边距
             val layoutParams = child_ll.layoutParams as LinearLayout.LayoutParams
@@ -105,7 +101,6 @@ class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.la
             val builder = SpanUtils().append(oldPrice).setStrikethrough().create()
             old_price_tv.text = builder
 
-
             val goodId = it.id
 //            child.setOnClickListener {
 //
@@ -116,9 +111,6 @@ class StoreSearchAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.la
 //                context.startActivity(intent)
 //
 //            }
-
         }
-
-
     }
 }

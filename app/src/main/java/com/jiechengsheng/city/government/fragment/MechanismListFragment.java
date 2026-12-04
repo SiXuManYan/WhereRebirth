@@ -47,7 +47,6 @@ import io.reactivex.annotations.NonNull;
  * create by zyf on 2020/12/28 9:07 PM
  */
 public class MechanismListFragment extends BaseFragment implements OnLoadMoreListener {
-
     private SwipeRefreshLayout mSwipeLayout;
     private RecyclerView mRecycler;
     private RadioGroup mRadioGroup;
@@ -79,7 +78,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
 
     private EmptyView emptyView;
 
-
     private int page = Constant.DEFAULT_FIRST_PAGE;
 
     /**
@@ -89,7 +87,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
     private Integer recommend = 1;
 
     private boolean needRefresh = false;
-
 
     public static MechanismListFragment newInstance(CategoryResponse category) {
         Bundle args = new Bundle();
@@ -116,15 +113,12 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
             eventBus.register(this);
         }
 
-
         mSwipeLayout = view.findViewById(R.id.mechanismRefresh);
         mRecycler = view.findViewById(R.id.mechanismRecycler);
         mRecycler.setLayoutManager(new LinearLayoutManager(getContext()));
         mRadioGroup = view.findViewById(R.id.mechanismRadioGroup);
         mHScrollView = view.findViewById(R.id.radioScroll);
         mHScrollView.setVisibility(View.GONE);
-
-
     }
 
     @Override
@@ -134,7 +128,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
         if (eventBus.isRegistered(this)) {
             eventBus.unregister(this);
         }
-
     }
 
     @Override
@@ -145,7 +138,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
         emptyView.showEmptyDefault();
         addEmptyList(emptyView);
 
-
         mAdapter = new MechanismAdapter();
         mAdapter.setEmptyView(emptyView);
         BaseLoadMoreModule loadMoreModule = mAdapter.getLoadMoreModule();
@@ -155,7 +147,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
 
         mRecycler.setAdapter(mAdapter);
         mRecycler.addItemDecoration(new DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0));
-
 
         mChildCategories = new ArrayList<>();
 
@@ -187,7 +178,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
             mIsDataLoaded = true;
         }
     }
-
 
     /**
      * 获得当前分类下的子分类
@@ -222,7 +212,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
                         temp.setPadding(allRadio.getPaddingLeft(), allRadio.getPaddingTop(), allRadio.getPaddingRight(), allRadio.getPaddingBottom());
                         mRadioGroup.addView(temp, mRadioGroup.getChildCount());
                     }
-
                 } else {
                     mHScrollView.setVisibility(View.GONE);
                 }
@@ -272,8 +261,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
                         loadMoreModule.loadMoreComplete();
                     }
                 }
-
-
             }
         });
     }
@@ -290,7 +277,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
         Bundle b = new Bundle();
         b.putInt(PARAM_ID, mechanismId);
         startActivity(MechanismActivity.class, b);
-
     }
 
     /**
@@ -319,7 +305,6 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
                 }
             }
         }
-
     }
 
     private void onSwipeRefresh() {
@@ -341,9 +326,7 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
         if (baseEvent.code == EventCode.EVENT_REFRESH_CONVENIENCE_CHILD) {
-
             int newRecommend = (int) baseEvent.data;
 
             if (recommend != newRecommend) {
@@ -353,11 +336,8 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
                     onSwipeRefresh();
                 }
             }
-
         }
-
     }
-
 
     @Override
     public void setUserVisibleHint(boolean isVisibleToUser) {
@@ -366,6 +346,4 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
             onSwipeRefresh();
         }
     }
-
 }
-

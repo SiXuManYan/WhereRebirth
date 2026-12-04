@@ -17,7 +17,6 @@
         android:scaleType="centerCrop"
         tools:src="@tools:sample/avatars" />
 
-
     <TextView
         android:id="@+id/dish_name_tv"
         android:layout_width="match_parent"
@@ -43,7 +42,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="已售1234" />
 
-
     <TextView
         android:id="@+id/now_price_tv"
         android:layout_width="wrap_content"
@@ -67,7 +65,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="$1000.00" />
 
-
     <!-- 2022-08-05 隐藏美食下单 -->
     <TextView
         android:id="@+id/buy_tv"
@@ -83,6 +80,5 @@
         android:text="@string/panic_buying"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_13" />
-
 
 </RelativeLayout>

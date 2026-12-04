@@ -12,7 +12,6 @@
         android:layout_height="@dimen/dp_44"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <EditText
         android:id="@+id/et_search"
         android:layout_width="@dimen/dp_0"
@@ -32,7 +31,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/topBg"
         tools:ignore="RtlSymmetry" />
-
 
     <TextView
         android:id="@+id/tv_cancel"
@@ -62,7 +60,6 @@
         android:background="@color/grey_F5F5F5"
         app:layout_constraintTop_toBottomOf="@id/topBg" />
 
-
     <TextView
         android:id="@+id/historySearchPrompt"
         android:layout_width="wrap_content"
@@ -90,7 +87,6 @@
         android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/historySearchPrompt" />
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_searchhistory1"
@@ -137,7 +133,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/rv_searchhot" />
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_searchrecommend"
         android:layout_width="match_parent"
@@ -146,6 +141,5 @@
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/line1" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -13,12 +13,10 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class CategoryChildAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_category_child) {
-
-
     override fun convert(holder: BaseViewHolder, item: Category) {
         val imageIv = holder.getView<ImageView>(R.id.image_iv)
         val content_tv = holder.getView<TextView>(R.id.content_tv)
-        GlideUtil.load(context,item.icon,imageIv)
+        GlideUtil.load(context, item.icon, imageIv)
         content_tv.text = item.name
     }
 }

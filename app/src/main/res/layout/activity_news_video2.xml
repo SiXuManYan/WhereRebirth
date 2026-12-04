@@ -33,7 +33,6 @@
             android:layout_height="match_parent"
             android:orientation="vertical">
 
-
             <TextView
                 android:id="@+id/newsTitleTv"
                 android:layout_width="match_parent"
@@ -46,7 +45,6 @@
                 android:textSize="@dimen/sp_18"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="asdaasdasdasdasdsadasdasd" />
-
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -64,7 +62,6 @@
                     android:scaleType="centerCrop"
                     tools:src="@tools:sample/backgrounds/scenic" />
 
-
                 <RelativeLayout
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/dp_40"
@@ -72,7 +69,6 @@
                     android:layout_marginStart="@dimen/dp_5"
                     android:layout_toEndOf="@+id/authorIcon"
                     android:orientation="vertical">
-
 
                     <TextView
                         android:id="@+id/authorNameTv"
@@ -94,7 +90,6 @@
 
                 </RelativeLayout>
 
-
                 <TextView
                     android:id="@+id/toFollowTv"
                     android:layout_width="@dimen/dp_89"
@@ -107,9 +102,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/sp_14" />
 
-
             </RelativeLayout>
-
 
             <WebView
                 android:id="@+id/webView"
@@ -125,6 +118,5 @@
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </RelativeLayout>

@@ -9,8 +9,6 @@ import java.util.List;
  * create by zyf on 2021/1/10 10:52 上午
  */
 public class PageResponse<T> {
-
-
     /**
      * current_page : 1
      * first_page_url : https://api.jcstest.com/commonapi/v2/integrals?page=1

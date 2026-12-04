@@ -17,7 +17,6 @@ class OrderListResponse : MultiItemEntity {
     override val itemType: Int
         get() = order_type
 
-
     /**
      * 订单号
      */
@@ -61,11 +60,9 @@ class OrderListResponse : MultiItemEntity {
     /** mall estore商城 商品总数*/
     var num = 0
 
-
     var pay_time = 0L
 
     var wl_url = ""
-
 
     companion object {
         /**

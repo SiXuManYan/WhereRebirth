@@ -45,16 +45,11 @@ interface MallDetailView : BaseMvpView {
 }
 
 class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(view) {
-
     fun getDetail(goodId: Int) {
-
         requestApi(mRetrofit.getMallGoodDetail(goodId), object : BaseMvpObserver<MallGoodDetail>(view) {
             override fun onSuccess(response: MallGoodDetail) {
                 response.specs.forEach {
                     it.nativeSpecsValues.addAll(it.specs.values)
-
-
-
                 }
                 view.bindDetail(response)
 
@@ -83,7 +78,6 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
                     specs.add(apply)
                 }
 
-
                 val product = Product().apply {
                     id = response.id
                     title = response.title
@@ -94,12 +88,10 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
                     stock = response.stock
                     skus.addAll(specs)
                 }
-                view.bindSkuProduct(product , response.attribute_list)
-
+                view.bindSkuProduct(product, response.attribute_list)
             }
         })
     }
-
 
     fun collection(goodId: Int) {
         val request = MallCollection().apply {
@@ -126,7 +118,6 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
         })
     }
 
-
     fun addCart(goodId: Int, goodNumber: Int, specsId: Int) {
         val apply = MallAddCart().apply {
             good_id = goodId
@@ -138,13 +129,10 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
                 getCartCount()
                 ToastUtils.showShort("add success")
             }
-
         })
     }
 
-
     fun getSelectedData(mData: MallGoodDetail, mallSpecs: MallSpecs, goodNumber: Int): ArrayList<MallCartGroup> {
-
         val selectData: ArrayList<MallCartGroup> = ArrayList()
 
         val goodInfo = MallGoodInfo().apply {
@@ -178,7 +166,6 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
         return selectData
     }
 
-
     fun getCartCount() {
         if (!User.isLogon()) {
             return
@@ -189,7 +176,6 @@ class MallDetailPresenter(private var view: MallDetailView) : BaseMvpPresenter(v
             }
         })
     }
-
 }
 
 class ImageGetter(
@@ -197,16 +183,13 @@ class ImageGetter(
     private val res: Resources,
     private val htmlTextView: TextView,
 ) : Html.ImageGetter {
-
     // Function needs to overridden when extending [Html.ImageGetter] , which will download the image
     override fun getDrawable(url: String): Drawable {
-
         val holder = BitmapDrawablePlaceHolder(res, null)
 
         // Coroutine Scope to download image in Background
         GlobalScope.launch(Dispatchers.IO) {
             runCatching {
-
                 val bitmap = Glide.with(context).asBitmap().load(url).submit().get()
 
                 val drawable = BitmapDrawable(res, bitmap)
@@ -247,23 +230,19 @@ class ImageGetter(
     fun getScreenWidth() =
         Resources.getSystem().displayMetrics.widthPixels
 }
-
 
 class ImageGetter2(
     private var context: Context,
     private val res: Resources,
     private val htmlTextView: TextView,
 ) : Html.ImageGetter {
-
     // Function needs to overridden when extending [Html.ImageGetter] , which will download the image
     override fun getDrawable(url: String): Drawable {
-
         val holder = BitmapDrawablePlaceHolder(res, null)
 
         // Coroutine Scope to download image in Background
         GlobalScope.launch(Dispatchers.IO) {
             runCatching {
-
                 val bitmap = Glide.with(context).asBitmap().load(url).submit().get()
 
                 val drawable = BitmapDrawable(res, bitmap)
@@ -304,7 +283,6 @@ class ImageGetter2(
     fun getScreenWidth() =
         Resources.getSystem().displayMetrics.widthPixels
 }
-
 
 class QuoteSpanClass(
     private val backgroundColor: Int,
@@ -312,7 +290,6 @@ class QuoteSpanClass(
     private val stripeWidth: Float,
     private val gap: Float,
 ) : LeadingMarginSpan, LineBackgroundSpan {
-
     // Margin for the block quote tag
     override fun getLeadingMargin(first: Boolean): Int {
         return (stripeWidth + gap).toInt()
@@ -333,7 +310,6 @@ class QuoteSpanClass(
         first: Boolean,
         layout: Layout,
     ) {
-
         val style = p.style
         val paintColor = p.color
         p.style = Paint.Style.FILL

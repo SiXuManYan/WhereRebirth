@@ -11,19 +11,14 @@ import com.jiechengsheng.city.api.response.integral.IntegralGoodDetail
  */
 interface IntegralDetailView : BaseMvpView {
     fun bindDetail(response: IntegralGoodDetail)
-
 }
 
 class IntegralDetailPresenter(private var view: IntegralDetailView) : BaseMvpPresenter(view) {
-
     fun getData(goodId: Int) {
-
-        requestApi(mRetrofit.getIntegralGoodDetail(goodId),object :BaseMvpObserver<IntegralGoodDetail>(view){
+        requestApi(mRetrofit.getIntegralGoodDetail(goodId), object : BaseMvpObserver<IntegralGoodDetail>(view) {
             override fun onSuccess(response: IntegralGoodDetail) {
                 view.bindDetail(response)
             }
-
         })
     }
-
 }

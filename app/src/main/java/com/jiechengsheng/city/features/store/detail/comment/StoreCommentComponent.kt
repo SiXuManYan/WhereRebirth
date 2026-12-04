@@ -12,19 +12,14 @@ import com.jiechengsheng.city.api.response.store.comment.StoreCommentCount
 
 interface StoreCommentListView : BaseMvpView {
     fun bindCount(response: StoreCommentCount)
-
 }
 
 class StoreCommentListPresenter(private var view: StoreCommentListView) : BaseMvpPresenter(view) {
-
     fun getCount(shopId: Int) {
-
         requestApi(mRetrofit.getStoreCommentCount(shopId), object : BaseMvpObserver<StoreCommentCount>(view) {
             override fun onSuccess(response: StoreCommentCount) {
                 view.bindCount(response)
             }
-
         })
     }
 }
-

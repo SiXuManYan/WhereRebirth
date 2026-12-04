@@ -31,79 +31,66 @@ interface ShopRecommendView : BaseMvpView {
 }
 
 class ShopRecommendPresenter(private var view: ShopRecommendView) : BaseMvpPresenter(view) {
-
     /** 获取商户优惠券 */
     fun requestShopCoupon(shopId: Int) {
-
         requestApi(mRetrofit.mallShopCoupon(shopId), object : BaseMvpObserver<ArrayList<Coupon>>(view) {
-
             override fun onSuccess(response: ArrayList<Coupon>) {
                 response.forEach {
                     it.nativeListType = Coupon.TYPE_FOR_SHOP_HOME_PAGE
                 }
                 view.bindCoupon(response.toMutableList())
             }
-
         })
     }
 
-
     /** 领取商户优惠券 */
     fun getShopCoupon(couponId: Int, couponType: Int) {
-
         requestApi(mRetrofit.getCoupon(couponId, couponType), object : BaseMvpObserver<GetCouponResult>(view) {
             override fun onSuccess(response: GetCouponResult) {
                 view.getCouponResult(response.message)
             }
-
         })
     }
-
 
     fun getRecommend(shopId: Int) {
+        requestApi(
+            mRetrofit.recommendMallShop(shopId),
+            object : BaseMvpObserver<ArrayList<ArrayList<MallShopRecommend>>>(view) {
+                override fun onSuccess(response: ArrayList<ArrayList<MallShopRecommend>>) {
+                    val headerData = ArrayList<ShopRecommend>()
 
-        requestApi(mRetrofit.recommendMallShop(shopId), object : BaseMvpObserver<ArrayList<ArrayList<MallShopRecommend>>>(view) {
-
-            override fun onSuccess(response: ArrayList<ArrayList<MallShopRecommend>>) {
-
-                val headerData = ArrayList<ShopRecommend>()
-
-                response.forEachIndexed { index, arrayList ->
-                    val apply = ShopRecommend().apply {
-                        recommend.addAll(arrayList)
+                    response.forEachIndexed { index, arrayList ->
+                        val apply = ShopRecommend().apply {
+                            recommend.addAll(arrayList)
+                        }
+                        headerData.add(apply)
                     }
-                    headerData.add(apply)
+                    view.bindRecommend(headerData)
                 }
-                view.bindRecommend(headerData)
-
-            }
-
-        })
+            })
     }
-
 
     fun getMallList(request: MallGoodListRequest) {
-        requestApi(mRetrofit.getMallGoodList(
-            request.page,
-            request.order?.name,
-            request.title,
-            request.categoryId,
-            request.startPrice,
-            request.endPrice,
-            request.sold?.name,
-            request.shopId,
-            request.shop_categoryId,
-            request.recommend,
-            request.coupon_id
-        ), object : BaseMvpObserver<PageResponse<MallGood>>(view, request.page) {
-            override fun onSuccess(response: PageResponse<MallGood>) {
-                val isLastPage = response.lastPage == request.page
-                val data = response.data
+        requestApi(
+            mRetrofit.getMallGoodList(
+                request.page,
+                request.order?.name,
+                request.title,
+                request.categoryId,
+                request.startPrice,
+                request.endPrice,
+                request.sold?.name,
+                request.shopId,
+                request.shop_categoryId,
+                request.recommend,
+                request.coupon_id
+            ), object : BaseMvpObserver<PageResponse<MallGood>>(view, request.page) {
+                override fun onSuccess(response: PageResponse<MallGood>) {
+                    val isLastPage = response.lastPage == request.page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-
-            }
-        })
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
 }

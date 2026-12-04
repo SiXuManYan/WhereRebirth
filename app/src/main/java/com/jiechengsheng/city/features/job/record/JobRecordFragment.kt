@@ -14,7 +14,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.utils.Constant
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
-import org.greenrobot.eventbus.ThreadMode
+import org.greenrobot.eventbus.ThreadMode
+
 import com.jiechengsheng.city.databinding.FragmentJobApplyBinding
 
 /**
@@ -22,11 +23,11 @@ import com.jiechengsheng.city.databinding.FragmentJobApplyBinding
  * 职位申请与面试邀约
  */
 class JobRecordFragment : BaseFragment() {
-
     private var _binding: FragmentJobApplyBinding? = null
     private val binding get() = _binding!!
 
-     val TAB_TITLES = arrayOf(StringUtils.getString(R.string.job_applied), StringUtils.getString(R.string.job_interviews))
+    val TAB_TITLES =
+        arrayOf(StringUtils.getString(R.string.job_applied), StringUtils.getString(R.string.job_interviews))
 
     private var isFromNotice = false
 
@@ -40,7 +41,6 @@ class JobRecordFragment : BaseFragment() {
         }
     }
 
-
     override fun onDestroy() {
         super.onDestroy()
         val eventBus = EventBus.getDefault()
@@ -51,8 +51,8 @@ class JobRecordFragment : BaseFragment() {
 
     override fun initView(view: View?) {
         _binding = FragmentJobApplyBinding.bind(requireNotNull(view))
-         arguments?.let {
-             isFromNotice = it.getBoolean(Constant.PARAM_FROM_NOTICE , false)
+        arguments?.let {
+            isFromNotice = it.getBoolean(Constant.PARAM_FROM_NOTICE, false)
         }
 
         binding.pager.offscreenPageLimit = TAB_TITLES.size
@@ -61,7 +61,7 @@ class JobRecordFragment : BaseFragment() {
         binding.tabsType.setViewPager(binding.pager, TAB_TITLES);
     }
 
-    override fun initData(){
+    override fun initData() {
         if (isFromNotice) {
             binding.tabsType.currentTab = 1
         }
@@ -72,14 +72,11 @@ class JobRecordFragment : BaseFragment() {
         _binding = null
     }
 
-    
-
     override fun bindListener() {
         binding.backIv.setOnClickListener {
             activity?.finish()
         }
     }
-
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onEventReceived(baseEvent: BaseEvent<*>) {
@@ -87,15 +84,13 @@ class JobRecordFragment : BaseFragment() {
             EventCode.EVENT_NAVIGATION_TO_JOB_INTERVIEWS -> {
                 binding.tabsType.currentTab = 1
             }
+
             else -> {}
         }
     }
 
-
     private class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getItem(position: Int): Fragment {
-
             var type = 0
             if (position == 0) type = Job.REQUEST_APPLIED
             if (position == 1) type = Job.REQUEST_INTERVIEWS
@@ -112,5 +107,4 @@ class JobRecordFragment : BaseFragment() {
             return 2
         }
     }
-
 }

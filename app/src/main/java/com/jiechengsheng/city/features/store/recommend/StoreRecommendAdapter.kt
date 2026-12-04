@@ -17,16 +17,13 @@ import com.jiechengsheng.city.utils.GlideUtil
  * Created by Wangsw  2021/6/1 16:09.
  *
  */
-class StoreRecommendAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.layout.item_store_recommend), LoadMoreModule {
-
-
+class StoreRecommendAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R.layout.item_store_recommend),
+    LoadMoreModule {
     override fun convert(holder: BaseViewHolder, item: StoreRecommend) {
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         val tag_ll = holder.getView<LinearLayout>(R.id.tag_ll)
         val location_tv = holder.getView<TextView>(R.id.location_tv)
-
 
         item.images.forEachIndexed { index, url ->
             if (index == 0) {
@@ -53,7 +50,5 @@ class StoreRecommendAdapter : BaseQuickAdapter<StoreRecommend, BaseViewHolder>(R
             }
             tag_ll.addView(textView)
         }
-
-
     }
 }

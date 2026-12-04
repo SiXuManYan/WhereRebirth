@@ -25,8 +25,6 @@ import com.jiechengsheng.city.widget.list.DividerDecoration
  * 美食购物车、美食提交订单
  */
 class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, BaseViewHolder>(), LoadMoreModule {
-
-
     init {
         addItemType(ShoppingCartResponse.CONTENT_TYPE_COMMON, R.layout.item_shopping_cart)
         addItemType(ShoppingCartResponse.CONTENT_TYPE_COMMIT, R.layout.item_shopping_cart_for_commit)
@@ -38,10 +36,8 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
     /** 选中全部监听 */
     var onUserSelectListener: OnUserSelectListener? = null
 
-
     /** 选中全部、子view选中监听 */
     interface OnUserSelectListener {
-
         /** 选中了item的标题 */
         fun onTitleSelectClick(isSelected: Boolean)
 
@@ -50,7 +46,6 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
     }
 
     override fun convert(holder: BaseViewHolder, item: ShoppingCartResponse) {
-
         when (holder.itemViewType) {
             ShoppingCartResponse.CONTENT_TYPE_COMMON -> {
                 bindTitleItem(holder, item)
@@ -62,11 +57,9 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
                 bindProductItem(holder, item)
 
                 bindItemTotalPrice(holder, item)
-
             }
         }
     }
-
 
     /**
      * 标题
@@ -81,7 +74,6 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
 
         holder.setText(R.id.name_tv, data.restaurant_name)
     }
-
 
     /**
      * 菜品
@@ -105,12 +97,10 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
         return childAdapter
     }
 
-
     /**
      * 处理选择菜品
      */
     private fun bindProductItemAndHandleSelect(holder: BaseViewHolder, data: ShoppingCartResponse) {
-
         // 菜品内容
         val childAdapter = bindProductItem(holder, data)
 
@@ -122,12 +112,10 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
             selectAllIv.setImageResource(R.mipmap.ic_un_checked)
         }
 
-
         // 子view 选中监听
         childAdapter.checkedChangeListener = object
             : ShoppingCartChildAdapter.OnChildContainerClick {
             override fun onClick(isChecked: Boolean) {
-
                 val result = ArrayList<Boolean>()
 
                 childAdapter.data.forEach {
@@ -146,7 +134,6 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
                     }
 
                     data.nativeIsSelect = finals
-
                 } else {
                     // 取消选中事件
                     selectAllIv.setImageResource(R.mipmap.ic_un_checked)
@@ -155,13 +142,10 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
 
                 onUserSelectListener?.onChildSelectClick(data.nativeIsSelect)
             }
-
-
         }
 
         // 选中全部，取消全部
         selectAllIv.setOnClickListener {
-
             val currentIsSelect = data.nativeIsSelect
 
             data.nativeIsSelect = !currentIsSelect
@@ -180,10 +164,8 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
             }, 50)
 
             onUserSelectListener?.onTitleSelectClick(data.nativeIsSelect)
-
         }
     }
-
 
     /**
      * 处理总价格
@@ -201,6 +183,4 @@ class ShoppingCartAdapter : BaseMultiItemQuickAdapter<ShoppingCartResponse, Base
             totalPriceLl.visibility = View.GONE
         }
     }
-
-
 }

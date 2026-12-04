@@ -79,13 +79,12 @@ public class LocalLanguageUtil {
 
     public Context updateResources(Context context, Locale locale) {
         try {
-
             Locale.setDefault(locale);
             Resources resources = context.getResources();
             Configuration configuration = new Configuration(resources.getConfiguration());
             configuration.setLocale(locale);
             context = context.createConfigurationContext(configuration);
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return context;
@@ -127,5 +126,4 @@ public class LocalLanguageUtil {
         }
         resources.updateConfiguration(configuration, displayMetrics);
     }
-
 }

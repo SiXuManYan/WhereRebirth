@@ -13,12 +13,11 @@ import com.jiechengsheng.city.api.response.UserInfoResponse
  */
 interface SignInView : BaseMvpView {
     fun bindSignInList(response: SignListResponse)
-    fun bindUserIntegral( isSigned: Boolean)
+    fun bindUserIntegral(isSigned: Boolean)
     fun signInSuccess()
 }
 
 class SignInPresenter(private var view: SignInView) : BaseMvpPresenter(view) {
-
     /**
      * 获取用户信息(获取积分)
      *
@@ -28,12 +27,10 @@ class SignInPresenter(private var view: SignInView) : BaseMvpPresenter(view) {
         requestApi(mRetrofit.userInfo, object : BaseMvpObserver<UserInfoResponse>(view) {
             override fun onSuccess(response: UserInfoResponse) {
                 val signStatus = response.signStatus
-                view.bindUserIntegral( signStatus == 1)
+                view.bindUserIntegral(signStatus == 1)
             }
-
         })
     }
-
 
     /**
      * 签到列表
@@ -43,7 +40,6 @@ class SignInPresenter(private var view: SignInView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: SignListResponse) {
                 view.bindSignInList(response)
             }
-
         })
     }
 
@@ -57,6 +53,4 @@ class SignInPresenter(private var view: SignInView) : BaseMvpPresenter(view) {
             }
         })
     }
-
-
 }

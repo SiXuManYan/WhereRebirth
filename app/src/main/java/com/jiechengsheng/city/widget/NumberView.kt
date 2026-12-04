@@ -18,7 +18,6 @@ import com.jiechengsheng.city.api.response.gourmet.cart.Products
  * Created by Wangsw  2021/4/8 10:41.
  */
 class NumberView : LinearLayout {
-
     lateinit var cut_iv: ImageView
     lateinit var add_iv: ImageView
     lateinit var value_tv: TextView
@@ -29,7 +28,6 @@ class NumberView : LinearLayout {
     var MAX_GOOD_NUM = Int.MAX_VALUE
 
     var alwaysEnableCut = false
-
 
     @DrawableRes
     var cutResIdCommon: Int = 0
@@ -43,9 +41,7 @@ class NumberView : LinearLayout {
     @DrawableRes
     var addResIdMax: Int = 0
 
-
     var valueChangeListener: OnValueChangerListener? = null
-
 
     constructor(context: Context) : super(context) {
         initView()
@@ -58,7 +54,6 @@ class NumberView : LinearLayout {
     constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
         initView()
     }
-
 
     constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int, defStyleRes: Int) : super(
         context,
@@ -74,7 +69,6 @@ class NumberView : LinearLayout {
     }
 
     private fun initView() {
-
         val view: View = LayoutInflater.from(context).inflate(R.layout.widget_number, this, true)
         cut_iv = view.findViewById(R.id.cut_iv)
         add_iv = view.findViewById(R.id.add_iv)
@@ -92,7 +86,6 @@ class NumberView : LinearLayout {
                 value_tv.visibility = View.VISIBLE
                 if (cutResIdCommon != 0) cut_iv.setImageResource(cutResIdCommon)
             }
-
 
             if (addResIdCommon != 0) add_iv.setImageResource(addResIdCommon)
             VibrateUtils.vibrate(10)
@@ -136,16 +129,13 @@ class NumberView : LinearLayout {
         }
     }
 
-
     /**
      * 更新数量
      */
     fun updateNumberJudgeMin(count: Int) {
-
         updateNumber(count)
         if (goodNum > MIN_GOOD_NUM) {
             cut_iv.visibility = View.VISIBLE
-
         } else {
             cut_iv.visibility = View.INVISIBLE
         }
@@ -170,8 +160,6 @@ class NumberView : LinearLayout {
         }
     }
 
-
-
     /**
      * 展示删除
      */
@@ -180,12 +168,10 @@ class NumberView : LinearLayout {
         cut_iv.visibility = View.VISIBLE
     }
 
-
     /**
      * 购物车数值发生改变
      */
     public interface OnValueChangerListener {
-
         /**
          * 购物车数值发生改变
          * @param cartId 购物车id
@@ -193,5 +179,4 @@ class NumberView : LinearLayout {
          */
         fun onNumberChange(cartId: Int, isAdd: Boolean, goodNum: Int)
     }
-
 }

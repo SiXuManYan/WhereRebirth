@@ -5,5 +5,5 @@ package com.jiechengsheng.city.api.response
  *
  */
 class UnReadMessage {
-    var count  = 0
+    var count = 0
 }

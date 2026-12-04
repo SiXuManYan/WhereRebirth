@@ -21,18 +21,17 @@ import com.jiechengsheng.city.utils.BusinessUtils
  * 用户券包
  */
 class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(UserCoupon.TYPE_COMMON, R.layout.item_coupon_user)
         addItemType(UserCoupon.TYPE_TITLE, R.layout.item_shop_coupon_title)
     }
 
     override fun convert(holder: BaseViewHolder, item: UserCoupon) {
-
         when (holder.itemViewType) {
             UserCoupon.TYPE_COMMON -> {
                 bindCoupon(holder, item)
             }
+
             UserCoupon.TYPE_TITLE -> {
                 bindTitle(holder, item)
             }
@@ -40,7 +39,6 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
     }
 
     private fun bindCoupon(holder: BaseViewHolder, item: UserCoupon) {
-
         val container = holder.getView<ViewGroup>(R.id.container_view)
         val layoutParams = container.layoutParams as RecyclerView.LayoutParams
         layoutParams.apply {
@@ -57,7 +55,6 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
         val type_tv = holder.getView<TextView>(R.id.type_tv)
         val name_tv = holder.getView<TextView>(R.id.name_tv)
         val time_tv = holder.getView<TextView>(R.id.time_tv)
-
 
         val price_tv = holder.getView<TextView>(R.id.price_tv)
         val use_tv = holder.getView<TextView>(R.id.use_tv)
@@ -81,8 +78,6 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
                     4 -> type_tv.setText(R.string.internet_billing_coupon)
                     5 -> type_tv.setText(R.string.telecoms_coupon)
                 }
-
-
             }
         }
 
@@ -95,6 +90,7 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
                 price_tv.setTextColor(ColorUtils.getColor(R.color.blue_377BFF))
                 threshold_tv.setTextColor(ColorUtils.getColor(R.color.blue_377BFF))
             }
+
             2 -> {
                 left_ll.background = ResourceUtils.getDrawable(R.mipmap.ic_coupon_left_used)
                 right_ll.background = ResourceUtils.getDrawable(R.mipmap.ic_coupon_right_gray)
@@ -103,6 +99,7 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
                 price_tv.setTextColor(ColorUtils.getColor(R.color.white))
                 threshold_tv.setTextColor(ColorUtils.getColor(R.color.white))
             }
+
             3 -> {
                 left_ll.background = ResourceUtils.getDrawable(R.mipmap.ic_coupon_left_expired)
                 right_ll.background = ResourceUtils.getDrawable(R.mipmap.ic_coupon_right_gray)
@@ -114,9 +111,7 @@ class MyCouponAdapter : BaseMultiItemQuickAdapter<UserCoupon, BaseViewHolder>(),
         }
     }
 
-
     private fun bindTitle(holder: BaseViewHolder, item: UserCoupon) {
-
         val shopTitleTv = holder.getView<TextView>(R.id.shop_title_tv)
 
         val container = holder.getView<View>(R.id.shop_title_tv)

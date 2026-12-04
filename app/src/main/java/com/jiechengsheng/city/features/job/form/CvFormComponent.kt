@@ -21,7 +21,6 @@ import okhttp3.RequestBody.Companion.toRequestBody
  *
  */
 interface CvFormView : BaseMvpView {
-
     /**
      * 简历个人信息、工作经历、教育背景
      * 修改、创建成功。
@@ -47,47 +46,35 @@ interface CvFormView : BaseMvpView {
      * 教育背景删除成功
      */
     fun deleteEducationSuccess() {}
-
 }
 
-
 class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
-
-
     /**
      * 处理个人信息
      */
     fun handleAvatar(lastProfileId: Int, apply: CreateProfileDetail, currentAvatarUrlOrUriPath: String?) {
-
         if (!currentAvatarUrlOrUriPath.isNullOrBlank() && !RegexUtils.isURL(currentAvatarUrlOrUriPath)) {
-
-
             val file: File = File(currentAvatarUrlOrUriPath)
             val requestFile = file.asRequestBody("image/jpg".toMediaType())
             val body = MultipartBody.Part.createFormData("file", file.name, requestFile)
             val type = "1"
             val description = type.toRequestBody("multipart/form-data".toMediaType())
 
-
             requestApi(mRetrofit.uploadFile(description, body), object : BaseMvpObserver<UploadFileResponse>(view) {
                 override fun onSuccess(response: UploadFileResponse) {
                     val link = response.link
                     apply.avatar = link
-                    handleProfile(lastProfileId,apply)
+                    handleProfile(lastProfileId, apply)
                 }
 
                 override fun onError(errorResponse: ErrorResponse?) {
-                    handleProfile(lastProfileId,apply)
+                    handleProfile(lastProfileId, apply)
                 }
             })
-
-
-
         } else {
             apply.avatar = currentAvatarUrlOrUriPath
             handleProfile(lastProfileId, apply)
         }
-
     }
 
     private fun handleProfile(lastProfileId: Int, apply: CreateProfileDetail) {
@@ -97,46 +84,37 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
-
         } else {
             // 修改
             requestApi(mRetrofit.modifyCvProfile(lastProfileId, apply), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
         }
     }
-
 
     /**
      * 处理工作经历 创建和编辑
      */
     fun handleExperiences(lastId: Int, apply: CreateJobExperience) {
-
         if (lastId == 0) {
             // 创建
             requestApi(mRetrofit.createCvExperiences(apply), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
-
         } else {
             // 修改
             requestApi(mRetrofit.modifyCvExperiences(lastId, apply), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
         }
     }
-
 
     /**
      * 获取教育背景详情
@@ -149,7 +127,6 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: EduDet) {
                 view.bindEduDet(response)
             }
-
         })
     }
 
@@ -159,7 +136,6 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
     fun getDegreeList() {
         requestApi(mRetrofit.degreelList(), object : BaseMvpObserver<ArrayList<Degree>>(view) {
             override fun onSuccess(response: ArrayList<Degree>) {
-
                 view.bindDegreeList(response)
             }
         })
@@ -169,27 +145,22 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
      * 处理教育背景
      */
     fun handleSaveEdu(eduId: Int, eduRequest: EduRequest) {
-
         if (eduId == 0) {
             // 创建
             requestApi(mRetrofit.addEduBackground(eduRequest), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
-
         } else {
             // 修改
             requestApi(mRetrofit.editEduBackground(eduId, eduRequest), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
         }
     }
-
 
     /**
      * 删除工作经历
@@ -199,10 +170,8 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: JsonElement) {
                 view.deleteJobExperienceSuccess()
             }
-
         })
     }
-
 
     /**
      * 删除教育经历
@@ -212,9 +181,6 @@ class CvFormPresenter(private var view: CvFormView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: JsonElement) {
                 view.deleteEducationSuccess()
             }
-
         })
     }
-
-
 }

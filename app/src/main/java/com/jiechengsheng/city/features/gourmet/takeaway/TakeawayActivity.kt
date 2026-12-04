@@ -18,7 +18,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityTakeAway2Binding
 import android.view.ViewGroup
 
@@ -27,9 +28,7 @@ import android.view.ViewGroup
  * 澶栧崠璇︽儏
  */
 class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, TakeawayAdapter.OnSelectCountChange {
-
     private lateinit var binding: ActivityTakeAway2Binding
-
 
     /** 椁愬巺id */
     private lateinit var restaurant_id: String
@@ -45,7 +44,6 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
 
     private lateinit var mDishAdapter: TakeawayAdapter
     private lateinit var mCartAdapter: TakeawayAdapter
-
 
     private var isToolbarDark = false
 
@@ -91,13 +89,13 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
                     return false
                 }
             }
-            addItemDecoration(DividerDecoration(
-                Color.WHITE, SizeUtils.dp2px(10f),
-                0, 0
-            ).apply { setDrawHeaderFooter(true) })
+            addItemDecoration(
+                DividerDecoration(
+                    Color.WHITE, SizeUtils.dp2px(10f),
+                    0, 0
+                ).apply { setDrawHeaderFooter(true) })
             adapter = mDishAdapter
         }
-
 
         emptyView = EmptyView(this).apply {
             showEmptyDefault()
@@ -108,9 +106,7 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
         mCartAdapter = TakeawayAdapter().apply {
             setEmptyView(emptyView)
             onSelectCountChange = object : TakeawayAdapter.OnSelectCountChange {
-
                 override fun selectCountChange(goodNum: Int, id: Int) {
-
                     // 鏇存柊鑿滃搧鍒楄〃鏁伴噺
                     mDishAdapter.data.forEachIndexed { index, dishResponse ->
                         if (dishResponse.id == id) {
@@ -126,17 +122,16 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
 
         binding.takeAwayCart.shoppingCartRv.apply {
             layoutManager = LinearLayoutManager(this@TakeawayActivity, LinearLayoutManager.VERTICAL, false)
-            addItemDecoration(DividerDecoration(
-                Color.WHITE, SizeUtils.dp2px(10f),
-                0, 0
-            ).apply { setDrawHeaderFooter(true) })
+            addItemDecoration(
+                DividerDecoration(
+                    Color.WHITE, SizeUtils.dp2px(10f),
+                    0, 0
+                ).apply { setDrawHeaderFooter(true) })
             adapter = mCartAdapter
         }
-
     }
 
     private fun initScroll() {
-
         binding.useView.setBackgroundColor(getColor(R.color.white))
         binding.toolbar.setBackgroundColor(getColor(R.color.white))
         binding.useView.background.alpha = 0
@@ -163,9 +158,7 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
             }
             changeStatusTextColor()
         }
-
     }
-
 
     private fun setBackImage() {
         binding.backIv.setImageResource(
@@ -183,12 +176,9 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
     }
 
     override fun bindListener() {
-
         binding.serviceIv.setOnClickListener {
             if (im_status == 1 && mer_uuid.isNotBlank()) {
-
                 BusinessUtils.showImUnavailableDialog(this)
-
             } else {
                 if (businessPhone.isNotBlank()) {
                     val data = Uri.parse("tel:$businessPhone")
@@ -198,7 +188,6 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
                     startActivity(intent)
                 }
             }
-
         }
 
         binding.cartIv.setOnClickListener {
@@ -247,13 +236,10 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
             presenter.clearCart(mDishAdapter)
             handleBottom()
         }
-
     }
 
     override fun bindData(data: TakeawayDetailResponse) {
-
         GlideUtil.load(this, data.take_out_image, binding.mediaIv)
-
 
         businessPhone = data.tel
         mer_uuid = data.mer_uuid
@@ -273,16 +259,14 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
 
         // 鍖呰璐?
         packing_charges = data.packing_charges
-        binding.takeAwayCart.packagingFeeTv.text = getString(R.string.packaging_fee_format, packing_charges.toPlainString())
-
+        binding.takeAwayCart.packagingFeeTv.text =
+            getString(R.string.packaging_fee_format, packing_charges.toPlainString())
 
         // 鑱婂ぉ
         im_status = data.im_status
 
         mDishAdapter.setNewInstance(data.goods)
-
     }
-
 
     override fun selectCountChange(goodNum: Int, id: Int) = handleBottom()
 
@@ -306,10 +290,6 @@ class TakeawayActivity : BaseMvpActivity<TakeawayPresenter>(), TakeawayView, Tak
             binding.countTv.visibility = View.GONE
             binding.cartIv.setImageResource(R.mipmap.ic_cart_gray)
             binding.settlementTv.alpha = 0.5f
-
         }
-
     }
-
-
 }

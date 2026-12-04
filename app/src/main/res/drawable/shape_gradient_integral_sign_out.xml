@@ -8,6 +8,6 @@
         android:type="linear"
         android:useLevel="true" />
 
-    <corners android:radius="@dimen/dp_4"/>
+    <corners android:radius="@dimen/dp_4" />
 
 </shape>

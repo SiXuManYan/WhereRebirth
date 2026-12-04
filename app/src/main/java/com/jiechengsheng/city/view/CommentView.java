@@ -29,16 +29,12 @@ import de.hdodenhof.circleimageview.CircleImageView;
  * 评价列表
  */
 public class CommentView extends LinearLayout {
-
-
     private LinearLayout container_ll;
-
 
     public CommentView(Context context) {
         super(context);
         initView();
     }
-
 
     public CommentView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -55,15 +51,11 @@ public class CommentView extends LinearLayout {
         initView();
     }
 
-
     private void initView() {
         View view = LayoutInflater.from(getContext()).inflate(R.layout.view_evaluation, this, true);
 
         container_ll = view.findViewById(R.id.container_ll);
-
-
     }
-
 
     public void setData(List<CommentResponse> list) {
         if (list == null || list.isEmpty()) {
@@ -87,10 +79,9 @@ public class CommentView extends LinearLayout {
             contentTv.setText(data.content);
             ArrayList<String> images = data.images;
             if (images != null && !images.isEmpty()) {
-
                 RequestOptions options = RequestOptions.bitmapTransform(new GlideRoundedCornersTransform(2, GlideRoundedCornersTransform.CornerType.ALL))
-                        .error(R.mipmap.ic_empty_gray)
-                        .placeholder(R.mipmap.ic_empty_gray);
+                    .error(R.mipmap.ic_empty_gray)
+                    .placeholder(R.mipmap.ic_empty_gray);
 
                 imageContainerLl.removeAllViews();
                 for (int i = 0; i < images.size(); i++) {
@@ -104,16 +95,9 @@ public class CommentView extends LinearLayout {
                     Glide.with(getContext()).load(images.get(i)).apply(options).into(imageView);
                     imageContainerLl.addView(imageView);
                 }
-
             }
 
             container_ll.addView(view);
-
         }
-
-
-
-
-
     }
 }

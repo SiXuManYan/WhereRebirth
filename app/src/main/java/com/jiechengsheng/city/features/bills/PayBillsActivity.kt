@@ -18,7 +18,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.view.XBanner.AbstractUrlLoader
 import com.jiechengsheng.city.view.XBanner.XBanner
-import pl.droidsonroids.gif.GifImageView
+import pl.droidsonroids.gif.GifImageView
+
 import com.jiechengsheng.city.databinding.ActivityPayBillsBinding
 import android.view.ViewGroup
 
@@ -27,9 +28,7 @@ import android.view.ViewGroup
  * 水电缴费
  */
 class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
-
     private lateinit var binding: ActivityPayBillsBinding
-
 
     override fun getLayoutId() = R.layout.activity_pay_bills
 
@@ -39,11 +38,9 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
         binding = ActivityPayBillsBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         initBanner()
         initPager()
-
     }
 
     private fun initBanner() {
-
         binding.topBanner.setBannerTypes(XBanner.CIRCLE_INDICATOR)
             .setTitleHeight(50)
             .isAutoPlay(true)
@@ -56,7 +53,12 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
                     GlideUtil.load(context, url, image, 4)
                 }
 
-                override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) {
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) {
                     GlideUtil.load(context, url, gifImageView, 4)
                 }
             })
@@ -92,17 +94,14 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
             override fun onPageScrollStateChanged(state: Int) = Unit
 
             override fun onPageSelected(position: Int) {
-
             }
         })
-
     }
 
     override fun initData() {
         presenter = PayBillsPresenter(this)
         presenter.getTopBanner()
     }
-
 
     override fun bindListener() {
         binding.prepaidLl.setOnClickListener {
@@ -128,15 +127,11 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
         binding.recordIv.setOnClickListener {
             startActivityAfterLogin(BillsRecordActivity::class.java)
         }
-
     }
 
-
     override fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>) {
-
         binding.topBanner.setImageUrls(bannerUrls)
         binding.topBanner.setBannerPageListener(object : XBanner.BannerPageListener {
-
             override fun onBannerDragging(item: Int) = Unit
 
             override fun onBannerIdle(item: Int) = Unit
@@ -145,10 +140,8 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
                 val data = response[item]
                 BusinessUtils.handleBannerClick(this@PayBillsActivity, data)
             }
-
         }).start()
     }
-
 
     override fun onDestroy() {
         binding.topBanner?.releaseBanner()
@@ -160,10 +153,8 @@ class PayBillsActivity : BaseMvpActivity<PayBillsPresenter>(), PayBillsView {
         binding.topBanner?.start()
     }
 
-
     override fun onPause() {
         super.onPause()
         binding.topBanner?.pause()
     }
-
 }

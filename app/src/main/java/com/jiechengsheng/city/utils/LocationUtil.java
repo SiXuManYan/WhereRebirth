@@ -25,7 +25,6 @@ import java.util.Locale;
  * create by zyf on 2020/12/21 8:41 PM
  */
 public class LocationUtil {
-
     private static LocationUtil instance;
     private LocationManager locationManager;
     private Context mContext;
@@ -62,7 +61,6 @@ public class LocationUtil {
     }
 
     public static LocationUtil getInstance() {
-
         if (instance == null) {
             instance = new LocationUtil(Utils.getApp());
         }
@@ -105,7 +103,6 @@ public class LocationUtil {
         try {
             handleLocation();
         } catch (Exception ignored) {
-
         }
     }
 
@@ -114,7 +111,7 @@ public class LocationUtil {
         locationManager = (LocationManager) mContext.getSystemService(Context.LOCATION_SERVICE);
         //添加用户权限申请判断
         if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
         //2.获取位置提供器，GPS或是NetWork
@@ -200,7 +197,6 @@ public class LocationUtil {
 //                }
             }
         } catch (Exception ignored) {
-
         }
     }
 
@@ -210,7 +206,6 @@ public class LocationUtil {
             locationManager.removeUpdates(locationListener);
         }
     }
-
 
     private LocationListener locationListener = new LocationListener() {
         // Provider的状态在可用、暂时不可用和无服务三个状态直接切换时触发此函数
@@ -239,12 +234,10 @@ public class LocationUtil {
 
     //从网络获取经纬度
     private void getLngAndLatWithNetwork() {
-
         try {
-
             //添加用户权限申请判断
             if (ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                    && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                && ActivityCompat.checkSelfPermission(mContext, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
                 return;
             }
 
@@ -253,9 +246,7 @@ public class LocationUtil {
             location = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
             showLocation();
         } catch (Exception ignored) {
-
         }
-
     }
 
     public interface AddressCallback {
@@ -264,4 +255,3 @@ public class LocationUtil {
         void onGetLocation(double lat, double lng);
     }
 }
-

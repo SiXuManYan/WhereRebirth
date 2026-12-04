@@ -3,7 +3,6 @@ package com.jiechengsheng.city.bean;
 import java.util.List;
 
 public class TravelMapListBean {
-
     private List<DataBean> data;
 
     public List<DataBean> getData() {

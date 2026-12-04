@@ -19,9 +19,6 @@ import io.reactivex.functions.BiFunction;
  * create by zyf on 2021/1/5 4:35 下午
  */
 public class ConvenienceServiceModel extends BaseModel {
-
-
-
     /**
      * 获得页面TabLayout展示的二级分类
      */
@@ -43,11 +40,9 @@ public class ConvenienceServiceModel extends BaseModel {
     }
 
     public void getInitData(String categoryIds, BaseObserver<ConvenienceServiceModel.ConvenienceServiceZipResponse> observer) {
-
         // 获取二级分类用于tab展示
         Observable<JcsResponse<List<CategoryResponse>>> categoriesObservable = mRetrofit.getCategories(2, categoryIds);
         Observable<JcsResponse<List<CityResponse>>> citiesObservable = mRetrofit.getAreaForService();
-
 
         Observable<JcsResponse<ConvenienceServiceZipResponse>> zip = Observable.zip(citiesObservable, categoriesObservable, new BiFunction<JcsResponse<List<CityResponse>>, JcsResponse<List<CategoryResponse>>, JcsResponse<ConvenienceServiceZipResponse>>() {
             @NotNull
@@ -68,7 +63,7 @@ public class ConvenienceServiceModel extends BaseModel {
                     return jcsResponse;
                 }
 
-                ConvenienceServiceZipResponse zipResponse = new ConvenienceServiceZipResponse(listJcsResponse.getData(),listJcsResponse2.getData());
+                ConvenienceServiceZipResponse zipResponse = new ConvenienceServiceZipResponse(listJcsResponse.getData(), listJcsResponse2.getData());
                 jcsResponse.setCode(200);
                 jcsResponse.setMessage("success");
                 jcsResponse.setData(zipResponse);

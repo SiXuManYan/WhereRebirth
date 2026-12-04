@@ -10,24 +10,25 @@ import com.blankj.utilcode.util.StringUtils
 import com.google.android.material.radiobutton.MaterialRadioButton
 import com.jiechengsheng.city.R
 import com.jiechengsheng.city.base.BaseActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityFoodCommentBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/5/27 16:10.
  * 美食评论
  */
 class FoodCommentActivity : BaseActivity() {
-
     private lateinit var binding: ActivityFoodCommentBinding
 
     val TAB_TITLES =
-            arrayOf(
-                    StringUtils.getString(R.string.all),
-                    StringUtils.getString(R.string.picture),
-                    StringUtils.getString(R.string.latest),
-                    StringUtils.getString(R.string.low_rating),
-            )
+        arrayOf(
+            StringUtils.getString(R.string.all),
+            StringUtils.getString(R.string.picture),
+            StringUtils.getString(R.string.latest),
+            StringUtils.getString(R.string.low_rating),
+        )
 
     private var restaurantId: String = ""
 
@@ -53,10 +54,7 @@ class FoodCommentActivity : BaseActivity() {
                 val rb = binding.sortRg.getChildAt(position) as MaterialRadioButton
                 rb.isChecked = true
             }
-
         })
-
-
     }
 
     override fun initData() = Unit
@@ -67,34 +65,31 @@ class FoodCommentActivity : BaseActivity() {
                 R.id.all_rb -> {
                     binding.pager.currentItem = 0
                 }
+
                 R.id.picture_rb -> {
                     binding.pager.currentItem = 1
                 }
+
                 R.id.bad_reviews_rb -> {
                     binding.pager.currentItem = 2
                 }
+
                 R.id.high_option_rb -> {
                     binding.pager.currentItem = 3
                 }
+
                 else -> {
                 }
             }
-
-
         }
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
-
         override fun getPageTitle(position: Int): CharSequence? = TAB_TITLES[position]
 
-
         override fun getItem(position: Int): Fragment =
-                FoodCommentFragment.newInstance(restaurantId, position)
+            FoodCommentFragment.newInstance(restaurantId, position)
 
         override fun getCount(): Int = TAB_TITLES.size
     }
-
 }

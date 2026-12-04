@@ -12,19 +12,13 @@ import com.jiechengsheng.city.api.response.footprint.Footprint
  */
 interface FootprintView : BaseMvpView {
     fun bindData(data: MutableList<Footprint>, lastPage: Boolean)
-
 }
 
 class FootprintPresenter(private var view: FootprintView) : BaseMvpPresenter(view) {
-
-
     fun getData(page: Int, type: Int) {
-
-
         if (type == 0) {
             requestApi(mRetrofit.getFootprint(page), object : BaseMvpObserver<PageResponse<Footprint>>(view, page) {
                 override fun onSuccess(response: PageResponse<Footprint>) {
-
                     val isLastPage = response.lastPage == page
                     val data = response.data
 
@@ -36,7 +30,6 @@ class FootprintPresenter(private var view: FootprintView) : BaseMvpPresenter(vie
         } else {
             requestApi(mRetrofit.getGoodFootprint(page), object : BaseMvpObserver<PageResponse<Footprint>>(view, page) {
                 override fun onSuccess(response: PageResponse<Footprint>) {
-
                     val isLastPage = response.lastPage == page
                     val data = response.data
                     addTitle(data)
@@ -44,11 +37,9 @@ class FootprintPresenter(private var view: FootprintView) : BaseMvpPresenter(vie
                 }
             })
         }
-
     }
 
     private fun addTitle(data: MutableList<Footprint>) {
-
         val groupBy = data.groupBy { it.date }
 
         groupBy.forEach { group ->
@@ -58,7 +49,6 @@ class FootprintPresenter(private var view: FootprintView) : BaseMvpPresenter(vie
                 this.type = Footprint.TYPE_TITLE
             }
 
-
             val indexOfFirst = data.indexOfFirst {
                 it.date == group.key
             }
@@ -66,5 +56,4 @@ class FootprintPresenter(private var view: FootprintView) : BaseMvpPresenter(vie
             data.add(indexOfFirst, titleEntity)
         }
     }
-
 }

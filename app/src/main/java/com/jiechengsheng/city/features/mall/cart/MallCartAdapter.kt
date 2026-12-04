@@ -24,7 +24,6 @@ import com.jiechengsheng.city.widget.NumberView2
  * 商城购物车
  */
 class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>(), LoadMoreModule {
-
     /** child数量改变监听 */
     var numberChangeListener: StoreCartValueChangeListener? = null
 
@@ -43,25 +42,19 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
     /** 是否为编辑模式 */
     var isEditMode = false
 
-
     init {
         addItemType(0, R.layout.item_mall_cart)
         addItemType(1, R.layout.item_mall_cart_expired)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: MallCartGroup) {
-
         when (holder.itemViewType) {
             0 -> bindCommonItem(holder, item)
             1 -> bindExpiredItem(holder, item)
         }
-
-
     }
 
     private fun bindExpiredItem(holder: BaseViewHolder, item: MallCartGroup) {
-
         val deleteExpired = holder.getView<CheckedTextView>(R.id.delete_expired_tv)
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
 
@@ -70,8 +63,8 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
         child_container_ll.removeAllViews()
         item.nativeExpiredData.forEachIndexed { childIndex, mallCartItem ->
 
-
-            val child = LayoutInflater.from(context).inflate(R.layout.item_shopping_cart_child_for_store_mall_expired, null)
+            val child =
+                LayoutInflater.from(context).inflate(R.layout.item_shopping_cart_child_for_store_mall_expired, null)
 
             val image_iv = child.findViewById<ImageView>(R.id.image_iv)
             val good_name = child.findViewById<TextView>(R.id.good_name_tv)
@@ -82,15 +75,12 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
 
             child_container_ll.addView(child)
         }
-
-
     }
 
     private fun bindCommonItem(holder: BaseViewHolder, item: MallCartGroup) {
         val store_cart_ll = holder.getView<LinearLayout>(R.id.store_cart_ll)
         val select_all_tv = holder.getView<CheckedTextView>(R.id.select_all_tv)
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
-
 
         // group 选中
         select_all_tv.setOnClickListener { _ ->
@@ -112,7 +102,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                 VibrateUtils.vibrate(10)
             }
 
-
             // 子项全选
             item.gwc.forEachIndexed { index, storeCartItem ->
 
@@ -128,7 +117,8 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                     storeCartItem.nativeIsSelect = isSelected
                 }
 
-                val good_checked_tv = child_container_ll.getChildAt(index).findViewById<CheckedTextView>(R.id.good_checked_tv)
+                val good_checked_tv =
+                    child_container_ll.getChildAt(index).findViewById<CheckedTextView>(R.id.good_checked_tv)
                 good_checked_tv.isChecked = isSelected
             }
             onGroupSelectClick?.onGroupSelected(select_all_tv.isChecked)
@@ -141,7 +131,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
             child_container_ll.addView(child)
         }
 
-
         select_all_tv.apply {
             text = item.title
 
@@ -152,7 +141,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                 this.isEnabled = true
                 this.isChecked = item.nativeIsSelectEdit
             } else {
-
                 // 正常模式
                 item.nativeEnable = checkGroupAllEnable(item)
                 this.isEnabled = item.nativeEnable
@@ -162,10 +150,7 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                 } else {
                     this.setCompoundDrawablesRelativeWithIntrinsicBounds(R.mipmap.ic_checked_unavailable, 0, 0, 0)
                 }
-
-
             }
-
         }
     }
 
@@ -184,7 +169,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
         val good_attr_tv = child.findViewById<TextView>(R.id.good_attr_tv)
         val number_view = child.findViewById<NumberView2>(R.id.number_view)
         val original_price_tv = child.findViewById<TextView>(R.id.original_price_tv)
-
 
         // SKU已被删除
         val number_sku_sw = child.findViewById<ViewSwitcher>(R.id.number_sku_sw)
@@ -211,7 +195,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
         }
 
         mallCartItem.specs_info?.let {
-
             if (it.delete_status == 1) {
                 number_sku_sw.displayedChild = 1
                 sku_sw.displayedChild = 1
@@ -228,7 +211,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
             val nowPrice = it.price
             val originalPrice = it.original_cost
             BusinessUtils.setNowPriceAndOldPrice(nowPrice, originalPrice, now_price_tv, original_price_tv)
-
 
             // 数量
             number_view.apply {
@@ -251,7 +233,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                 }
             }
 
-
             val attr = StringBuffer()
 
             // 商品属性
@@ -267,7 +248,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
             }
         }
 
-
         good_attr_tv.setOnClickListener {
             onChildReselectSkuClick?.reselectSkuClick(childIndex, adapterPosition, mallCartItem)
         }
@@ -275,11 +255,8 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
             good_attr_tv.performClick()
         }
 
-
         // 判断组选中
         good_checked_tv.apply {
-
-
             if (isEditMode) {
                 mallCartItem.nativeEnable = true
                 this.isEnabled = true
@@ -293,7 +270,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                     return@apply
                 }
             }
-
 
 //            this.isChecked = checkGroupSelectAll(groupData)
             this.isChecked = if (isEditMode) {
@@ -316,7 +292,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                     this.isChecked = mallCartItem.nativeIsSelect
                 }
 
-
                 if (mallCartItem.nativeIsSelect || mallCartItem.nativeIsSelectEdit) {
                     VibrateUtils.vibrate(10)
                 }
@@ -327,7 +302,6 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                 groupSelectAllTv.isChecked = isGroupSelectAll
 
                 onChildSelectClick?.onChildSelected(this.isChecked)
-
             }
         }
     }
@@ -347,11 +321,9 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
                     result.add(data.nativeIsSelect)
                 }
             }
-
         }
         return !result.contains(false)
     }
-
 
     /**
      * 是否有可用子项
@@ -369,5 +341,4 @@ class MallCartAdapter : BaseMultiItemQuickAdapter<MallCartGroup, BaseViewHolder>
         }
         return result.contains(true)
     }
-
 }

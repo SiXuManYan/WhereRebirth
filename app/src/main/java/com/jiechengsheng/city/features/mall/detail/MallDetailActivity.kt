@@ -42,19 +42,17 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.ShareUtil
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.shuyu.gsyvideoplayer.GSYVideoManager
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMallGoodDetailBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/12/10 14:57.
  * 商品详情
  */
 class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailView, SkuFragment.Callback {
-
     private lateinit var binding: ActivityMallGoodDetailBinding
-
 
     private var goodId = 0
     private var shopId = 0
@@ -66,7 +64,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
     /** 0只展示 1加入购物车 2直接购买 */
     private var dialogHandle = 0
 
-
     /** 收藏状态（0：未收藏，1：已收藏） */
     private var collect_status = 0
 
@@ -74,17 +71,14 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
 
     private lateinit var skuDialog: SkuFragment
 
-
     /** 评价 */
     private lateinit var mCommentAdapter: HotelCommentAdapter
 
     private lateinit var emptyView: EmptyView
 
-
     private var duration = 0L
 
     companion object {
-
         fun navigation(context: Context, goodId: Int, couponId: Int? = 0) {
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, goodId)
@@ -118,7 +112,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         duration = System.currentTimeMillis()
     }
 
-
     private fun initComment() {
         emptyView = EmptyView(this).apply {
             empty_iv.visibility = View.GONE
@@ -137,7 +130,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         binding.commentRv.adapter = mCommentAdapter
     }
 
-
     private fun initMedia() {
         binding.pointView.apply {
             selectedDrawableResId = R.drawable.shape_point_selected_377bff
@@ -153,7 +145,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val layoutManager = recyclerView.layoutManager as LinearLayoutManager
 
                 val firstItemPosition = layoutManager.findFirstVisibleItemPosition()
@@ -182,9 +173,7 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         }
     }
 
-
     private fun initWeb() {
-
     }
 
     override fun initData() {
@@ -192,7 +181,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         presenter.getDetail(goodId)
         presenter?.getCartCount()
     }
-
 
     override fun bindListener() {
         binding.shareIv.setOnClickListener {
@@ -203,8 +191,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
             dialogHandle = 0
             skuDialog.selectedSku = lastSelectedSku
             skuDialog.show(supportFragmentManager, skuDialog.tag)
-
-
         }
         binding.mallShopTv.setOnClickListener {
             MallShopHomeActivity.navigation(this, shopId)
@@ -215,7 +201,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
             } else {
                 presenter.unCollection(goodId)
             }
-
         }
 
         binding.buyAfterTv.setOnClickListener {
@@ -294,9 +279,7 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         val originalPrice = response.original_cost
         BusinessUtils.setNowPriceAndOldPrice(nowPrice, originalPrice, binding.priceTv, binding.originalPriceTv)
 
-
         binding.titleTv.text = response.title
-
 
         response.desc?.let {
             disPlayHtml(it)
@@ -310,7 +293,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         setLikeImage()
         if (response.im_status == 1 && !TextUtils.isEmpty(response.mer_uuid)) {
             binding.mallServiceTv.setOnClickListener {
-
                 BusinessUtils.showImUnavailableDialog(this)
             }
         }
@@ -328,23 +310,18 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         binding.estimatedShippingTv.text = getString(R.string.price_unit_format, response.estimated_delivery_fee)
     }
 
-
     private fun disPlayHtml(html: String) {
-
         if (html.isNotBlank()) {
-
             val imageGetter = ImageGetter2(this, resources, binding.htmlTv)
             val styledText = fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY, imageGetter, null)
             binding.htmlTv.text = styledText
 
             // 图片链接可点击
             binding.htmlTv.movementMethod = LinkMovementMethod.getInstance()
-
         } else {
             binding.htmlTv.setText(R.string.no_content)
             binding.htmlTv.gravity = Gravity.CENTER
         }
-
     }
 
     override fun onBackPressed() {
@@ -367,9 +344,7 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
         presenter?.getCartCount()
     }
 
-
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 0) {
                 R.mipmap.ic_like_normal_night
@@ -380,7 +355,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
     }
 
     override fun collectionHandleSuccess(collectionStatus: Boolean) {
-
         if (collectionStatus) {
             collect_status = 1
             ToastUtils.showShort(R.string.collection_success)
@@ -389,7 +363,6 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
             ToastUtils.showShort(R.string.cancel_collection_success)
         }
         setLikeImage()
-
     }
 
     override fun bindCartCount(nums: Int) {
@@ -446,14 +419,12 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
                 binding.mediaRv.scrollToPosition(position)
                 binding.pointView.onPageSelected(position)
             }
+
             else -> {}
         }
-
     }
 
     override fun onDestroy() {
-
-
         duration = System.currentTimeMillis() - duration
 
         if (User.isLogon()) {
@@ -463,15 +434,10 @@ class MallDetailActivity : BaseMvpActivity<MallDetailPresenter>(), MallDetailVie
                 shop_id = shopId
                 user_id = User.getInstance().id
             }
-            EventBus.getDefault().post(BaseEvent<MtjDuration>(EventCode.EVENT_MTJ_DURATION,mtj))
+            EventBus.getDefault().post(BaseEvent<MtjDuration>(EventCode.EVENT_MTJ_DURATION, mtj))
         }
-
-
-
 
         super.onDestroy()
         GSYVideoManager.releaseAllVideos()
     }
-
-
 }

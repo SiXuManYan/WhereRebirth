@@ -23,7 +23,6 @@ interface HotelMapView : BaseMvpView, OnMapReadyCallback,
     GoogleMap.OnMyLocationClickListener,
     GoogleMap.OnMarkerClickListener,
     GoogleMap.OnInfoWindowClickListener {
-
     /**
      * tab 分类
      */
@@ -36,31 +35,27 @@ interface HotelMapView : BaseMvpView, OnMapReadyCallback,
 }
 
 class HotelMapPresenter(private var view: HotelMapView) : BaseMvpPresenter(view) {
-
-
     /**
      * tab 分类
      */
     fun getHotelChildCategory(categoryId: Int) {
+        requestApi(
+            mRetrofit.getCategoriesList(3, categoryId.toString(), 2),
+            object : BaseMvpObserver<ArrayList<Category>>(view) {
+                override fun onSuccess(response: ArrayList<Category>) {
+                    // 当前二级分类全部
+                    val all = Category().apply {
+                        name = StringUtils.getString(R.string.all)
+                        id = 0
+                        has_children = 1
+                        nativeIsSelected = true
+                    }
+                    response.add(0, all)
 
-        requestApi(mRetrofit.getCategoriesList(3, categoryId.toString(), 2), object : BaseMvpObserver<ArrayList<Category>>(view) {
-            override fun onSuccess(response: ArrayList<Category>) {
-
-                // 当前二级分类全部
-                val all = Category().apply {
-                    name = StringUtils.getString(R.string.all)
-                    id = 0
-                    has_children = 1
-                    nativeIsSelected = true
+                    view.bindCategory(response)
                 }
-                response.add(0, all)
-
-                view.bindCategory(response)
-            }
-
-        })
+            })
     }
-
 
     /**
      * 获取酒店地图所有 Maker 信息
@@ -71,11 +66,11 @@ class HotelMapPresenter(private var view: HotelMapView) : BaseMvpPresenter(view)
         price_range: String? = null,
         hotel_type_ids: Int? = null
     ) {
-
         val instance = SPUtils.getInstance()
         val areaId = instance.getString(SPKey.SELECT_AREA_ID, "0")
 
-        requestApi(mRetrofit.getHotelMapMaker(areaId, null, null, search_input, star_level, price_range,hotel_type_ids),
+        requestApi(
+            mRetrofit.getHotelMapMaker(areaId, null, null, search_input, star_level, price_range, hotel_type_ids),
             object : BaseMvpObserver<ArrayList<HotelHomeRecommend>>(view) {
                 override fun onSuccess(response: ArrayList<HotelHomeRecommend>) {
                     response.forEach {
@@ -86,6 +81,4 @@ class HotelMapPresenter(private var view: HotelMapView) : BaseMvpPresenter(view)
                 }
             })
     }
-
-
 }

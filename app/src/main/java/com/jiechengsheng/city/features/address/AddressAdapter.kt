@@ -12,12 +12,11 @@ import android.widget.TextView
  *
  */
 class AddressAdapter : BaseQuickAdapter<AddressResponse, BaseViewHolder>(R.layout.item_address) {
-
     override fun convert(holder: BaseViewHolder, data: AddressResponse) {
         val addressTv = holder.getView<TextView>(R.id.address_name_tv)
         val nameTv = holder.getView<TextView>(R.id.name_tv)
-        val  phoneTv = holder.getView<TextView>(R.id.phone_tv)
-        var  editIv = holder.getView<TextView>(R.id.edit_iv)
+        val phoneTv = holder.getView<TextView>(R.id.phone_tv)
+        var editIv = holder.getView<TextView>(R.id.edit_iv)
         addressTv.text = data.address
         nameTv.text = data.contact_name
         phoneTv.text = data.contact_number

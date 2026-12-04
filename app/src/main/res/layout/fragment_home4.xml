@@ -7,7 +7,6 @@
     android:background="@color/blue_377BFF"
     android:orientation="vertical">
 
-
     <LinearLayout
         android:id="@+id/parent_abl"
         android:layout_width="match_parent"
@@ -15,11 +14,9 @@
         android:background="@color/blue_377BFF"
         android:orientation="vertical">
 
-
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_44">
-
 
             <LinearLayout
                 android:id="@+id/city_ll"
@@ -55,7 +52,6 @@
 
             </LinearLayout>
 
-
             <com.jiechengsheng.city.widget.MessageView
                 android:id="@+id/message_view"
                 android:layout_width="wrap_content"
@@ -79,7 +75,6 @@
             android:background="@drawable/shape_white_radius_15"
             android:orientation="horizontal">
 
-
             <ImageView
                 android:layout_width="@dimen/dp_12"
                 android:layout_height="@dimen/dp_12"
@@ -100,9 +95,7 @@
                 android:textColor="@color/grey_BFBFBF"
                 android:textSize="@dimen/sp_13" />
 
-
         </LinearLayout>
-
 
     </LinearLayout>
 
@@ -125,7 +118,6 @@
                 android:background="@color/white"
                 android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -144,9 +136,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent" />
 
-
                     </LinearLayout>
-
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/moduleRecycler"
@@ -161,7 +151,6 @@
                         tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                         tools:listitem="@layout/item_home_modules" />
 
-
                     <RelativeLayout
                         android:id="@+id/news_rl"
                         android:layout_width="match_parent"
@@ -169,7 +158,6 @@
                         android:background="@color/white"
                         android:visibility="gone"
                         tools:visibility="visible">
-
 
                         <HorizontalScrollView
                             android:layout_width="match_parent"
@@ -197,7 +185,6 @@
 
                         </HorizontalScrollView>
 
-
                         <TextView
                             android:id="@+id/more_news_tv"
                             android:layout_width="wrap_content"
@@ -221,7 +208,6 @@
                             android:scaleType="centerInside"
                             android:src="@mipmap/ic_home_arrow_gray" />
 
-
                     </RelativeLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
@@ -232,7 +218,6 @@
                         tools:itemCount="1"
                         tools:listitem="@layout/item_home_news"
                         tools:visibility="visible" />
-
 
                 </LinearLayout>
 
@@ -255,7 +240,6 @@
 
             </com.google.android.material.appbar.AppBarLayout>
 
-
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/home_vp"
                 android:layout_width="match_parent"
@@ -263,12 +247,9 @@
                 android:overScrollMode="never"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-
     </com.jiechengsheng.city.features.home.HomeSwipeRefreshLayout>
-
 
     <com.jiechengsheng.city.view.empty.EmptyView
         android:id="@+id/home_empty"
@@ -278,6 +259,5 @@
         android:background="@color/white"
         android:visibility="gone"
         tools:visibility="gone" />
-
 
 </RelativeLayout>

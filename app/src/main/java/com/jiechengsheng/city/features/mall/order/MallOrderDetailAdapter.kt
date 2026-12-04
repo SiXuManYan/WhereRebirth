@@ -28,12 +28,10 @@ class MallOrderDetailAdapter : BaseQuickAdapter<MallOrderGood, BaseViewHolder>(R
         val price_tv = holder.getView<TextView>(R.id.now_price_tv)
         val container = holder.getView<RelativeLayout>(R.id.child_container_rl)
 
-
         GlideUtil.load(context, item.good_image, image_iv, 4)
         good_name_tv.text = item.good_title
         good_count_tv.text = context.getString(R.string.count_format, item.good_num)
         price_tv.text = context.getString(R.string.price_unit_format, item.good_price.toString())
-
 
         val buffer = StringBuffer()
         item.good_specs.forEach {
@@ -63,11 +61,8 @@ class MallOrderDetailAdapter : BaseQuickAdapter<MallOrderGood, BaseViewHolder>(R
                     MallRefundInfoActivity.navigation(context, item.order_id, item.refund_id)
                 }
             }
-
         } else {
             refundHandle.visibility = View.GONE
         }
-
-
     }
 }

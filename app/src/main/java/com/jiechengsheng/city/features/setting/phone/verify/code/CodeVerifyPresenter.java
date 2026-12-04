@@ -23,14 +23,12 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
  * Created by Wangsw  2021/2/4 15:11.
  */
 public class CodeVerifyPresenter extends BaseMvpPresenter {
-
     private CodeVerifyView mView;
 
     public CodeVerifyPresenter(CodeVerifyView baseMvpView) {
         super(baseMvpView);
         mView = baseMvpView;
     }
-
 
     /**
      * 获取验证码
@@ -48,7 +46,6 @@ public class CodeVerifyPresenter extends BaseMvpPresenter {
         requestApi(mRetrofit.getVerifyCode(request), new BaseMvpObserver<JsonElement>(mView) {
             @Override
             protected void onSuccess(JsonElement response) {
-
                 getVerifyTv.setClickable(false);
                 countdown(getVerifyTv, StringUtils.getString(R.string.get_again));
                 ToastUtils.showShort(R.string.verify_code_send_success);
@@ -59,7 +56,6 @@ public class CodeVerifyPresenter extends BaseMvpPresenter {
             protected void onError(ErrorResponse errorResponse) {
                 super.onError(errorResponse);
                 getVerifyTv.setClickable(true);
-
             }
         });
     }
@@ -72,15 +68,15 @@ public class CodeVerifyPresenter extends BaseMvpPresenter {
      */
     private void countdown(TextView countdownView, String defaultStr) {
         Flowable.intervalRange(0, Constant.WAIT_DELAYS, 0, 1, TimeUnit.SECONDS)
-                .observeOn(AndroidSchedulers.mainThread())
-                .doOnNext(aLong -> {
-                    String string = StringUtils.getString(R.string.resend_format, Constant.WAIT_DELAYS - aLong);
-                    countdownView.setText(string);
-                })
-                .doOnComplete(() -> {
-                    countdownView.setText(defaultStr);
-                    countdownView.setClickable(true);
-                }).subscribe();
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnNext(aLong -> {
+                String string = StringUtils.getString(R.string.resend_format, Constant.WAIT_DELAYS - aLong);
+                countdownView.setText(string);
+            })
+            .doOnComplete(() -> {
+                countdownView.setText(defaultStr);
+                countdownView.setClickable(true);
+            }).subscribe();
     }
 
     /**
@@ -88,9 +84,9 @@ public class CodeVerifyPresenter extends BaseMvpPresenter {
      */
     public void modifyPhone(String account, String countryCode) {
         ModifyPhoneRequest request = ModifyPhoneRequest.Builder.aModifyPhoneRequest()
-                .phone(account)
-                .country_code(countryCode)
-                .build();
+            .phone(account)
+            .country_code(countryCode)
+            .build();
 
         requestApi(mRetrofit.modifyPhone(request), new BaseMvpObserver<JsonElement>(mView) {
             @Override
@@ -98,21 +94,15 @@ public class CodeVerifyPresenter extends BaseMvpPresenter {
                 mView.modifyPhoneSuccess();
             }
         });
-
     }
 
-
-
-    public void chekVerifyCode(String verifyCode){
+    public void chekVerifyCode(String verifyCode) {
         User user = User.getInstance();
-        requestApi(mRetrofit.checkVerifyCode(1,verifyCode,user.phone,null),new BaseMvpObserver<JsonElement>(mView){
-
+        requestApi(mRetrofit.checkVerifyCode(1, verifyCode, user.phone, null), new BaseMvpObserver<JsonElement>(mView) {
             @Override
             protected void onSuccess(JsonElement response) {
                 mView.verified();
             }
         });
-
     }
-
 }

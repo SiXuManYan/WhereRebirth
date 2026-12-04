@@ -8,6 +8,6 @@ import java.util.ArrayList
  * Created by Wangsw  2021/6/9 15:02.
  *
  */
-interface SecondCategoryView :BaseMvpView {
+interface SecondCategoryView : BaseMvpView {
     fun bindData(response: ArrayList<Category>)
 }

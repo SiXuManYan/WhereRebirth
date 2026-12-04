@@ -16,7 +16,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.FragmentOrderCouponBinding
 
 /**
@@ -25,7 +26,6 @@ import com.jiechengsheng.city.databinding.FragmentOrderCouponBinding
  *  平台优惠券或店铺优惠券
  */
 class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponChildView {
-
     private var _binding: FragmentOrderCouponBinding? = null
     private val binding get() = _binding!!
 
@@ -44,7 +44,6 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
     /** 选中的优惠券id */
     var selectedCouponId = 0
 
-
     private lateinit var mAdapter: BillsCouponAdapter
     private lateinit var emptyView: EmptyView
 
@@ -53,13 +52,11 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
     override fun initView(view: View?) {
         _binding = FragmentOrderCouponBinding.bind(requireNotNull(view))
 
-
         emptyView = EmptyView(requireContext()).apply {
             setEmptyImage(R.mipmap.ic_empty_coupon)
             setEmptyHint(R.string.no_coupon)
             addEmptyList(this)
         }
-
 
         mAdapter = BillsCouponAdapter().apply {
             listType = this@BillCouponChild.listType
@@ -75,8 +72,6 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
         if (listType == 1) {
             mAdapter.setOnItemClickListener(this@BillCouponChild)
         }
-
-
     }
 
     override fun initData() {
@@ -88,20 +83,15 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
         _binding = null
     }
 
-    
-
     override fun loadOnVisible() {
         presenter.getData(listType, module, price, account, selectedCouponId)
     }
 
-
     override fun bindListener() {
-
         binding.confirmTv.setOnClickListener {
             EventBus.getDefault().post(BaseEvent<Int>(EventCode.EVENT_SELECTED_PLATFORM_COUPON, selectedCouponId))
         }
     }
-
 
     override fun bindData(data: MutableList<BillsCoupon>) {
         if (data.isEmpty()) {
@@ -114,12 +104,10 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
             binding.confirmTv.visibility = View.VISIBLE
         }
         mAdapter.setNewInstance(data)
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val userCoupon = mAdapter.data[position]
         if (listType == 1) {
             mAdapter.data.forEach {
@@ -128,10 +116,7 @@ class BillCouponChild : BaseMvpFragment<BillCouponChildPresenter>(), BillCouponC
             mAdapter.notifyDataSetChanged()
 
             selectedCouponId = userCoupon.id
-
         }
-
-
     }
 }
 
@@ -140,17 +125,18 @@ interface BillCouponChildView : BaseMvpView, OnItemClickListener {
 }
 
 class BillCouponChildPresenter(private var view: BillCouponChildView) : BaseMvpPresenter(view) {
-
-
-    fun getData(listType: Int, requestModule: Int, requestPrice: String, account: String, selectedCouponId: Int? = null) {
-
-        requestApi(mRetrofit.getBillOrderCoupon(listType, requestModule, requestPrice, account),
+    fun getData(
+        listType: Int,
+        requestModule: Int,
+        requestPrice: String,
+        account: String,
+        selectedCouponId: Int? = null
+    ) {
+        requestApi(
+            mRetrofit.getBillOrderCoupon(listType, requestModule, requestPrice, account),
             object : BaseMvpObserver<ArrayList<BillsCoupon>>(view) {
-
                 override fun onSuccess(response: ArrayList<BillsCoupon>) {
-
                     if (selectedCouponId != null && selectedCouponId != 0) {
-
                         response.forEach {
                             if (it.id == selectedCouponId) {
                                 it.nativeSelected = true
@@ -162,7 +148,6 @@ class BillCouponChildPresenter(private var view: BillCouponChildView) : BaseMvpP
                 }
             })
     }
-
 }
 
 enum class OrderCouponRequestType {

@@ -8,7 +8,6 @@ import java.util.List;
  * Created by Wangsw  2021/1/23 16:56.
  */
 public class SignListResponse {
-
     /**
      * data : [{"sign_status":"签到状态（1：已签到，2：未签到）","date":"日期","integral":"签到获得积分"}]
      * sign_days : 连续7天签到天数
@@ -66,7 +65,6 @@ public class SignListResponse {
          */
         @SerializedName("sign_status")
         private int signStatus;
-
 
         @SerializedName("date")
         private String date;

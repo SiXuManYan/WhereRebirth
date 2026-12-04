@@ -17,25 +17,24 @@ import java.math.BigDecimal
  * Created by Wangsw  2021/4/7 14:47.
  */
 class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view) {
-
-
     fun getData(page: Int) {
-        requestApi(mRetrofit.getShoppingCartList(page), object : BaseMvpObserver<PageResponse<ShoppingCartResponse>>(view,page) {
-            override fun onSuccess(response: PageResponse<ShoppingCartResponse>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
-                val toMutableList = data.toMutableList()
+        requestApi(
+            mRetrofit.getShoppingCartList(page),
+            object : BaseMvpObserver<PageResponse<ShoppingCartResponse>>(view, page) {
+                override fun onSuccess(response: PageResponse<ShoppingCartResponse>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
+                    val toMutableList = data.toMutableList()
 
-                view.bindList(toMutableList, isLastPage)
-            }
-        })
+                    view.bindList(toMutableList, isLastPage)
+                }
+            })
     }
 
     /**
      * 处理价格
      */
     fun handlePrice(adapter: ShoppingCartAdapter): BigDecimal {
-
         var totalPrice: BigDecimal = BigDecimal.ZERO
         adapter.data.forEachIndexed { _, data ->
             data.products.forEach {
@@ -52,15 +51,12 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
     }
 
     fun getSelectedList(adapter: ShoppingCartAdapter): ArrayList<ShoppingCartResponse> {
-
         val list = ArrayList<ShoppingCartResponse>()
 
         adapter.data.forEach {
-
             if (it.nativeIsSelect) {
                 list.add(it)
-
-            }else{
+            } else {
                 val parent = ShoppingCartResponse().apply {
                     restaurant_id = it.restaurant_id
                     restaurant_name = it.restaurant_name
@@ -75,13 +71,9 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
                     list.add(parent)
                 }
             }
-
-
-
         }
         return list
     }
-
 
     /**
      * 顶级是否全部选中
@@ -102,7 +94,6 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
      * 处理全选和非全选
      */
     fun handleSelectAll(adapter: ShoppingCartAdapter, select: Boolean) {
-
         adapter.data.forEach {
             it.nativeIsSelect = select
             it.products.forEach { child ->
@@ -110,7 +101,6 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
             }
         }
         adapter.notifyDataSetChanged()
-
     }
 
     /**
@@ -126,10 +116,8 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
             override fun onSuccess(response: JsonElement?) {
                 ToastUtils.showShort(StringUtils.getString(R.string.successful_operation))
             }
-
         })
     }
-
 
     /**
      * 删除购物车
@@ -150,6 +138,4 @@ class ShoppingCartPresenter(val view: ShoppingCartView) : BaseMvpPresenter(view)
             }
         })
     }
-
-
 }

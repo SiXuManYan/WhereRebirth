@@ -28,7 +28,8 @@ import com.jiechengsheng.city.features.integral.place.IntegralOrderView
 import com.jiechengsheng.city.features.integral.result.ExchangeResultActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityIntegralDetailBinding
 import android.view.ViewGroup
 
@@ -38,16 +39,13 @@ import android.view.ViewGroup
  * 2023-2-10 , 普通优惠券可以直接在此页面兑换
  */
 class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), IntegralOrderView {
-
     private lateinit var binding: ActivityIntegralDetailBinding
 
     var goodId = 0
     var goodTitle = ""
 
-
     companion object {
         fun navigation(context: Context, goodId: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, goodId)
             }
@@ -70,19 +68,15 @@ class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integr
         binding = ActivityIntegralDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         BarUtils.setStatusBarColor(this, Color.WHITE)
         goodId = intent.getIntExtra(Constant.PARAM_ID, 0)
-
     }
 
     override fun initData() {
         presenter = IntegralOrderPresenter(this)
         presenter.getData(goodId)
-
     }
 
     override fun bindListener() {
-
     }
-
 
     override fun bindDetail(response: IntegralGoodDetail) {
         val image = response.image
@@ -131,11 +125,13 @@ class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integr
                     ToastUtils.showShort(R.string.quantity_over)
                 }
             }
+
             3 -> {
                 binding.confirmTv.alpha = 0.5f
                 binding.confirmTv.isClickable = false
                 binding.confirmTv.text = getString(R.string.exchange)
             }
+
             1 -> {
                 binding.confirmTv.alpha = 1.0f
                 binding.confirmTv.isClickable = true
@@ -146,15 +142,12 @@ class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integr
                     } else {
                         showDialog()
                     }
-
                 }
             }
 
             else -> {}
         }
-
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -164,7 +157,6 @@ class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integr
     }
 
     private fun showDialog() {
-
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         val inflater = LayoutInflater.from(this)
         val view: View = inflater.inflate(R.layout.dialog_integral_place_order, null)
@@ -195,15 +187,11 @@ class IntegralDetailActivity : BaseMvpActivity<IntegralOrderPresenter>(), Integr
             presenter.makeOrder(goodId)
             alertDialog.dismiss()
         }
-
     }
 
     override fun submitSuccess(response: IntegralPlaceOrderResponse) {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_INTEGRAL))
         startActivityAfterLogin(ExchangeResultActivity::class.java)
         finish()
-
     }
-
-
 }

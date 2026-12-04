@@ -14,7 +14,6 @@
         android:scaleType="centerInside"
         tools:src="@tools:sample/avatars" />
 
-
     <TextView
         android:id="@+id/good_name"
         android:layout_width="match_parent"
@@ -23,7 +22,6 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_14"
         tools:text="商品名称" />
-
 
     <TextView
         android:id="@+id/now_price_tv"
@@ -47,7 +45,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="@string/pieces_format" />
 
-
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -59,7 +56,6 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_13" />
 
-
     <TextView
         android:id="@+id/price_tv"
         android:layout_width="wrap_content"
@@ -70,6 +66,5 @@
         android:textColor="@color/orange_FF5B1B"
         android:textSize="@dimen/sp_13"
         tools:text="$500" />
-
 
 </RelativeLayout>

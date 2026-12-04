@@ -18,27 +18,23 @@ interface RefundMethodView : BaseMvpView {
 }
 
 class RefundMethodPresenter(private var view: RefundMethodView) : BaseMvpPresenter(view) {
-
-    fun getRefundMethod(){
-        requestApi(mRetrofit.refundMethod,object :BaseMvpObserver<ArrayList<RefundMethod>>(view){
+    fun getRefundMethod() {
+        requestApi(mRetrofit.refundMethod, object : BaseMvpObserver<ArrayList<RefundMethod>>(view) {
             override fun onSuccess(response: ArrayList<RefundMethod>) {
                 view.bindData(response.toMutableList())
             }
         })
     }
 
-    fun unBind(methodId : Int){
-
+    fun unBind(methodId: Int) {
         val apply = IdRequest().apply {
             id = methodId
         }
 
-        requestApi(mRetrofit.unbindRefundMethod(apply),object :BaseMvpObserver<JsonElement>(view){
+        requestApi(mRetrofit.unbindRefundMethod(apply), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.unBindSuccess()
             }
         })
-
     }
-
 }

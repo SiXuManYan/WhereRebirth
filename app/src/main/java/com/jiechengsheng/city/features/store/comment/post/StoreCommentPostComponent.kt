@@ -23,15 +23,11 @@ interface StoreCommentPostView : BaseMvpView {
     fun commitSuccess()
 }
 
-
 class StoreCommentPostPresenter(private var view: StoreCommentPostView) : BaseMvpPresenter(view) {
-
-
     /**
      * 多图上传
      */
     fun upLoadImage(orderId: Int, star: Int, contentStr: String, imageUrls: ArrayList<String>) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -55,9 +51,7 @@ class StoreCommentPostPresenter(private var view: StoreCommentPostView) : BaseMv
         })
     }
 
-
     fun commitStoreComment(orderId: Int, stars: Int, contentStr: String, imageUrls: String?) {
-
         val apply = StoreCommitComment().apply {
             images = imageUrls
             content = if (contentStr.isEmpty()) {
@@ -72,10 +66,6 @@ class StoreCommentPostPresenter(private var view: StoreCommentPostView) : BaseMv
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
-
     }
-
-
 }

@@ -36,17 +36,18 @@ import com.jiechengsheng.city.utils.ShareUtil
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter.CalendarBean
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import com.shuyu.gsyvideoplayer.GSYVideoManager
+import com.shuyu.gsyvideoplayer.GSYVideoManager
+
 import com.jiechengsheng.city.databinding.ActivityHotelDetailNew2Binding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/10/8 11:33.
  * 酒店详情
  */
-class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetailView, JcsCalendarDialog.OnDateSelectedListener {
-
+class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetailView,
+    JcsCalendarDialog.OnDateSelectedListener {
     private lateinit var binding: ActivityHotelDetailNew2Binding
-
 
     private var hotelId = 0
 
@@ -59,14 +60,12 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
     /** 酒店分数 */
     var grade: String? = null
 
-
     /** 房间数量 */
     private var roomNumber = 1
 
     private lateinit var mJcsCalendarDialog: JcsCalendarDialog
     private lateinit var mStartDateBean: CalendarBean
     private lateinit var mEndDateBean: CalendarBean
-
 
     /** 房间 */
     private lateinit var mRoomAdapter: HotelRoomAdapter
@@ -85,18 +84,15 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
     /** 是否收藏  收藏状态（1：已收藏，2：未收藏） */
     private var collect_status = 1
 
-
     private var businessPhone = ""
     private var webUrl = ""
     private var facebook = ""
     private var mLat = 0.0
     private var mLng = 0.0
 
-
     override fun isStatusDark() = isToolbarDark
 
     override fun getLayoutId() = R.layout.activity_hotel_detail_new_2
-
 
     companion object {
         fun navigation(
@@ -109,7 +105,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
             grade: String? = null,
             roomNumber: Int? = 1,
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_HOTEL_ID, hotelId)
                 putString(Constant.PARAM_STAR_LEVEL, starLevel)
@@ -130,7 +125,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         }
     }
 
-
     override fun initView() {
         binding = ActivityHotelDetailNew2Binding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
 
@@ -138,7 +132,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         initScroll()
         initMedia()
     }
-
 
     private fun initExtra() {
         val bundle = intent.extras ?: return
@@ -153,7 +146,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         }
         setDate()
     }
-
 
     private fun initScroll() {
         // alpha
@@ -205,9 +197,7 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         mRoomAdapter.setOnItemChildClickListener { adapter, view, position ->
 
             if (view.id == R.id.booking_tv) {
-
                 val roomData = mRoomAdapter.data[position]
-
 
                 val breakfast_type = when (roomData.breakfast_type) {
                     1 -> getString(R.string.breakfast_support)
@@ -226,8 +216,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
                     ""
                 }
 
-
-
                 HotelBookActivity.navigation(
                     this@HotelDetailActivity2,
                     hotelRoomId = roomData.id,
@@ -243,10 +231,7 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
                     startDate = mStartDateBean,
                     endDate = mEndDateBean
                 )
-
-
             }
-
         }
 
         binding.roomRv.layoutManager = object : LinearLayoutManager(this, VERTICAL, false) {
@@ -264,7 +249,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
             override fun canScrollVertically(): Boolean = false
         }
         binding.commentRv.adapter = mCommentAdapter
-
 
         mFacilitiesAdapter = HotelFacilitiesAdapter()
         binding.facilityRv.layoutManager = object : GridLayoutManager(this, 2, VERTICAL, false) {
@@ -287,14 +271,12 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val linearManager = recyclerView.layoutManager as LinearLayoutManager
                 val firstItemPosition: Int = linearManager.findFirstVisibleItemPosition()
                 val lastItemPosition: Int = linearManager.findLastVisibleItemPosition()
 
                 //大于0说明有播放
                 if (GSYVideoManager.instance().playPosition >= 0) {
-
                     //当前播放的位置
                     val position = GSYVideoManager.instance().playPosition
 
@@ -307,21 +289,13 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
                         GSYVideoManager.releaseAllVideos()
                         mMediaAdapter.notifyDataSetChanged()
                     }
-
                 }
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     binding.pointView.onPageSelected(firstItemPosition)
                 }
-
-
             }
-
-
         })
-
-
     }
-
 
     override fun initData() {
         presenter = HotelDetailPresenter(this)
@@ -377,9 +351,7 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         }
     }
 
-
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 1) {
                 if (isToolbarDark) {
@@ -417,7 +389,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
         )
     }
 
-
     override fun onBackPressed() {
         if (GSYVideoManager.backFromWindowFull(this)) {
             return
@@ -441,7 +412,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
     }
 
     override fun bindDetail(response: HotelDetail, mediaList: ArrayList<MediaData>) {
-
         collect_status = response.collect_status
         businessPhone = response.tel
         facebook = response.facebook_link
@@ -463,7 +433,6 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
             binding.timeTv.text = startBusinessTime
             binding.timeTv.visibility = View.VISIBLE
         }
-
 
         binding.phoneTv.text = response.tel
         binding.addressNameTv.text = response.address
@@ -493,26 +462,26 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
 
         // 介绍
         binding.descTv.text = response.desc
-
-
     }
 
     override fun collectionHandleSuccess(collectionStatus: Boolean) {
-      if (collectionStatus) {
-          collect_status =   1
-          ToastUtils.showShort(R.string.collection_success)
+        if (collectionStatus) {
+            collect_status = 1
+            ToastUtils.showShort(R.string.collection_success)
         } else {
-          collect_status =  2
-          ToastUtils.showShort(R.string.cancel_collection_success)
+            collect_status = 2
+            ToastUtils.showShort(R.string.cancel_collection_success)
         }
         setLikeImage()
     }
 
-    override fun bindRoom(toMutableList: MutableList<HotelRoomListResponse>) = mRoomAdapter.setNewInstance(toMutableList)
-
+    override fun bindRoom(toMutableList: MutableList<HotelRoomListResponse>) =
+        mRoomAdapter.setNewInstance(toMutableList)
 
     private fun setDate() {
-        (mStartDateBean.showMonthDayDate + " / " + mEndDateBean.showMonthDayDate).also { binding.selectDateTv.text = it }
+        (mStartDateBean.showMonthDayDate + " / " + mEndDateBean.showMonthDayDate).also {
+            binding.selectDateTv.text = it
+        }
         val span = (mEndDateBean.time - mStartDateBean.time) / (1000 * 60 * 60 * 24)
         binding.rightDateTv.text = getString(R.string.total_date_format, span.toString())
     }
@@ -532,13 +501,13 @@ class HotelDetailActivity2 : BaseMvpActivity<HotelDetailPresenter>(), HotelDetai
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
-            EventCode.EVENT_POSITION  -> {
+            EventCode.EVENT_POSITION -> {
                 val position = baseEvent.data as Int
                 binding.mediaRv.scrollToPosition(position)
                 binding.pointView.onPageSelected(position)
             }
+
             else -> {}
         }
     }
-
 }

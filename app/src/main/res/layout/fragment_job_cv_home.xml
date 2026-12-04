@@ -8,7 +8,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_44">
@@ -25,7 +24,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_white" />
 
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -34,7 +32,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_17" />
 
-
     </RelativeLayout>
 
     <RelativeLayout
@@ -42,7 +39,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/dp_131">
-
 
         <TextView
             android:id="@+id/refresh_time_tv"
@@ -59,7 +55,6 @@
             tools:text="Generated Attached Resume: 2023-02-16 15:21:02"
             tools:visibility="visible" />
 
-
         <de.hdodenhof.circleimageview.CircleImageView
             android:id="@+id/avatar_iv"
             android:layout_width="@dimen/dp_48"
@@ -72,7 +67,6 @@
             app:civ_border_color="@color/white"
             app:civ_border_width="@dimen/dp_1"
             tools:src="@tools:sample/avatars" />
-
 
         <RelativeLayout
             android:id="@+id/create_cv_rl"
@@ -92,7 +86,6 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:src="@mipmap/id_create_profile" />
 
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -105,7 +98,6 @@
                     android:layout_height="wrap_content"
                     android:src="@mipmap/ic_cv_add_tag" />
 
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -113,12 +105,9 @@
                     android:text="@string/create_profile"
                     android:textColor="@color/color_d2d0e6" />
 
-
             </LinearLayout>
 
-
         </RelativeLayout>
-
 
         <LinearLayout
             android:id="@+id/info_ll"
@@ -133,7 +122,6 @@
             android:visibility="gone"
             tools:visibility="visible">
 
-
             <TextView
                 android:id="@+id/name_tv"
                 android:layout_width="wrap_content"
@@ -147,7 +135,6 @@
                 app:drawableEndCompat="@mipmap/ic_edit_cv"
                 tools:text="锅一甩琴一弹这把我是真滴烦" />
 
-
             <TextView
                 android:id="@+id/gender_tv"
                 android:layout_width="wrap_content"
@@ -159,7 +146,6 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_12"
                 tools:text="Female" />
-
 
             <FrameLayout
                 android:id="@+id/check_resume_fl"
@@ -201,7 +187,6 @@
 
             </FrameLayout>
 
-
             <LinearLayout
                 android:id="@+id/update_hint_ll"
                 android:layout_width="wrap_content"
@@ -219,7 +204,6 @@
                     android:layout_marginEnd="@dimen/dp_13"
                     android:src="@mipmap/ic_job_arrow" />
 
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -229,21 +213,16 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/sp_12" />
 
-
             </LinearLayout>
-
 
         </LinearLayout>
 
-
     </RelativeLayout>
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/content_rv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white" />
-
 
 </LinearLayout>

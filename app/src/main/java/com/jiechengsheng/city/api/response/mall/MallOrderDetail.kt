@@ -9,20 +9,16 @@ import java.math.BigDecimal
  *
  */
 class MallOrderDetail {
-
-
     val im_status = 0
     val aftersale_status = 0
     val mer_uuid = ""
     val mer_name = ""
-
 
     /** 订单ID */
     var id = 0
 
     /** 订单号 */
     var trade_no = ""
-
 
     /** 订单备注 */
     var remark = ""
@@ -82,8 +78,6 @@ class MallOrderDetail {
 
     /** 物流单号 */
     var wl_url = ""
-
-
 }
 
 class MallOrderGood : Serializable {
@@ -116,6 +110,4 @@ class MallOrderGood : Serializable {
 
     /** 退款金额 */
     var refund_money = ""
-
-
 }

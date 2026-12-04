@@ -8,7 +8,6 @@ import com.jiechengsheng.city.api.response.gourmet.dish.DeliveryTimeRetouch
 import com.jiechengsheng.city.api.response.gourmet.order.TakeawayOrderSubmitData
 import com.jiechengsheng.city.bean.OrderSubmitTakeawayRequest
 
-
 interface OrderSubmitTakeawayView : BaseMvpView {
     fun bindTime(otherTimes: MutableList<DeliveryTimeRetouch>)
     fun submitSuccess(response: TakeawayOrderSubmitData)
@@ -19,14 +18,10 @@ interface OrderSubmitTakeawayView : BaseMvpView {
  *
  */
 class OrderSubmitTakeawayPresenter(val view: OrderSubmitTakeawayView) : BaseMvpPresenter(view) {
-
-
     fun getTimeList(id: String) {
-
         requestApi(mRetrofit.timeList(id), object : BaseMvpObserver<DeliveryTime>(view) {
             override fun onSuccess(response: DeliveryTime) {
-                response.other_times.add(0,  response.delivery_time)
-
+                response.other_times.add(0, response.delivery_time)
 
                 val timesData: MutableList<DeliveryTimeRetouch> = ArrayList()
                 response.other_times.forEach {
@@ -38,7 +33,6 @@ class OrderSubmitTakeawayPresenter(val view: OrderSubmitTakeawayView) : BaseMvpP
 
                 view.bindTime(timesData)
             }
-
         })
     }
 
@@ -47,10 +41,6 @@ class OrderSubmitTakeawayPresenter(val view: OrderSubmitTakeawayView) : BaseMvpP
             override fun onSuccess(response: TakeawayOrderSubmitData) {
                 view.submitSuccess(response)
             }
-
         })
-
     }
-
-
 }

@@ -13,7 +13,6 @@
         app:middleTitle="@string/title_convenience_service"
         app:rightFirstIcon="@mipmap/ic_search_black" />
 
-
     <RelativeLayout
         android:id="@+id/tab_rl"
         android:layout_width="match_parent"
@@ -51,7 +50,6 @@
             android:src="@mipmap/ic_filter_gray" />
     </RelativeLayout>
 
-
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
@@ -67,7 +65,6 @@
         android:visibility="gone"
         tools:visibility="gone" />
 
-
     <LinearLayout
         android:id="@+id/filter_ll"
         android:layout_width="match_parent"
@@ -76,7 +73,6 @@
         android:orientation="vertical"
         android:visibility="gone"
         tools:visibility="visible">
-
 
         <RadioGroup
             android:id="@+id/sort_rg"
@@ -98,7 +94,6 @@
                 android:textColor="@color/selector_black_blue"
                 android:textSize="@dimen/sp_13" />
 
-
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
@@ -108,7 +103,6 @@
                 android:button="@null"
                 android:paddingStart="@dimen/dp_16"
                 android:paddingEnd="@dimen/dp_16" />
-
 
             <com.google.android.material.radiobutton.MaterialRadioButton
                 android:id="@+id/distance_rb"
@@ -122,7 +116,6 @@
                 android:textColor="@color/selector_black_blue"
                 android:textSize="@dimen/sp_13" />
 
-
         </RadioGroup>
 
         <View
@@ -133,6 +126,5 @@
             android:background="@color/grey_666666" />
 
     </LinearLayout>
-
 
 </RelativeLayout>

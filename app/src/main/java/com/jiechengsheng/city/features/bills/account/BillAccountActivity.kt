@@ -19,7 +19,8 @@ import com.jiechengsheng.city.features.bills.account.edit.BillAccountEditActivit
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.util.ArrayList
+import java.util.ArrayList
+
 import com.jiechengsheng.city.databinding.ActivityBillsAccountBinding
 import android.view.ViewGroup
 
@@ -27,8 +28,8 @@ import android.view.ViewGroup
  * Created by Wangsw  2022/12/9 13:46.
  * 缴费账号列表
  */
-class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccountView, OnItemClickListener, OnItemChildClickListener {
-
+class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccountView, OnItemClickListener,
+    OnItemChildClickListener {
     private lateinit var binding: ActivityBillsAccountBinding
 
     /** 账单类型（1-话费，2-水费，3-电费，4-网费） */
@@ -43,12 +44,11 @@ class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccount
 
     override fun initView() {
         binding = ActivityBillsAccountBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
-        billsType = intent.getIntExtra(Constant.PARAM_TYPE , 0)
+        billsType = intent.getIntExtra(Constant.PARAM_TYPE, 0)
         initContent()
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(this).apply {
             showEmptyDefault()
             addEmptyList(this)
@@ -63,12 +63,15 @@ class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccount
             adapter = mAdapter
             layoutManager = LinearLayoutManager(this@BillAccountActivity, LinearLayoutManager.VERTICAL, false)
 
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f),
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f),
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
-
     }
 
     override fun initData() {
@@ -79,7 +82,7 @@ class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccount
     override fun bindListener() {
         binding.addTv.setOnClickListener {
             startActivity(BillAccountEditActivity::class.java, Bundle().apply {
-                putInt(Constant.PARAM_TYPE , billsType)
+                putInt(Constant.PARAM_TYPE, billsType)
             })
         }
     }
@@ -93,31 +96,28 @@ class BillAccountActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccount
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         val billAccount = mAdapter.data[position]
-        setResult(Activity.RESULT_OK, Intent()
-            .putExtra(Constant.PARAM_FIRST, billAccount.first_field)
-            .putExtra(Constant.PARAM_SECOND, billAccount.second_field)
+        setResult(
+            Activity.RESULT_OK, Intent()
+                .putExtra(Constant.PARAM_FIRST, billAccount.first_field)
+                .putExtra(Constant.PARAM_SECOND, billAccount.second_field)
         )
         finish()
     }
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         val billAccount = mAdapter.data[position]
-        startActivity(BillAccountEditActivity::class.java , Bundle().apply {
-            putInt(Constant.PARAM_TYPE , billsType)
-            putParcelable(Constant.PARAM_DATA , billAccount)
+        startActivity(BillAccountEditActivity::class.java, Bundle().apply {
+            putInt(Constant.PARAM_TYPE, billsType)
+            putParcelable(Constant.PARAM_DATA, billAccount)
         })
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
-            EventCode.EVENT_REFRESH_BILL_HISTORY_ACCOUNT-> {
+            EventCode.EVENT_REFRESH_BILL_HISTORY_ACCOUNT -> {
                 presenter.getBillAccount(billsType)
             }
-
         }
-
     }
-
-
 }

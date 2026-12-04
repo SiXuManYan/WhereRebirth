@@ -5,8 +5,6 @@ package com.jiechengsheng.city.api.response.bills
  *
  */
 class BillsOrderInfo {
-
     var order_id = 0
     var trade_no = ""
-
 }

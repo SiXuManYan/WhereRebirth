@@ -17,7 +17,6 @@ import java.util.List;
 import androidx.annotation.Nullable;
 
 public class LabelView extends LinearLayout {
-
     private final int mLabelNum = 0;
 
     public LabelView(Context context) {
@@ -42,7 +41,6 @@ public class LabelView extends LinearLayout {
         if (labels != null) {
             int size = labels.size();
             for (int i = 0; i < size; i++) {
-
                 TextView labelTv = new TextView(getContext());
                 LayoutParams lp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, DimenUtil.toDp(getContext(), 14));
                 int leftAndRight = DimenUtil.toDp(getContext(), 10);
@@ -62,7 +60,6 @@ public class LabelView extends LinearLayout {
         }
     }
 
-
     public void setLabels(List<LabelNameInterface> labels) {
         addLabel(labels);
         invalidate();
@@ -71,5 +68,4 @@ public class LabelView extends LinearLayout {
     public interface LabelNameInterface {
         String getLabelName();
     }
-
 }

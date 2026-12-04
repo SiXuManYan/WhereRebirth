@@ -10,7 +10,6 @@ import com.jiechengsheng.city.api.response.store.StoreGoods
  *
  */
 class StoreGoodPresenter(private var view: StoreGoodView) : BaseMvpPresenter(view) {
-
     fun getGood(shop_id: Int, page: Int) {
         requestApi(mRetrofit.getStoreGoodList(page, shop_id), object : BaseMvpObserver<PageResponse<StoreGoods>>(view) {
             override fun onSuccess(response: PageResponse<StoreGoods>) {
@@ -19,9 +18,5 @@ class StoreGoodPresenter(private var view: StoreGoodView) : BaseMvpPresenter(vie
                 view.bindData(data.toMutableList(), isLastPage)
             }
         })
-
-
     }
-
-
 }

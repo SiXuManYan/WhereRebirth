@@ -20,12 +20,10 @@ import com.jiechengsheng.city.utils.GlideUtil
  *  机构信息
  */
 class MechanismAdapter : BaseQuickAdapter<MechanismResponse, BaseViewHolder>(R.layout.item_mechanism), LoadMoreModule {
-
     var showClose = false
     var ignoreTopMargin = false
 
     override fun convert(holder: BaseViewHolder, item: MechanismResponse) {
-
         val close_iv = holder.getView<ImageView>(R.id.close_iv)
         close_iv.visibility = if (showClose) {
             View.VISIBLE
@@ -45,8 +43,6 @@ class MechanismAdapter : BaseQuickAdapter<MechanismResponse, BaseViewHolder>(R.l
             container_rl.layoutParams = param
         }
 
-
-
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         loadImage(item, image_iv)
@@ -62,7 +58,6 @@ class MechanismAdapter : BaseQuickAdapter<MechanismResponse, BaseViewHolder>(R.l
         // tag
         val home_tag_rv = holder.getView<RecyclerView>(R.id.home_tag_rv)
         BusinessUtils.initTag(item.tags, home_tag_rv)
-
     }
 
     /**
@@ -75,8 +70,4 @@ class MechanismAdapter : BaseQuickAdapter<MechanismResponse, BaseViewHolder>(R.l
         }
         GlideUtil.load(context, image, image_iv, 4)
     }
-
-
-
-
 }

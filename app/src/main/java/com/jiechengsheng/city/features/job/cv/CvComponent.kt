@@ -25,13 +25,9 @@ interface CvHomeView : BaseMvpView {
      * @param isUpdate true 不需更新 false需要更新
      */
     fun checkIsNeedUpdatePdf(isUpdate: Boolean)
-
 }
 
-
 class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
-
-
     /**
      * 个人信息
      */
@@ -40,33 +36,28 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
             override fun onSuccess(response: ProfileDetail?) {
                 view.getProfile(response)
             }
-
         })
     }
 
     /**
      * 检查简历是否完善性
      */
-    fun checkResumeComplete(){
+    fun checkResumeComplete() {
         requestApi(mRetrofit.checkResume(), object : BaseMvpObserver<CheckResume>(view) {
             override fun onSuccess(response: CheckResume) {
                 view.resumeComplete(response.model)
             }
-
         })
     }
-
-
 
     /**
      * 检查简历是否完善性
      */
-    fun checkIsNeedUpdatePdf(){
+    fun checkIsNeedUpdatePdf() {
         requestApi(mRetrofit.checkIsNeedUpdatePdf(), object : BaseMvpObserver<CheckIsNeedUpdatePdf>(view) {
             override fun onSuccess(response: CheckIsNeedUpdatePdf) {
                 view.checkIsNeedUpdatePdf(response.is_update)
             }
-
         })
     }
 
@@ -76,11 +67,9 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
     fun getJobExperience() {
         requestApi(mRetrofit.jobExperienceList(), object : BaseMvpObserver<ArrayList<JobExperience>>(view) {
             override fun onSuccess(response: ArrayList<JobExperience>) {
-
                 response.forEach {
                     it.nativeItemViewType = JobExperience.TYPE_JOB_EXPERIENCE
                 }
-
 
                 getEduBackground(response)
             }
@@ -88,16 +77,13 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
             override fun onError(errorResponse: ErrorResponse?) {
                 getEduBackground()
             }
-
         })
     }
-
 
     /**
      * 工作经历
      */
     private fun getEduBackground(experience: ArrayList<JobExperience> = ArrayList()) {
-
         // 添加工作经历标题
         val jobTitle = JobExperience().apply {
             nativeTitleValue = StringUtils.getString(R.string.job_experience)
@@ -106,10 +92,8 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
         }
         experience.add(0, jobTitle)
 
-
         requestApi(mRetrofit.eduBackgroundList(), object : BaseMvpObserver<ArrayList<JobExperience>>(view) {
             override fun onSuccess(response: ArrayList<JobExperience>) {
-
                 response.forEach {
                     it.nativeItemViewType = JobExperience.TYPE_EDU_BACKGROUND
                 }
@@ -122,27 +106,22 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
                 }
                 response.add(0, eduTitle)
 
-
                 experience.addAll(response)
                 // view.bindJobExperience(experience)
                 getCertification(experience)
-
             }
 
             override fun onError(errorResponse: ErrorResponse?) {
                 // view.bindJobExperience(experience)
                 getCertification(experience)
             }
-
         })
-
     }
 
     /**
      * 获取资格证书
      */
     private fun getCertification(experience: ArrayList<JobExperience> = ArrayList()) {
-
         requestApi(mRetrofit.cvCertificate, object : BaseMvpObserver<ArrayList<JobExperience>>(view) {
             override fun onSuccess(response: ArrayList<JobExperience>) {
                 response.forEach {
@@ -164,10 +143,6 @@ class CvHomePresenter(private var view: CvHomeView) : BaseMvpPresenter(view) {
             override fun onError(errorResponse: ErrorResponse?) {
                 view.bindJobExperience(experience)
             }
-
         })
-
     }
-
-
 }

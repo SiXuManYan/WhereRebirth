@@ -24,7 +24,8 @@ import com.jiechengsheng.city.features.store.refund.StoreRefundAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.zhihu.matisse.Matisse
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityJobCvCertificateBinding
 import android.view.ViewGroup
 
@@ -33,16 +34,13 @@ import android.view.ViewGroup
  * 资格证书
  */
 class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), CertificateView {
-
     private lateinit var binding: ActivityJobCvCertificateBinding
-
 
     /**
      * 工作经历id， 不为0时为修改
      */
     private var draftId = 0
     private var draftData: JobExperience? = null
-
 
     private lateinit var mImageAdapter: StoreRefundAdapter
 
@@ -52,7 +50,6 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
 
     companion object {
         fun navigation(context: Context, item: JobExperience) {
-
             val bundle = Bundle().apply {
                 putParcelable(Constant.PARAM_DATA, item)
             }
@@ -66,7 +63,6 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
             context.startActivity(intent)
         }
     }
-
 
     override fun initView() {
         binding = ActivityJobCvCertificateBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -87,9 +83,7 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
         }
     }
 
-
     private fun initImage() {
-
         // 相册
         mImageAdapter = StoreRefundAdapter().apply {
             addChildClickViewIds(R.id.delete_iv)
@@ -105,17 +99,13 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
             adapter = mImageAdapter
             layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         }
-
     }
-
 
     override fun initData() {
         presenter = CertificatePresenter(this)
-
     }
 
     override fun bindListener() {
-
         binding.selectIv.setOnClickListener {
             val size = mImageAdapter.data.size
             if (size == 1) {
@@ -142,10 +132,7 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
         }
 
         binding.saveTv.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
-
             override fun onDebouncingClick(v: View?) {
-
-
                 val name = binding.nameEt.text.toString().trim()
                 if (name.isBlank()) {
                     ToastUtils.showShort(R.string.please_enter)
@@ -162,7 +149,6 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
                 if (!RegexUtils.isURL(imageUrl)) {
                     presenter.upLoadImage(draftId, name, ArrayList(mImageAdapter.data))
                 } else {
-
                     val descImages = Gson().toJson(mImageAdapter.data)
                     val apply = CreateCertificate().apply {
                         title = name
@@ -176,11 +162,8 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
                     presenter.handleCertificate(draftId, apply)
                 }
             }
-
-
         })
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -203,7 +186,6 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
         }
     }
 
-
     override fun handleSuccess() {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_CV_CERTIFICATE))
         finish()
@@ -213,6 +195,4 @@ class CertificateFromActivity : BaseMvpActivity<CertificatePresenter>(), Certifi
         EventBus.getDefault().post(BaseEvent(EventCode.EVENT_DELETE_CV_CERTIFICATE, draftId))
         finish()
     }
-
-
 }

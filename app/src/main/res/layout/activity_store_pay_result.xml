@@ -17,14 +17,12 @@
         app:showBackIv="true"
         app:showBottomLine="true" />
 
-
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/dp_65"
         android:src="@mipmap/ic_store_pay_success" />
-
 
     <TextView
         android:layout_width="match_parent"
@@ -37,7 +35,6 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_20"
         android:textStyle="bold" />
-
 
     <TextView
         android:id="@+id/check_order_tv"
@@ -53,6 +50,5 @@
         android:text="@string/look_order"
         android:textColor="@color/grey_999999"
         android:textSize="@dimen/sp_17" />
-
 
 </LinearLayout>

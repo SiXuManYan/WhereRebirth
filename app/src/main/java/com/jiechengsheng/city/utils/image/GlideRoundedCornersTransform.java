@@ -21,7 +21,6 @@ public class GlideRoundedCornersTransform extends CenterCrop {
     private static final String ID = BuildConfig.APPLICATION_ID + "GlideRoundedCornersTransform." + VERSION;
     private static final byte[] ID_BYTES = ID.getBytes(CHARSET);
 
-
     public enum CornerType {
         ALL,
         TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT,
@@ -52,17 +51,15 @@ public class GlideRoundedCornersTransform extends CenterCrop {
         int height = source.getHeight();
         Bitmap result = pool.get(source.getWidth(), source.getHeight(), Bitmap.Config.ARGB_8888);
 
-
         if (result == null) {
             result = Bitmap.createBitmap(source.getWidth(), source.getHeight(), Bitmap.Config
-                    .ARGB_8888);
+                .ARGB_8888);
         }
         Canvas canvas = new Canvas(result);
         Paint paint = new Paint();
         paint.setShader(new BitmapShader(source, BitmapShader.TileMode.CLAMP, BitmapShader
-                .TileMode.CLAMP));
+            .TileMode.CLAMP));
         paint.setAntiAlias(true);
-
 
         Path path = new Path();
         drawRoundRect(canvas, paint, path, width, height);
@@ -130,7 +127,6 @@ public class GlideRoundedCornersTransform extends CenterCrop {
         }
     }
 
-
     /**
      * @param rids 圆角的半径，依次为左上角xy半径，右上角，右下角，左下角
      */
@@ -140,18 +136,15 @@ public class GlideRoundedCornersTransform extends CenterCrop {
         canvas.drawPath(path, paint);
     }
 
-
     @Override
     public boolean equals(Object o) {
         return o instanceof GlideRoundedCornersTransform;
     }
 
-
     @Override
     public int hashCode() {
         return ID.hashCode();
     }
-
 
     @Override
     public void updateDiskCacheKey(MessageDigest messageDigest) {

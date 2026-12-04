@@ -4,26 +4,24 @@ import com.jiechengsheng.city.api.response.gourmet.dish.DishResponse
 import java.math.BigDecimal
 import java.util.ArrayList
 
-
 /**
  * Created by Wangsw  2021/4/25 14:56.
  *
  */
 class TakeawayDetailResponse {
-
-/*    "data": {
-        "id": 1,
-        "restaurant_name": "Spencer, Schowalter and Mayer",
-        "take_out_image": "https://whereoss.oss-cn-beijing.aliyuncs.com/restaurants/Winter_Garden_127.jpg",
-        "delivery_time": 30,
-        "delivery_cost": 3,
-        "packing_charges": 2,
-        "tel": "13130033471",
-        "collect_status": 1,
-        "mer_uuid": "",
-        "mer_name": "",
-        "im_status": 1
-    }*/
+    /*    "data": {
+            "id": 1,
+            "restaurant_name": "Spencer, Schowalter and Mayer",
+            "take_out_image": "https://whereoss.oss-cn-beijing.aliyuncs.com/restaurants/Winter_Garden_127.jpg",
+            "delivery_time": 30,
+            "delivery_cost": 3,
+            "packing_charges": 2,
+            "tel": "13130033471",
+            "collect_status": 1,
+            "mer_uuid": "",
+            "mer_name": "",
+            "im_status": 1
+        }*/
 
     var id = 0
 
@@ -56,6 +54,5 @@ class TakeawayDetailResponse {
     /** IM聊天开启状态（1：开启，2：关闭） */
     var im_status = 0
 
-    var goods : ArrayList<DishResponse> = ArrayList()
-
+    var goods: ArrayList<DishResponse> = ArrayList()
 }

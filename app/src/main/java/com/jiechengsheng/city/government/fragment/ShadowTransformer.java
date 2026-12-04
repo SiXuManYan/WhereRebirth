@@ -4,9 +4,7 @@ import android.view.View;
 
 import androidx.viewpager.widget.ViewPager;
 
-
 public class ShadowTransformer implements ViewPager.OnPageChangeListener, ViewPager.PageTransformer {
-
     private final ViewPager mViewPager;
     private float mLastOffset;
     private boolean mScalingEnabled;
@@ -38,7 +36,6 @@ public class ShadowTransformer implements ViewPager.OnPageChangeListener, ViewPa
 
     @Override
     public void transformPage(View page, float position) {
-
     }
 
     @Override
@@ -63,7 +60,7 @@ public class ShadowTransformer implements ViewPager.OnPageChangeListener, ViewPa
         // Avoid crash on overscroll
         int childCount = mViewPager.getChildCount();
         if (nextPosition > childCount - 1
-                || realCurrentPosition > childCount - 1) {
+            || realCurrentPosition > childCount - 1) {
             return;
         }
 
@@ -94,11 +91,9 @@ public class ShadowTransformer implements ViewPager.OnPageChangeListener, ViewPa
 
     @Override
     public void onPageSelected(int position) {
-
     }
 
     @Override
     public void onPageScrollStateChanged(int state) {
-
     }
 }

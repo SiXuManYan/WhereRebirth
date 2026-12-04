@@ -12,7 +12,6 @@ import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.widget.NumberView2
 
-
 /**
  * Created by Wangsw  2021/4/6 14:36.
  */
@@ -42,7 +41,7 @@ class SetMealPresenter(private val view: SetMealView) : BaseMvpPresenter(view) {
         })
     }
 
-    fun getCartCount(){
+    fun getCartCount() {
         if (!User.isLogon()) {
             return
         }

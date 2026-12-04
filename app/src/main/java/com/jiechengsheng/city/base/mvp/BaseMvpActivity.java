@@ -20,7 +20,6 @@ import org.greenrobot.eventbus.ThreadMode;
  * Created by Wangsw  2021/1/26 11:06.
  */
 public abstract class BaseMvpActivity<T extends BaseMvpPresenter> extends BaseActivity implements BaseMvpView {
-
     public T presenter;
 
     @Override
@@ -30,7 +29,6 @@ public abstract class BaseMvpActivity<T extends BaseMvpPresenter> extends BaseAc
         if (!eventBus.isRegistered(this)) {
             eventBus.register(this);
         }
-
     }
 
     @Override
@@ -43,9 +41,7 @@ public abstract class BaseMvpActivity<T extends BaseMvpPresenter> extends BaseAc
         if (presenter != null) {
             presenter.detachView();
         }
-
     }
-
 
     @Override
     public void onError(ErrorResponse errorResponse) {
@@ -66,14 +62,10 @@ public abstract class BaseMvpActivity<T extends BaseMvpPresenter> extends BaseAc
         if (!errMsg.isEmpty()) {
             ToastUtils.showShort(errMsg);
         }
-
-
     }
-
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
     }
 
     @Override

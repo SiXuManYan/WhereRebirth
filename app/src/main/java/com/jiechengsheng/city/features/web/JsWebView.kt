@@ -31,8 +31,8 @@ import java.util.*
  * 支持JavaScript的WebView
  */
 @SuppressLint("SetJavaScriptEnabled")
-open class JsWebView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : WebView(context, attrs) {
-
+open class JsWebView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) :
+    WebView(context, attrs) {
     private var appCacheDirName: String? = null
     private var callID = 0
 
@@ -61,7 +61,6 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
 
         //        settings.setUseWideViewPort(true);
         webChromeClient = object : WebChromeClient() {
-
             override fun onProgressChanged(view: WebView, newProgress: Int) {
                 if (mChromeClient != null) {
                     mChromeClient!!.onProgressChanged(view, newProgress)
@@ -110,11 +109,15 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
                 }
             }
 
-            override fun onCreateWindow(view: WebView, isDialog: Boolean,
-                                        isUserGesture: Boolean, resultMsg: Message): Boolean {
+            override fun onCreateWindow(
+                view: WebView, isDialog: Boolean,
+                isUserGesture: Boolean, resultMsg: Message
+            ): Boolean {
                 return if (mChromeClient != null) {
-                    mChromeClient!!.onCreateWindow(view, isDialog,
-                            isUserGesture, resultMsg)
+                    mChromeClient!!.onCreateWindow(
+                        view, isDialog,
+                        isUserGesture, resultMsg
+                    )
                 } else super.onCreateWindow(view, isDialog, isUserGesture, resultMsg)
             }
 
@@ -143,18 +146,21 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
                         return true
                     }
                 }
-                val alertDialog = AlertDialog.Builder(getContext()).setMessage(message).setCancelable(false).setPositiveButton(android.R.string.ok) { dialog, _ ->
-                    dialog.dismiss()
-                    if (alertBoxBlock) {
-                        result.confirm()
-                    }
-                }.create()
+                val alertDialog = AlertDialog.Builder(getContext()).setMessage(message).setCancelable(false)
+                    .setPositiveButton(android.R.string.ok) { dialog, _ ->
+                        dialog.dismiss()
+                        if (alertBoxBlock) {
+                            result.confirm()
+                        }
+                    }.create()
                 alertDialog.show()
                 return true
             }
 
-            override fun onJsConfirm(view: WebView, url: String, message: String,
-                                     result: JsResult): Boolean {
+            override fun onJsConfirm(
+                view: WebView, url: String, message: String,
+                result: JsResult
+            ): Boolean {
                 if (!alertBoxBlock) {
                     result.confirm()
                 }
@@ -172,17 +178,18 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
                         dialog.dismiss()
                     }
                     AlertDialog.Builder(getContext())
-                            .setMessage(message)
-                            .setCancelable(false)
-                            .setPositiveButton(android.R.string.ok, listener)
-                            .setNegativeButton(android.R.string.cancel, listener).show()
+                        .setMessage(message)
+                        .setCancelable(false)
+                        .setPositiveButton(android.R.string.ok, listener)
+                        .setNegativeButton(android.R.string.cancel, listener).show()
                     return true
-
                 }
             }
 
-            override fun onJsPrompt(view: WebView, url: String, message: String,
-                                    defaultValue: String?, result: JsPromptResult): Boolean {
+            override fun onJsPrompt(
+                view: WebView, url: String, message: String,
+                defaultValue: String?, result: JsPromptResult
+            ): Boolean {
                 if (!alertBoxBlock) {
                     result.confirm()
                 }
@@ -206,15 +213,16 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
                         }
                     }
                     AlertDialog.Builder(getContext())
-                            .setTitle(message)
-                            .setView(editText)
-                            .setCancelable(false)
-                            .setPositiveButton(android.R.string.ok, listener)
-                            .setNegativeButton(android.R.string.cancel, listener)
-                            .show()
+                        .setTitle(message)
+                        .setView(editText)
+                        .setCancelable(false)
+                        .setPositiveButton(android.R.string.ok, listener)
+                        .setNegativeButton(android.R.string.cancel, listener)
+                        .show()
                     val layoutParams = FrameLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT)
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
                     val t = (dpi * 16).toInt()
                     layoutParams.setMargins(t, 0, t, 0)
                     layoutParams.gravity = Gravity.CENTER_HORIZONTAL
@@ -223,7 +231,6 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
                     editText.setPadding(padding - (5 * dpi).toInt(), padding, padding, padding)
                     return true
                 }
-
             }
 
             override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult): Boolean {
@@ -273,7 +280,6 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
             }
 
             override fun getDefaultVideoPoster(): Bitmap? {
-
                 return if (mChromeClient != null) {
                     mChromeClient!!.defaultVideoPoster
                 } else super.getDefaultVideoPoster()
@@ -294,8 +300,10 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
             }
 
             @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-            override fun onShowFileChooser(webView: WebView, filePathCallback: ValueCallback<Array<Uri>>,
-                                           fileChooserParams: WebChromeClient.FileChooserParams): Boolean {
+            override fun onShowFileChooser(
+                webView: WebView, filePathCallback: ValueCallback<Array<Uri>>,
+                fileChooserParams: WebChromeClient.FileChooserParams
+            ): Boolean {
                 return if (mChromeClient != null) {
                     mChromeClient!!.onShowFileChooser(webView, filePathCallback, fileChooserParams)
                 } else super.onShowFileChooser(webView, filePathCallback, fileChooserParams)
@@ -378,7 +386,11 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
         javascriptCloseWindowListener = listener
     }
 
-    private class CallInfo internal constructor(private val method: String, val callbackId: Int, var args: Array<String>?) {
+    private class CallInfo internal constructor(
+        private val method: String,
+        val callbackId: Int,
+        var args: Array<String>?
+    ) {
         private val data: String
 
         init {
@@ -406,14 +418,12 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
 
     @Synchronized
     fun <T> callHandler(method: String, args: Array<String>?, handler: JsHandler<T>?) {
-
         val callInfo = CallInfo(method, ++callID, args)
         if (handler != null) {
             handlerList.put(callInfo.callbackId, handler)
         }
 
         dispatchJavascriptCall(callInfo)
-
     }
 
     fun callHandler(method: String, args: Array<String>) {
@@ -423,7 +433,6 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
     fun <T> callHandler(method: String, handler: JsHandler<T>) {
         callHandler(method, null, handler)
     }
-
 
     /**
      * Test whether the handler exist in javascript
@@ -451,8 +460,10 @@ open class JsWebView @JvmOverloads constructor(context: Context, attrs: Attribut
         }
 
         val appCacheDir = File(appCacheDirName)
-        val webviewCacheDir = File(context.cacheDir
-                .absolutePath + "/webviewCache")
+        val webviewCacheDir = File(
+            context.cacheDir
+                .absolutePath + "/webviewCache"
+        )
 
         if (webviewCacheDir.exists()) {
             deleteFile(webviewCacheDir)

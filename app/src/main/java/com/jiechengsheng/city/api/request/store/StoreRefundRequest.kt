@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.request.store
  *  商城申请售后
  */
 class StoreRefundRequest {
-
     var orderId = 0
     var desc = ""
 
@@ -13,15 +12,12 @@ class StoreRefundRequest {
      * "["ssssss","xxxxx"]"
      */
     var images: String? = null
-
 }
-
 
 /**
  * 商城再次申请售后
  */
 class StoreRefundModifyRequest {
-
     var desc = ""
 
     /**
@@ -30,9 +26,7 @@ class StoreRefundModifyRequest {
     var images: String? = null
 }
 
-
 class MallRefundRequest {
-
     var cancel_reason = ""
 
     /**
@@ -48,7 +42,6 @@ class MallRefundRequest {
  * 商城再次申请售后
  */
 class MallRefundModifyRequest {
-
     var desc = ""
 
     /**

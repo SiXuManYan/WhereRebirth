@@ -5,7 +5,5 @@ package com.jiechengsheng.city.api.request;
  * 收藏餐厅
  */
 public class CollectionRestaurantRequest {
-
     public String restaurant_id = "";
-
 }

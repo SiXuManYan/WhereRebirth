@@ -11,7 +11,6 @@ import java.util.List;
  * create by zyf on 2020/12/28 9:17 PM
  */
 public class MechanismResponse implements ISearchResponse, MapMarkerUtil.IMapData {
-
     /**
      * id : 1
      * images : ["图片"]
@@ -92,9 +91,6 @@ public class MechanismResponse implements ISearchResponse, MapMarkerUtil.IMapDat
     public void setImages(List<String> images) {
         this.images = images;
     }
-
-
-
 
     @Override
     public String getName() {

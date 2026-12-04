@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_45"
@@ -26,7 +25,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_black" />
 
-
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_30"
@@ -38,7 +36,6 @@
             android:orientation="horizontal"
             android:paddingStart="@dimen/dp_12"
             android:paddingEnd="@dimen/dp_0">
-
 
             <LinearLayout
                 android:id="@+id/date_ll"
@@ -59,7 +56,6 @@
                     android:textStyle="bold"
                     tools:text="20/8" />
 
-
                 <TextView
                     android:id="@+id/end_date_tv"
                     android:layout_width="wrap_content"
@@ -71,7 +67,6 @@
                     android:textStyle="bold"
                     tools:text="20/8" />
 
-
             </LinearLayout>
 
             <ImageView
@@ -81,7 +76,6 @@
                 android:layout_alignParentBottom="true"
                 android:layout_toEndOf="@+id/date_ll"
                 android:src="@mipmap/ic_arrow_black_right_down" />
-
 
             <ImageView
                 android:id="@+id/search_iv"
@@ -110,7 +104,6 @@
                 android:textColorHint="@color/grey_999999"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -122,9 +115,7 @@
                 android:src="@mipmap/ic_close_circle"
                 android:visibility="gone" />
 
-
         </RelativeLayout>
-
 
         <ImageView
             android:id="@+id/type_iv"
@@ -135,7 +126,6 @@
             android:layout_marginStart="@dimen/dp_15"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_type_map" />
-
 
     </RelativeLayout>
 
@@ -154,11 +144,9 @@
         app:tl_underline_color="@color/white"
         app:tl_underline_height="1px" />
 
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
 
         <fragment
             android:id="@+id/map"
@@ -166,13 +154,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/content_vp"
             android:background="@color/white"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/bottom_sheet_rv"
@@ -186,8 +172,6 @@
             tools:itemCount="1"
             tools:listitem="@layout/item_hotel_recommend_card" />
 
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
 
 </LinearLayout>

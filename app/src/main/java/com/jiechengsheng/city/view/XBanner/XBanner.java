@@ -39,9 +39,7 @@ import pl.droidsonroids.gif.GifImageView;
  * email: 1358890401@qq.com
  */
 
-
 public class XBanner extends RelativeLayout {
-
     //transform delay set to 250ms when dragging
     public static final int PAGE_TRANSFORM_DELAY_DRAGGING = 250;
     //indicator gravity types
@@ -116,16 +114,13 @@ public class XBanner extends RelativeLayout {
 
     private int mSelectedIndex = 1;
 
-
     private boolean[] downloadFinished;
-
 
     public XBanner(Context context) {
         super(context);
         mContext = context;
         initValues();
     }
-
 
     public XBanner(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -137,8 +132,6 @@ public class XBanner extends RelativeLayout {
         super(context, attrs, defStyle);
         mContext = context;
         initValues();
-
-
     }
 
     public XBanner setIndicatorGravity(@INDICATOR_GRAVITY int gravity) {
@@ -157,7 +150,6 @@ public class XBanner extends RelativeLayout {
     }
 
     private void initValues() {
-
         dm = mContext.getResources().getDisplayMetrics();
         mIndicatorSize = dm.widthPixels / 80;
         mIndicatorHeight = mIndicatorSize;
@@ -165,7 +157,6 @@ public class XBanner extends RelativeLayout {
         mTitleWidth = dm.widthPixels * 3 / 4;
         mImageCount = 0;
         mDelayTime = 4000;
-
 
         mBannerType = CIRCLE_INDICATOR;
         mColorTitle = Color.WHITE;
@@ -183,11 +174,9 @@ public class XBanner extends RelativeLayout {
         mIndicatorSet = false;
 
         mProgressType = CIRCLE_PROGRESS;
-
     }
 
     private void initView() {
-
         bindView();
         //Need to set banner type to title types to avoid some logic errors
 
@@ -215,9 +204,7 @@ public class XBanner extends RelativeLayout {
      * use {@link #setScroller(Scroller scroller)}
      */
 
-
     private void initScroller() {
-
         try {
             Field xScroller = ViewPager.class.getDeclaredField("mScroller");
             xScroller.setAccessible(true);
@@ -228,7 +215,6 @@ public class XBanner extends RelativeLayout {
             } else {
                 xScroller.set(mViewPager, mScroller);
             }
-
         } catch (NoSuchFieldException | IllegalAccessException e) {
             e.printStackTrace();
         }
@@ -305,12 +291,10 @@ public class XBanner extends RelativeLayout {
      * @param index the index of the Image
      */
     private ImageView newIndicator(int index) {
-
         ImageView indicator = new ImageView(mContext);
         LinearLayout.LayoutParams params;
 
         params = new LinearLayout.LayoutParams(SizeUtils.dp2px(mIndicatorWidth), SizeUtils.dp2px(mIndicatorHeight));
-
 
         if (mIndicatorSet) {
             indicator.setImageResource(index == 0 ? mIndicatorSelected : mIndicatorUnselected);
@@ -344,7 +328,6 @@ public class XBanner extends RelativeLayout {
      * @param images the resource ids to be applied
      */
     public XBanner setImageRes(int[] images) {
-
         mBannerImages.clear();
 
         mImageCount = images.length;
@@ -357,7 +340,6 @@ public class XBanner extends RelativeLayout {
         } else {
             mBannerImages.add(newImageFromRes(images[0]));
         }
-
 
         return this;
     }
@@ -402,7 +384,6 @@ public class XBanner extends RelativeLayout {
     }
 
     public XBanner setImageUrls(List<String> urls) {
-
         mUrls.clear();
         mBannerImages.clear();
         mImageCount = urls.size();
@@ -530,7 +511,6 @@ public class XBanner extends RelativeLayout {
                 mIndicatorContainer.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
             }
             mIndicatorContainer.addView(mNumIndicator);
-
         } else {
             applyIndicatorGravity();
             mIndicators.addAll(createIndicators());
@@ -538,7 +518,6 @@ public class XBanner extends RelativeLayout {
                 mIndicatorContainer.addView(mIndicators.get(i));
             }
         }
-
     }
 
     private void applyIndicatorGravity() {
@@ -552,7 +531,6 @@ public class XBanner extends RelativeLayout {
     }
 
     private void initBannerTitle() {
-
         mBannerTitle = new TextView(mContext);
         mBannerTitle.setTextColor(mColorTitle);
         mBannerTitle.setText(mTitles.get(0));
@@ -574,7 +552,6 @@ public class XBanner extends RelativeLayout {
         params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         params.leftMargin = titleMarginStart;
         mBannerTitle.setLayoutParams(params);
-
     }
 
     private void initIndicatorContainer() {
@@ -589,11 +566,9 @@ public class XBanner extends RelativeLayout {
         if (mIsTitlebgAlpha) {
             mIndicatorContainer.setBackgroundColor(Color.TRANSPARENT);
         }
-
     }
 
     private void initViewPagerAdapter() {
-
         mAdapter = new XBPagerAdapter(mBannerPageListner, mBannerImages, mImageCount);
 
         mViewPager.setAdapter(mAdapter);
@@ -605,12 +580,9 @@ public class XBanner extends RelativeLayout {
             mSelectedIndex = 0;
         }
 
-
         if (mViewPageTransformer != null) {
             mViewPager.setPageTransformer(false, mViewPageTransformer);
         }
-
-
     }
 
     /**
@@ -637,7 +609,6 @@ public class XBanner extends RelativeLayout {
         }
 
         return index;
-
     }
 
     /**
@@ -645,8 +616,6 @@ public class XBanner extends RelativeLayout {
      * Only if the image count is greater than 1
      */
     private void applyViewPagerAdapterListener() {
-
-
         if (mImageCount <= 1) {
             return;
         }
@@ -654,7 +623,6 @@ public class XBanner extends RelativeLayout {
         mOnPageChangeListener = new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-
             }
 
             @Override
@@ -665,12 +633,9 @@ public class XBanner extends RelativeLayout {
 
             @Override
             public void onPageScrollStateChanged(int state) {
-
                 int current = mViewPager.getCurrentItem();
 
-
                 switch (state) {
-
                     case ViewPager.SCROLL_STATE_DRAGGING:
 
                         if (mBannerPageListner != null) {
@@ -705,17 +670,13 @@ public class XBanner extends RelativeLayout {
                     default:
                         break;
                 }
-
             }
         };
 
-
         mViewPager.addOnPageChangeListener(mOnPageChangeListener);
-
     }
 
     private void onIndicatorChange(int position) {
-
         switch (mBannerType) {
             case CIRCLE_INDICATOR:
                 onCircleIndicatorChange(position);
@@ -744,7 +705,6 @@ public class XBanner extends RelativeLayout {
     }
 
     private void onCircleIndicatorChange(int position) {
-
         mIndicators.get(getTruePos(position)).setImageResource(mIndicatorSet ? mIndicatorSelected : R.drawable.indicator_selected);
         for (int i = 0; i < mIndicators.size(); i++) {
             if (i != getTruePos(position)) {
@@ -754,7 +714,6 @@ public class XBanner extends RelativeLayout {
     }
 
     private void onCubeIndicatorChange(int position) {
-
         mIndicators.get(getTruePos(position)).setImageResource(mIndicatorSet ? mIndicatorSelected : R.drawable.indicator_cube_selected);
         for (int i = 0; i < mIndicators.size(); i++) {
             if (i != getTruePos(position)) {
@@ -778,7 +737,6 @@ public class XBanner extends RelativeLayout {
      * start this banner
      */
     public void start() {
-
         checkImageAndTitleNum();
         loadFromUrlsIfNeeded();
         initView();
@@ -806,7 +764,6 @@ public class XBanner extends RelativeLayout {
     }
 
     private void setUpGifProgress() {
-
         downloadFinished = new boolean[mImageCount + 1];
         for (int i = 0; i < mImageCount; i++) {
             downloadFinished[i] = false;
@@ -837,7 +794,6 @@ public class XBanner extends RelativeLayout {
              */
             @Override
             public void showProgress(final int index, final int progress) {
-
                 //we need to update view in the main thread
                 if (index == mSelectedIndex) {
                     if (mProgressType == TEXT_PROGRESS) {
@@ -866,13 +822,11 @@ public class XBanner extends RelativeLayout {
 //                            }
 //                        });
                     }
-
                 }
 
                 if (progress == 100) {
                     downloadFinished[index] = true;
                 }
-
             }
         });
     }
@@ -881,13 +835,11 @@ public class XBanner extends RelativeLayout {
      * notify xbanner when the data set is changed
      */
     public XBanner notifyDataSetChanged() {
-
         mRunnable.resetImagecount(mImageCount);
 
         if (mBannerImages.isEmpty()) {
             loadFromUrlsIfNeeded();
         }
-
 
         //we have to recreate the adapter and apply it,or it does not work correctly
         mAdapter = new XBPagerAdapter(mBannerPageListner, mBannerImages, mImageCount);
@@ -906,12 +858,11 @@ public class XBanner extends RelativeLayout {
      * titles and images must have the same size to avoid some logic error
      */
     private void checkImageAndTitleNum() {
-
         if (mImageCount != mTitles.size() && (mBannerType == CIRCLE_INDICATOR_TITLE || mBannerType == NUM_INDICATOR_TITLE)) {
             throw new RuntimeException("image size and title size is not the same\n"
-                    + "size of images: " + mImageCount + "\n"
-                    + "size of titles: " + mTitles.size() + "\n"
-                    + "if you do Not need titles,please set the banner type to non-title type");
+                + "size of images: " + mImageCount + "\n"
+                + "size of titles: " + mTitles.size() + "\n"
+                + "if you do Not need titles,please set the banner type to non-title type");
         }
     }
 
@@ -920,11 +871,9 @@ public class XBanner extends RelativeLayout {
      * need to apply an imageloader,see{@link ImageLoader}
      */
     private void loadFromUrlsIfNeeded() {
-
         if (mImageLoader == null) {
             return;
         }
-
 
         if (mBannerImages.isEmpty() && !mUrls.isEmpty()) {
             if (mImageCount > 1) {
@@ -936,9 +885,7 @@ public class XBanner extends RelativeLayout {
             } else {
                 mBannerImages.add(mIsGif ? newGifFromUrl(0) : newImageFroUrl(0));
             }
-
         }
-
     }
 
     /**
@@ -963,7 +910,6 @@ public class XBanner extends RelativeLayout {
     public XBanner setBannerPageListener(BannerPageListener listener) {
         mBannerPageListner = listener;
         return this;
-
     }
 
     public XBanner setImageLoader(ImageLoader imageLoader) {
@@ -982,7 +928,7 @@ public class XBanner extends RelativeLayout {
         }
 
         if (me.getAction() == MotionEvent.ACTION_UP || me.getAction() == MotionEvent.ACTION_CANCEL
-                || me.getAction() == MotionEvent.ACTION_OUTSIDE && !mIsPlaying && mIsAutoPlay) {
+            || me.getAction() == MotionEvent.ACTION_OUTSIDE && !mIsPlaying && mIsAutoPlay) {
             mIsPlaying = true;
             startPlay();
         }
@@ -990,7 +936,6 @@ public class XBanner extends RelativeLayout {
     }
 
     public void pause() {
-
         if (mRunnable != null) {
             mHandler.removeCallbacks(mRunnable);
         }
@@ -998,7 +943,6 @@ public class XBanner extends RelativeLayout {
 
     //release banner here
     public void releaseBanner() {
-
         if (mBannerImages != null) {
             mBannerImages.clear();
         }
@@ -1028,18 +972,14 @@ public class XBanner extends RelativeLayout {
         mBannerPageListner = null;
         mImageLoader = null;
 
-
         if (mViewPager != null) {
             mViewPager.setAdapter(null);
             mViewPager.removeOnPageChangeListener(mOnPageChangeListener);
             mViewPager = null;
         }
 
-
         // mCircleProgress=null;
         mTextProgress = null;
-
-
     }
 
     /**
@@ -1069,7 +1009,6 @@ public class XBanner extends RelativeLayout {
     public @interface INDICATOR_GRAVITY {
     }
 
-
     /**
      * Set the indicator type here
      */
@@ -1090,7 +1029,6 @@ public class XBanner extends RelativeLayout {
     @Retention(RetentionPolicy.SOURCE)
     public @interface PROGRESS_TYPE {
     }
-
 
     /**
      * the listener interface for banner event,includeing clicked,dragging and idled
@@ -1130,22 +1068,11 @@ public class XBanner extends RelativeLayout {
                         mHandler.postDelayed(this, delaytime);
                     }
                 }
-
             }
-
         }
 
         public void resetImagecount(int imagecount) {
             count = imagecount;
         }
-
     }
-
 }
-
-
-
-
-
-
-

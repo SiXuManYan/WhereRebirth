@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.travel.map
 
-
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -41,9 +40,11 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.LocationUtil
 import com.jiechengsheng.city.utils.PermissionUtils
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityTravelMapBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/10/18 9:37.
  *  闂備礁鎼崯顐﹀箠韫囨稒鍋夐柛顐ｆ礀閹瑰爼鏌℃径瀣嚋缂?
@@ -54,16 +55,13 @@ import android.view.ViewGroup
 闂傚倷绶￠崑鍕囬幍顔瑰亾濮樸儱濮傜€规洘顨婂鐢告偨閻㈠憡鎯冮梻浣虹《閺呮稒顨ラ崫銉у崥闁割偅娲栫猾宥夋偣娴ｅ憡璐＄紒鈧径鎰厽妞ゎ偒鍓欐俊濂告倶韫囷絽鐏︾€规洘妞介幃鐐测柦濠靛鍋ｉ柛銉墯閺侀亶鏌?
  */
 class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
-
     private lateinit var binding: ActivityTravelMapBinding
 
     /** 闂備礁鎼崯顐﹀箠韫囨稒鍋夐悹杞扮秿閻旂厧鐏抽柧蹇ｅ亜娴犳挳姊洪崨濠傜瑨婵☆偅绋撻幃顕€鎮抽々?*/
     private var travelCategoryId = 0
 
-
     /** 闂備胶鎳撻崥瀣垝鎼淬劌纾奸柕濞炬櫅缁€鍐煕濞戝崬寮鹃柛?*/
     var searchInput: String? = null
-
 
     /** marker 闂傚倷绶￠崑鍕囬鈧幊娆撳箣閿曗偓鐟欙箓骞栫紒鑸€曟晶楣冩⒑閸涘﹤鐏辨繛鍜冪到閳?item */
     private lateinit var mMarkerContentAdapter: TravelMarkerSelectedAdapter
@@ -100,7 +98,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
     /** 闁荤喐绮庢晶妤呭箰閸涘﹥娅犻柣妯款嚙閻鏌涚仦鍓ф噮闁荤喆鍨介幃褰掑炊椤掍焦鏆犻梺娲讳簷閸楁娊骞嗛崘顔肩妞ゆ劑鍨婚埀顒冨吹缁辨帡顢曢妶鍡樼窚d */
     var currentRequestCategoryId = 0
 
-
     // ################ 闂備線娼婚梽鍕熆濡ソ鐟邦潨閳ь剟骞嗛崟顓犵煓闁割煈鍠栫紞?###################
 
     private lateinit var googleMap: GoogleMap
@@ -118,9 +115,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
     override fun getLayoutId() = R.layout.activity_travel_map
 
     companion object {
-
         fun navigation(context: Context, categoryId: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_CATEGORY_ID, categoryId)
             }
@@ -135,7 +130,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         }
     }
 
-
     /** 濠电姰鍨煎▔娑氣偓姘煎櫍楠炲啯绻濋崶褏顔愬┑鐘诧工閹冲酣宕?*/
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) {
@@ -144,7 +138,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             search()
         }
     }
-
 
     override fun initView() {
         binding = ActivityTravelMapBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -160,7 +153,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
     /** 缂傚倷鐒︾粙鎺楁儎椤栫偛鐒?*/
     @SuppressLint("NotifyDataSetChanged")
     private fun initFilter() {
-
         // 缂傚倷鐒︾粙鎺楁儎椤栫偛鐒垫い鎺嗗亾妞わ富鍨跺畷褰掝敂閸℃ê浠?
         categoryFilterAdapter = TravelCategoryFilterAdapter()
         binding.travelFilter.categoryFilterRv.apply {
@@ -222,6 +214,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                         showCategoryFilter()
                     }
                 }
+
                 View.GONE -> showCategoryFilter()
                 else -> {}
             }
@@ -239,10 +232,10 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                         showCityFilter()
                     }
                 }
+
                 View.GONE -> showCityFilter()
                 else -> {}
             }
-
         }
 
         binding.travelFilter.dismissView.setOnClickListener {
@@ -250,7 +243,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             binding.selectedCityIv.rotation = 0f
             binding.travelFilter.travelFilterLl.visibility = View.GONE
         }
-
     }
 
     private fun closeCategoryFilter() {
@@ -279,9 +271,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         closeCategoryFilter()
     }
 
-
     private fun initContentList() {
-
         emptyView = EmptyView(this).apply {
             setEmptyImage(R.mipmap.ic_empty_search)
             setEmptyMessage(R.string.empty_search_message)
@@ -310,12 +300,8 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                 DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0).apply {
                     setDrawHeaderFooter(true)
                 })
-
         }
-
-
     }
-
 
     private fun initExtra() {
         val bundle = intent.extras ?: return
@@ -330,7 +316,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         requestLongitude = safeSelectLatLng.longitude
     }
 
-
     private fun initMap() {
         // 闂備礁鍚嬮崕鎶藉床閼艰翰浜?SupportMapFragment 婵°倗濮烽崑鐘测枖濞戞﹫鑰挎い蹇撶墕閹瑰爼鏌℃径瀣嚋缂佸倸鐗撻弻娑㈠箣濠靛浂妫炲銈忓瘜閸撴氨缂撴禒瀣闁圭儤鍨熼弸蹇涙⒑濞茬粯濞囬柛鏂跨Т椤啴宕掑鍕彴闂備礁鐏濋鍥э耿閹绢喗鈷戞い鎰剁稻閻ㄦ垿鏌?
         val mapFragment = supportFragmentManager.findFragmentById(R.id.map) as? SupportMapFragment
@@ -338,8 +323,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
     }
 
     private fun initBehavior() {
-
-
         makerBehavior = BottomSheetBehavior.from(binding.bottomSheetRv)
         makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         makerBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
@@ -349,11 +332,13 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                     binding.bottomSheetContentRv.visibility = View.GONE
                     binding.swipeLayout.isEnabled = false
                 }
+
                 BottomSheetBehavior.STATE_HIDDEN -> {
                     binding.bottomSheetContentRv.visibility = View.VISIBLE
 
                     binding.swipeLayout.isEnabled = !binding.bottomSheetContentRv.canScrollVertically(-1)
                 }
+
                 else -> {
                 }
             }
@@ -361,12 +346,9 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
 
         binding.bottomSheetContentRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-
                 binding.swipeLayout.isEnabled = (!binding.bottomSheetContentRv.canScrollVertically(-1) && !contentIsMap)
-
             }
         })
-
     }
 
     private fun initMarkerClickListContent() {
@@ -392,9 +374,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                 }
             })
         }
-
     }
-
 
     override fun initData() {
         presenter = TravelMapPresenter(this)
@@ -409,9 +389,11 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                 cityFilterAdapter.data.isEmpty() -> {
                     presenter.getCityList()
                 }
+
                 categoryFilterAdapter.data.isEmpty() -> {
                     presenter.getCityList()
                 }
+
                 mMarkerContentAdapter.data.isEmpty() -> {
                     requestMakerList()
                 }
@@ -425,7 +407,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             //  makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
         }
         binding.typeIv.setOnClickListener {
-
             if (contentIsMap) {
                 binding.typeIv.setImageResource(R.mipmap.ic_type_map)
                 makerBehavior.state = BottomSheetBehavior.STATE_HIDDEN
@@ -434,9 +415,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                 makerBehavior.state = BottomSheetBehavior.STATE_EXPANDED
             }
             contentIsMap = !contentIsMap
-
         }
-
 
         binding.backIv.setOnClickListener {
             finish()
@@ -446,13 +425,11 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             searchInput = null
             search()
         }
-
     }
 
     override fun bindSecondCategory(response: ArrayList<Category>) {
         categoryFilterAdapter.setNewInstance(response)
     }
-
 
     private fun search() {
         binding.deleteIv.visibility = if (searchInput.isNullOrBlank()) {
@@ -469,8 +446,14 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
 
     /** 闂佽崵濮村ú顓㈠绩闁秵鍎戝ù鍏兼綑缁€鍐煕濞戝崬寮鹃柛鐔锋喘閺屾盯骞掗幙鍐╃暯闂? */
     private fun requestContentList() =
-        presenter.getContentList(page, currentRequestCategoryId, searchInput, requestLatitude, requestLongitude, requestAreaId)
-
+        presenter.getContentList(
+            page,
+            currentRequestCategoryId,
+            searchInput,
+            requestLatitude,
+            requestLongitude,
+            requestAreaId
+        )
 
     // #############  闂備線娼婚梽鍕熆濡ソ鐟邦潨閳ь剟骞嗛崟顓犵煓闁割煈鍠栫紞?####################
 
@@ -478,10 +461,8 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         this.googleMap = googleMap
 
         googleMap.apply {
-
             // 缂傚倷绀侀ˇ鎶筋敋瑜庨幈銊╁煛閸涱厾顦梺鍝勵槸閻忔繂顕ｆ禒瀣厸闁割偆鍣ュ▓妯侯熆?
             moveCamera(CameraUpdateFactory.newLatLng(LatLng(Constant.LAT, Constant.LNG)))
-
 
             // 闂佽崵濮撮鍛村疮椤栫偛姹查柨婵嗩槸缁€鍐煕濞戝崬鐏ｉ柡瀣╃箖I padding 闂傚倸鍊搁崯顐㈩嚕閸洦鏁嗘繛宀€顥杇o闂佽崵鍋為崙褰掑磻婵犲啫顕遍柛鏇ㄥ灠缁?
             setPadding(0, 0, 0, SizeUtils.dp2px(220f))
@@ -512,9 +493,7 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
 
         // 闁荤喐绮庢晶妤呭箰閸涘﹥娅犻柣妯挎珪婵鈧箍鍎卞ú銊╁几?
         enableMyLocation()
-
     }
-
 
     @SuppressLint("MissingPermission")
     private fun enableMyLocation() {
@@ -534,12 +513,10 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         requestMakerList()
     }
 
-
     private fun requestMakerList() {
         if (!::googleMap.isInitialized) return
         presenter.getMakerData(currentRequestCategoryId, searchInput, requestLatitude, requestLongitude)
     }
-
 
     /**
      * 闂備礁鍚嬮崕鎶藉床閼艰翰浜归柛銉墮缁狅綁鏌熺€电校闁伙絽宕湁闁挎繂鎳愯倴闂佹眹鍊曞Λ娆戠矚闁秴鐒洪柛鎰屽懐顦?
@@ -565,11 +542,9 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                     .tilt(0f)
                     .build()
                 animateCamera(LatLng(lat, lng))
-
             }
         }
     }
-
 
     override fun bindMakerList(response: MutableList<TravelChild>) {
         if (!::googleMap.isInitialized) return
@@ -589,7 +564,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         }
 
 //        googleMap.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), 300))
-
 
         // 闂備線娼荤拹鐔煎礉鐏炴枻鑰块柟缁㈠枛閻愬﹪鏌涘▎宥呭姢闁荤喐鍔栫换娑㈡晲閸偄娈繝娈垮枤閸嬬偛顕ラ崟顕呮▌闂侀潻绲块惁鐬恟ker
         addMarkersToMap(response)
@@ -612,7 +586,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         makers.clear()
 
         response.forEach {
-
             val view = LayoutInflater.from(this).inflate(R.layout.custom_info_contents_2, null)
             val title_tv = view.findViewById<TextView>(R.id.title_tv)
             val image_iv = view.findViewById<ImageView>(R.id.image_iv)
@@ -629,12 +602,9 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             maker?.tag = it
             makers.add(maker)
         }
-
     }
 
-
     override fun onMarkerClick(marker: Marker): Boolean {
-
         // 闂備礁婀遍。浠嬪磻閹剧粯鐓?maker 闂佽崵濮崇粈浣规櫠娴犲鍋柛鈩冪☉缁狅綁鏌熼柇锕€骞楃€殿喗鎹囧娲敃閵忊晜啸闂?
         makers.forEach {
             val makerTag = it?.tag as TravelChild
@@ -645,7 +615,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
             image_iv.setImageResource(R.mipmap.ic_marker_common_travel)
 
             it.setIcon(BitmapDescriptorFactory.fromBitmap(ConvertUtils.view2Bitmap(view)))
-
         }
         marker.hideInfoWindow()
 
@@ -678,7 +647,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
                 .tilt(0f)
                 .build()
             googleMap.animateCamera(CameraUpdateFactory.newCameraPosition(targetCamera))
-
         }, 10)
     }
 
@@ -692,12 +660,9 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
 //        ToastUtils.showShort("Current location : \nlatitude:${location.latitude}" + "\nlongitude:${location.longitude}  ")
     }
 
-
     override fun onInfoWindowClick(marker: Marker) = Unit
 
-
     // ####################  缂傚倷鐒︾粙鎺楁儎椤栫偛鐒?###############
-
 
     override fun bindContentList(response: MutableList<TravelChild>, lastPage: Boolean) {
         binding.swipeLayout.isRefreshing = false
@@ -715,7 +680,6 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(response)
             loadMoreModule.checkDisableLoadMoreIfNotFullPage()
-
         } else {
             mAdapter.addData(response)
             if (lastPage) {
@@ -729,6 +693,4 @@ class TravelMapActivity : BaseMvpActivity<TravelMapPresenter>(), TravelMapView {
     override fun bindCityList(cityList: MutableList<CityPickerResponse.CityChild>) {
         cityFilterAdapter.setNewInstance(cityList)
     }
-
-
 }

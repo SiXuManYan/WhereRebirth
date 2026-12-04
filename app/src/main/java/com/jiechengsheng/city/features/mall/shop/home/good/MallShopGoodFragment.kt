@@ -13,15 +13,16 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentMallShopGoodBinding
+
 /**
  * Created by Wangsw  2022/1/24 10:22.
  * 店铺商品
  * 销量、最新、价格 三种排序互斥
  */
 class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopGoodView {
-
     private var _binding: FragmentMallShopGoodBinding? = null
     private val binding get() = _binding!!
 
@@ -31,7 +32,6 @@ class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopG
         get() = requireView().findViewById(R.id.newest_tv)
     private val priceTv: android.widget.CheckedTextView
         get() = requireView().findViewById(R.id.price_tv)
-
 
     /** 店铺分类ID */
     private var mShopCategoryId = 0
@@ -49,12 +49,15 @@ class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopG
     private lateinit var emptyView: EmptyView
 
     companion object {
-
         /**
          * @param shopId 店铺id
          * @param shopCategoryId 店铺分类Id (店铺详情跳转商品列表页)
          */
-        fun newInstance(shopId: Int, shopCategoryId: Int? = null, hideListShopName: Boolean? = false): MallShopGoodFragment {
+        fun newInstance(
+            shopId: Int,
+            shopCategoryId: Int? = null,
+            hideListShopName: Boolean? = false
+        ): MallShopGoodFragment {
             val fragment = MallShopGoodFragment()
 
             val bundle = Bundle().apply {
@@ -106,7 +109,6 @@ class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopG
             layoutManager = manager
             addItemDecoration(decoration)
         }
-
     }
 
     override fun initData() {
@@ -119,9 +121,7 @@ class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopG
             }
         }
         presenter.getMallList(goodRequest)
-
     }
-
 
     override fun bindData(data: MutableList<MallGood>, lastPage: Boolean) {
         binding.swipeLayout.isRefreshing = false
@@ -148,8 +148,6 @@ class MallShopGoodFragment : BaseMvpFragment<MallShopGoodPresenter>(), MallShopG
             }
         }
     }
-
-    
 
     override fun onDestroyView() {
         super.onDestroyView()

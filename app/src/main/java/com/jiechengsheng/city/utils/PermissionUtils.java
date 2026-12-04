@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 package com.jiechengsheng.city.utils;
 
 import android.Manifest;
@@ -38,7 +37,6 @@ import androidx.fragment.app.FragmentActivity;
  * Utility class for access to runtime permissions.
  */
 public abstract class PermissionUtils {
-
     /**
      * Requests the fine location permission. If a rationale with an additional explanation should
      * be shown to the user, displays a dialog that triggers the request.
@@ -48,11 +46,10 @@ public abstract class PermissionUtils {
         if (ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)) {
             // Display a dialog with rationale.
             PermissionUtils.RationaleDialog.newInstance(requestId, finishActivity)
-                    .show(activity.getSupportFragmentManager(), "dialog");
+                .show(activity.getSupportFragmentManager(), "dialog");
         } else {
             // Location permission has not been granted yet, request it.
             ActivityCompat.requestPermissions(activity, new String[]{permission}, requestId);
-
         }
     }
 
@@ -76,7 +73,6 @@ public abstract class PermissionUtils {
      * A dialog that displays a permission denied message.
      */
     public static class PermissionDeniedDialog extends DialogFragment {
-
         private static final String ARGUMENT_FINISH_ACTIVITY = "finish";
 
         private boolean finishActivity = false;
@@ -99,9 +95,9 @@ public abstract class PermissionUtils {
             finishActivity = getArguments().getBoolean(ARGUMENT_FINISH_ACTIVITY);
 
             return new AlertDialog.Builder(getActivity())
-                    .setMessage(R.string.location_permission_denied)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .create();
+                .setMessage(R.string.location_permission_denied)
+                .setPositiveButton(android.R.string.ok, null)
+                .create();
         }
 
         @Override
@@ -109,7 +105,7 @@ public abstract class PermissionUtils {
             super.onDismiss(dialog);
             if (finishActivity) {
                 Toast.makeText(getActivity(), R.string.permission_required_toast,
-                        Toast.LENGTH_SHORT).show();
+                    Toast.LENGTH_SHORT).show();
                 getActivity().finish();
             }
         }
@@ -124,7 +120,6 @@ public abstract class PermissionUtils {
      * to handle permit or denial of this permission request.
      */
     public static class RationaleDialog extends DialogFragment {
-
         private static final String ARGUMENT_PERMISSION_REQUEST_CODE = "requestCode";
 
         private static final String ARGUMENT_FINISH_ACTIVITY = "finish";
@@ -159,20 +154,20 @@ public abstract class PermissionUtils {
             finishActivity = arguments.getBoolean(ARGUMENT_FINISH_ACTIVITY);
 
             return new AlertDialog.Builder(getActivity())
-                    .setMessage(R.string.permission_rationale_location)
-                    .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            // After click on Ok, request the permission.
-                            ActivityCompat.requestPermissions(getActivity(),
-                                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
-                                    requestCode);
-                            // Do not finish the Activity while requesting permission.
-                            finishActivity = false;
-                        }
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .create();
+                .setMessage(R.string.permission_rationale_location)
+                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        // After click on Ok, request the permission.
+                        ActivityCompat.requestPermissions(getActivity(),
+                            new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                            requestCode);
+                        // Do not finish the Activity while requesting permission.
+                        finishActivity = false;
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
         }
 
         @Override
@@ -182,14 +177,11 @@ public abstract class PermissionUtils {
                 Toast.makeText(getActivity(),
                         R.string.permission_required_toast,
                         Toast.LENGTH_SHORT)
-                        .show();
+                    .show();
                 getActivity().finish();
             }
         }
     }
-
-
-
 
     /**
      * 请求一组运行时权限。已授权时同步回调；否则由一个无界面 Fragment 承接系统回调，
@@ -221,9 +213,9 @@ public abstract class PermissionUtils {
         fragment.callback = onPermissionCallBack;
         fragment.permissions = permissions;
         activity.getSupportFragmentManager()
-                .beginTransaction()
-                .add(fragment, PermissionRequestFragment.TAG)
-                .commitNowAllowingStateLoss();
+            .beginTransaction()
+            .add(fragment, PermissionRequestFragment.TAG)
+            .commitNowAllowingStateLoss();
     }
 
     public interface OnPermissionCallBack {
@@ -232,7 +224,6 @@ public abstract class PermissionUtils {
 
     /** 无界面 Fragment，用于承接系统权限回调。 */
     public static class PermissionRequestFragment extends Fragment {
-
         static final String TAG = "where-permission-request";
         private static final int REQUEST_CODE = 0x51;
 
@@ -275,10 +266,9 @@ public abstract class PermissionUtils {
             }
             if (isAdded()) {
                 getParentFragmentManager().beginTransaction()
-                        .remove(this)
-                        .commitAllowingStateLoss();
+                    .remove(this)
+                    .commitAllowingStateLoss();
             }
         }
     }
-
 }

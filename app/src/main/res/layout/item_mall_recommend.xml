@@ -29,7 +29,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
 
-
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -76,6 +75,5 @@
         android:textSize="@dimen/sp_12"
         app:drawableEndCompat="@mipmap/ic_arrow_right_black"
         tools:text="全都是泡沫全都是泡沫全都是泡沫全都是泡沫全都是泡沫全都是泡沫全都是泡沫" />
-
 
 </LinearLayout>

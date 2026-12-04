@@ -13,7 +13,7 @@
         android:textSize="@dimen/sp_13"
         android:textColor="@color/black_333333"
         android:gravity="center_vertical"
-        android:layout_marginStart="@dimen/dp_15"/>
+        android:layout_marginStart="@dimen/dp_15" />
 
     <ImageView
         android:id="@+id/categoryCheckedIcon"
@@ -25,6 +25,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginEnd="@dimen/dp_15"/>
+        android:layout_marginEnd="@dimen/dp_15" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

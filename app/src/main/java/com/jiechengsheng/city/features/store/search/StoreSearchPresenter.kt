@@ -13,10 +13,7 @@ import com.jiechengsheng.city.utils.Constant
  *
  */
 class StoreSearchPresenter(val view: StoreSearchView) : BaseMvpPresenter(view) {
-
-
     fun getData(page: Int, title: String) {
-
         val lat: Float?
         val lng: Float?
 
@@ -28,23 +25,23 @@ class StoreSearchPresenter(val view: StoreSearchView) : BaseMvpPresenter(view) {
             lng = CacheUtil.getShareDefault().getFloat(Constant.SP_MY_LONGITUDE, Constant.LAT.toFloat())
         }
 
-        requestApi(mRetrofit.getStoreList(
+        requestApi(
+            mRetrofit.getStoreList(
                 page,
                 lat,
                 lng,
                 null,
                 title,
                 null,
-                null),
-                object : BaseMvpObserver<PageResponse<StoreRecommend>>(view,page) {
-                    override fun onSuccess(response: PageResponse<StoreRecommend>) {
-                        val isLastPage = response.lastPage == page
-                        val data = response.data.toMutableList()
+                null
+            ),
+            object : BaseMvpObserver<PageResponse<StoreRecommend>>(view, page) {
+                override fun onSuccess(response: PageResponse<StoreRecommend>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data.toMutableList()
 
-                        view.bindData(data, isLastPage)
-                    }
-                })
+                    view.bindData(data, isLastPage)
+                }
+            })
     }
-
-
 }

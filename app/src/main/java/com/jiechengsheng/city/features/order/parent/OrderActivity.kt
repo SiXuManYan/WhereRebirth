@@ -8,7 +8,6 @@ import com.jiechengsheng.city.base.BaseActivity
  * 订单列表过度页，用户取消支付后，跳转到该页面
  */
 class OrderActivity : BaseActivity() {
-
     override fun getLayoutId() = R.layout.activity_order_list
 
     override fun initView() {
@@ -26,10 +25,8 @@ class OrderActivity : BaseActivity() {
     }
 
     override fun initData() {
-
     }
 
     override fun bindListener() {
-
     }
 }

@@ -20,7 +20,8 @@ import com.jiechengsheng.city.features.main.MainActivity
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.LocalLanguageUtil
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityPayResultBinding
 import android.view.ViewGroup
 
@@ -29,9 +30,7 @@ import android.view.ViewGroup
  * 支付结果页面
  */
 class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResultView {
-
     private lateinit var binding: ActivityPayResultBinding
-
 
     /** 订单 Id */
     private var orderIds = java.util.ArrayList<Int>()
@@ -49,9 +48,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
     /** 客户端计算好的待支付金额 */
     private var amountToPaid = ""
 
-
     companion object {
-
         fun navigation(context: Context, moduleType: String, orderIds: ArrayList<Int>, amountToPaid: String) {
             val bundle = Bundle().apply {
                 putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
@@ -72,7 +69,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_pay_result
@@ -82,7 +78,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
         initExtra()
         initDefaultUI()
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -96,7 +91,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
     }
 
     private fun initDefaultUI() {
-
         val languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(this)
 
         when (moduleType) {
@@ -108,6 +102,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
                 }
                 binding.paymentHint.visibility = View.GONE
             }
+
             else -> {
                 if (languageLocale.language == "zh") {
                     binding.payStatusTitleIv.setImageResource(R.mipmap.ic_pay_complete)
@@ -116,9 +111,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
                 }
             }
         }
-
     }
-
 
     override fun initData() {
         presenter = WebPayResultPresenter(this)
@@ -127,9 +120,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
             dismissLoadingDialog()
             presenter.getPayStatus(moduleType, orderIds)
         }, 3000)
-
     }
-
 
     override fun bindListener() {
         binding.finishTv.setOnClickListener {
@@ -138,6 +129,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
                     // 跳转至水电列表
                     startActivity(BillsRecordActivity::class.java)
                 }
+
                 else -> {
                     startActivityClearTop(MainActivity::class.java, Bundle().apply {
                         putInt(Constant.PARAM_TAB, 2)
@@ -154,7 +146,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
         }
     }
 
-
     override fun onBackPressed() = Unit
 
     override fun bindPayStatus(response: PayStatus) {
@@ -162,7 +153,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
         val payStatus = response.pay_status
 
         if (!payStatus) {
-
             // 支付失败
             binding.payStatusTitleIv.setImageResource(R.mipmap.ic_pay_complete)
             binding.paymentHint.visibility = View.VISIBLE
@@ -171,7 +161,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
             return
         }
         binding.payStatusTitleIv.visibility = View.VISIBLE
-
 
         val languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(this)
 
@@ -185,6 +174,7 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
                 }
                 binding.payInfoIv.setImageResource(R.mipmap.ic_paying_bills)
             }
+
             else -> {
                 // 支付成功
                 if (languageLocale.language == "zh") {
@@ -194,7 +184,6 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
                 }
                 binding.payInfoIv.setImageResource(R.mipmap.ic_pay_success_common)
             }
-
         }
 
         // 支付成功
@@ -205,5 +194,4 @@ class PayResultActivity : BaseMvpActivity<WebPayResultPresenter>(), WebPayResult
         super.onError(errorResponse)
         binding.containerLl.visibility = View.VISIBLE
     }
-
 }

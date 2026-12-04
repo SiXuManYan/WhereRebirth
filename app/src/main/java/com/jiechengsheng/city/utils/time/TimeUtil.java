@@ -16,7 +16,6 @@ import java.util.TimeZone;
  * "HH:mm:ss"是24小时制的，"hh:mm:ss"是12小时制。
  */
 public class TimeUtil {
-
     /**
      * 时间格式: yyyy-MM-dd HH:mm:ss
      *
@@ -39,7 +38,6 @@ public class TimeUtil {
      * @return
      */
     public static String getDateFromMillisecond(Long millisecond) {
-
         Date date = null;
         try {
             date = new Date(millisecond);
@@ -71,7 +69,6 @@ public class TimeUtil {
         yesterday.set(Calendar.MINUTE, 0);
         yesterday.set(Calendar.SECOND, 0);
 
-
         // 今年
         Calendar thisYear = Calendar.getInstance();
 
@@ -81,7 +78,6 @@ public class TimeUtil {
         thisYear.set(Calendar.HOUR_OF_DAY, 0);
         thisYear.set(Calendar.MINUTE, 0);
         thisYear.set(Calendar.SECOND, 0);
-
 
         current.setTime(date);
 
@@ -145,7 +141,6 @@ public class TimeUtil {
             e.printStackTrace();
             return -1L;
         }
-
     }
 
     /**
@@ -154,7 +149,6 @@ public class TimeUtil {
      * @return
      */
     public static String getFormatTime(String time) {
-
         if (TextUtils.isEmpty(time)) {
             return "";
         }
@@ -163,7 +157,6 @@ public class TimeUtil {
         SimpleDateFormat format = new SimpleDateFormat("MM-dd HH:mm");
         Date date = new Date(millisecond);
         return format.format(date);
-
     }
 
     /**
@@ -172,7 +165,6 @@ public class TimeUtil {
      * @return
      */
     public static String getFormatTimeYMD(String time) {
-
         if (TextUtils.isEmpty(time)) {
             return "";
         }
@@ -181,9 +173,7 @@ public class TimeUtil {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
         Date date = new Date(millisecond);
         return format.format(date);
-
     }
-
 
     /**
      * yyyy-MM-dd HH:mm:ss  -->  MM-dd HH:mm
@@ -191,7 +181,6 @@ public class TimeUtil {
      * @return
      */
     public static String getFormatTimeHM(String time) {
-
         if (TextUtils.isEmpty(time)) {
             return "";
         }
@@ -200,9 +189,7 @@ public class TimeUtil {
         SimpleDateFormat format = new SimpleDateFormat("HH:mm");
         Date date = new Date(millisecond);
         return format.format(date);
-
     }
-
 
     /**
      * 获取时间间隔
@@ -211,7 +198,6 @@ public class TimeUtil {
      * @return
      */
     public static String getSpaceTime(Long millisecond) {
-
 //        Calendar calendar = Calendar.getInstance();
 //        Long currentMillisecond = calendar.getTimeInMillis();
 
@@ -248,7 +234,6 @@ public class TimeUtil {
         }
     }
 
-
     /**
      * 比较时间
      *
@@ -257,7 +242,6 @@ public class TimeUtil {
      * @return 超过days天 返回true
      */
     public static boolean comparativeTimeInterval(String time, int days) {
-
         long aLong = timeStrToSecond(time);
 
         long nowTime = System.currentTimeMillis();
@@ -281,7 +265,6 @@ public class TimeUtil {
         return String.valueOf(time / (1000 * 60 * 60 * 24));
     }
 
-
     /**
      * 毫秒换成00:00:00
      *
@@ -289,7 +272,6 @@ public class TimeUtil {
      * @return
      */
     public static String getCountTimeByLong(long finishTime) {
-
         int totalTime = (int) (finishTime / 1000);//秒
         int day = 0, hour = 0, minute = 0, second = 0;
 
@@ -329,9 +311,7 @@ public class TimeUtil {
             sb.append(second);
         }
         return sb.toString();
-
     }
-
 
     /**
      * 秒数 乘以 1000
@@ -348,7 +328,6 @@ public class TimeUtil {
         }
     }
 
-
     /**
      * 判断是否是同一天
      *
@@ -360,14 +339,12 @@ public class TimeUtil {
     public static boolean isSameDay(long millis1, long millis2, TimeZone timeZone) {
         long interval = millis1 - millis2;
 
-
         return interval < TimeConstants.DAY && interval > -TimeConstants.DAY && millis2Days(millis1, timeZone) == millis2Days(millis2, timeZone);
     }
 
     private static long millis2Days(long millis, TimeZone timeZone) {
         return (((long) timeZone.getOffset(millis)) + millis) / TimeConstants.DAY;
     }
-
 
     public static ArrayList<Long> getNext7DayTime() {
         ArrayList<Long> week = new ArrayList<>();
@@ -377,14 +354,12 @@ public class TimeUtil {
         return week;
     }
 
-
     /**
      * Method to extract the user's age from the entered Date of Birth.
      *
      * @return ageS String The user's age in years based on the supplied DoB.
      */
     public static String getAge(int year, int month, int day) {
-
 //        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
         Calendar dob = Calendar.getInstance();
@@ -409,5 +384,4 @@ public class TimeUtil {
 
         return ageInt.toString();
     }
-
 }

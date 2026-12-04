@@ -37,9 +37,9 @@ public class SkuAttribute implements Parcelable {
     @Override
     public String toString() {
         return "SkuAttribute{" +
-                "key='" + key + '\'' +
-                ", value='" + value + '\'' +
-                '}';
+            "key='" + key + '\'' +
+            ", value='" + value + '\'' +
+            '}';
     }
 
     @Override

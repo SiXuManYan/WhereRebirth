@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.main
 
-
 import android.content.Intent
 import androidx.fragment.app.Fragment
 import com.blankj.utilcode.util.SPUtils
@@ -20,17 +19,16 @@ import com.jiechengsheng.city.features.mine.MineFragment
 import com.jiechengsheng.city.features.order.parent.OrderFragment
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.SPKey
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMainBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/8/12 15:25.
  *
  */
 class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChanged {
-
     private lateinit var binding: ActivityMainBinding
 
     private var mTapTime = 0L
@@ -61,7 +59,6 @@ class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChan
     override fun bindListener() = Unit
 
     override fun onBackPressed() {
-
         if (System.currentTimeMillis() - mTapTime > 2000) {
             ToastUtils.showShort(getString(R.string.main_back_hint))
             mTapTime = System.currentTimeMillis()
@@ -83,17 +80,25 @@ class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChan
         }
     }
 
-
-
     private fun initTabs() {
-
         tabs.apply {
-            homeTab = TabEntity(getString(R.string.main_tab_title_home), R.mipmap.ic_home_press, R.mipmap.ic_home_normal)
+            homeTab =
+                TabEntity(getString(R.string.main_tab_title_home), R.mipmap.ic_home_press, R.mipmap.ic_home_normal)
             add(homeTab)
-            add(TabEntity(getString(R.string.main_tab_title_category),
-                R.mipmap.ic_home_category_selected,
-                R.mipmap.ic_home_category_normal))
-            add(TabEntity(getString(R.string.main_tab_title_order), R.mipmap.ic_home_order_selected, R.mipmap.ic_home_order_normal))
+            add(
+                TabEntity(
+                    getString(R.string.main_tab_title_category),
+                    R.mipmap.ic_home_category_selected,
+                    R.mipmap.ic_home_category_normal
+                )
+            )
+            add(
+                TabEntity(
+                    getString(R.string.main_tab_title_order),
+                    R.mipmap.ic_home_order_selected,
+                    R.mipmap.ic_home_order_normal
+                )
+            )
             add(TabEntity(getString(R.string.main_tab_title_mine), R.mipmap.ic_mine_press, R.mipmap.ic_mine_normal))
         }
 
@@ -118,7 +123,6 @@ class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChan
                 } else {
                     titleView.setText(R.string.main_tab_title_home)
                 }
-
             }
 
             override fun onTabReselect(position: Int) {
@@ -133,9 +137,7 @@ class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChan
             binding.tabsNavigator.currentTab = languageTabIndex
             SPUtils.getInstance().put(SPKey.K_LANGUAGE_TAB, 0)
         }
-
     }
-
 
     private fun setTopStyle(isTopStyle: Boolean) {
         if (isTopStyle) {
@@ -157,21 +159,17 @@ class MainActivity : BaseMvpActivity<MainPresenter>(), MainView, AppBarStateChan
         val code = baseEvent.code
 
         when (code) {
-            EventCode.EVENT_REFRESH_LANGUAGE  -> {
+            EventCode.EVENT_REFRESH_LANGUAGE -> {
                 SPUtils.getInstance().put(SPKey.K_LANGUAGE_TAB, 3)
                 recreate()
             }
-            EventCode.EVENT_MTJ_DURATION ->{
+
+            EventCode.EVENT_MTJ_DURATION -> {
                 val mtjDuration = baseEvent.data as MtjDuration
                 presenter.mtjDuration(mtjDuration)
-
             }
+
             else -> {}
         }
-
-
     }
-
-
-
 }

@@ -14,12 +14,9 @@ import com.jiechengsheng.city.storage.entity.User
 interface ActivityCenterView : BaseMvpView {
     fun bindTab(response: ArrayList<IntegralTag>)
     fun bindIntegral(integral: String)
-
 }
 
 class ActivityCenterPresenter(private var view: ActivityCenterView) : BaseMvpPresenter(view) {
-
-
     fun getTab() {
         requestApi(mRetrofit.activityCenterTab(), object : BaseMvpObserver<ArrayList<IntegralTag>>(view) {
             override fun onSuccess(response: ArrayList<IntegralTag>) {
@@ -33,7 +30,6 @@ class ActivityCenterPresenter(private var view: ActivityCenterView) : BaseMvpPre
         })
     }
 
-
     /**
      * 获取用户信息
      */
@@ -44,10 +40,7 @@ class ActivityCenterPresenter(private var view: ActivityCenterView) : BaseMvpPre
         requestApi(mRetrofit.userInfo, object : BaseMvpObserver<UserInfoResponse>(view) {
             override fun onSuccess(response: UserInfoResponse) {
                 view.bindIntegral(response.integral)
-
             }
         })
     }
-
-
 }

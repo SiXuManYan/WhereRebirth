@@ -22,15 +22,12 @@ import java.math.BigDecimal
  *
  */
 class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(RestaurantResponse.CONTENT_TYPE_COMMON, R.layout.item_delicacy_list)
         addItemType(RestaurantResponse.CONTENT_TYPE_CARD, R.layout.item_delicacy_list_card)
     }
 
     override fun convert(holder: BaseViewHolder, item: RestaurantResponse) {
-
-
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         loadImage(item, image_iv)
@@ -38,7 +35,6 @@ class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHo
         // 标题
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         title_tv.text = item.title
-
 
         // 评分
         val score_tv = holder.getView<TextView>(R.id.score_tv)
@@ -61,14 +57,12 @@ class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHo
             per_price_tv.setText(StringUtils.getString(R.string.per_price_format, perPrice))
         }
 
-
         // tag
         val home_tag_rv = holder.getView<RecyclerView>(R.id.home_tag_rv)
         BusinessUtils.initTag(item.tags, home_tag_rv)
 
         when (holder.itemViewType) {
             RestaurantResponse.CONTENT_TYPE_COMMON -> {
-
                 val container = holder.getView<LinearLayout>(R.id.delicacy_container_ll)
                 val adapterPosition = holder.adapterPosition
                 val layoutParams = container.layoutParams as RecyclerView.LayoutParams
@@ -89,8 +83,8 @@ class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHo
                 } else {
                     View.GONE
                 }
-
             }
+
             RestaurantResponse.CONTENT_TYPE_CARD -> {
                 // 外卖
                 val takeaway_ll = holder.getView<LinearLayout>(R.id.takeaway_ll)
@@ -101,9 +95,7 @@ class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHo
                 }
             }
         }
-
     }
-
 
     /**
      * 图片
@@ -115,6 +107,4 @@ class DelicacyAdapter : BaseMultiItemQuickAdapter<RestaurantResponse, BaseViewHo
         }
         GlideUtil.load(context, image, image_iv, 4)
     }
-
-
 }

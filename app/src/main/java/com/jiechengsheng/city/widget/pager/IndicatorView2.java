@@ -16,7 +16,6 @@ import com.jiechengsheng.city.R;
  * Created by Wangsw  2021/3/20 16:06.
  */
 public class IndicatorView2 extends LinearLayout {
-
     private LinearLayout container_ll;
 
     public int selectedDrawableResId = R.drawable.shape_point_selected_9999;
@@ -26,7 +25,7 @@ public class IndicatorView2 extends LinearLayout {
     private int defaultHeight = 5;
     private int defaultMargin = 5;
 
-   public OnIndicatorClickListener onClickListener;
+    public OnIndicatorClickListener onClickListener;
 
     public IndicatorView2(Context context) {
         super(context);
@@ -48,19 +47,16 @@ public class IndicatorView2 extends LinearLayout {
         initView();
     }
 
-
     public void setPointCount(int totalCount) {
         setPointCount(totalCount, defaultWidth, defaultHeight, defaultMargin);
     }
 
-
     public void setPointCount(int totalCount, int width, int height, int margin) {
         container_ll.removeAllViews();
         for (int i = 0; i < totalCount; i++) {
-
             LayoutParams params = new LayoutParams(SizeUtils.dp2px(width), SizeUtils.dp2px(height));
 
-            if (i < totalCount-1) {
+            if (i < totalCount - 1) {
                 params.setMarginEnd(SizeUtils.dp2px(margin));
             }
 
@@ -84,7 +80,6 @@ public class IndicatorView2 extends LinearLayout {
         if (totalCount <= 1) {
             setVisibility(View.GONE);
         }
-
     }
 
     private void initView() {
@@ -93,7 +88,6 @@ public class IndicatorView2 extends LinearLayout {
     }
 
     public void onPageSelected(int position) {
-
         int childCount = container_ll.getChildCount();
         for (int i = 0; i < childCount; i++) {
             ImageView child = (ImageView) container_ll.getChildAt(i);
@@ -102,8 +96,6 @@ public class IndicatorView2 extends LinearLayout {
             } else {
                 child.setImageResource(commonDrawableResId);
             }
-
         }
     }
-
 }

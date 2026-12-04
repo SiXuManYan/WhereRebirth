@@ -15,7 +15,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  * Created by Wangsw  2021/5/19 14:44.
  */
 class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>() {
-
     init {
         addItemType(MediaData.VIDEO, R.layout.media_item_video)
         addItemType(MediaData.IMAGE, R.layout.media_item_image)
@@ -28,18 +27,14 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
         var TAG: String = "tangtang"
     }
 
-
     override fun convert(holder: BaseViewHolder, item: MediaData) {
-
         when (holder.itemViewType) {
             MediaData.VIDEO -> convertVideo(holder, item)
             MediaData.IMAGE -> convertImage(holder, item)
             MediaData.IMAGE_FOR_MEDIA_DETAIL -> convertMediaImage(holder, item)
             MediaData.VIDEO_FOR_MEDIA_DETAIL -> convertMediaVideo(holder, item)
         }
-
     }
-
 
     /**
      * 详情页图片
@@ -50,7 +45,6 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
         imageIv.setOnClickListener {
             MediaDetailActivity.navigationOnlyImage(context, holder.adapterPosition, data)
         }
-
     }
 
     /**
@@ -62,7 +56,6 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
         Glide.with(context).load(item.cover).into(imagePv)
     }
 
-
     /**
      * 详情页视频
      */
@@ -70,7 +63,7 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
         val video_gsy = holder.getView<WhereVideo>(R.id.video_gsy)
 
         video_gsy.apply {
-            loadCoverImage(item.cover,R.mipmap.ic_empty_gray)
+            loadCoverImage(item.cover, R.mipmap.ic_empty_gray)
             setUpLazy(item.src, false, null, null, "")
             titleTextView.visibility = View.GONE
             backButton.visibility = View.GONE
@@ -82,7 +75,6 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
                 MediaDetailActivity.navigationOnlyVideo(context, data)
             }
             fullscreenButton.visibility = View.GONE
-
         }
         // 增加圆角
         /*  video_gsy.outlineProvider = object : ViewOutlineProvider() {
@@ -90,9 +82,7 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
                 outline.setRoundRect(0, 0, view.width, view.height, 8f)
             }
         }*/
-
     }
-
 
     /**
      * 媒体页视频
@@ -101,7 +91,7 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
         val video_gsy = holder.getView<WhereVideo>(R.id.video_gsy)
 
         video_gsy.apply {
-            loadCoverImage(item.cover,R.mipmap.ic_empty_gray)
+            loadCoverImage(item.cover, R.mipmap.ic_empty_gray)
             setUpLazy(item.src, false, null, null, "")
             titleTextView.visibility = View.GONE
             backButton.visibility = View.GONE
@@ -112,12 +102,5 @@ class DetailMediaAdapter : BaseMultiItemQuickAdapter<MediaData, BaseViewHolder>(
             fullscreenButton.visibility = View.GONE
 //            startButton.performClick()
         }
-
     }
-
-
-
-
-
-
 }

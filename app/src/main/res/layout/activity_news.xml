@@ -14,7 +14,6 @@
         app:middleTitle="@string/city_news"
         app:rightFirstIcon="@drawable/ic_news_search" />
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -29,7 +28,6 @@
             app:tabIndicatorFullWidth="false"
             app:tabMode="scrollable"
             app:tabTextAppearance="@style/TabNormalText" />
-
 
         <ImageView
             android:id="@+id/addTabView"
@@ -48,7 +46,6 @@
             android:src="@mipmap/ic_news_add_black" />
 
     </RelativeLayout>
-
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/viewPager"

@@ -4,7 +4,6 @@ package com.jiechengsheng.city.api.response;
  * create by zyf on 2020/12/28 10:53 PM
  */
 public class LinksResponse {
-
     /**
      * first : https://api.jcstest.com/generalapi/v1/infos?page=1
      * last : https://api.jcstest.com/generalapi/v1/infos?page=116

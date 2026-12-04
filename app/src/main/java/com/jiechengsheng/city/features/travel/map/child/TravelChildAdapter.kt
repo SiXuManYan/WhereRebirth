@@ -20,15 +20,12 @@ import com.jiechengsheng.city.utils.GlideUtil
  *  旅游管理，地图模式子列表
  */
 class TravelChildAdapter : BaseQuickAdapter<TravelChild, BaseViewHolder>(R.layout.item_travel_map), LoadMoreModule {
-
     override fun convert(holder: BaseViewHolder, item: TravelChild) = bindTraverView(holder, item)
 
     /**
      * 旅游
      */
     private fun bindTraverView(holder: BaseViewHolder, data: TravelChild) {
-
-
         val travel_container_ll = holder.getView<LinearLayout>(R.id.travel_container_ll)
 
         val layoutParams = travel_container_ll.layoutParams as RecyclerView.LayoutParams
@@ -49,7 +46,6 @@ class TravelChildAdapter : BaseQuickAdapter<TravelChild, BaseViewHolder>(R.layou
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         title_tv.text = data.name
 
-
         // 评分
         val score_tv = holder.getView<TextView>(R.id.score_tv)
         score_tv.text = data.grade.toString()
@@ -68,9 +64,7 @@ class TravelChildAdapter : BaseQuickAdapter<TravelChild, BaseViewHolder>(R.layou
         // tag
         val tag_ll = holder.getView<LinearLayout>(R.id.tag_ll)
         initTag(data, tag_ll)
-
     }
-
 
     /**
      * 图片
@@ -90,7 +84,10 @@ class TravelChildAdapter : BaseQuickAdapter<TravelChild, BaseViewHolder>(R.layou
         }
 
         data.tags.forEach {
-            val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
             params.marginEnd = SizeUtils.dp2px(2f)
             val tv = TextView(context).apply {
                 layoutParams = params
@@ -104,6 +101,4 @@ class TravelChildAdapter : BaseQuickAdapter<TravelChild, BaseViewHolder>(R.layou
             tag_ll.addView(tv)
         }
     }
-
-
 }

@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.request
  *
  */
 class CodeVerify {
-
     /** 1手机号 2 邮箱 */
     var type = 0
 
@@ -17,6 +16,4 @@ class CodeVerify {
 
     /** 邮箱 */
     var email: String? = null
-
-
 }

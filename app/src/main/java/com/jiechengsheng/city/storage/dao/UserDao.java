@@ -13,7 +13,6 @@ import com.jiechengsheng.city.storage.entity.User;
  */
 @Dao
 public interface UserDao {
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void addUser(User var1);
 
@@ -25,5 +24,4 @@ public interface UserDao {
 
     @Update
     void updateUser(User user);
-
 }

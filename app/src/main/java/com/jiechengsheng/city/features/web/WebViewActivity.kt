@@ -16,11 +16,12 @@ import com.jiechengsheng.city.view.WebLayout
 import com.just.agentweb.AgentWeb
 import com.just.agentweb.DefaultWebClient
 import com.just.agentweb.WebChromeClient
-import com.just.agentweb.WebViewClient
+import com.just.agentweb.WebViewClient
+
 import com.jiechengsheng.city.databinding.ActivtiyWebviewBinding
 import android.view.ViewGroup
-class WebViewActivity : BaseActivity() {
 
+class WebViewActivity : BaseActivity() {
     private lateinit var binding: ActivtiyWebviewBinding
 
     private var url = ""
@@ -28,14 +29,10 @@ class WebViewActivity : BaseActivity() {
     private lateinit var mAgentWeb: AgentWeb
     private lateinit var mLinearLayout: FrameLayout
 
-
     override fun isStatusDark() = true
 
-
     companion object {
-
         fun navigation(context: Context, url: String?, isFromLogistics: Boolean? = false) {
-
             val bundle = Bundle().apply {
                 putString(Constant.PARAM_URL, url)
                 isFromLogistics?.let {
@@ -54,7 +51,6 @@ class WebViewActivity : BaseActivity() {
         }
     }
 
-
     override fun getLayoutId() = R.layout.activtiy_webview
 
     override fun initView() {
@@ -70,8 +66,6 @@ class WebViewActivity : BaseActivity() {
             } else {
                 binding.bottomLl.visibility = View.GONE
             }
-
-
         }
 
         mLinearLayout = findViewById(R.id.web_parent)
@@ -80,9 +74,9 @@ class WebViewActivity : BaseActivity() {
         initHint()
     }
 
-
     private fun initWeb() {
-        val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
+        val params =
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
 
         mAgentWeb = AgentWeb.with(this)
             .setAgentWebParent(mLinearLayout, params)
@@ -96,7 +90,6 @@ class WebViewActivity : BaseActivity() {
                 }
             })
             .setWebViewClient(object : WebViewClient() {
-
             })
             //.setMainFrameErrorView(R.layout.agentweb_error_page, -1)
             .setSecurityType(AgentWeb.SecurityType.STRICT_CHECK)
@@ -106,17 +99,12 @@ class WebViewActivity : BaseActivity() {
             .createAgentWeb()
             .ready()
             .go(url)
-
     }
 
-
     private fun initHint() {
-
-
     }
 
     override fun initData() = Unit
-
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         return if (mAgentWeb.handleKeyEvent(keyCode, event)) {
@@ -134,20 +122,15 @@ class WebViewActivity : BaseActivity() {
         super.onResume()
     }
 
-
     override fun onDestroy() {
         mAgentWeb.clearWebCache()
         super.onDestroy()
         mAgentWeb.webLifeCycle.onDestroy()
     }
 
-
     override fun bindListener() {
         binding.closeHintTv.setOnClickListener {
             binding.bottomLl.visibility = View.GONE
         }
-
     }
-
-
 }

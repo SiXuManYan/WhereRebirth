@@ -13,7 +13,6 @@
         android:layout_height="wrap_content"
         app:showBottomLine="true" />
 
-
     <FrameLayout
         android:id="@+id/web_parent"
         android:layout_width="match_parent"
@@ -42,7 +41,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14"
             android:text="@string/logistics_jt" />
-
 
         <TextView
             android:id="@+id/close_hint_tv"

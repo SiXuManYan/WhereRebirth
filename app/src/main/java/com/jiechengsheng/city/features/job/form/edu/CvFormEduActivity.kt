@@ -30,7 +30,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.OnWorkTimeSelected
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import me.shaohui.bottomdialog.BottomDialog
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityJobCvEduBinding
 
 /**
@@ -38,7 +39,6 @@ import com.jiechengsheng.city.databinding.ActivityJobCvEduBinding
  * 鏁欒偛鑳屾櫙
  */
 class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
-
     private lateinit var binding: ActivityJobCvEduBinding
 
     /**
@@ -72,13 +72,11 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
             binding.deleteTv.visibility = View.VISIBLE
         }
         initDegree()
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
     private fun initDegree() {
         mDegreeAdapter = DegreeAdapter().apply {
-
             setOnItemClickListener { _, _, position ->
 
                 // 瀛﹀巻
@@ -104,7 +102,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
                 eduRequest.vocational_course = ""
 
                 degreeDialog?.dismiss()
-
             }
         }
     }
@@ -125,8 +122,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
                 binding.endDateTv.text = string
             }
         })
-
-
     }
 
     override fun bindListener() {
@@ -157,7 +152,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
             }
         }
 
-
         binding.deleteTv.setOnClickListener {
             AlertDialog.Builder(this, R.style.JobAlertDialogTheme)
                 .setCancelable(false)
@@ -173,7 +167,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
                 .create().show()
         }
 
-
         binding.startDateTv.setOnClickListener {
             startDialog?.show()
         }
@@ -184,11 +177,10 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
 
         binding.saveTv.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
             override fun onDebouncingClick(v: View?) {
-
                 val startDate = eduRequest.start_date
                 val endDate = eduRequest.end_date
 
-                if (!BusinessUtils.checkDateLegal(startDate, endDate,"yyyy")) {
+                if (!BusinessUtils.checkDateLegal(startDate, endDate, "yyyy")) {
                     ToastUtils.showShort(R.string.legal_time)
                     return
                 }
@@ -196,16 +188,12 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
                 presenter.handleSaveEdu(draftEduId, eduRequest)
             }
         })
-
     }
-
 
     @SuppressLint("NotifyDataSetChanged")
     override fun bindEduDet(response: EduDet) {
-
         val schoolName = response.educational_attainment
         binding.schoolNameEt.setText(schoolName)
-
 
         // 瀛﹀巻
         val degree = response.educational_level
@@ -220,7 +208,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         }
         mDegreeAdapter.notifyDataSetChanged()
 
-
         val vocationalCourse = response.vocational_course
         if (vocationalCourse.isNullOrBlank()) {
             binding.extendTitleLl.visibility = View.GONE
@@ -234,7 +221,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         binding.startDateTv.text = startDate
         binding.endDateTv.text = endDate
 
-
         // 淇敼澶囩敤
         eduRequest.apply {
             this.educational_attainment = schoolName
@@ -246,9 +232,7 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
 
         // 澶勭悊鍘嗗彶鏁版嵁鏄惁鍙彁浜?
         handleClickable()
-
     }
-
 
     private fun handleClickable() {
         val school = eduRequest.educational_attainment
@@ -258,7 +242,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         val endDate = eduRequest.end_date
 
         if (school.isNotBlank() && levelId != 0) {
-
             if (TextUtils.isEmpty(extendTitle)) {
                 checkDate(startDate, endDate)
                 return
@@ -272,14 +255,11 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
                     return
                 }
             }
-
         } else {
             binding.saveTv.isClickable = false
             binding.saveTv.alpha = 0.5f
             return
         }
-
-
     }
 
     private fun checkDate(startDate: String, endDate: String) {
@@ -292,7 +272,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         }
     }
 
-
     @SuppressLint("NotifyDataSetChanged")
     override fun bindDegreeList(response: ArrayList<Degree>) {
         mDegreeAdapter.setNewInstance(response)
@@ -303,9 +282,7 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
             }
         }
         mDegreeAdapter.notifyDataSetChanged()
-
     }
-
 
     private fun showDegree() {
         val timeDialog = BottomSheetDialog(this)
@@ -333,7 +310,6 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         timeDialog.show()
     }
 
-
     override fun handleSuccess() {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_CV_EDU))
         finish()
@@ -343,5 +319,4 @@ class CvFormEduActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView {
         EventBus.getDefault().post(BaseEvent(EventCode.EVENT_DELETE_CV_EDU, draftEduId))
         finish()
     }
-
 }

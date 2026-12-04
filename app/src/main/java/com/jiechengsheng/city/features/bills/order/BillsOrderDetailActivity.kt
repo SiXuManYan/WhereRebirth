@@ -18,17 +18,16 @@ import com.jiechengsheng.city.features.gourmet.refund.detail.FoodRefundInfoPrese
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityBillsDetailBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/7/20 10:49.
  * 水电订单详情
  */
 class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsDetailView {
-
     private lateinit var binding: ActivityBillsDetailBinding
 
     private var orderId = 0
@@ -49,16 +48,18 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
         mAdapter = BillOrderDetailAdapter()
         binding.contentRv.apply {
             adapter = mAdapter
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                1,
-                SizeUtils.dp2px(15f),
-                0))
-
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    1,
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
     }
 
     override fun initData() {
-
         presenter = BillsDetailPresenter(this)
         presenter.getDetail(orderId)
     }
@@ -70,15 +71,12 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
     }
 
     override fun bindDetail(data: BillOrderDetails) {
-
-
         /**
          * 订单状态（0-待支付，1-缴费中，2-缴费成功，3-缴费失败，4-订单关闭，5-退款审核中，6-拒绝退款，7-退款中，8-退款成功，9-退款失败）
          */
         val orderStatus = data.order_status
         binding.statusTv.text = BusinessUtils.getBillsStatusText(orderStatus)
         binding.statusDescTv.text = BusinessUtils.getBillsStatusDesc(orderStatus)
-
 
         // 退款失败
         if (orderStatus == 9) {
@@ -110,11 +108,13 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
                     visibility = View.VISIBLE
                     text = StringUtils.getString(R.string.to_cancel_order)
                     setOnClickListener {
-                        ComplexRefundActivity.navigation(this@BillsOrderDetailActivity,
+                        ComplexRefundActivity.navigation(
+                            this@BillsOrderDetailActivity,
                             orderId,
                             data.refund_price.toPlainString(),
                             data.total_price.toPlainString(),
-                            ComplexRefundPresenter.TYPE_BILL)
+                            ComplexRefundPresenter.TYPE_BILL
+                        )
                     }
                 }
                 binding.rightTv.apply {
@@ -125,45 +125,53 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
                     }
                 }
             }
+
             5, 6, 7, 8 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
                     visibility = View.VISIBLE
                     text = StringUtils.getString(R.string.refund_information)
                     setOnClickListener {
-                        FoodRefundInfoActivity.navigation(this@BillsOrderDetailActivity,
-                            orderId, FoodRefundInfoPresenter.TYPE_BILL)
+                        FoodRefundInfoActivity.navigation(
+                            this@BillsOrderDetailActivity,
+                            orderId, FoodRefundInfoPresenter.TYPE_BILL
+                        )
                     }
                 }
                 binding.rightTv.visibility = View.GONE
             }
+
             9 -> {
                 binding.bottomContainerRl.visibility = View.VISIBLE
                 binding.leftTv.apply {
                     visibility = View.VISIBLE
                     text = StringUtils.getString(R.string.refund_information)
                     setOnClickListener {
-                        FoodRefundInfoActivity.navigation(this@BillsOrderDetailActivity,
-                            orderId, FoodRefundInfoPresenter.TYPE_BILL)
+                        FoodRefundInfoActivity.navigation(
+                            this@BillsOrderDetailActivity,
+                            orderId, FoodRefundInfoPresenter.TYPE_BILL
+                        )
                     }
                 }
                 binding.rightTv.apply {
                     visibility = View.VISIBLE
                     text = StringUtils.getString(R.string.apply_again)
                     setOnClickListener {
-                        ComplexRefundActivity.navigation(this@BillsOrderDetailActivity,
+                        ComplexRefundActivity.navigation(
+                            this@BillsOrderDetailActivity,
                             orderId,
                             data.refund_price.toPlainString(),
                             data.total_price.toPlainString(),
-                            ComplexRefundPresenter.TYPE_BILL)
+                            ComplexRefundPresenter.TYPE_BILL
+                        )
                     }
                 }
             }
+
             else -> {
                 binding.bottomContainerRl.visibility = View.GONE
             }
         }
-
 
         // 顶部价格
         binding.priceTv.text = getString(R.string.price_unit_format, data.total_price.toPlainString())
@@ -173,16 +181,17 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
         // 满减价格
         val discounts = data.discounts
 
-
         when (data.type) {
             1 -> {
                 binding.discountTitleTv.text = getString(R.string.sale_price_bill)
                 setDiscount(discounts)
             }
+
             2 -> {
                 binding.discountTitleTv.text = getString(R.string.rebate_price_bill)
                 setDiscount(discounts)
             }
+
             else -> {
                 binding.discountRl.visibility = View.GONE
             }
@@ -190,8 +199,7 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
 
         binding.actualPaymentBillTv.text = getString(R.string.price_unit_format, data.total_price.toPlainString())
 
-        binding.couponMoneyTv.text =getString(R.string.price_unit_format, data.coupon_price)
-
+        binding.couponMoneyTv.text = getString(R.string.price_unit_format, data.coupon_price)
     }
 
     private fun setDiscount(discounts: String) {
@@ -210,5 +218,4 @@ class BillsOrderDetailActivity : BaseMvpActivity<BillsDetailPresenter>(), BillsD
             putInt(Constant.PARAM_ORDER_ID, orderId)
         })
     }
-
 }

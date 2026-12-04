@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/1/26 9:11 下午
  */
 public class NewsDetailResponse {
-
     /**
      * id : 17
      * uuid : f7d11800-59e1-4dd1-847e-8c1f072ebf0c

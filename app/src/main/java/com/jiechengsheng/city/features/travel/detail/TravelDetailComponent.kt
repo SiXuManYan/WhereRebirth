@@ -14,16 +14,12 @@ import java.util.ArrayList
  * Created by Wangsw  2021/10/18 16:16.
  *
  */
-interface TravelDetailView :BaseMvpView {
+interface TravelDetailView : BaseMvpView {
     fun bindDetail(response: TravelDetail, mediaList: ArrayList<MediaData>)
     fun collectionHandleSuccess(collectionStatus: Boolean)
 }
 
-class TravelDetailPresenter(private var view: TravelDetailView):BaseMvpPresenter(view){
-
-
-
-
+class TravelDetailPresenter(private var view: TravelDetailView) : BaseMvpPresenter(view) {
     fun getData(id: Int) {
         requestApi(mRetrofit.getTravelDetail(id), object : BaseMvpObserver<TravelDetail>(view) {
             override fun onSuccess(response: TravelDetail) {
@@ -47,10 +43,8 @@ class TravelDetailPresenter(private var view: TravelDetailView):BaseMvpPresenter
                 }
                 view.bindDetail(response, mediaList)
             }
-
         })
     }
-
 
     fun collection(id: Int) {
         val apply = TravelCollectionRequest().apply {
@@ -64,17 +58,11 @@ class TravelDetailPresenter(private var view: TravelDetailView):BaseMvpPresenter
         })
     }
 
-
     fun unCollection(id: Int) {
-
         requestApi(mRetrofit.travelUnCollection(id), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.collectionHandleSuccess(false)
             }
         })
     }
-
-
-
-
 }

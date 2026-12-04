@@ -11,17 +11,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/3/4 14:40.
  *
  */
 class CouponGoodFragment : BaseMvpFragment<CouponGoodPresenter>(), CouponGoodView {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
-
 
     /** 优惠券 id */
     var mCouponId = 0
@@ -41,7 +41,6 @@ class CouponGoodFragment : BaseMvpFragment<CouponGoodPresenter>(), CouponGoodVie
     private var page = Constant.DEFAULT_FIRST_PAGE
 
     private lateinit var emptyView: EmptyView
-
 
     override fun getLayoutId() = R.layout.fragment_refresh_list
 
@@ -90,7 +89,6 @@ class CouponGoodFragment : BaseMvpFragment<CouponGoodPresenter>(), CouponGoodVie
             layoutManager = gridLayoutManager
             addItemDecoration(decoration)
         }
-
     }
 
     override fun initData() {
@@ -101,8 +99,6 @@ class CouponGoodFragment : BaseMvpFragment<CouponGoodPresenter>(), CouponGoodVie
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun bindListener() = Unit
 
@@ -137,6 +133,4 @@ class CouponGoodFragment : BaseMvpFragment<CouponGoodPresenter>(), CouponGoodVie
             }
         }
     }
-
-
 }

@@ -11,7 +11,6 @@ import android.view.inputmethod.InputMethodManager;
 import java.lang.reflect.Field;
 
 public class ScreenUtils {
-
     public static float dp2Px(Context context, float dp) {
         if (context == null) {
             return -1;
@@ -30,7 +29,6 @@ public class ScreenUtils {
         return context.getResources().getDisplayMetrics().density;
     }
 
-
     public static int dp2PxInt(Context context, float dp) {
         return (int) (dp2Px(context, dp) + 0.5f);
     }
@@ -38,7 +36,6 @@ public class ScreenUtils {
     public static float px2DpCeilInt(Context context, float px) {
         return (int) (px2Dp(context, px) + 0.5f);
     }
-
 
     public static int sp2px(Context context, float spValue) {
         float fontScale = context.getResources().getDisplayMetrics().scaledDensity;
@@ -113,6 +110,4 @@ public class ScreenUtils {
     public static int getAppInScreenheight(Context context) {
         return getScreenHeight(context) - getStatusBarHeight(context);
     }
-
-
 }

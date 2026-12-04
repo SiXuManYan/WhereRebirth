@@ -10,11 +10,9 @@ import pl.droidsonroids.gif.GifImageView;
  */
 
 public abstract class AbstractUrlLoader implements ImageLoader {
-
     @Override
     public abstract void loadImages(Context context, String url, ImageView image);
 
     @Override
     public abstract void loadGifs(Context context, String url, GifImageView gifImageView, ImageView.ScaleType scaleType);
-
 }

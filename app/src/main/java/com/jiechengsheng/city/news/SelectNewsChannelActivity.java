@@ -79,7 +79,6 @@ public class SelectNewsChannelActivity extends BaseActivity {
         // 展示未关注的频道
         mMoreAdapter.getData().clear();
         mMoreAdapter.addData(mMoreChannel);
-
     }
 
     @Override
@@ -90,10 +89,7 @@ public class SelectNewsChannelActivity extends BaseActivity {
         mFollowAdapter.setOnItemClickListener(this::onFollowClicked);
         mMoreAdapter.setOnItemClickListener(this::onMoreChannelClicked);
         findViewById(R.id.back_iv).setOnClickListener(v -> {
-
             doFinish(1);
-
-
         });
     }
 

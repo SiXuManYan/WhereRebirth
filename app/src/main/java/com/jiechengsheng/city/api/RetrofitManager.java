@@ -48,7 +48,7 @@ public class RetrofitManager {
 
     private void create(Context context) {
         HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(message ->
-                Log.d("请求日志", message)
+            Log.d("请求日志", message)
         );
         loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
 
@@ -59,9 +59,9 @@ public class RetrofitManager {
         okBuilder.addInterceptor(new LocalMockInterceptor(context));
 
         // 连接超时
-        okBuilder.connectTimeout(60,TimeUnit.SECONDS);
-        okBuilder.readTimeout(60,TimeUnit.SECONDS);
-        okBuilder.writeTimeout(60,TimeUnit.SECONDS);
+        okBuilder.connectTimeout(60, TimeUnit.SECONDS);
+        okBuilder.readTimeout(60, TimeUnit.SECONDS);
+        okBuilder.writeTimeout(60, TimeUnit.SECONDS);
 
         // 请求超时
         okBuilder.callTimeout(60, TimeUnit.SECONDS);
@@ -71,9 +71,9 @@ public class RetrofitManager {
             public Response intercept(Chain chain) throws IOException {
                 Request original = chain.request();
                 Request.Builder requestBuilder = original.newBuilder().header("Content-Type", "application/x-www-form-urlencoded")
-                        .header("Accept", "application/json")
-                        .header("device", "android")
-                        .header("version", BuildConfig.VERSION_NAME);
+                    .header("Accept", "application/json")
+                    .header("device", "android")
+                    .header("version", BuildConfig.VERSION_NAME);
 
                 String language = CacheUtil.getLanguageFromCache();
                 if (language.equals("auto")) {
@@ -97,12 +97,10 @@ public class RetrofitManager {
 //        okBuilder.readTimeout(timeout, TimeUnit.MINUTES);
 //        okBuilder.writeTimeout(timeout, TimeUnit.MINUTES);
 
-
         Retrofit.Builder builder = new Retrofit.Builder();
         //请求链接前缀，所有接口不变的部分，字符串必须以/结尾
 
         builder.baseUrl(BuildConfig.SERVER_HOST);
-
 
         //用于做网络请求到客户端（okHttp3）
         builder.client(okBuilder.build());
@@ -121,7 +119,7 @@ public class RetrofitManager {
      */
     public Gson buildGson() {
         return new GsonBuilder()
-                .registerTypeAdapter(JsonElement.class, new StringConverter())
-                .create();
+            .registerTypeAdapter(JsonElement.class, new StringConverter())
+            .create();
     }
 }

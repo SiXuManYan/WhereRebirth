@@ -15,16 +15,11 @@ interface MallShopCategoryView : BaseMvpView {
 }
 
 class MallShopCategoryPresenter(private var view: MallShopCategoryView) : BaseMvpPresenter(view) {
-
-    fun getCategory(shopId :Int){
-        requestApi(mRetrofit.mallShopCategory(shopId),object :BaseMvpObserver<ArrayList<MallShopCategory>>(view){
+    fun getCategory(shopId: Int) {
+        requestApi(mRetrofit.mallShopCategory(shopId), object : BaseMvpObserver<ArrayList<MallShopCategory>>(view) {
             override fun onSuccess(response: ArrayList<MallShopCategory>) {
                 view.bindCategory(response)
             }
-
         })
-
     }
-
-
 }

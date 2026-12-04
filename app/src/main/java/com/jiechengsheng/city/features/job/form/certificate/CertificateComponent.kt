@@ -25,34 +25,27 @@ interface CertificateView : BaseMvpView {
     fun deleteSuccess()
 }
 
-
 class CertificatePresenter(private var view: CertificateView) : BaseMvpPresenter(view) {
-
     /**
      * 处理资格证书 创建和编辑
      */
     fun handleCertificate(lastId: Int, apply: CreateCertificate) {
-
         if (lastId == 0) {
             // 创建
             requestApi(mRetrofit.createCvExperiences(apply), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
-
         } else {
             // 修改
             requestApi(mRetrofit.modifyCvCertificate(lastId, apply), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
                     view.handleSuccess()
                 }
-
             })
         }
     }
-
 
     /**
      * 删除工作经历
@@ -62,13 +55,10 @@ class CertificatePresenter(private var view: CertificateView) : BaseMvpPresenter
             override fun onSuccess(response: JsonElement) {
                 view.deleteSuccess()
             }
-
         })
     }
 
     fun upLoadImage(draftId: Int, name: String, imageUrls: ArrayList<String>) {
-
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -92,15 +82,8 @@ class CertificatePresenter(private var view: CertificateView) : BaseMvpPresenter
                     images = descImages
                 }
 
-                handleCertificate(draftId , apply)
-
+                handleCertificate(draftId, apply)
             }
         })
-
-
-
-
-
-
     }
 }

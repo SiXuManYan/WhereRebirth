@@ -12,17 +12,17 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.gourmet.cart.ShoppingCartAdapter
 import com.jiechengsheng.city.features.payment.counter.PayCounterActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityOrderSubmitBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/4/20 16:54.
  * 美食提交订单
  */
 class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmitView {
-
     private lateinit var binding: ActivityOrderSubmitBinding
-
 
     private lateinit var mAdapter: ShoppingCartAdapter
     private lateinit var mTotalPrice: String
@@ -36,9 +36,7 @@ class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmit
         BarUtils.setStatusBarColor(this, Color.WHITE)
 
         initRecycler()
-
     }
-
 
     private fun initRecycler() {
         mAdapter = ShoppingCartAdapter()
@@ -46,9 +44,10 @@ class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmit
         binding.recyclerView.apply {
             adapter = mAdapter
             isNestedScrollingEnabled = true
-            layoutManager = object : LinearLayoutManager(this@OrderSubmitActivity, LinearLayoutManager.VERTICAL, false) {
-                override fun canScrollVertically() = false
-            }
+            layoutManager =
+                object : LinearLayoutManager(this@OrderSubmitActivity, LinearLayoutManager.VERTICAL, false) {
+                    override fun canScrollVertically() = false
+                }
         }
     }
 
@@ -67,7 +66,6 @@ class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmit
 
     override fun bindListener() {
         binding.buyAfterTv.setOnClickListener {
-
             if (mAdapter.data.isEmpty()) {
                 return@setOnClickListener
             }
@@ -78,7 +76,6 @@ class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmit
     }
 
     override fun summitSuccess(response: FoodOrderSubmitData) {
-
         val orderIds = ArrayList<Int>()
         response.orders.forEach {
             orderIds.add(it.id)
@@ -102,6 +99,4 @@ class OrderSubmitActivity : BaseMvpActivity<OrderSubmitPresenter>(), OrderSubmit
             finish()
         }
     }
-
-
 }

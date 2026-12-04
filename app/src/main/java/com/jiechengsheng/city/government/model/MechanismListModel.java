@@ -22,7 +22,6 @@ public class MechanismListModel extends BaseModel {
      * 获得综合服务、政府机构列表数据
      */
     public void getMechanismList(int page, String categoryId, Integer recommend, BaseObserver<PageResponse<MechanismResponse>> observer) {
-
         LatLng latLng = CacheUtil.getSafeSelectLatLng();
         String areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "");
 

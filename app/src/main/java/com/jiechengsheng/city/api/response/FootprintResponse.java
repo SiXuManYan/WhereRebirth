@@ -8,7 +8,6 @@ import java.util.List;
  * create by zyf on 2021/2/3 11:06 下午
  */
 public class FootprintResponse {
-
     /**
      * id : 1652
      * type : 1

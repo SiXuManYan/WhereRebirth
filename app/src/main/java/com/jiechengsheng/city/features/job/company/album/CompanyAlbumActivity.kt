@@ -10,15 +10,16 @@ import com.jiechengsheng.city.features.job.company.CompanyAlbumAdapter
 import com.jiechengsheng.city.features.job.company.CompanyPresenter
 import com.jiechengsheng.city.features.job.company.CompanyView
 import com.jiechengsheng.city.features.media.MediaDetailActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityNoRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/11/3 13:45.
  * 公司相册
  */
 class CompanyAlbumActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
-
     private lateinit var binding: ActivityNoRefreshListBinding
 
     private var companyId = 0
@@ -42,7 +43,6 @@ class CompanyAlbumActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
 
         binding.recycler.setPadding(SizeUtils.dp2px(2f), 0, SizeUtils.dp2px(2f), 0)
 
-
         mAdapter = CompanyAlbumAdapter().apply {
             setOnItemClickListener { _, _, position ->
                 MediaDetailActivity.navigationOnlyStringImage(this@CompanyAlbumActivity, position, mAdapter.data, true)
@@ -57,14 +57,11 @@ class CompanyAlbumActivity : BaseMvpActivity<CompanyPresenter>(), CompanyView {
     override fun initData() {
         presenter = CompanyPresenter(this)
         presenter.getAlbum(companyId)
-
     }
 
     override fun bindListener() = Unit
 
-
     override fun bindCompanyAlbum(images: ArrayList<String>) {
         mAdapter.setNewInstance(images)
     }
-
 }

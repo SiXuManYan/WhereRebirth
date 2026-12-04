@@ -18,9 +18,7 @@ import com.jiechengsheng.city.R;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class StarView extends View {
-
     private int mStarCount;
 
     private int mCheckStarCount;
@@ -64,13 +62,11 @@ public class StarView extends View {
     }
 
     public void createView(Canvas canvas) {
-
         if (mStarCount <= 0) return;
 
         float space = 0f;
 
         for (int i = 0; i < mStarCount; i++) {
-
             @SuppressLint("DrawAllocation")
             Bitmap bitmap;
 
@@ -95,7 +91,6 @@ public class StarView extends View {
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-
         if (mStoreItemOnClickListener == null) return super.onTouchEvent(event);
 
         switch (event.getAction()) {
@@ -103,7 +98,6 @@ public class StarView extends View {
                 float x = event.getX();
 
                 for (int i = 0; i < mStarViewBeans.size(); i++) {
-
                     float sx = mStarViewBeans.get(i).getWidth();
 
                     if (x >= sx && x <= sx + mStarWidth) {
@@ -118,7 +112,6 @@ public class StarView extends View {
 
         return true;
     }
-
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {

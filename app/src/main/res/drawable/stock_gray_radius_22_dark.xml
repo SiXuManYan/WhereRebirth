@@ -5,6 +5,8 @@
 
     <solid android:color="@color/grey_F5F5F5" />
 
-    <stroke android:width="@dimen/dp_1"  android:color="@color/grey_B5B5B5"/>
+    <stroke
+        android:width="@dimen/dp_1"
+        android:color="@color/grey_B5B5B5" />
 
 </shape>

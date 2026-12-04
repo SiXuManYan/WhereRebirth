@@ -13,10 +13,7 @@ import com.jiechengsheng.city.api.response.category.Category
  * 企业黄页三级分类
  */
 class EnterpriseThirdCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_center_tag) {
-
-
     override fun convert(holder: BaseViewHolder, item: Category) {
-
         val third_category = holder.getView<CheckedTextView>(R.id.third_category)
         third_category.apply {
             text = item.name
@@ -31,7 +28,5 @@ class EnterpriseThirdCategoryAdapter : BaseQuickAdapter<Category, BaseViewHolder
                 layoutParams.marginStart = 0
             }
         }
-
-
     }
 }

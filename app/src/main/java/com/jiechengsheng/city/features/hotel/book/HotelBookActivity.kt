@@ -25,7 +25,8 @@ import com.jiechengsheng.city.widget.NumberView2
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityHotelBoolkBinding
 import android.view.ViewGroup
 
@@ -34,7 +35,6 @@ import android.view.ViewGroup
  *  酒店预订
  */
 class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, NumberView2.OnValueChangeListener {
-
     private lateinit var binding: ActivityHotelBoolkBinding
 
     private var hotelRoomId = 0
@@ -58,14 +58,12 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
      */
     private var mCountryPrefix = StringUtils.getStringArray(R.array.country_prefix)[0]
 
-
     private lateinit var mStartDateBean: JcsCalendarAdapter.CalendarBean
     private lateinit var mEndDateBean: JcsCalendarAdapter.CalendarBean
 
     override fun isStatusDark() = true
 
     companion object {
-
         fun navigation(
             context: Context,
             hotelRoomId: Int,
@@ -81,7 +79,6 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
             startDate: JcsCalendarAdapter.CalendarBean,
             endDate: JcsCalendarAdapter.CalendarBean,
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ROOM_ID, hotelRoomId)
                 putDouble(Constant.PARAM_PRICE, singlePrice)
@@ -109,7 +106,6 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
-
             context.startActivity(intent)
         }
     }
@@ -136,7 +132,6 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
         binding.countryTv.text = mCountryPrefix
     }
 
-
     private fun initExtra() {
         val bundle = intent.extras ?: return
         bundle.apply {
@@ -159,8 +154,6 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
         }
 
         handlePrice()
-
-
     }
 
     private fun handlePrice() {
@@ -168,14 +161,12 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
         binding.priceTv.text = getString(R.string.price_unit_format, totalPrice.toPlainString())
     }
 
-
     override fun initData() {
         presenter = HotelBookPresenter(this)
         initDefault()
     }
 
     private fun initDefault() {
-
         "·$roomType".also { binding.typeTv.text = it }
         "·$breakFastType | $roomArea | $roomPeople".also { binding.contentTv.text = it }
         "·$cancelable".also { binding.cancelTv.text = it }
@@ -192,7 +183,6 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
     override fun onNumberChange(goodNum: Int, isAdd: Boolean) {
         roomNumber = goodNum
         handlePrice()
-
     }
 
     override fun bindListener() {
@@ -232,20 +222,18 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
     }
 
     override fun commitSuccess(response: HotelOrderCommitResponse) {
-
         val orderIds = ArrayList<Int>()
         val order = response.order
         orderIds.add(order!!.id)
-/*        val bundle = Bundle()
-        bundle.putDouble(Constant.PARAM_TOTAL_PRICE, response.total_price.toDouble())
-        bundle.putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
-        bundle.putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_HOTEL)
-        startActivityAfterLogin(StorePayActivity::class.java, bundle)*/
+        /*        val bundle = Bundle()
+                bundle.putDouble(Constant.PARAM_TOTAL_PRICE, response.total_price.toDouble())
+                bundle.putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
+                bundle.putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_HOTEL)
+                startActivityAfterLogin(StorePayActivity::class.java, bundle)*/
 
 //        WebPayActivity.navigation(this, Constant.PAY_INFO_HOTEL, orderIds)
 
         PayCounterActivity.navigation(this, PayUrlGet.HOTEL, orderIds, totalPrice.toPlainString())
-
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)
@@ -254,6 +242,4 @@ class HotelBookActivity : BaseMvpActivity<HotelBookPresenter>(), HotelBookView, 
             finish()
         }
     }
-
-
 }

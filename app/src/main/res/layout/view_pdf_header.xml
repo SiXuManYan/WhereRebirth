@@ -11,7 +11,6 @@
     android:paddingEnd="@dimen/dp_16"
     android:paddingBottom="@dimen/dp_20">
 
-
     <ImageView
         android:id="@+id/avatar_iv"
         android:layout_width="@dimen/dp_48"
@@ -20,7 +19,6 @@
         android:layout_centerHorizontal="true"
         android:layout_gravity="center_horizontal"
         tools:src="@tools:sample/avatars" />
-
 
     <TextView
         android:id="@+id/name_tv"
@@ -36,7 +34,6 @@
         android:textStyle="bold"
         tools:text="锅一甩琴一弹这把我是真滴烦" />
 
-
     <TextView
         android:id="@+id/age_tv"
         android:layout_width="wrap_content"
@@ -49,7 +46,6 @@
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_12"
         tools:text="27 years old" />
-
 
     <TextView
         android:id="@+id/info_tv"
@@ -97,6 +93,5 @@
         android:textSize="@dimen/sp_12"
         app:drawableStartCompat="@mipmap/ic_pdf_email"
         tools:text="13267856574@qq.com" />
-
 
 </RelativeLayout>

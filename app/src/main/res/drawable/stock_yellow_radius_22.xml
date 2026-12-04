@@ -3,8 +3,6 @@
 
     <solid android:color="@color/color_yellow_ffcc00" />
 
-
-
     <corners android:radius="@dimen/dp_22" />
 
 </shape>

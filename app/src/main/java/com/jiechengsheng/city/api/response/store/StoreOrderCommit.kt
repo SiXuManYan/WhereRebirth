@@ -8,7 +8,6 @@ import java.math.BigDecimal
  *
  */
 class StoreOrderCommitData : Serializable {
-
     var shop_id: Int = 0
 
     var remark: String = ""
@@ -18,22 +17,17 @@ class StoreOrderCommitData : Serializable {
      */
     var delivery_type: Int = 0
 
-
     var goods: ArrayList<StoreGoodsCommit> = ArrayList()
 
     var shop_title: String = ""
 
-    var delivery_fee:Float = 0f
-
+    var delivery_fee: Float = 0f
 }
 
-
 class StoreGoodsCommit : Serializable {
-
     var good_id: Int = 0
 
     var good_num: Int = 1
-
 
     /**
      * 配送类型（1:自提，2:商家配送，3:两者都有）

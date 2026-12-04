@@ -12,7 +12,6 @@
         android:layout_height="@dimen/dp_44"
         android:background="@color/white_FEFEFE">
 
-
         <ImageView
             android:id="@+id/back_iv"
             android:layout_width="wrap_content"
@@ -58,7 +57,6 @@
 
         </LinearLayout>
 
-
     </RelativeLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -66,14 +64,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
 
 </LinearLayout>

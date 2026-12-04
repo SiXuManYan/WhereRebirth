@@ -12,7 +12,6 @@ import android.widget.ImageView;
 import com.blankj.utilcode.util.SizeUtils;
 import com.jiechengsheng.city.R;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,8 +20,6 @@ import java.util.List;
  * </br>
  */
 public class CommonProgressBar extends FrameLayout {
-
-
     private List<ImageView> views = new ArrayList<>();
 
     private AnimatorSet animatorSet;
@@ -42,14 +39,12 @@ public class CommonProgressBar extends FrameLayout {
         init();
     }
 
-
     private void assignViews() {
         ImageView iv_blue = findViewById(R.id.iv_blue);
         ImageView iv_red = findViewById(R.id.iv_red);
         views.add(iv_red);
         views.add(iv_blue);
     }
-
 
     private void init() {
         LayoutInflater.from(getContext()).inflate(R.layout.view_commom_progress_bar, this, true);
@@ -60,7 +55,6 @@ public class CommonProgressBar extends FrameLayout {
      * 开始执行动画
      */
     public void startAnimator() {
-
         int maxRadius = SizeUtils.dp2px(4 + 6 + 4);
 
         // 左移
@@ -90,7 +84,6 @@ public class CommonProgressBar extends FrameLayout {
         }
     }
 
-
     /**
      * 在View销毁时停止动画
      */
@@ -101,6 +94,4 @@ public class CommonProgressBar extends FrameLayout {
             animatorSet.cancel();
         }
     }
-
-
 }

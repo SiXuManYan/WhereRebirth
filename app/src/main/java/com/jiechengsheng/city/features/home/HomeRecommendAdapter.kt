@@ -27,7 +27,6 @@ import java.math.BigDecimal
  *
  */
 open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendResponse, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(MODULE_TYPE_1_HOTEL, R.layout.item_home_recommend_hotel_3)
         addItemType(MODULE_TYPE_2_SERVICE, R.layout.item_home_recommend_service_3)
@@ -35,10 +34,7 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         addItemType(MODULE_TYPE_4_TRAVEL, R.layout.item_home_recommend_travel_3)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: HomeRecommendResponse) {
-
-
         when (holder.itemViewType) {
             MODULE_TYPE_1_HOTEL -> bindHotelView(holder, item)
             MODULE_TYPE_2_SERVICE -> bindServiceView(holder, item)
@@ -49,12 +45,10 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         }
     }
 
-
     /**
      * 酒店
      */
     private fun bindHotelView(holder: BaseViewHolder, data: HomeRecommendResponse) {
-
         val container_ll = holder.getView<LinearLayout>(R.id.container_ll)
         val adapterPosition = holder.adapterPosition
         val layoutParams = container_ll.layoutParams as RecyclerView.LayoutParams
@@ -67,7 +61,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
             }
         }
         container_ll.layoutParams = layoutParams
-
 
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
@@ -85,11 +78,9 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         val score_tv = holder.getView<TextView>(R.id.score_tv)
         score_tv.text = data.grade.toString()
 
-
         // 距离 地点
         holder.setText(R.id.location_tv, data.address.replace("\n", ""))
         holder.setText(R.id.distance_tv, StringUtils.getString(R.string.distance_format, data.distance))
-
 
         // tag
         val home_tag_rv = holder.getView<RecyclerView>(R.id.home_tag_rv)
@@ -99,7 +90,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         val price_ll = holder.getView<LinearLayout>(R.id.price_ll)
         val price_tv = holder.getView<TextView>(R.id.price_tv)
         val original_price_tv = holder.getView<TextView>(R.id.original_price_tv)
-
 
         val price = data.price
         val originalPrice = data.original_cost
@@ -120,19 +110,15 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
 
         if (price_tv.visibility == View.GONE && original_price_tv.visibility == View.GONE) {
             price_ll.visibility = View.GONE
-        }else {
+        } else {
             price_ll.visibility = View.VISIBLE
         }
-
-
     }
-
 
     /**
      * 综合服务
      */
     private fun bindServiceView(holder: BaseViewHolder, data: HomeRecommendResponse) {
-
         val container_ll = holder.getView<LinearLayout>(R.id.container_ll)
         val adapterPosition = holder.adapterPosition
         val layoutParams = container_ll.layoutParams as RecyclerView.LayoutParams
@@ -167,7 +153,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
      * 餐厅
      */
     private fun bindFoodView(holder: BaseViewHolder, data: HomeRecommendResponse) {
-
         val container_ll = holder.getView<LinearLayout>(R.id.container_ll)
         val adapterPosition = holder.adapterPosition
         val layoutParams = container_ll.layoutParams as RecyclerView.LayoutParams
@@ -189,7 +174,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         title_tv.text = data.title
 
-
         // 评分
         val score_tv = holder.getView<TextView>(R.id.score_tv)
         score_tv.text = data.grade.toString()
@@ -198,19 +182,15 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         holder.setText(R.id.location_tv, data.address.replace("\n", ""))
         holder.setText(R.id.distance_tv, StringUtils.getString(R.string.distance_format, data.distance))
 
-
         // tag
         val home_tag_rv = holder.getView<RecyclerView>(R.id.home_tag_rv)
         BusinessUtils.initTag(data.tags, home_tag_rv)
-
     }
 
     /**
      * 旅游
      */
     private fun bindTraverView(holder: BaseViewHolder, data: HomeRecommendResponse) {
-
-
         val container_ll = holder.getView<LinearLayout>(R.id.travel_container_ll)
         val adapterPosition = holder.adapterPosition
         val layoutParams = container_ll.layoutParams as RecyclerView.LayoutParams
@@ -224,7 +204,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         }
         container_ll.layoutParams = layoutParams
 
-
         // 图片
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         loadImage(data, image_iv)
@@ -232,7 +211,6 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         // 标题
         val title_tv = holder.getView<TextView>(R.id.title_tv)
         title_tv.text = data.title
-
 
         // 评分
         val score_tv = holder.getView<TextView>(R.id.score_tv)
@@ -242,13 +220,10 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         holder.setText(R.id.location_tv, data.address.replace("\n", ""))
         holder.setText(R.id.distance_tv, StringUtils.getString(R.string.distance_format, data.distance))
 
-
         // tag
         val home_tag_rv = holder.getView<RecyclerView>(R.id.home_tag_rv)
         BusinessUtils.initTag(data.tags, home_tag_rv)
-
     }
-
 
     /**
      * 图片
@@ -260,6 +235,4 @@ open class HomeRecommendAdapter : BaseMultiItemQuickAdapter<HomeRecommendRespons
         }
         GlideUtil.load(context, image, image_iv, 4)
     }
-
-
 }

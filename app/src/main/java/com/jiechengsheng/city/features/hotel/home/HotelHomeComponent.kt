@@ -10,12 +10,10 @@ import com.jiechengsheng.city.api.response.hotel.HotelHomeRecommend
  *
  */
 interface HotelHomeView : BaseMvpView {
-    fun bindData(response:ArrayList<HotelHomeRecommend>)
+    fun bindData(response: ArrayList<HotelHomeRecommend>)
 }
 
 class HotelDetailPresenter(private var view: HotelHomeView) : BaseMvpPresenter(view) {
-
-
     fun getData() {
         requestApi(mRetrofit.hotelHomeRecommend(), object : BaseMvpObserver<ArrayList<HotelHomeRecommend>>(view) {
             override fun onSuccess(response: ArrayList<HotelHomeRecommend>) {
@@ -26,9 +24,4 @@ class HotelDetailPresenter(private var view: HotelHomeView) : BaseMvpPresenter(v
             }
         })
     }
-
-
-
-
-
 }

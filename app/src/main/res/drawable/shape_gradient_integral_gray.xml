@@ -3,7 +3,6 @@
 
     <!--
 
-
     -->
 
     <stroke
@@ -13,6 +12,5 @@
     <solid android:color="#E2E2E2" />
 
     <corners android:radius="@dimen/dp_14" />
-
 
 </shape>

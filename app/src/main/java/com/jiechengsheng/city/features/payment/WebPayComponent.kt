@@ -14,13 +14,10 @@ import java.util.ArrayList
  */
 interface WebPayView : BaseMvpView {
     fun bindUrl(redirectUrl: String)
-
 }
 
 class WebParPresenter(private var view: WebPayView) : BaseMvpPresenter(view) {
-
     fun getPayUrl(moduleType: String, orderIds: ArrayList<Int>) {
-
         /**
          * 0 商城订单
          * 1 水电订单
@@ -32,18 +29,12 @@ class WebParPresenter(private var view: WebPayView) : BaseMvpPresenter(view) {
 
         val apply = PayUrlGet().apply {
             order_ids = Gson().toJson(orderIds)
-            module =   moduleType
-
+            module = moduleType
         }
-        requestApi(mRetrofit.getWebPayUrl(apply),object :BaseMvpObserver<PayUrl>(view){
+        requestApi(mRetrofit.getWebPayUrl(apply), object : BaseMvpObserver<PayUrl>(view) {
             override fun onSuccess(response: PayUrl) {
-
                 view.bindUrl(response.redirectUrl)
             }
-
-
         })
     }
-
 }
-

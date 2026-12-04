@@ -17,17 +17,17 @@ import com.jiechengsheng.city.features.account.login.LoginActivity
 import com.jiechengsheng.city.features.message.notice.SystemNoticeFragment
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityMessageCenterBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/2/19 17:07.
  * 消息中心
  */
 class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), MessageCenterView {
-
     private lateinit var binding: ActivityMessageCenterBinding
-
 
     private var systemUnReadMessageCount = 0
 
@@ -35,13 +35,10 @@ class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), Message
         return R.layout.activity_message_center
     }
 
-
     override fun isStatusDark(): Boolean = true
-
 
     companion object {
         fun navigation(context: Context, systemUnreadMessage: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_COUNT, systemUnreadMessage)
             }
@@ -66,7 +63,6 @@ class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), Message
         binding = ActivityMessageCenterBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
         systemUnReadMessageCount = intent.getIntExtra(Constant.PARAM_COUNT, 0)
         binding.pager.offscreenPageLimit = 1
-
     }
 
     override fun initData() {
@@ -84,7 +80,6 @@ class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), Message
         binding.tabsType!!.visibility = View.GONE
 
         handleCount()
-
     }
 
     private fun handleCount() {
@@ -98,7 +93,6 @@ class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), Message
     override fun bindListener() {}
 
     private class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         var emptyView: EmptyView? = null
 
         override fun getItem(position: Int): Fragment {
@@ -117,14 +111,12 @@ class MessageCenterActivity : BaseMvpActivity<MessageCenterPresenter>(), Message
             EventCode.EVENT_GET_MESSAGE_COUNT -> {
                 presenter.getUnreadMessageCount()
             }
+
             else -> {}
         }
-
     }
 
     override fun bindUnreadMessageCount(apiUnreadMessageCount: Int) {
         handleCount()
     }
-
-
 }

@@ -16,16 +16,12 @@ import com.jiechengsheng.city.api.response.job.JobFilter
  */
 interface JobFilterView : BaseMvpView {
     fun bindFilterItem(response: JobFilter, salaryType: ArrayList<FilterItem>)
-
 }
 
 class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(view) {
-
-
     fun getFilterItem() {
         requestApi(mRetrofit.filterItem, object : BaseMvpObserver<JobFilter>(view) {
             override fun onSuccess(response: JobFilter) {
-
                 // 薪资类型
                 val salaryType = ArrayList<FilterItem>()
                 for (index in 0..4) {
@@ -59,7 +55,6 @@ class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(vie
         })
     }
 
-
     /**
      * 处理多选
      */
@@ -69,7 +64,6 @@ class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(vie
 
         val itemId = item.id
         if (itemId == 0) {
-
             if (!item.nativeSelected) {
                 // 处理点击全部
                 resultList.clear()
@@ -79,7 +73,6 @@ class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(vie
                 }
                 adapter.notifyDataSetChanged()
             }
-
         } else {
             // 其他项
 
@@ -101,7 +94,6 @@ class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(vie
                 adapter.notifyDataSetChanged()
 
                 resultList.add(itemId)
-
             }
         }
     }
@@ -119,17 +111,13 @@ class JobFilterPresenter(private var view: JobFilterView) : BaseMvpPresenter(vie
             minSalaryEt.setBackgroundResource(R.drawable.stock_gray_radius_22_dark)
             minSalaryEt.setText("")
         }
-
-
     }
 
-
     @SuppressLint("NotifyDataSetChanged")
-    fun clearSelected(adapter: JobFilterAdapter){
+    fun clearSelected(adapter: JobFilterAdapter) {
         adapter.data.forEach {
             it.nativeSelected = it.id == 0
         }
         adapter.notifyDataSetChanged()
     }
-
 }

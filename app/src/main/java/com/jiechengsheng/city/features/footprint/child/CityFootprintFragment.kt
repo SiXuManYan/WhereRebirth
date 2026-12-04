@@ -18,14 +18,15 @@ import com.jiechengsheng.city.news.NewsDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/2/10 10:33.
  *
  */
 class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintView, OnItemClickListener {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
 
@@ -52,7 +53,6 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
         }
 
         emptyView = EmptyView(requireContext()).apply {
-
             setEmptyImage(R.mipmap.ic_empty_card_coupon)
             setEmptyHint(R.string.empty_history_hint)
             addEmptyList(this)
@@ -73,10 +73,8 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
         }
     }
 
-
     override fun initData() {
         presenter = FootprintPresenter(this)
-
     }
 
     override fun onDestroyView() {
@@ -84,15 +82,11 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
         _binding = null
     }
 
-    
-
     override fun loadOnVisible() {
         presenter.getData(page, type)
     }
 
-
     override fun bindListener() = Unit
-
 
     override fun bindData(data: MutableList<Footprint>, lastPage: Boolean) {
         if (binding.swipeLayout.isRefreshing) {
@@ -124,7 +118,6 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
     }
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         val data = mAdapter.data[position]
         val module = data.module_data ?: return
 
@@ -139,18 +132,23 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
                 dialog.initCalendar()
                 HotelDetailActivity2.navigation(requireContext(), module.id, dialog.startBean, dialog.endBean)
             }
+
             Footprint.TYPE_TRAVEL -> {
                 TravelDetailActivity.navigation(requireContext(), module.id)
             }
+
             Footprint.TYPE_GENERAL -> {
                 MechanismActivity.navigation(requireContext(), module.id)
             }
+
             Footprint.TYPE_RESTAURANT -> {
                 RestaurantDetailActivity.navigation(requireContext(), module.id)
             }
+
             Footprint.TYPE_STORE -> {
                 // StoreDetailActivity.navigation(this@FootprintActivity, module.id)
             }
+
             Footprint.TYPE_NEWS -> {
                 startActivity(NewsDetailActivity::class.java, Bundle().apply {
                     putString(Constant.PARAM_NEWS_ID, module.id.toString())
@@ -160,12 +158,6 @@ class CityFootprintFragment : BaseMvpFragment<FootprintPresenter>(), FootprintVi
             Footprint.TYPE_GOOD -> {
                 MallDetailActivity.navigation(requireContext(), module.id)
             }
-
         }
-
-
     }
-
 }
-
-

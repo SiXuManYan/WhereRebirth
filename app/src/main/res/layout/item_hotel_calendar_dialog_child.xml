@@ -11,21 +11,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginStart="@dimen/dp_7"
-        android:layout_marginEnd="@dimen/dp_7"/>
+        android:layout_marginEnd="@dimen/dp_7" />
 
     <View
         android:id="@+id/leftView"
         android:layout_width="@dimen/dp_0"
         android:layout_height="match_parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/dateView"/>
+        app:layout_constraintEnd_toStartOf="@id/dateView" />
 
     <View
         android:id="@+id/rightView"
         android:layout_width="@dimen/dp_0"
         android:layout_height="match_parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/dateView"/>
+        app:layout_constraintStart_toEndOf="@id/dateView" />
 
     <TextView
         android:id="@+id/dayTv"
@@ -36,7 +36,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
         android:id="@+id/actionTv"

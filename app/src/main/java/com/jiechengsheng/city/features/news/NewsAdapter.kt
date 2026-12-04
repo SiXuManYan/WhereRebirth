@@ -16,7 +16,6 @@ import com.makeramen.roundedimageview.RoundedImageView
  * 新闻列表
  */
 class NewsAdapter : BaseMultiItemQuickAdapter<NewsResponse, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(NewsType.TEXT, R.layout.item_news_normal_text)
         addItemType(NewsType.SINGLE_IMAGE, R.layout.item_news_single_image)
@@ -24,9 +23,7 @@ class NewsAdapter : BaseMultiItemQuickAdapter<NewsResponse, BaseViewHolder>(), L
         addItemType(NewsType.VIDEO, R.layout.item_news_video)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: NewsResponse) {
-
         holder.setText(R.id.newsTitleTv, item.title)
         holder.setText(R.id.newsAuthorTv, item.publisher.nickname)
         holder.setText(R.id.newsTimeTv, item.createdAt)
@@ -39,6 +36,7 @@ class NewsAdapter : BaseMultiItemQuickAdapter<NewsResponse, BaseViewHolder>(), L
                     GlideUtil.load(context, coverImages[0], newsIconIv, 4)
                 }
             }
+
             NewsType.THREE_IMAGE -> {
                 val first = holder.getView<RoundedImageView>(R.id.newsIconFirstIv)
                 val second = holder.getView<RoundedImageView>(R.id.newsIconSecondIv)
@@ -48,18 +46,22 @@ class NewsAdapter : BaseMultiItemQuickAdapter<NewsResponse, BaseViewHolder>(), L
                         0 -> {
                             GlideUtil.load(context, s, first)
                         }
+
                         1 -> {
                             GlideUtil.load(context, s, second)
                         }
+
                         2 -> {
                             GlideUtil.load(context, s, third)
                         }
+
                         else -> {
                             return@forEachIndexed
                         }
                     }
                 }
             }
+
             NewsType.VIDEO -> {
                 val videoPlayer = holder.getView<JcsVideoPlayer>(R.id.newsVideoPlayer)
                 if (videoPlayer != null) {
@@ -72,9 +74,8 @@ class NewsAdapter : BaseMultiItemQuickAdapter<NewsResponse, BaseViewHolder>(), L
                     holder.setText(R.id.newsVideoDurationTv, item.videoTime)
                 }
             }
+
             else -> {}
         }
-
-
     }
 }

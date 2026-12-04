@@ -26,8 +26,6 @@ import org.greenrobot.eventbus.ThreadMode;
  * 修改手机号，密码验证
  */
 public class PasswordVerifyActivity extends BaseMvpActivity<PasswordVerifyPresenter> implements PasswordVerifyView {
-
-
     private ImageView password_rule_iv;
     private AppCompatEditText password_aet;
     private TextView confirm_tv;
@@ -60,7 +58,6 @@ public class PasswordVerifyActivity extends BaseMvpActivity<PasswordVerifyPresen
         return true;
     }
 
-
     @Override
     protected void bindListener() {
         password_rule_iv.setOnClickListener(this::onPasswordRuleClick);
@@ -68,12 +65,10 @@ public class PasswordVerifyActivity extends BaseMvpActivity<PasswordVerifyPresen
         password_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -82,12 +77,9 @@ public class PasswordVerifyActivity extends BaseMvpActivity<PasswordVerifyPresen
                 if (TextUtils.isEmpty(trim)) {
                     confirm_tv.setAlpha(0.5f);
                 }
-
-
             }
         });
     }
-
 
     /**
      * 切换密码显示类型
@@ -115,7 +107,6 @@ public class PasswordVerifyActivity extends BaseMvpActivity<PasswordVerifyPresen
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
         int code = baseEvent.code;
         switch (code) {
             case EventCode.EVENT_REFRESH_USER_INFO:

@@ -17,57 +17,52 @@ import com.jiechengsheng.city.api.response.mall.request.MallGoodListRequest
 interface MallSecondView : BaseMvpView {
     fun bindThirdCategory(response: ArrayList<MallCategory>)
     fun bindData(toMutableList: MutableList<MallGood>, lastPage: Boolean)
-
 }
 
 class MallSecondPresenter(private var view: MallSecondView) : BaseMvpPresenter(view) {
-
     fun getThirdCategory(secondCategoryId: Int) {
+        requestApi(
+            mRetrofit.getMallThirdCategory(secondCategoryId),
+            object : BaseMvpObserver<ArrayList<MallCategory>>(view) {
+                override fun onSuccess(response: ArrayList<MallCategory>) {
+                    // 手动添加二级分类
+                    response.add(
+                        0,
+                        MallCategory().apply {
+                            id = secondCategoryId
+                            name = StringUtils.getString(R.string.all)
+                            icon = ""
+                            second_level = ArrayList<MallCategory>()
+                            nativeIsSelected = true
+                        }
+                    )
 
-        requestApi(mRetrofit.getMallThirdCategory(secondCategoryId), object : BaseMvpObserver<ArrayList<MallCategory>>(view) {
-            override fun onSuccess(response: ArrayList<MallCategory>) {
-                // 手动添加二级分类
-                response.add(0,
-                    MallCategory().apply {
-                        id = secondCategoryId
-                        name = StringUtils.getString(R.string.all)
-                        icon = ""
-                        second_level = ArrayList<MallCategory>()
-                        nativeIsSelected = true
-                    }
-                )
-
-                view.bindThirdCategory(response)
-            }
-
-        })
+                    view.bindThirdCategory(response)
+                }
+            })
     }
-
 
     fun getMallList(request: MallGoodListRequest) {
-        requestApi(mRetrofit.getMallGoodList(
-            request.page,
-            request.order?.name,
-            request.title,
-            request.categoryId,
-            request.startPrice,
-            request.endPrice,
-            request.sold?.name,
-            request.shopId,
-            request.shop_categoryId,
-            request.recommend,
-            request.coupon_id
-        ), object : BaseMvpObserver<PageResponse<MallGood>>(view, request.page) {
-            override fun onSuccess(response: PageResponse<MallGood>) {
-                val isLastPage = response.lastPage == request.page
-                val data = response.data
+        requestApi(
+            mRetrofit.getMallGoodList(
+                request.page,
+                request.order?.name,
+                request.title,
+                request.categoryId,
+                request.startPrice,
+                request.endPrice,
+                request.sold?.name,
+                request.shopId,
+                request.shop_categoryId,
+                request.recommend,
+                request.coupon_id
+            ), object : BaseMvpObserver<PageResponse<MallGood>>(view, request.page) {
+                override fun onSuccess(response: PageResponse<MallGood>) {
+                    val isLastPage = response.lastPage == request.page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-
-            }
-        })
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
-
 }
-

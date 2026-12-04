@@ -7,6 +7,6 @@ import com.jiechengsheng.city.api.response.store.StoreRecommend
  * Created by Wangsw  2021/6/9 10:25.
  *
  */
-interface StoreFilterView :BaseMvpView {
+interface StoreFilterView : BaseMvpView {
     fun bindData(data: MutableList<StoreRecommend>, lastPage: Boolean)
 }

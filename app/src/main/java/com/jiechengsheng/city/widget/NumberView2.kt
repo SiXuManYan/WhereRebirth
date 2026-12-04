@@ -17,7 +17,6 @@ import com.jiechengsheng.city.R
  * Created by Wangsw  2021/4/8 10:41.
  */
 class NumberView2 : LinearLayout {
-
     lateinit var cut_iv: ImageView
     lateinit var add_iv: ImageView
     lateinit var value_tv: TextView
@@ -28,7 +27,6 @@ class NumberView2 : LinearLayout {
 
     var alwaysEnableCut = false
     var hideValueWithMin = false
-
 
     @DrawableRes
     var cutResIdCommon: Int = 0
@@ -42,9 +40,7 @@ class NumberView2 : LinearLayout {
     @DrawableRes
     var addResIdMax: Int = 0
 
-
     var valueChangeListener: OnValueChangeListener? = null
-
 
     constructor(context: Context) : super(context) {
         initView()
@@ -58,7 +54,6 @@ class NumberView2 : LinearLayout {
         initView()
     }
 
-
     constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int, defStyleRes: Int) : super(
         context,
         attrs,
@@ -69,13 +64,10 @@ class NumberView2 : LinearLayout {
     }
 
     public interface OnValueChangeListener {
-
         fun onNumberChange(goodNum: Int, isAdd: Boolean)
     }
 
-
     private fun initView() {
-
         val view: View = LayoutInflater.from(context).inflate(R.layout.widget_number_2, this, true)
         cut_iv = view.findViewById(R.id.cut_iv)
         add_iv = view.findViewById(R.id.add_iv)
@@ -163,13 +155,11 @@ class NumberView2 : LinearLayout {
         if (goodNum > MIN_GOOD_NUM) {
             cut_iv.visibility = View.VISIBLE
             value_tv.visibility = View.VISIBLE
-
         } else {
             cut_iv.visibility = View.INVISIBLE
             value_tv.visibility = View.INVISIBLE
         }
     }
-
 
     /**
      * 更新数量
@@ -191,8 +181,6 @@ class NumberView2 : LinearLayout {
         updateCutButtonView()
 
         updateAddButtonView()
-
-
     }
 
     /**
@@ -212,6 +200,4 @@ class NumberView2 : LinearLayout {
             add_iv.isClickable = true
         }
     }
-
-
 }

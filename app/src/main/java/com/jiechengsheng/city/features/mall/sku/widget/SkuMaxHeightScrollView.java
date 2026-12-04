@@ -7,7 +7,6 @@ import android.widget.ScrollView;
 
 import com.blankj.utilcode.util.SizeUtils;
 
-
 /**
  * Sku Item ScrollView
  * <p>
@@ -16,7 +15,6 @@ import com.blankj.utilcode.util.SizeUtils;
  * Created by wuhenzhizao on 15/12/11.
  */
 public class SkuMaxHeightScrollView extends ScrollView {
-
     public SkuMaxHeightScrollView(Context context) {
         super(context);
     }

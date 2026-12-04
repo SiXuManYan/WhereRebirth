@@ -8,7 +8,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_44">
@@ -25,7 +24,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_white" />
 
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -33,7 +31,6 @@
             android:text="@string/my_cv"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_17" />
-
 
         <LinearLayout
             android:id="@+id/job_collection_ll"
@@ -52,7 +49,6 @@
                 android:layout_height="wrap_content"
                 android:src="@mipmap/ic_job_collection" />
 
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_marginStart="@dimen/dp_4"
@@ -63,14 +59,12 @@
 
         </LinearLayout>
 
-
     </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/dp_131">
-
 
         <RelativeLayout
             android:id="@+id/create_cv_rl"
@@ -86,7 +80,6 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:src="@mipmap/id_create_profile" />
 
-
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -99,7 +92,6 @@
                     android:layout_height="wrap_content"
                     android:src="@mipmap/ic_cv_add_tag" />
 
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -107,12 +99,9 @@
                     android:text="@string/create_profile"
                     android:textColor="@color/color_d2d0e6" />
 
-
             </LinearLayout>
 
-
         </RelativeLayout>
-
 
         <LinearLayout
             android:id="@+id/info_ll"
@@ -122,7 +111,6 @@
             android:padding="@dimen/dp_16"
             android:visibility="gone"
             tools:visibility="visible">
-
 
             <TextView
                 android:id="@+id/name_tv"
@@ -135,7 +123,6 @@
                 android:textSize="@dimen/sp_22"
                 app:drawableEndCompat="@mipmap/ic_edit_cv"
                 tools:text="宫本武藏天下无双，几度梦回大唐心中无限凄凉" />
-
 
             <TextView
                 android:id="@+id/gender_tv"
@@ -170,19 +157,14 @@
                 android:textSize="@dimen/sp_12"
                 tools:text="13478559115@163.com" />
 
-
-
         </LinearLayout>
 
-
     </RelativeLayout>
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/content_rv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white" />
-
 
 </LinearLayout>

@@ -13,17 +13,17 @@ import com.jiechengsheng.city.api.response.job.FilterItem
 import com.jiechengsheng.city.api.response.job.JobFilter
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.MyLayoutManager
+import com.jiechengsheng.city.view.MyLayoutManager
+
 import com.jiechengsheng.city.databinding.ActivityJobFilterBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/12/1 14:58.
  *  职位筛选
  */
 class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
-
     private lateinit var binding: ActivityJobFilterBinding
-
 
     /** 薪资类型 0不限 1月薪 2年薪 3时薪 */
     private var salaryType = 0
@@ -45,7 +45,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
 
     /** 工作经验 */
     private var experienceLevel = ArrayList<Int>()
-
 
     private lateinit var salaryAdapter: JobFilterAdapter
     private lateinit var areaAdapter: JobFilterAdapter
@@ -78,8 +77,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
 
     @SuppressLint("NotifyDataSetChanged")
     private fun initFilter() {
-
-
         // 薪资
         salaryAdapter = JobFilterAdapter().apply {
             setOnItemClickListener { _, _, position ->
@@ -139,8 +136,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
             layoutManager = MyLayoutManager()
             isNestedScrollingEnabled = true
         }
-
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
@@ -167,14 +162,12 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
         }
     }
 
-
     override fun initData() {
         presenter = JobFilterPresenter(this)
         val cacheJson = intent.getStringExtra(Constant.PARAM_DATA)
         if (cacheJson.isNullOrBlank()) {
             presenter.getFilterItem()
         } else {
-
             // 记录上次选择
             val cache = gson.fromJson(cacheJson, FilterData::class.java)
 //            Log.d("aaaa", "返回 == $cacheJson")
@@ -197,26 +190,20 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
             binding.maxSalaryEt.setText(maxSalary)
             handleSalaryValue(salaryType)
 
-
             binding.typeRv.post { companyTypeHeight = binding.typeRv.measuredHeight }
         }
-
     }
 
-
     override fun bindFilterItem(response: JobFilter, salaryType: ArrayList<FilterItem>) {
-
         salaryAdapter.setNewInstance(salaryType)
         areaAdapter.setNewInstance(response.area)
         companyTypeAdapter.setNewInstance(response.companyType)
         setSingle()
         eduAdapter.setNewInstance(response.jobResumeEducationLevel)
         experienceAdapter.setNewInstance(response.experience)
-
     }
 
     override fun bindListener() {
-
         binding.minSalaryEt.addTextChangedListener(afterTextChanged = {
             minSalary = it.toString().trim()
         })
@@ -241,7 +228,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
                 binding.moreCompanyType.setText(R.string.up)
             }
             binding.typeRv.layoutParams = layoutParams
-
         }
 
         binding.resetTv.setOnClickListener {
@@ -263,7 +249,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
             setFilterData()
             finish()
         }
-
     }
 
     private fun setFilterData() {
@@ -281,7 +266,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
             companyTypeData.addAll(companyTypeAdapter.data)
             eduData.addAll(eduAdapter.data)
             experienceData.addAll(experienceAdapter.data)
-
         }
         val toJson = gson.toJson(select)
 //        Log.d("aaaa", "传递 == $toJson")
@@ -289,7 +273,6 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
     }
 
     private fun setSingle() {
-
         binding.typeRv.post {
             companyTypeHeight = binding.typeRv.measuredHeight
             if (companyTypeHeight > SizeUtils.dp2px(112f)) {
@@ -298,6 +281,5 @@ class JobFilterActivity : BaseMvpActivity<JobFilterPresenter>(), JobFilterView {
                 binding.typeRv.layoutParams = layoutParams
             }
         }
-
     }
 }

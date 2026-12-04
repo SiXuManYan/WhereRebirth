@@ -7,7 +7,6 @@ import java.util.List;
  * create by zyf on 2020/12/27 3:46 PM
  */
 public class HotelRoomDetailResponse {
-
     /**
      * id : 1
      * images : ["https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/AC-Hotel-Park-City.jpg","https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/BBlf9Zf.jpg","https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/JW-Marriot-hotel-room-Galaxy-Macau-Phase-2-e1432637852679.jpg","https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/Muji-Hotel-Shenzhen-02-hotel-room-design-trends-italianbark-.jpg","https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/hotel-room.jpg","https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/rooms/phk-deluxe-harbour-view-suite-living-room-1074.jpg"]

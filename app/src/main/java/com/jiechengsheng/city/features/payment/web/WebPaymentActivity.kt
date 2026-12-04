@@ -17,17 +17,17 @@ import com.jiechengsheng.city.features.payment.counter.PayCounterPresenter
 import com.jiechengsheng.city.features.payment.counter.PayCounterView
 import com.jiechengsheng.city.features.payment.result.PayResultActivity
 import com.jiechengsheng.city.storage.entity.User
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityWebPayBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2023/3/15 9:51.
  * 网页支付
  */
 class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterView {
-
     private lateinit var binding: ActivityWebPayBinding
-
 
     /** 订单 Id */
     private var orderIds = java.util.ArrayList<Int>()
@@ -51,15 +51,11 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
     /** 渠道名称 */
     private var channelName = ""
 
-
     private var webError = false
-
 
     override fun getLayoutId() = R.layout.activity_web_pay
 
-
     companion object {
-
         fun navigation(
             context: Context,
             moduleType: String,
@@ -89,7 +85,6 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun initView() {
@@ -116,19 +111,18 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 super.onReceivedError(view, request, error)
                 webError = true
-
             }
 
-            override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, errorResponse: WebResourceResponse?) {
+            override fun onReceivedHttpError(
+                view: WebView?,
+                request: WebResourceRequest?,
+                errorResponse: WebResourceResponse?
+            ) {
                 super.onReceivedHttpError(view, request, errorResponse)
                 webError = true
             }
-
-
         }
         binding.webView.webChromeClient = object : WebChromeClient() {
-
-
             override fun onReceivedTitle(view: WebView?, title: String?) {
                 super.onReceivedTitle(view, title)
                 if (!title.isNullOrBlank()) {
@@ -141,13 +135,11 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 super.onProgressChanged(view, newProgress)
                 if (newProgress == 100) {
-
                     if (webError) {
                         binding.emptyView.apply {
                             setEmptyImage(R.mipmap.ic_empty_system_upgrade)
                             empty_message_tv.visibility = View.GONE
                             setEmptyHint(R.string.pay_error_hint_system_update)
-
                         }
                         binding.emptyView.visibility = View.VISIBLE
                         binding.emptyView.showEmptyContainer()
@@ -156,10 +148,8 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
                     }
                 }
             }
-
         }
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
@@ -196,23 +186,18 @@ class WebPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterVie
 
     override fun onBackPressed() = Unit
 
-
     override fun payFinish(redirectUrl: String) {
         binding.webView.loadUrl(redirectUrl)
     }
-
 
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.bottom_silent, R.anim.bottom_out)
     }
 
-
     override fun onError(errorResponse: ErrorResponse?) {
         super.onError(errorResponse)
         binding.emptyView.visibility = View.VISIBLE
         binding.emptyView.showEmptyContainer()
     }
-
-
 }

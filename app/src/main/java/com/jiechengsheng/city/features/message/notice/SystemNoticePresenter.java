@@ -18,7 +18,6 @@ import java.util.List;
  * Created by Wangsw  2021/2/20 15:40.
  */
 public class SystemNoticePresenter extends BaseMvpPresenter {
-
     private final SystemNoticeView mView;
 
     public SystemNoticePresenter(SystemNoticeView baseMvpView) {
@@ -27,7 +26,6 @@ public class SystemNoticePresenter extends BaseMvpPresenter {
     }
 
     public void getMessageList(int page) {
-
         requestApi(mRetrofit.getSystemMessage(page), new BaseMvpObserver<PageResponse<SystemMessageResponse>>(mView, page) {
             @Override
             protected void onSuccess(PageResponse<SystemMessageResponse> response) {
@@ -39,8 +37,6 @@ public class SystemNoticePresenter extends BaseMvpPresenter {
     }
 
     public void setMessageRead(@NotNull ArrayList<String> id) {
-
-
         if (id.isEmpty()) {
             return;
         }
@@ -52,11 +48,9 @@ public class SystemNoticePresenter extends BaseMvpPresenter {
         MessageStatusRequest request = new MessageStatusRequest();
         request.id = s;
 
-
         requestApi(mRetrofit.setMessageRead(request), new BaseMvpObserver<JsonElement>(mView) {
             @Override
             protected void onSuccess(JsonElement response) {
-
             }
 
             @Override

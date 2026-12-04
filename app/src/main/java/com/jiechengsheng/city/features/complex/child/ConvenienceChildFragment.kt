@@ -20,8 +20,10 @@ import com.jiechengsheng.city.features.map.MechanismAdapter
 import com.jiechengsheng.city.features.mechanism.MechanismActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentMechanismListBinding
+
 /**
  * Created by Wangsw  2022/9/8 18:31.
  * 综合服务子分类
@@ -30,7 +32,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
     SwipeRefreshLayout.OnRefreshListener,
     OnLoadMoreListener,
     OnItemClickListener {
-
     private var _binding: FragmentMechanismListBinding? = null
     private val binding get() = _binding!!
 
@@ -47,11 +48,8 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
      */
     private val mIsDataLoaded = false
 
-
-
     /** 当前列表分类id */
     private var mCurrentCategoryId = "0"
-
 
     /**
      * 1 推荐
@@ -62,7 +60,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
     private var needRefreshForFilter = false
 
     override fun getLayoutId() = R.layout.fragment_mechanism_list
-
 
     companion object {
         fun newInstance(category: CategoryResponse): ConvenienceChildFragment {
@@ -106,7 +103,7 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
 
         binding.mechanismRecycler.apply {
             adapter = mAdapter
-            layoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.VERTICAL,false)
+            layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0))
         }
     }
@@ -120,8 +117,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
         _binding = null
     }
 
-    
-
     override fun bindListener() {
         binding.mechanismRadioGroup.setOnCheckedChangeListener { group, checkedId ->
             if (binding.mechanismRefresh.isRefreshing) {
@@ -133,10 +128,10 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
                     mCurrentCategoryId = mCategoryResponse!!.id.toString()
                     onRefresh()
                 }
+
                 else -> {
                     // 选择了其他的子分类
                     mChildCategories.forEach {
-
                         val categoryId = it.id.toInt()
                         if (categoryId == checkedId) {
                             mCurrentCategoryId = categoryId.toString()
@@ -146,7 +141,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
                 }
             }
         }
-
     }
 
     override fun onRefresh() {
@@ -155,22 +149,18 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
         needRefreshForFilter = false
     }
 
-
     override fun loadOnVisible() {
         onRefresh()
 
         // 获取子三级分类
         mCategoryResponse?.let {
-
             presenter.getChildCategory(mCurrentCategoryId)
         }
     }
 
-
     override fun onLoadMore() {
         page++
         presenter.getData(page, mCurrentCategoryId, recommend)
-
     }
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
@@ -179,7 +169,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
     }
 
     override fun bindChildCategory(response: List<CategoryResponse>) {
-
         if (response.isNullOrEmpty()) {
             binding.radioScroll.visibility = View.GONE
             binding.mechanismRadioGroup.visibility = View.GONE
@@ -187,7 +176,7 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
         }
         binding.radioScroll.visibility = View.VISIBLE
         binding.mechanismRadioGroup.visibility = View.VISIBLE
-            val allRadio = binding.mechanismRadioGroup.getChildAt(0)
+        val allRadio = binding.mechanismRadioGroup.getChildAt(0)
         mChildCategories.clear()
         mChildCategories.addAll(response)
 
@@ -200,21 +189,22 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
                 setTextColor(resources.getColorStateList(R.color.selector_grey_blue, null))
                 layoutParams = binding.allRadio.layoutParams
                 id = Integer.parseInt(categoryResponse.id)
-                setPadding(binding.allRadio.paddingLeft, binding.allRadio.paddingTop, binding.allRadio.paddingRight, binding.allRadio.paddingBottom);
+                setPadding(
+                    binding.allRadio.paddingLeft,
+                    binding.allRadio.paddingTop,
+                    binding.allRadio.paddingRight,
+                    binding.allRadio.paddingBottom
+                );
                 textSize = 12f
             }
             binding.mechanismRadioGroup.addView(temp, binding.mechanismRadioGroup.childCount)
-
         }
-
     }
 
     override fun bindList(data: MutableList<MechanismResponse>, lastPage: Boolean) {
-
         if (binding.mechanismRefresh != null) {
             binding.mechanismRefresh.isRefreshing = false
         }
-
 
         val loadMoreModule = mAdapter.loadMoreModule
         if (data.isEmpty()) {
@@ -238,8 +228,6 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
                 loadMoreModule.loadMoreComplete()
             }
         }
-
-
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
@@ -255,11 +243,10 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
                         onRefresh()
                     }
                 }
-
             }
+
             else -> {}
         }
-
     }
 
     override fun setUserVisibleHint(isVisibleToUser: Boolean) {
@@ -267,8 +254,5 @@ class ConvenienceChildFragment : BaseMvpFragment<ConvenienceChildPresenter>(), C
         if (isVisibleToUser && needRefreshForFilter) {
             onRefresh()
         }
-
     }
-
-
 }

@@ -27,7 +27,8 @@ import com.jiechengsheng.city.utils.BigDecimalUtil
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityBillsPlaceOrderBinding
 import android.view.ViewGroup
 
@@ -36,9 +37,7 @@ import android.view.ViewGroup
  * 统一下单
  */
 class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), BillsPlaceOrderView {
-
     private lateinit var binding: ActivityBillsPlaceOrderBinding
-
 
     /** 账单类型   1-话费，2-水费，3-电费，4-网费 */
     private var billsType = 0
@@ -70,9 +69,7 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
 
     override fun isStatusDark() = true
 
-
     companion object {
-
         fun navigation(
             context: Context,
             billerTag: String,
@@ -106,7 +103,6 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
         initList()
     }
 
-
     private fun initExtra() {
         intent.extras?.let {
             billsType = it.getInt(Constant.PARAM_TYPE, 0)
@@ -128,16 +124,24 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
         binding.contentRv.apply {
             adapter = mAdapter
             layoutManager = LinearLayoutManager(this@BillsPlaceOrderActivity, LinearLayoutManager.VERTICAL, false)
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f), SizeUtils.dp2px(15f), 0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f), SizeUtils.dp2px(15f), 0
+                )
+            )
         }
     }
-
 
     override fun initData() {
         presenter = BillsPlaceOrderPresenter(this)
         mSelectedCouponDialog = BillCouponHome()
-        presenter.billsOrderDiscount(billsType, userInputMoney.toString(), fieldDetail[0].nativeUserInput, currentCouponId)
+        presenter.billsOrderDiscount(
+            billsType,
+            userInputMoney.toString(),
+            fieldDetail[0].nativeUserInput,
+            currentCouponId
+        )
     }
 
     private var totalMoney: BigDecimal = BigDecimal.ZERO
@@ -147,13 +151,17 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
         userInputMoneyAfterDiscount = price
 
         totalMoney =
-            BigDecimalUtil.addUnNecessary(BusinessUtils.getSafeBigDecimal(userInputMoneyAfterDiscount), BigDecimal(serviceCharge))
+            BigDecimalUtil.addUnNecessary(
+                BusinessUtils.getSafeBigDecimal(userInputMoneyAfterDiscount),
+                BigDecimal(serviceCharge)
+            )
         binding.totalMoneyTv.text = totalMoney.toPlainString()
 
         if (BigDecimal(response.discounts_price).compareTo(BigDecimal.ZERO) == 1) {
             binding.discountRl.visibility = View.VISIBLE
             binding.discountTv.text = response.discount
-            binding.discountPriceTv.text = StringUtils.getString(R.string.price_unit_discount_format, response.discounts_price)
+            binding.discountPriceTv.text =
+                StringUtils.getString(R.string.price_unit_discount_format, response.discounts_price)
         } else {
             binding.discountRl.visibility = View.GONE
         }
@@ -176,7 +184,6 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
         } else {
             binding.couponRl.visibility = View.GONE
         }
-
     }
 
     override fun bindListener() {
@@ -188,11 +195,17 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
                     1 -> secondField = fieldDetail.nativeUserInput
                 }
             }
-            presenter.placeOrder(billerTag, firstField, secondField, userInputMoney.toString(), billsType, currentCouponId)
+            presenter.placeOrder(
+                billerTag,
+                firstField,
+                secondField,
+                userInputMoney.toString(),
+                billsType,
+                currentCouponId
+            )
         }
 
         binding.couponRl.setOnClickListener {
-
             mSelectedCouponDialog.apply {
                 alreadySelectedCouponId = currentCouponId
                 module = billsType
@@ -201,7 +214,6 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
             }
             mSelectedCouponDialog.show(supportFragmentManager, mSelectedCouponDialog.tag)
         }
-
     }
 
     override fun commitSuccess(response: HotelOrderCommitResponse) {
@@ -223,11 +235,15 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
             EventCode.EVENT_SELECTED_PLATFORM_COUPON -> {
                 val selectedPlatformCouponId = baseEvent.data as Int
                 currentCouponId = selectedPlatformCouponId
-                presenter.billsOrderDiscount(billsType, userInputMoney.toString(), fieldDetail[0].nativeUserInput, currentCouponId)
+                presenter.billsOrderDiscount(
+                    billsType,
+                    userInputMoney.toString(),
+                    fieldDetail[0].nativeUserInput,
+                    currentCouponId
+                )
             }
         }
     }
-
 
     override fun onError(errorResponse: ErrorResponse?) {
         dismissLoadingDialog()
@@ -240,5 +256,4 @@ class BillsPlaceOrderActivity : BaseMvpActivity<BillsPlaceOrderPresenter>(), Bil
             }
             .create().show()
     }
-
 }

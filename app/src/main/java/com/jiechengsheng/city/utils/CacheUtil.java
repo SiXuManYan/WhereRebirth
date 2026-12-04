@@ -10,8 +10,6 @@ import com.jiechengsheng.city.BuildConfig;
  * create by zyf on 2021/1/6 11:45 上午
  */
 public class CacheUtil {
-
-
     /**
      * 若不需要更新，返回存储的Json字符串
      * 否则返回 ""
@@ -43,7 +41,6 @@ public class CacheUtil {
     public static void saveToken(String token) {
         SPUtils.getInstance().put(SPKey.K_TOKEN, token);
     }
-
 
     public static void cacheWithCurrentTimeByLanguage(String key, Object value) {
         String jsonStr;
@@ -81,7 +78,7 @@ public class CacheUtil {
      * 是否授权用户协议
      * @return
      */
-    public static boolean isAgreeUserAgreement(){
+    public static boolean isAgreeUserAgreement() {
         return getShareDefault().getBoolean(Constant.SP_IS_AGREE_USER_AGREEMENT, false);
     }
 
@@ -89,14 +86,11 @@ public class CacheUtil {
      * 授权用户协议
      * @param isAgree
      */
-    public static void putIsAgreeUserAgreement(boolean isAgree){
+    public static void putIsAgreeUserAgreement(boolean isAgree) {
         getShareDefault().put(Constant.SP_IS_AGREE_USER_AGREEMENT, isAgree);
     }
 
-
-
     public static LatLng getMyCacheLocation() {
-
         double lat = 0;
         double lng = 0;
         if (BuildConfig.FLAVOR == "dev") {
@@ -115,13 +109,9 @@ public class CacheUtil {
      * @return
      */
     public static LatLng getSafeSelectLatLng() {
-
         float selectLat = SPUtils.getInstance().getFloat(SPKey.SELECT_LAT, (float) Constant.LAT);
         float selectLng = SPUtils.getInstance().getFloat(SPKey.SELECT_LNG, (float) Constant.LNG);
 
         return new LatLng(selectLat, selectLng);
-
     }
-
-
 }

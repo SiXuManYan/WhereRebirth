@@ -8,18 +8,18 @@ import com.jiechengsheng.city.api.network.BaseMvpView
 import com.jiechengsheng.city.api.response.mall.RefundBankSelected
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityBankListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/4/26 10:25.
  * 选择银行卡
  */
 @Deprecated("新版绑定退款渠道不必区分银行和第三方")
 class BankListActivity : BaseMvpActivity<BankListPresenter>(), BankListView {
-
     private lateinit var binding: ActivityBankListBinding
-
 
     private var lastSelectedBankShortName = ""
     private lateinit var mAdapter: BankAdapter
@@ -35,15 +35,12 @@ class BankListActivity : BaseMvpActivity<BankListPresenter>(), BankListView {
 
         initExtra()
         initContent()
-
     }
 
     private fun initExtra() {
-
         intent.extras?.let {
             lastSelectedBankShortName = it.getString(Constant.PARAM_BANK_SHORT_NAME, "")
         }
-
     }
 
     private fun initContent() {
@@ -55,11 +52,12 @@ class BankListActivity : BaseMvpActivity<BankListPresenter>(), BankListView {
             setEmptyView(emptyView)
             setOnItemClickListener { _, _, position ->
                 val bank = mAdapter.data[position]
-                setResult(RESULT_OK, Intent()
-                    .putExtra(Constant.PARAM_BANK_ALL_NAME, bank.all)
-                    .putExtra(Constant.PARAM_BANK_SHORT_NAME, bank.abbr))
+                setResult(
+                    RESULT_OK, Intent()
+                        .putExtra(Constant.PARAM_BANK_ALL_NAME, bank.all)
+                        .putExtra(Constant.PARAM_BANK_SHORT_NAME, bank.abbr)
+                )
                 finish()
-
             }
         }
         binding.bankRv.adapter = mAdapter
@@ -72,7 +70,6 @@ class BankListActivity : BaseMvpActivity<BankListPresenter>(), BankListView {
 
     override fun bindListener() = Unit
 
-
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.bottom_silent, R.anim.bottom_out)
@@ -84,7 +81,6 @@ class BankListActivity : BaseMvpActivity<BankListPresenter>(), BankListView {
         }
         mAdapter.setNewInstance(response)
     }
-
 }
 
 @Deprecated("新版绑定退款渠道不必区分银行和第三方")
@@ -104,8 +100,6 @@ class BankListPresenter(private var view: BankListView) : BaseMvpPresenter(view)
                 }
                 view.bindBank(response)
             }
-
         })
     }
-
 }

@@ -7,7 +7,6 @@ import java.io.Serializable
  *  水电提交订单
  */
 class BillsOrderCommit : Serializable {
-
     var bill_type = 0
 
     var account_name = ""
@@ -34,12 +33,10 @@ class BillsOrderCommit : Serializable {
      */
     var amount_due = ""
 
-
     /**
      * 发票编号
      */
     var invoice_no = ""
-
 
     /**
      * 总金额
@@ -51,29 +48,23 @@ class BillsOrderCommit : Serializable {
      */
     val remark = ""
 
-
     /**
      * 账单日期
      */
     var date = ""
-
 
     /**
      * 终止日期
      */
     var due_date = ""
 
-
     /**
      * 报告日期
      */
     var statement_date = ""
 
-
     /**
      * 电力公司（PENELCO 、 AFAB GREENCORE POWER SOLUTION (Transco)）
      */
     var electricity_company: String? = null
-
-
 }

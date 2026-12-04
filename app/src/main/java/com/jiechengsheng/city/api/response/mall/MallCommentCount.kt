@@ -14,5 +14,4 @@ class MallCommentCount {
     var three = 0
     var four = 0
     var five = 0
-
 }

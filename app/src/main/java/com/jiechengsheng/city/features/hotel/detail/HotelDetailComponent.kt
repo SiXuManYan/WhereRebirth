@@ -22,9 +22,7 @@ interface HotelDetailView : BaseMvpView {
     fun bindRoom(toMutableList: MutableList<HotelRoomListResponse>)
 }
 
-
 class HotelDetailPresenter(private var view: HotelDetailView) : BaseMvpPresenter(view) {
-
     fun getData(hotelId: Int) {
         requestApi(mRetrofit.hotelDetail(hotelId), object : BaseMvpObserver<HotelDetail>(view) {
             override fun onSuccess(response: HotelDetail) {
@@ -48,13 +46,10 @@ class HotelDetailPresenter(private var view: HotelDetailView) : BaseMvpPresenter
                 }
                 view.bindDetail(response, mediaList)
             }
-
         })
     }
 
-
     fun collection(infoId: Int) {
-
         val apply = HotelCollectionRequest().apply {
             hotel_id = infoId
         }
@@ -77,16 +72,12 @@ class HotelDetailPresenter(private var view: HotelDetailView) : BaseMvpPresenter
         })
     }
 
-
     fun getRoomList(hotelId: Int, startDate: String, endDate: String, roomNum: Int) {
-
-        requestApi(mRetrofit.getHotelRooms(hotelId,startDate,endDate,roomNum),object :BaseMvpObserver<ArrayList<HotelRoomListResponse>>(view){
-            override fun onSuccess(response: ArrayList<HotelRoomListResponse>) {
-                view.bindRoom(response.toMutableList())
-            }
-
-        })
+        requestApi(mRetrofit.getHotelRooms(hotelId, startDate, endDate, roomNum),
+            object : BaseMvpObserver<ArrayList<HotelRoomListResponse>>(view) {
+                override fun onSuccess(response: ArrayList<HotelRoomListResponse>) {
+                    view.bindRoom(response.toMutableList())
+                }
+            })
     }
-
-
 }

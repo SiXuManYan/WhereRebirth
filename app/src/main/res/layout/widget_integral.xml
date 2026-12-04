@@ -4,7 +4,6 @@
     android:layout_height="match_parent"
     android:gravity="center">
 
-
     <ImageView
         android:id="@+id/bg_iv"
         android:layout_width="@dimen/dp_30"
@@ -20,6 +19,5 @@
         android:text="@string/integral_continuous_time"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_12" />
-
 
 </RelativeLayout>

@@ -7,7 +7,6 @@
     android:background="?android:attr/selectableItemBackground"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -24,7 +23,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_order_store" />
 
-
         <LinearLayout
             android:id="@+id/name_ll"
             android:layout_width="wrap_content"
@@ -34,7 +32,6 @@
             android:layout_toStartOf="@+id/order_status_tv"
             android:layout_toEndOf="@+id/type_iv"
             android:orientation="horizontal">
-
 
             <TextView
                 android:id="@+id/name_tv"
@@ -49,9 +46,7 @@
                 app:drawableEndCompat="@mipmap/ic_arrow_right_black"
                 tools:text="三只松鼠" />
 
-
         </LinearLayout>
-
 
         <TextView
             android:id="@+id/order_status_tv"
@@ -63,9 +58,7 @@
             android:textSize="@dimen/sp_16"
             tools:text="待付款" />
 
-
     </RelativeLayout>
-
 
     <!-- 多个商品 -->
     <RelativeLayout
@@ -78,7 +71,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             tools:listitem="@layout/item_order_list_mall_child" />
-
 
         <LinearLayout
             android:id="@+id/price_ll"
@@ -111,12 +103,9 @@
                 android:textStyle="bold"
                 tools:text="共1件" />
 
-
         </LinearLayout>
 
-
     </RelativeLayout>
-
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -125,9 +114,6 @@
         android:layout_marginTop="@dimen/dp_16"
         android:layout_marginEnd="@dimen/dp_15"
         android:orientation="horizontal">
-
-
-
 
         <TextView
             android:id="@+id/left_tv"
@@ -143,7 +129,6 @@
             android:visibility="gone"
             tools:text="@string/express_check"
             tools:visibility="visible" />
-
 
         <!-- 去付款、评价、取消申请 -->
         <TextView
@@ -161,6 +146,5 @@
             tools:visibility="visible" />
 
     </LinearLayout>
-
 
 </LinearLayout>

@@ -21,15 +21,16 @@ import com.jiechengsheng.city.features.mall.order.MallOrderDetailActivity
 import com.jiechengsheng.city.features.store.order.detail.StoreOrderDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentOrderChildBinding
+
 /**
  * Created by Wangsw  2021/5/12 14:08.
  * 订单列表
  */
 class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildView, OnLoadMoreListener,
     SwipeRefreshLayout.OnRefreshListener, OnItemClickListener, ConfirmReceipt {
-
     private var _binding: FragmentOrderChildBinding? = null
     private val binding get() = _binding!!
 
@@ -83,16 +84,17 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
             }
         }
 
-
         binding.recyclerView.apply {
             adapter = mAdapter
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.white),
-                SizeUtils.dp2px(32f),
-                SizeUtils.dp2px(15f),
-                SizeUtils.dp2px(15f)))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.white),
+                    SizeUtils.dp2px(32f),
+                    SizeUtils.dp2px(15f),
+                    SizeUtils.dp2px(15f)
+                )
+            )
         }
-
-
     }
 
     override fun initData() {
@@ -104,10 +106,7 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
         _binding = null
     }
 
-    
-
     override fun bindListener() {
-
     }
 
     override fun loadOnVisible() {
@@ -115,8 +114,6 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
     }
 
     override fun bindList(toMutableList: MutableList<OrderListResponse>, lastPage: Boolean) {
-
-
         if (binding.swipeLayout != null) {
             binding.swipeLayout.isRefreshing = false
         }
@@ -161,9 +158,7 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
         presenter.getList(orderType, page)
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
-
         if (baseEvent == null) {
             return
         }
@@ -171,19 +166,22 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
         when (baseEvent.code) {
             EventCode.EVENT_LOGIN_SUCCESS,
             EventCode.EVENT_ORDER_COMMIT_SUCCESS,
-            -> {
+                -> {
                 onRefresh()
             }
+
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 if (isViewCreated) {
                     onRefresh()
                 }
             }
+
             EventCode.EVENT_SIGN_OUT -> {
                 if (isViewCreated) {
                     mAdapter.setNewInstance(null)
                 }
             }
+
             else -> {
             }
         }
@@ -198,6 +196,7 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
                     putInt(Constant.PARAM_ORDER_ID, data.id)
                 })
             }
+
             OrderListResponse.ORDER_TYPE_DINE_2 -> {
                 startActivity(DelicacyOrderDetailActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_ORDER_ID, data.id)
@@ -215,15 +214,16 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
                     putInt(Constant.PARAM_ORDER_ID, data.id)
                 })
             }
+
             OrderListResponse.ORDER_TYPE_STORE_MALL_5 -> {
                 startActivity(MallOrderDetailActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_ORDER_ID, data.id)
                 })
             }
+
             else -> {
             }
         }
-
     }
 
     override fun onConfirmReceiptClick(orderId: Int) {
@@ -238,6 +238,4 @@ class OrderChildFragment : BaseMvpFragment<OrderChildPresenter>(), OrderChildVie
             .setNegativeButton(R.string.cancel) { dialogInterface, i -> dialogInterface.dismiss() }
             .create().show()
     }
-
-
 }

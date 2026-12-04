@@ -18,7 +18,8 @@ import com.jiechengsheng.city.features.mall.shop.home.MallShopHomePresenter
 import com.jiechengsheng.city.features.mall.shop.home.MallShopHomeView
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMallShopInfoBinding
 import android.view.ViewGroup
 
@@ -27,9 +28,7 @@ import android.view.ViewGroup
  * 店铺信息
  */
 class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopHomeView {
-
     private lateinit var binding: ActivityMallShopInfoBinding
-
 
     /** 收藏状态（0：未收藏，1：已收藏） */
     private var collectStatus = 0
@@ -39,7 +38,6 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
     private lateinit var data: MallShop
 
     companion object {
-
         fun navigation(context: Context, data: MallShop) {
             val bundle = Bundle().apply {
                 putParcelable(Constant.PARAM_DATA, data)
@@ -55,7 +53,6 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
         }
     }
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_mall_shop_info
@@ -70,7 +67,6 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
         binding.shopNameTv.text = data.title
         updateFanCount(collectCount)
 
-
         collectStatus = data.collect_status
         setLikeImage()
         binding.serviceNameTv.text = data.nickname
@@ -80,8 +76,6 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
         } else {
             binding.qualificationRl.visibility = View.VISIBLE
         }
-
-
     }
 
     private fun updateFanCount(count: Int) {
@@ -129,7 +123,6 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
     }
 
     private fun setLikeImage() {
-
         if (collectStatus == 0) {
             binding.followBt.setBackgroundResource(R.drawable.shape_blue_radius_16)
             binding.followBt.text = getString(R.string.shop_follow)
@@ -139,7 +132,5 @@ class MallShopInfoActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
             binding.followBt.text = getString(R.string.shop_following)
             binding.followBt.setTextColor(ColorUtils.getColor(R.color.blue_377BFF))
         }
-
     }
-
 }

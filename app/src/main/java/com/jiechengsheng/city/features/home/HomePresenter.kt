@@ -24,8 +24,6 @@ import com.jiechengsheng.city.utils.SPKey
  *
  */
 class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
-
-
     /** 轮播图是否请求失败 */
     var isTopBannerError = false
 
@@ -42,22 +40,17 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
         if (!User.isLogon()) {
             return
         }
-        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view,false) {
+        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view, false) {
             override fun onSuccess(response: UnReadMessage) {
                 val apiUnreadMessageCount = response.count
 
                 view.setMessageCount(apiUnreadMessageCount, apiUnreadMessageCount)
-
-
             }
 
             override fun onError(e: Throwable) {
-                view.setMessageCount(0,0)
+                view.setMessageCount(0, 0)
             }
-
         })
-
-
     }
 
     /**
@@ -81,7 +74,6 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
             override fun onError(errorResponse: ErrorResponse?) {
                 isTopBannerError = true
                 super.onError(errorResponse)
-
             }
         })
     }
@@ -97,7 +89,8 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
                 view.bindPlateData(toMutableList)
 
                 // 存储企业黄页所有一级分类id
-                val allYellowCategoryIds = CacheUtil.getShareDefault().getString(Constant.SP_YELLOW_PAGE_ALL_FIRST_CATEGORY_ID, "")
+                val allYellowCategoryIds =
+                    CacheUtil.getShareDefault().getString(Constant.SP_YELLOW_PAGE_ALL_FIRST_CATEGORY_ID, "")
                 if (allYellowCategoryIds.isNullOrBlank()) {
                     response.forEach {
                         if (it.id == 2) {
@@ -115,9 +108,7 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
                 super.onError(errorResponse)
             }
         })
-
     }
-
 
     /**
      * 新闻列表
@@ -130,15 +121,12 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
 
             override fun onError(errorResponse: ErrorResponse) = Unit
         })
-
     }
-
 
     /**
      * 连接融云
      */
     fun getHomeChild() {
-
         requestApi(mRetrofit.homeChild, object : BaseMvpObserver<ArrayList<HomeChild>>(view) {
             override fun onSuccess(response: ArrayList<HomeChild>) {
                 isChildError = false
@@ -153,7 +141,6 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
                 isChildError = true
                 super.onError(errorResponse)
             }
-
         })
     }
 
@@ -161,7 +148,6 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
      * 无城市信息缓存时，获取默认城市信息
      */
     fun getCityData() {
-
         val instance = SPUtils.getInstance()
         val cityName = instance.getString(SPKey.SELECT_AREA_NAME, "")
         val areaId = instance.getString(SPKey.SELECT_AREA_ID, "")
@@ -172,7 +158,6 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
 
         requestApi(mRetrofit.getCityPickers("list"), object : BaseMvpObserver<CityPickerResponse>(view, false) {
             override fun onSuccess(response: CityPickerResponse) {
-
                 val defaultCity = response.defaultCity
                 instance.put(SPKey.SELECT_AREA_ID, defaultCity.id)
                 instance.put(SPKey.SELECT_AREA_NAME, defaultCity.name)
@@ -183,32 +168,31 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
         })
     }
 
-
     /**
      * 检查版本更新
      */
     fun checkAppVersion() {
-        requestApi(mRetrofit.checkAppVersion(BuildConfig.VERSION_NAME, "2"), object : BaseMvpObserver<VersionResponse>(view, false) {
-            override fun onSuccess(response: VersionResponse) {
-                if (!response.status) {
-                    checkJobNotice()
-                    return
+        requestApi(
+            mRetrofit.checkAppVersion(BuildConfig.VERSION_NAME, "2"),
+            object : BaseMvpObserver<VersionResponse>(view, false) {
+                override fun onSuccess(response: VersionResponse) {
+                    if (!response.status) {
+                        checkJobNotice()
+                        return
+                    }
+                    view.checkAppVersion(response)
                 }
-                view.checkAppVersion(response)
-            }
 
-            override fun onError(errorResponse: ErrorResponse?){
-                checkJobNotice()
-            }
-        })
-
+                override fun onError(errorResponse: ErrorResponse?) {
+                    checkJobNotice()
+                }
+            })
     }
-
 
     /**
      * 检查简历投递状态更新通知
      */
-   private  fun checkJobNotice() {
+    private fun checkJobNotice() {
         if (!User.isLogon()) {
             return
         }
@@ -218,11 +202,7 @@ class HomePresenter(val view: HomeView) : BaseMvpPresenter(view) {
                 if (status) {
                     view.showJobNotice()
                 }
-
             }
-
         })
-
     }
-
 }

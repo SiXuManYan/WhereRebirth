@@ -9,7 +9,6 @@ import com.jiechengsheng.city.api.network.BaseMvpPresenter
 import com.jiechengsheng.city.api.network.BaseMvpView
 import com.jiechengsheng.city.api.response.address.AddressRequest
 
-
 /**
  * Created by Wangsw  2021/3/22 14:16.
  */

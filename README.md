@@ -26,6 +26,12 @@ Toolchain: Gradle 8.13, AGP 8.13.0, Kotlin 2.0.21, Java/JVM 17, compileSdk 36, m
 
 Gradle 8.13 does not run on Java 25. Use JDK 17 for the Gradle JVM.
 
+## Code formatting
+
+The IDE uses the root [`.editorconfig`](.editorconfig): indentation is four spaces by default and two spaces for JSON, HTML, CSS and JS; Java, Kotlin and Gradle Kotlin scripts use a reference width of 120 columns. Keep at most one blank line between code blocks, remove unnecessary blank lines at block boundaries, and end source files with one newline. Preserve meaningful whitespace in strings, CDATA and resource text.
+
+In Android Studio, open `Settings > Editor > Code Style`, click the gear icon, choose `Import Scheme > IntelliJ IDEA code style XML`, and import [`tools/code-style.xml`](tools/code-style.xml). Enable EditorConfig support, then use `Code > Reformat Code`; optimizing imports and rearranging declarations are not required.
+
 ## Local API mock data
 
 The legacy backend is no longer available, so API requests are satisfied locally while retaining the original Retrofit, RxJava, and `BaseObserver` call chain.

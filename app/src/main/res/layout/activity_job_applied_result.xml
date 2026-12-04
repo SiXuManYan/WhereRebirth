@@ -15,7 +15,6 @@
         android:background="@color/white"
         app:middleTitle="@string/application_progress" />
 
-
     <ImageView
         android:id="@+id/status_iv"
         android:layout_width="@dimen/dp_160"

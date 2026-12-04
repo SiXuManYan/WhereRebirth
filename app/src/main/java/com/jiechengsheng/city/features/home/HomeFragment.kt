@@ -59,27 +59,23 @@ import org.greenrobot.eventbus.EventBus
 import pl.droidsonroids.gif.GifImageView
 import com.jiechengsheng.city.databinding.FragmentHome4Binding
 
-
 /**
  * Created by Wangsw  2021/4/12 13:53.
  * 首页
  *
  */
 class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLayout.OnRefreshListener {
-
     private var _binding: FragmentHome4Binding? = null
     private val binding get() = _binding!!
 
     private val tabsType: com.flyco.tablayout.CommonTabLayout
         get() = requireView().findViewById(R.id.tabs_type)
 
-
     /** 选择城市 */
     private val REQ_SELECT_CITY = 100
 
     /** 功能区(金刚区) */
     private lateinit var mModulesAdapter: ModulesAdapter
-
 
     /** 首页新闻 */
     private lateinit var mNewsAdapter: HomeNewsAdapter
@@ -118,7 +114,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         }
     }
 
-
     /** 轮播图 */
     private fun initBanner() {
         binding.messageView.setMessageImageResource(R.mipmap.ic_home_message)
@@ -135,7 +130,12 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                     GlideUtil.load(context, url, image, 4)
                 }
 
-                override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) {
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) {
                     GlideUtil.load(context, url, gifImageView, 4)
                 }
             })
@@ -150,7 +150,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                 override fun canScrollVertically(): Boolean {
                     return false
                 }
-
             }
             adapter = mModulesAdapter
         }
@@ -172,6 +171,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                             putIntegerArrayList(Constant.PARAM_CATEGORY_ID, data.categories)
                         })
                     }
+
                     4, 5, 6, 7 -> {
                         val convenienceCategoryId = data.categories.toString()
                         val name = data.name
@@ -180,6 +180,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                             putString(ConvenienceServiceActivity.K_SERVICE_NAME, name)
                         })
                     }
+
                     8 -> startActivity(PayBillsActivity::class.java)
                     9 -> {
                         startActivity(RestaurantHomeActivity::class.java, Bundle().apply {
@@ -187,9 +188,11 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                             putString(Constant.PARAM_PID_NAME, getString(R.string.filter_food))
                         })
                     }
+
                     10 -> {
                         startActivity(MallHomeActivity::class.java)
                     }
+
                     11 -> {
                         startActivity(JobMainActivity::class.java)
                     }
@@ -197,17 +200,13 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                     else -> showComing()
                 }
             }
-
-
         }
     }
-
 
     /**
      * 新闻相关
      */
     private fun initNews() {
-
         mNewsAdapter = HomeNewsAdapter().apply {
             setOnItemClickListener { _, _, position ->
                 val child = data[position]
@@ -215,9 +214,11 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                     1 -> startActivity(NewsDetailActivity::class.java, Bundle().apply {
                         putString(Constant.PARAM_NEWS_ID, child.id.toString())
                     })
+
                     2 -> startActivity(NewsVideoActivity::class.java, Bundle().apply {
                         putString(Constant.PARAM_NEWS_ID, child.id.toString())
                     })
+
                     else -> {
                     }
                 }
@@ -232,10 +233,8 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
 
         // tab
         binding.tabsType.setOnTabSelectListener(object : OnTabSelectListener {
-
             override fun onTabSelect(position: Int) {
                 if (mNewsAdapterDataList.isNotEmpty()) {
-
                     scrollPosition = 0
                     binding.newsRv.scrollToPosition(0)
                     mNewsAdapter.setNewInstance(mNewsAdapterDataList[position].news_list)
@@ -246,7 +245,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
             override fun onTabReselect(position: Int) = Unit
         })
 
-
         // 更多新闻
         binding.moreNewsIv.setOnClickListener {
             startActivity(NewsActivity::class.java)
@@ -254,22 +252,17 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         binding.moreNewsTv.setOnClickListener {
             startActivity(NewsActivity::class.java)
         }
-
     }
 
-
     private fun initScroll() {
-
         binding.swipeLayout?.setOnRefreshListener(this)
         binding.swipeLayout?.setColorSchemeColors(ColorUtils.getColor(R.color.blue_377BFF))
 
         binding.moduleRecycler.isNestedScrollingEnabled = false
 
         binding.childAbl.addOnOffsetChangedListener(object : AppBarStateChangeListener() {
-
             override fun onStateChanged(appBarLayout: AppBarLayout, expanded: State, verticalOffset: Int) {
                 Log.e("onStateChanged", "verticalOffset == $verticalOffset")
-
 
                 when (expanded) {
                     State.EXPANDED -> {
@@ -287,31 +280,23 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                         appBarStateChangeListener?.scrolling()
                     }
                 }
-
-
             }
         })
 
         binding.swipeLayout?.postDelayed({ binding.swipeLayout?.isEnabled = false }, 200)
         binding.childAbl.post { binding.childAbl.setExpanded(true, false) }
-
     }
-
 
     override fun initData() {
         presenter = HomePresenter(this)
         initCity()
         rxTimer = RxTimer()
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
-
 
     override fun loadOnVisible() {
         requestData()
@@ -325,12 +310,9 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         presenter.getNewsList()
         presenter.getHomeChild()
         presenter.checkAppVersion()
-
-
     }
 
     override fun bindListener() {
-
         binding.cityLl.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
             override fun onDebouncingClick(v: View?) {
                 startActivityForResult(CityPickerActivity::class.java, REQ_SELECT_CITY, null)
@@ -387,7 +369,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         super.onPause()
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != Activity.RESULT_OK || data == null) {
@@ -400,6 +381,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                 binding.cityTv.text = data.getStringExtra(Constant.PARAM_SELECT_AREA_NAME)
                 onRefresh()
             }
+
             else -> {
             }
         }
@@ -414,7 +396,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         binding.homeEmpty.visibility = View.GONE
         binding.topBanner.setImageUrls(bannerUrls)
         binding.topBanner.setBannerPageListener(object : XBanner.BannerPageListener {
-
             override fun onBannerDragging(item: Int) = Unit
 
             override fun onBannerIdle(item: Int) = Unit
@@ -423,9 +404,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                 val data = response[item]
                 BusinessUtils.handleBannerClick(context, data)
             }
-
         }).start()
-
     }
 
     var needRequest4Tablet = true
@@ -467,7 +446,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         }
         mNewsAdapter.setNewInstance(firstPageNews)
 
-
         startScroll()
     }
 
@@ -487,21 +465,20 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         }
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
             EventCode.EVENT_SIGN_OUT -> {
                 binding.messageView.setMessageCount(0)
             }
+
             EventCode.EVENT_SCROLL_TO_TOP -> {
                 binding.childAbl.setExpanded(true, true)
-
             }
+
             else -> {
             }
         }
-
     }
 
     var isInit = true
@@ -521,16 +498,17 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
             mType.isEmpty() -> {
                 true
             }
+
             mType == response -> {
                 false
             }
+
             else -> {
                 true
             }
         }
         mType.clear()
         mType.addAll(response)
-
 
         if (isInit) {
             binding.homeVp.offscreenPageLimit = response.size
@@ -542,13 +520,10 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         }
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = mType[position].name
 
         override fun getItem(position: Int): Fragment {
-
             val homeChild = mType[position]
             val typeValue = homeChild.type
 
@@ -562,18 +537,16 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         override fun getCount(): Int = mType.size
     }
 
-
     private fun initCity() {
-        val cityName = SPUtils.getInstance().getString(SPKey.SELECT_AREA_NAME, StringUtils.getString(R.string.default_city_name))
+        val cityName =
+            SPUtils.getInstance().getString(SPKey.SELECT_AREA_NAME, StringUtils.getString(R.string.default_city_name))
         binding.cityTv.text = cityName
     }
-
 
     override fun bindDefaultCity(cityName: String) {
         binding.cityTv.text = cityName
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_HOME_NEARBY))
     }
-
 
     override fun onError(errorResponse: ErrorResponse?) {
         super.onError(errorResponse)
@@ -587,9 +560,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
                     binding.swipeLayout?.isRefreshing = true
                 }
             }
-
         }
-
     }
 
     override fun showJobNotice() {
@@ -626,7 +597,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
             alertDialog.dismiss()
         }
     }
-
 
     override fun checkAppVersion(response: VersionResponse) {
         val newVersion = response.new_version
@@ -675,9 +645,5 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
         upgradeTv.setOnClickListener {
             FeaturesUtil.gotoGooglePlay(requireContext())
         }
-
-
     }
-
-
 }

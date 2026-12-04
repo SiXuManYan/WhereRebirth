@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
  * 餐厅美食分类筛选
  */
 public class FoodCategoryFilterAdapter extends BaseQuickAdapter<Category, BaseViewHolder> {
-
     public FoodCategoryFilterAdapter() {
         super(R.layout.item_restaurant_fiter);
     }

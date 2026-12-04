@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="@color/blue_377BFF">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -20,7 +19,6 @@
             android:textColor="@color/white"
             android:textSize="@dimen/sp_17" />
 
-
         <TextView
             android:id="@+id/more_category_tv"
             android:layout_width="wrap_content"
@@ -33,7 +31,6 @@
             android:text="@string/edit"
             android:textColor="@color/white"
             android:textSize="@dimen/sp_14" />
-
 
     </RelativeLayout>
 
@@ -53,7 +50,5 @@
             tools:listitem="@layout/item_category" />
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-
 
 </RelativeLayout>

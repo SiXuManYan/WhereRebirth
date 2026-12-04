@@ -23,16 +23,17 @@ import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.NumberView2
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityHotelHomeBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/9/13 14:47.
  * 酒店首页
  */
 class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView, NumberView2.OnValueChangeListener,
     HotelStarDialog.HotelStarCallback, JcsCalendarDialog.OnDateSelectedListener {
-
     private lateinit var binding: ActivityHotelHomeBinding
 
     /** 酒店分类 id ,用户获取酒店下的子分类 */
@@ -97,7 +98,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
         } else {
             binding.nameTv.text = getString(R.string.please_choose_the_city)
         }
-
     }
 
     private fun initExtra() {
@@ -105,10 +105,7 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
         bundle?.let {
             hotelCategoryId = bundle.getInt(Constant.PARAM_CATEGORY_ID, 0)
         }
-
-
     }
-
 
     private fun initList() {
         emptyView = EmptyView(this).apply {
@@ -133,7 +130,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
             }
         }
 
-
         binding.rvHome.apply {
             adapter = mAdapter
             addItemDecoration(
@@ -152,7 +148,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
             isNestedScrollingEnabled = true
         }
     }
-
 
     private fun initScroll() {
         // alpha
@@ -185,7 +180,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
 
             changeStatusTextColor()
         }
-
     }
 
     override fun initData() {
@@ -196,21 +190,14 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
             setOnDateSelectedListener(this@HotelHomeActivity)
         }
 
-
         mHotelStarDialog = HotelStarDialog().apply {
             setCallback(this@HotelHomeActivity)
         }
 
-
         setDate()
-
-
     }
 
-
     override fun bindListener() {
-
-
         binding.scoreTv.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
             override fun onDebouncingClick(v: View?) {
                 mHotelStarDialog.show(supportFragmentManager)
@@ -242,7 +229,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
         binding.cityRl.setOnClickListener {
             launcher.launch(Intent(this, CityPickerActivity::class.java))
         }
-
     }
 
     override fun bindData(response: ArrayList<HotelHomeRecommend>) {
@@ -258,12 +244,10 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
 
     override fun selectPriceOrStar(show: String?) = Unit
 
-
     override fun selectResult(
         priceBeans: HotelStarDialog.PriceIntervalBean,
         selectStarBean: HotelStarDialog.StarBean, scoreBean: HotelStarDialog.ScoreBean,
     ) {
-
         val priceShow = priceBeans.priceShow
 
         val starShow = if (selectStarBean.starShow.isEmpty()) {
@@ -277,9 +261,7 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
             scoreBean.scoreString
         }
 
-
         ("$priceShow / $starShow / $scoreString").also { binding.scoreTv.text = it }
-
 
         // 价格
         val startPrice = priceBeans.startPrice
@@ -306,7 +288,6 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
             null
         }
 
-
         // 评分
         val score = scoreBean.score
         grade = if (score == 0.0f) {
@@ -314,11 +295,9 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
         } else {
             score.toString()
         }
-
     }
 
     override fun onDateSelected(startDate: JcsCalendarAdapter.CalendarBean, endDate: JcsCalendarAdapter.CalendarBean) {
-
         mJcsCalendarDialog.startBean = startDate
         mJcsCalendarDialog.endBean = endDate
         setDate()
@@ -333,6 +312,4 @@ class HotelHomeActivity : BaseMvpActivity<HotelDetailPresenter>(), HotelHomeView
         val span = (endBean.time - startBean.time) / (1000 * 60 * 60 * 24)
         binding.totalTimeTv.text = getString(R.string.total_date_format, span.toString())
     }
-
-
 }

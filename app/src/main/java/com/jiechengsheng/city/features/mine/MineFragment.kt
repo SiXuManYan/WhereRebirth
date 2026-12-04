@@ -37,14 +37,15 @@ import com.jiechengsheng.city.mine.activity.LanguageActivity
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.*
 import com.jiechengsheng.city.utils.image.GlideRoundedCornersTransform
-import com.jiechengsheng.city.utils.zxing.ZxingUtil
+import com.jiechengsheng.city.utils.zxing.ZxingUtil
+
 import com.jiechengsheng.city.databinding.FragmentMine2Binding
+
 /**
  * Created by Wangsw  2021/8/13 14:14.
  * 用户页
  */
 class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
-
     private var _binding: FragmentMine2Binding? = null
     private val binding get() = _binding!!
 
@@ -54,7 +55,6 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
     private lateinit var qrBgView: LinearLayout
 
     private var degreeDialog: BottomSheetDialog? = null
-
 
     var systemMessageCount = 0
 
@@ -72,7 +72,6 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
 
         initDefaultUi()
         qrBgView = LayoutInflater.from(requireContext()).inflate(R.layout.view_qr, null) as LinearLayout
-
     }
 
     override fun initData() {
@@ -84,16 +83,12 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         _binding = null
     }
 
-    
-
-
     override fun loadOnVisible() {
         presenter.getUserInfo()
         presenter.getUnreadMessageCount()
     }
 
     override fun bindListener() {
-
         binding.settingIv.setOnClickListener {
             startActivityAfterLogin(SettingActivity::class.java)
         }
@@ -121,7 +116,6 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         }
         binding.merchantRl.setOnClickListener {
             startActivityAfterLogin(MerchantSettledActivity::class.java)
-
         }
         binding.languageRl.setOnClickListener {
             startActivity(LanguageActivity::class.java)
@@ -155,9 +149,7 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
                 putBoolean(Constant.PARAM_STATUS, isSendEmployer)
             })
         }
-
     }
-
 
     override fun bindUnreadMessageCount(totalCount: Int, systemCount: Int) {
         binding.messageView.setMessageCount(totalCount)
@@ -169,14 +161,18 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         isSendEmployer = response.is_send_employer
     }
 
-
     private fun updateUserData(nickname: String, createdAt: String, avatar: String) {
         binding.nameTv.text = nickname
         binding.createTimeTv.apply {
             text = createdAt
             visibility = View.VISIBLE
         }
-        val options = RequestOptions.bitmapTransform(GlideRoundedCornersTransform(30, GlideRoundedCornersTransform.CornerType.ALL))
+        val options = RequestOptions.bitmapTransform(
+            GlideRoundedCornersTransform(
+                30,
+                GlideRoundedCornersTransform.CornerType.ALL
+            )
+        )
             .error(R.drawable.ic_noheader)
             .fallback(R.drawable.ic_noheader)
             .placeholder(R.drawable.ic_noheader)
@@ -184,29 +180,30 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         Glide.with(requireContext()).load(avatar).apply(options).into(binding.avatarIv)
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
         when (baseEvent!!.code) {
             EventCode.EVENT_LOGIN_SUCCESS -> {
                 initDefaultUi()
                 presenter.getUserInfo()
-
             }
+
             EventCode.EVENT_REFRESH_USER_INFO,
             EventCode.EVENT_SIGN_IN_CHANGE_STATUS,
-            ->
+                ->
                 presenter.getUserInfo()
+
             EventCode.EVENT_SIGN_OUT -> {
                 initDefaultUi()
             }
+
             EventCode.EVENT_EMPLOYER_SUBMIT -> {
                 isSendEmployer = true
             }
+
             else -> {
             }
         }
-
     }
 
     private fun initDefaultUi() {
@@ -226,21 +223,16 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         } else {
             binding.activityCenterIv.setImageResource(R.mipmap.ic_mine_activity_en)
         }
-
     }
-
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
         if (!hidden) {
             presenter.getUnreadMessageCount()
         }
-
     }
 
     private fun showShareDialog(inviteLink: String) {
-
-
         val timeDialog = BottomSheetDialog(requireContext())
         this.degreeDialog = timeDialog
         val view = LayoutInflater.from(requireContext()).inflate(R.layout.layout_share_choose, null)
@@ -270,6 +262,4 @@ class MineFragment : BaseMvpFragment<MinePresenter>(), MineView {
         }
         timeDialog.show()
     }
-
-
 }

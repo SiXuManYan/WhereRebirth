@@ -22,7 +22,10 @@ class ValidateApiMocksTest {
             val type = MockJsonFactory.responseWrapperType(method.genericReturnType) ?: return@forEach
             try {
                 val json = file.readText(Charsets.UTF_8)
-                assertTrue("Invalid response envelope: ${file.name}", MockJsonFactory.isCompatible(json, method.genericReturnType))
+                assertTrue(
+                    "Invalid response envelope: ${file.name}",
+                    MockJsonFactory.isCompatible(json, method.genericReturnType)
+                )
                 gson.fromJson<Any>(json, type)
             } catch (e: Exception) {
                 errors += "${file.name}: ${e.message}"

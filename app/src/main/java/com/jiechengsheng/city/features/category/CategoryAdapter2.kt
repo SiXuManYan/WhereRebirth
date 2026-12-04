@@ -26,8 +26,6 @@ import com.jiechengsheng.city.widget.list.DividerDecoration
  *
  */
 class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_category2) {
-
-
     var newWidth: Int = 0
 
     /**
@@ -81,7 +79,6 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
         val edit_sw = holder.getView<ViewSwitcher>(R.id.edit_sw)
 
         if (showEdit) {
-
             if (item.follow_status) {
                 edit_sw.displayedChild = 1
 
@@ -90,16 +87,13 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
                 } else {
                     edit_sw.visibility = View.VISIBLE
                 }
-
             } else {
                 edit_sw.displayedChild = 0
                 edit_sw.visibility = View.VISIBLE
             }
-
         } else {
             edit_sw.visibility = View.GONE
         }
-
 
         // title
         title_tv.text = item.name
@@ -109,7 +103,6 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
     }
 
     private fun bindChild(child_rv: RecyclerView, parent: Category) {
-
         val childAdapter = CategoryChildAdapter()
         child_rv.apply {
             adapter = childAdapter
@@ -119,9 +112,7 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
             if (itemDecorationCount == 0) {
                 addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.white), SizeUtils.dp2px(8f), 0, 0))
             }
-
         }
-
 
         childAdapter.setNewInstance(parent.child_categories)
         childAdapter.setOnItemClickListener { _, _, position ->
@@ -132,26 +123,27 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
                     putString(ConvenienceServiceActivity.K_CATEGORIES, parent.id.toString())
                     putString(ConvenienceServiceActivity.K_CHILD_CATEGORY_ID, childCategory.id.toString())
                 })
+
                 TYPE_HOTEL -> startActivity(HotelHomeActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_CATEGORY_ID, childCategory.id)
                 })
+
                 TYPE_TOURISM -> TravelMapActivity.navigation(context, childCategory.id)
                 TYPE_GOVERNMENT -> startActivity(GovernmentActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_CHILD_CATEGORY_ID, childCategory.id)
                 })
 
-                TYPE_TRAVEL -> startActivity(TravelMapActivity::class.java,null)
+                TYPE_TRAVEL -> startActivity(TravelMapActivity::class.java, null)
                 TYPE_RESTAURANT -> startActivity(RestaurantHomeActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_PID, childCategory.id)
                     putString(Constant.PARAM_PID_NAME, childCategory.name)
                 })
-                TYPE_YELLOW_PAGE -> EnterprisePageActivity.navigation(context, currentCategoryId= childCategory.id)
+
+                TYPE_YELLOW_PAGE -> EnterprisePageActivity.navigation(context, currentCategoryId = childCategory.id)
                 else -> ToastUtils.showLong(StringUtils.getString(R.string.coming_soon))
             }
         }
-
     }
-
 
     private fun startActivity(target: Class<*>, bundle: Bundle?) {
         if (bundle != null) {
@@ -160,5 +152,4 @@ class CategoryAdapter2 : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.ite
             context.startActivity(Intent(context, target).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
-
 }

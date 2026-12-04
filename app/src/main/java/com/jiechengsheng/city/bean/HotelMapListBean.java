@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HotelMapListBean {
-
     /**
      * id : 58
      * images : ["https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/531665e3a379a2b576.jpg"]
@@ -34,9 +33,6 @@ public class HotelMapListBean {
     private int remain_room_num;
     private String facebook_link;
     public ArrayList<String> images = new ArrayList<>();
-
-
-
 
     private List<TagsBean> tags;
 
@@ -127,9 +123,6 @@ public class HotelMapListBean {
     public void setFacebook_link(String facebook_link) {
         this.facebook_link = facebook_link;
     }
-
-
-
 
     public List<TagsBean> getTags() {
         return tags;

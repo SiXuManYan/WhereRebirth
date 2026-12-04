@@ -12,29 +12,26 @@ import com.jiechengsheng.city.api.network.BaseMvpPresenter
 import com.jiechengsheng.city.api.network.BaseMvpView
 import com.jiechengsheng.city.api.response.mall.FoodRefundInfo
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityRefundInfoFoodBinding
 import android.view.ViewGroup
+
 /**
  *
  * Created by Wangsw  2022/5/12 15:39.
  *  美食外卖退款信息详情
  */
 class FoodRefundInfoActivity : BaseMvpActivity<FoodRefundInfoPresenter>(), FoodRefundInfoView {
-
     private lateinit var binding: ActivityRefundInfoFoodBinding
-
 
     private var orderId = 0
 
     /** 1 美食 2外卖 3酒店 4账单*/
     private var type = 0
 
-
     companion object {
-
         fun navigation(context: Context, orderId: Int, type: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ORDER_ID, orderId)
                 putInt(Constant.PARAM_TYPE, type)
@@ -72,14 +69,11 @@ class FoodRefundInfoActivity : BaseMvpActivity<FoodRefundInfoPresenter>(), FoodR
     }
 
     override fun bindListener() {
-
     }
 
     override fun bindData(response: FoodRefundInfo) {
         // 退款方式
         val refundMethod = response.remit_info
-
-
 
         if (refundMethod != null && type == FoodRefundInfoPresenter.TYPE_TAKEAWAY) {
             binding.refundMethodLl.visibility = View.VISIBLE
@@ -95,22 +89,14 @@ class FoodRefundInfoActivity : BaseMvpActivity<FoodRefundInfoPresenter>(), FoodR
         binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, response.total_price)
         binding.timeTv.text = response.cancel_time
     }
-
-
 }
-
 
 interface FoodRefundInfoView : BaseMvpView {
     fun bindData(response: FoodRefundInfo)
-
 }
 
-
 class FoodRefundInfoPresenter(var view: FoodRefundInfoView) : BaseMvpPresenter(view) {
-
-
     companion object {
-
         var TYPE_FOOD = 1
         var TYPE_TAKEAWAY = 2
         var TYPE_HOTEL = 3
@@ -121,13 +107,14 @@ class FoodRefundInfoPresenter(var view: FoodRefundInfoView) : BaseMvpPresenter(v
         when (type) {
             TYPE_FOOD,
             TYPE_TAKEAWAY,
-            -> {
+                -> {
                 requestApi(mRetrofit.getFoodRefundInfo(orderId, type), object : BaseMvpObserver<FoodRefundInfo>(view) {
                     override fun onSuccess(response: FoodRefundInfo) {
                         view.bindData(response)
                     }
                 })
             }
+
             TYPE_HOTEL -> {
                 requestApi(mRetrofit.getHotelRefundInfo(orderId), object : BaseMvpObserver<FoodRefundInfo>(view) {
                     override fun onSuccess(response: FoodRefundInfo) {
@@ -135,6 +122,7 @@ class FoodRefundInfoPresenter(var view: FoodRefundInfoView) : BaseMvpPresenter(v
                     }
                 })
             }
+
             TYPE_BILL -> {
                 requestApi(mRetrofit.getBillRefundInfo(orderId), object : BaseMvpObserver<FoodRefundInfo>(view) {
                     override fun onSuccess(response: FoodRefundInfo) {
@@ -145,8 +133,5 @@ class FoodRefundInfoPresenter(var view: FoodRefundInfoView) : BaseMvpPresenter(v
 
             else -> {}
         }
-
-
     }
-
 }

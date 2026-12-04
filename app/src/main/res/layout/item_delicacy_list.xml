@@ -12,14 +12,12 @@
     android:paddingTop="@dimen/dp_0"
     android:paddingBottom="@dimen/dp_4">
 
-
     <ImageView
         android:id="@+id/image_iv"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_153"
         android:scaleType="centerCrop"
         tools:src="@tools:sample/backgrounds/scenic[9]" />
-
 
     <TextView
         android:id="@+id/title_tv"
@@ -32,7 +30,6 @@
         android:textColor="@color/black_333333"
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
-
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -73,7 +70,6 @@
             app:rsv_strokeColor="@color/transplant"
             app:rsv_strokeWidth="0dp" />
 
-
         <TextView
             android:id="@+id/per_price_tv"
             android:layout_width="wrap_content"
@@ -84,9 +80,7 @@
             android:textSize="@dimen/sp_11"
             tools:text="111/person" />
 
-
     </LinearLayout>
-
 
     <TextView
         android:id="@+id/location_tv"
@@ -108,7 +102,6 @@
         tools:itemCount="1"
         tools:listitem="@layout/item_home_tag" />
 
-
     <TextView
         android:id="@+id/takeaway_support_tv"
         android:layout_width="wrap_content"
@@ -127,6 +120,5 @@
         android:visibility="gone"
         app:drawableStartCompat="@mipmap/ic_support_takeaway_white"
         tools:visibility="visible" />
-
 
 </LinearLayout>

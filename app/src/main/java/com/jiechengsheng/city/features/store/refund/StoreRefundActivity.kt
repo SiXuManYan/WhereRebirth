@@ -15,7 +15,8 @@ import com.jiechengsheng.city.features.store.order.detail.StoreOrderDetailAdapte
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.zhihu.matisse.Matisse
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityStoreRefundBinding
 import android.view.ViewGroup
 
@@ -24,13 +25,10 @@ import android.view.ViewGroup
  * 商城退款退货
  */
 class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefundView {
-
     private lateinit var binding: ActivityStoreRefundBinding
-
 
     private var orderId = 0
     private var totalPrice = 0.0
-
 
     /**
      * 是否是修改申请内容
@@ -44,7 +42,6 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
 
     private lateinit var mAdapter: StoreOrderDetailAdapter
     private lateinit var mImageAdapter: StoreRefundAdapter
-
 
     override fun isStatusDark() = true
 
@@ -64,7 +61,6 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
             cancelReason = it.getString(Constant.PARAM_DESCRIPTION, "")
         }
 
-
         // 商品
         binding.goodRv.apply {
             isNestedScrollingEnabled = true
@@ -83,11 +79,11 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
                     R.id.delete_iv -> {
                         mImageAdapter.removeAt(position)
                     }
+
                     else -> {
                     }
                 }
             }
-
         }
 
         binding.imageRv.apply {
@@ -102,7 +98,6 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
      * 处理修改申请
      */
     private fun handleFromChange() {
-
         if (cancelReason.isNotEmpty()) {
             binding.descTv.setText(cancelReason)
         }
@@ -112,12 +107,8 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
                 if (!selectImage.isNullOrEmpty()) {
                     mImageAdapter.setNewInstance(selectImage)
                 }
-
             }
-
         }
-
-
     }
 
     override fun initData() {
@@ -125,9 +116,7 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
     }
 
     override fun bindListener() {
-
         binding.uploadIv.setOnClickListener {
-
             val size = mImageAdapter.data.size
             if (size == 5) {
                 ToastUtils.showShort(R.string.refund_image_hint)
@@ -145,7 +134,6 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
 
             if (isChange) {
                 presenter.upLoadImage(ArrayList(mImageAdapter.data), orderId, desc)
-
             } else {
                 if (mImageAdapter.data.isNotEmpty()) {
                     presenter.upLoadImage(ArrayList(mImageAdapter.data), orderId, desc)
@@ -153,9 +141,7 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
                     presenter.storeRefund(orderId, desc)
                 }
             }
-
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -195,5 +181,4 @@ class StoreRefundActivity : BaseMvpActivity<StoreRefundPresenter>(), StoreRefund
             presenter.storeRefund(orderId, desc, descImages)
         }
     }
-
 }

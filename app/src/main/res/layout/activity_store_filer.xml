@@ -22,7 +22,6 @@
             android:layout_centerVertical="true"
             android:src="@mipmap/ic_store_back" />
 
-
         <LinearLayout
             android:id="@+id/search_ll"
             android:layout_width="match_parent"
@@ -34,7 +33,6 @@
             android:layout_toEndOf="@+id/back_iv"
             android:background="@drawable/bg_store_search"
             android:orientation="horizontal">
-
 
             <ImageView
                 android:layout_width="@dimen/dp_20"
@@ -56,7 +54,6 @@
                 android:textColor="@color/grey_BFBFBF"
                 android:textSize="13sp" />
 
-
         </LinearLayout>
 
         <ImageView
@@ -70,7 +67,6 @@
             android:src="@mipmap/ic_store_cart" />
 
     </RelativeLayout>
-
 
     <View
         android:id="@+id/line_v"
@@ -87,7 +83,6 @@
         android:background="@color/white"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
 
         <LinearLayout
             android:id="@+id/classification_ll"
@@ -116,9 +111,7 @@
                 android:layout_marginStart="@dimen/dp_4"
                 android:src="@mipmap/ic_arrow_filter_black" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/screen_ll"
@@ -147,7 +140,6 @@
 
         </LinearLayout>
 
-
     </LinearLayout>
 
     <!-- 涓夌骇鍒嗙被 -->
@@ -160,7 +152,6 @@
         android:visibility="gone"
         tools:visibility="visible" />
 
-
     <!-- 鍐呭 -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
@@ -171,7 +162,8 @@
         tools:listitem="@layout/item_store_recommend" />
 
     <!-- 浜岀骇鍒嗙被 鍜屽叿浣撶瓫閫夐」 -->
-    <include layout="@layout/layout_filter_store"  android:id="@+id/filter_store"/>
-
+    <include
+        layout="@layout/layout_filter_store"
+        android:id="@+id/filter_store" />
 
 </RelativeLayout>

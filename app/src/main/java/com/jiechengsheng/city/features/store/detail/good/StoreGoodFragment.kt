@@ -18,18 +18,18 @@ import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListNoRefreshBinding
 
 /**
  * Created by Wangsw  2021/6/16 15:27.
  * 商城 商品列表
  */
-class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, OnLoadMoreListener, OnItemClickListener {
-
+class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, OnLoadMoreListener,
+    OnItemClickListener {
     private var _binding: FragmentRefreshListNoRefreshBinding? = null
     private val binding get() = _binding!!
-
 
     /** 商家id */
     private var shop_id: Int = 0
@@ -44,9 +44,7 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
     private lateinit var mAdapter: StoreGoodAdapter
     private lateinit var emptyView: EmptyView
 
-
     companion object {
-
         /**
          * 美食评论
          * @param shop_id 商家ID
@@ -62,7 +60,6 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
             return fragment
         }
     }
-
 
     override fun getLayoutId() = R.layout.fragment_refresh_list_no_refresh
 
@@ -100,10 +97,7 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
         binding.recycler.apply {
             adapter = mAdapter
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0))
-
         }
-
-
     }
 
     override fun initData() {
@@ -115,10 +109,7 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
         _binding = null
     }
 
-    
-
     override fun bindListener() {
-
     }
 
     override fun onLoadMore() {
@@ -155,7 +146,6 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
         }
     }
 
-
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         val data = mAdapter.data[position]
         startActivity(StoreGoodDetailActivity::class.java, Bundle().apply {
@@ -166,14 +156,11 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
         })
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         val data = baseEvent.data
         if (data is StoreShopRequest) {
             delivery_fee = data.delivery_fee
             shop_name = data.shop_name
         }
-
     }
-
 }

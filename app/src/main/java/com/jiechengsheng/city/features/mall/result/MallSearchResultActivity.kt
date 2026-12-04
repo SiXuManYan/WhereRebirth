@@ -14,16 +14,17 @@ import com.jiechengsheng.city.features.mall.cart.MallCartActivity
 import com.jiechengsheng.city.features.mall.home.child.MallRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityMallSearchResultBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/12/10 10:16.
  * 商城搜索结果
  * 商城首页、商城二级分类页、商城店铺页
  */
 class MallSearchResultActivity : BaseMvpActivity<MallSearchPresenter>(), MallSearchView {
-
     private lateinit var binding: ActivityMallSearchResultBinding
 
     private var searchInput: String? = null
@@ -57,7 +58,6 @@ class MallSearchResultActivity : BaseMvpActivity<MallSearchPresenter>(), MallSea
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(this).apply {
             setEmptyImage(R.mipmap.ic_empty_search)
             setEmptyMessage(R.string.empty_search_message)
@@ -119,45 +119,40 @@ class MallSearchResultActivity : BaseMvpActivity<MallSearchPresenter>(), MallSea
             }
         }
     }
-
 }
-
 
 interface MallSearchView : BaseMvpView {
     fun bindData(data: MutableList<MallGood>, lastPage: Boolean)
-
 }
 
 class MallSearchPresenter(private var view: MallSearchView) : BaseMvpPresenter(view) {
-
     fun getMallList(page: Int, title: String? = null, categoryId: String? = null, shopId: Int? = null) {
-
         val secondCategoryId = if (categoryId.isNullOrBlank()) {
             null
         } else {
             categoryId.toInt()
         }
 
-        requestApi(mRetrofit.getMallGoodList(
-            page,
-            null,
-            title,
-            secondCategoryId,
-            null,
-            null,
-            null,
-            shopId,
-            null,
-            null,
-            null
-        ), object : BaseMvpObserver<PageResponse<MallGood>>(view,page) {
-            override fun onSuccess(response: PageResponse<MallGood>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
+        requestApi(
+            mRetrofit.getMallGoodList(
+                page,
+                null,
+                title,
+                secondCategoryId,
+                null,
+                null,
+                null,
+                shopId,
+                null,
+                null,
+                null
+            ), object : BaseMvpObserver<PageResponse<MallGood>>(view, page) {
+                override fun onSuccess(response: PageResponse<MallGood>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-
-            }
-        })
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
 }

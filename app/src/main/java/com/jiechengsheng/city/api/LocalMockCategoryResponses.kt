@@ -7,10 +7,13 @@ import okhttp3.Request
 
 /** 让通用分类接口依据同一棵本地分类树处理 pid、level，避免酒店与便民服务串用分类。 */
 object LocalMockCategoryResponses {
-
     /** 商城与旧商店拥有独立分类接口，不参与这组通用分类的转换。 */
     private val methods = setOf(
-        "getCategoriesList", "getParentCategory", "getCategories__String", "getCategories__int_String", "getAllChildCategories",
+        "getCategoriesList",
+        "getParentCategory",
+        "getCategories__String",
+        "getCategories__int_String",
+        "getAllChildCategories",
     )
 
     /**
@@ -31,6 +34,7 @@ object LocalMockCategoryResponses {
             level == 1 -> JsonArray().apply {
                 tree.forEach { if (it.asJsonObject["id"].asInt in parents) add(it.deepCopy()) }
             }
+
             else -> JsonArray().apply {
                 parents.forEach { parent ->
                     tree.findCategory(id = parent)?.getAsJsonArray("child_categories")?.forEach { add(it.deepCopy()) }

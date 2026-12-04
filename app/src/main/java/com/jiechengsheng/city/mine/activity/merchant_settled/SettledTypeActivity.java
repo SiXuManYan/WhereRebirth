@@ -78,7 +78,6 @@ public class SettledTypeActivity extends BaseActivity {
             mParentIds.remove(mParentIds.size() - 1);
             mTypeLevel--;
             getCategories(mMerchantTypeLevels[mTypeLevel], mParentIds.get(mParentIds.size() - 1));
-
         }
     }
 
@@ -100,7 +99,6 @@ public class SettledTypeActivity extends BaseActivity {
                 // 没有下级，则选中此分类
                 finish();
             }
-
         } else {
             Intent result = new Intent();
             result.putExtra("typeName", item.getName());
@@ -123,7 +121,6 @@ public class SettledTypeActivity extends BaseActivity {
     }
 
     static class SettledTypeAdapter extends BaseQuickAdapter<MerchantTypeResponse, BaseViewHolder> {
-
         public SettledTypeAdapter() {
             super(R.layout.item_settled_type);
         }

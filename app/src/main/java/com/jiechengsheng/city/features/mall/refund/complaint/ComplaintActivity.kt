@@ -21,7 +21,8 @@ import com.zhihu.matisse.Matisse
 import io.reactivex.Flowable
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import top.zibin.luban.Luban
+import top.zibin.luban.Luban
+
 import com.jiechengsheng.city.databinding.ActivityComplaintBinding
 import android.view.ViewGroup
 
@@ -30,9 +31,7 @@ import android.view.ViewGroup
  * 申诉
  */
 class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, OnItemChildClickListener {
-
     private lateinit var binding: ActivityComplaintBinding
-
 
     /** 商品订单id */
     private var orderId = 0
@@ -40,7 +39,6 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
     private var type = 0
 
     private lateinit var mImageAdapter: StoreRefundAdapter2
-
 
     override fun isStatusDark() = true
 
@@ -52,16 +50,12 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
         initContent()
     }
 
-
     private fun initExtra() {
-
         intent.extras?.let {
             orderId = it.getInt(Constant.PARAM_ORDER_ID, 0)
-            type = it.getInt(Constant.PARAM_TYPE, ComplaintRequest. TYPE_MALL)
+            type = it.getInt(Constant.PARAM_TYPE, ComplaintRequest.TYPE_MALL)
         }
-
     }
-
 
     private fun initContent() {
         // 相册
@@ -80,15 +74,12 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
             type = RefundImage.TYPE_ADD
         }
         mImageAdapter.addData(addItem)
-
     }
-
 
     override fun initData() {
         presenter = ComplaintPresenter(this)
         presenter.complaintType = type
     }
-
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         when (view.id) {
@@ -102,12 +93,15 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
                 val max = 7 - size
                 FeaturesUtil.handleMediaSelect(this, Constant.IMG, max)
             }
+
             R.id.image_iv -> {
                 // 展示图片
             }
+
             R.id.delete_iv -> {
                 mImageAdapter.removeAt(position)
             }
+
             else -> {
             }
         }
@@ -138,7 +132,6 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
                 }
             }
             .subscribe {
-
                 it.forEach { file ->
                     val apply = RefundImage().apply {
                         type = RefundImage.TYPE_EDIT
@@ -148,7 +141,6 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
                 }
             }
     }
-
 
     override fun bindListener() {
         binding.commitTv.setOnClickListener {
@@ -164,7 +156,6 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
                 presenter.doComplaint(orderId, desc)
             }
         }
-
     }
 
     override fun upLoadImageSuccess(link: ArrayList<String>, orderId: Int, desc: String) {
@@ -182,6 +173,4 @@ class ComplaintActivity : BaseMvpActivity<ComplaintPresenter>(), ComplaintView, 
         super.onError(errorResponse)
         dismissLoadingDialog()
     }
-
-
 }

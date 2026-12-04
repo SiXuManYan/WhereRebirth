@@ -3,9 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="ProtectedPermissions,LockedOrientationActivity">
 
-
     <!-- 获取剪切板，读取邀请码 -->
-<!--    <uses-permission android:name="android.permission.READ_CLIPBOARD_IN_BACKGROUND" />-->
+    <!--    <uses-permission android:name="android.permission.READ_CLIPBOARD_IN_BACKGROUND" />-->
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission
@@ -39,7 +38,6 @@
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
-
 
     <!--允许程序打开网络套接字-->
     <application
@@ -94,7 +92,6 @@
 
         </activity>
 
-
         <activity
             android:name=".features.main.MainActivity"
             android:configChanges="keyboardHidden|screenSize|orientation"
@@ -137,7 +134,6 @@
             android:configChanges="keyboardHidden|screenSize|orientation"
             android:fitsSystemWindows="true" />
 
-
         <activity
             android:name=".news.NewsDetailActivity"
             android:configChanges="keyboardHidden|screenSize|orientation"
@@ -168,11 +164,9 @@
             android:name=".features.account.password.PasswordResetActivity"
             android:configChanges="keyboardHidden|screenSize|orientation" />
 
-
         <activity
             android:name=".features.account.bind.BindPhoneActivity"
             android:configChanges="keyboardHidden|screenSize|orientation" />
-
 
         <activity
             android:name=".mine.activity.merchant_settled.SettledTypeActivity"
@@ -211,7 +205,6 @@
             android:configChanges="keyboardHidden|screenSize|orientation"
             android:launchMode="singleTop"
             android:windowSoftInputMode="stateHidden|adjustResize" />
-
 
         <activity
             android:name=".features.message.notice.detail.SystemMessageDetailActivity"
@@ -579,7 +572,6 @@
         <activity
             android:name=".features.job.company.album.CompanyAlbumActivity"
             android:configChanges="keyboardHidden|screenSize|orientation" />
-
 
         <activity
             android:name=".features.job.filter.JobFilterActivity"

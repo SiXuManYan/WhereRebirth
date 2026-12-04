@@ -26,7 +26,6 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 public class JcsCalendarDialog extends BaseDialog {
-
     private ImageView mCloseIv;
     private RecyclerView mRecycler;
     private TextView mEnsureBtn;
@@ -87,22 +86,18 @@ public class JcsCalendarDialog extends BaseDialog {
         mItemDecoration = new HotelCalendarItemDecoration(getContext());
         mRecycler.addItemDecoration(mItemDecoration);
 
-
         // 默认选中
 
         int start = mStartAndEndItemPosition[0];
         int end = mStartAndEndItemPosition[1];
 
-        if (start == 0 &&   end == 0) {
+        if (start == 0 && end == 0) {
             try {
                 performItemClick(getBeanPosition(mStartBean));
                 performItemClick(getBeanPosition(mEndBean));
             } catch (Exception ignored) {
-
             }
-
         }
-
     }
 
     @Override
@@ -274,7 +269,6 @@ public class JcsCalendarDialog extends BaseDialog {
     }
 
     public void initCalendar() {
-
         Locale languageLocale = LocalLanguageUtil.getInstance().getSetLanguageLocale(getContext());
 
         mYearMonthSF = new SimpleDateFormat(StringUtils.getString(R.string.date_format_year_month), languageLocale);
@@ -297,7 +291,6 @@ public class JcsCalendarDialog extends BaseDialog {
             instance.clear();
         }
 
-
         Calendar start = new GregorianCalendar();
         Calendar end = new GregorianCalendar();
 
@@ -305,7 +298,6 @@ public class JcsCalendarDialog extends BaseDialog {
         instance.set(Calendar.MONTH, 11);
 
         int max = instance.getActualMaximum(Calendar.DATE);
-
 
         // 开始日期
         int nowYear = Calendar.getInstance().get(Calendar.YEAR);
@@ -322,7 +314,6 @@ public class JcsCalendarDialog extends BaseDialog {
         end.set(Calendar.DAY_OF_MONTH, max);
 
         mBeans = new ArrayList<>();
-
 
         int tempMonth = -1;
         int tempYear = 0;
@@ -346,10 +337,7 @@ public class JcsCalendarDialog extends BaseDialog {
             mBeans.add(day);
             start.add(Calendar.DAY_OF_MONTH, 1);
         }
-
-
     }
-
 
     private int getBeanPosition(CalendarBean bean) {
         int startDay = bean.getDay();
@@ -364,7 +352,6 @@ public class JcsCalendarDialog extends BaseDialog {
         }
         return position;
     }
-
 
     private void deployCalendarBean(CalendarBean calendarBean, Calendar instance) {
         calendarBean.setTime(instance.getTime().getTime());
@@ -396,6 +383,4 @@ public class JcsCalendarDialog extends BaseDialog {
     public interface OnDateSelectedListener {
         void onDateSelected(CalendarBean startDate, CalendarBean endDate);
     }
-
-
 }

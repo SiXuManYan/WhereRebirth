@@ -8,7 +8,6 @@
     -->
     <solid android:color="@color/blue_377BFF" />
 
-
     <size
         android:width="8dp"
         android:height="8dp" />

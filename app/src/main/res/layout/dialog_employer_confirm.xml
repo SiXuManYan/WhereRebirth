@@ -7,7 +7,6 @@
     android:paddingTop="@dimen/dp_0"
     android:paddingBottom="@dimen/dp_32">
 
-
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,7 +24,6 @@
         android:textColor="@color/color_3d3d3d"
         android:textSize="@dimen/sp_17" />
 
-
     <TextView
         android:id="@+id/content_tv"
         android:layout_width="match_parent"
@@ -39,7 +37,6 @@
         android:textStyle="bold"
         tools:text="特朗普@qq.com" />
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,7 +44,6 @@
         android:layout_marginTop="@dimen/dp_32"
         android:paddingStart="@dimen/dp_16"
         android:paddingEnd="@dimen/dp_16">
-
 
         <TextView
             android:id="@+id/cancel_tv"
@@ -62,7 +58,6 @@
             android:textColor="@color/blue_377BFF"
             android:textSize="@dimen/sp_17"
             android:textStyle="bold" />
-
 
         <TextView
             android:id="@+id/confirm_tv"

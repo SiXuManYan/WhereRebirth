@@ -9,11 +9,7 @@ import com.chad.library.adapter.base.entity.MultiItemEntity
  * 职位列表
  */
 class Job : MultiItemEntity {
-
-
     companion object {
-
-
         // 列表类型
 
         /** 简历列表 */
@@ -30,7 +26,6 @@ class Job : MultiItemEntity {
 
         /** 标题 */
         val TYPE_TITLE = 5
-
 
         // **** 列表请求类型 ***
         /** 投递列表 */
@@ -58,13 +53,9 @@ class Job : MultiItemEntity {
         /** 4面试成功 */
         val STATUS_INTERVIEWS_SUCCEED = 4
 
-
         /** 5面试失败 */
         val STATUS_INTERVIEWS_FAILED = 5
-
-
     }
-
 
     var id = 0
     var company = ""
@@ -89,7 +80,6 @@ class Job : MultiItemEntity {
     /**  0不限 1月薪 2日薪 3时薪 4面议薪资 */
     var salary_type = 0
 
-
     /**
      * 列表类型
      */
@@ -97,14 +87,12 @@ class Job : MultiItemEntity {
 
     override val itemType: Int
         get() = nativeListType
-
 }
 
 /**
  * 职位详情
  */
 class JobDetail {
-
     var id = 0
     var company = ""
     var job_title = ""
@@ -114,13 +102,11 @@ class JobDetail {
     var city = ""
     var created_at = ""
 
-
     var job_desc = ""
     var company_desc = ""
 
     /** 是否发送（true、false） */
     var is_send = false
-
 
     /** 是否完善简历（true、false） */
     var is_complete = false
@@ -137,7 +123,6 @@ class JobDetail {
     var is_collect = false
 
     var company_info: CompanyInfo? = null
-
 }
 
 class JobSendCv {
@@ -148,12 +133,10 @@ class ApiVersion {
     var version = 0
 }
 
-
 /**
  * 简历个人信息
  */
 class ProfileDetail() : Parcelable {
-
     var id = 0
 
     /** 性别（0-未知，1-男，2-女） */
@@ -238,17 +221,13 @@ class ProfileDetail() : Parcelable {
             return arrayOfNulls(size)
         }
     }
-
 }
 
 /**
  * 工作经历、教育背景、资格证书
  */
 class JobExperience() : Parcelable, MultiItemEntity {
-
-
     var id = 0
-
 
     var nativeTitleValue = ""
 
@@ -276,7 +255,6 @@ class JobExperience() : Parcelable, MultiItemEntity {
 
     // 教育背景
 
-
     /** 学校 */
     var educational_attainment = ""
 
@@ -286,14 +264,12 @@ class JobExperience() : Parcelable, MultiItemEntity {
     /** 专业 */
     var vocational_course = ""
 
-
     // 简历证书
     /** 证书名称 */
     var title = ""
 
     /** 证书图片 数组 */
     var images = ArrayList<String>()
-
 
     constructor(parcel: Parcel) : this() {
         id = parcel.readInt()
@@ -350,7 +326,6 @@ class JobExperience() : Parcelable, MultiItemEntity {
     }
 
     companion object CREATOR : Parcelable.Creator<JobExperience> {
-
         /** 工作经历 */
         var TYPE_JOB_EXPERIENCE = 0
 
@@ -363,7 +338,6 @@ class JobExperience() : Parcelable, MultiItemEntity {
         /** 标题 */
         var TYPE_TITLE = 1000
 
-
         /** 工作经历 PDF*/
         var TYPE_JOB_EXPERIENCE_PDF = 4
 
@@ -375,7 +349,6 @@ class JobExperience() : Parcelable, MultiItemEntity {
 
         /** 标题 PDF*/
         var TYPE_TITLE_PDF = 2000
-
 
         override fun createFromParcel(parcel: Parcel): JobExperience {
             return JobExperience(parcel)
@@ -405,12 +378,10 @@ class CreateProfileDetail {
     /** 名 */
     var last_name = ""
 
-
     var city_id = 0
     var email = ""
 
     var contact_number = ""
-
 
 //    var school = ""
 //
@@ -420,16 +391,13 @@ class CreateProfileDetail {
 //    /** 学历 */
 //    var education = ""
 
-
     var birthday = ""
 
     /** 0未婚 1已婚 */
     var civil_status = 0
 
     var avatar: String? = ""
-
 }
-
 
 /**
  * 创建工作经历
@@ -449,13 +417,10 @@ class JobCollection {
     var job_id = 0
 }
 
-
 /**
  * 教育背景详情
  */
 class EduDet {
-
-
     var id = 0
 
     /** 学校 */
@@ -472,14 +437,12 @@ class EduDet {
 
     /** 结束时间 */
     var end_date = ""
-
 }
 
 /**
  * 学历item
  */
 class Degree {
-
     var id = 0
 
     /** 学历 */
@@ -491,12 +454,10 @@ class Degree {
     var nativeSelected = false
 }
 
-
 /**
  * 更新教育经历
  */
 class EduRequest {
-
     /** 学校 */
     var educational_attainment = ""
 
@@ -543,7 +504,6 @@ class Report {
  * 职位举报
  */
 class ReportRequest {
-
     /** 职位id */
     var job_id = 0
 
@@ -551,12 +511,10 @@ class ReportRequest {
     var report_title_id = 0
 }
 
-
 /**
  * 公司详情
  */
 class CompanyInfo {
-
     var id = 0
     var company_title = ""
     var logo = ""
@@ -571,19 +529,15 @@ class CompanyInfo {
     var website: String? = ""
 }
 
-
 class CompanyAlbum {
     var images = ArrayList<String>()
 }
-
 
 class JobTag {
     var nativeIsSelected = false
 }
 
-
 class JobFilter {
-
     var area = ArrayList<FilterItem>()
     var companyType = ArrayList<FilterItem>()
     var jobResumeEducationLevel = ArrayList<FilterItem>()
@@ -596,9 +550,7 @@ class FilterItem {
     var nativeSelected = false
 }
 
-
 class FilterData {
-
     /** 薪资类型 0不限 1月薪 2年薪 3时薪*/
     var salaryType = 0
 
@@ -620,26 +572,21 @@ class FilterData {
     /** 工作经验 */
     var experienceLevel = ArrayList<Int>()
 
-
     var salaryData = ArrayList<FilterItem>()
     var areaData = ArrayList<FilterItem>()
     var companyTypeData = ArrayList<FilterItem>()
     var eduData = ArrayList<FilterItem>()
     var experienceData = ArrayList<FilterItem>()
-
-
 }
 
 class JobNotice {
     var status = false
 }
 
-
 /**
  * 创建简历资格证书
  */
 class CreateCertificate {
-
     var title = ""
 
     /**
@@ -648,12 +595,10 @@ class CreateCertificate {
     var images = ""
 }
 
-
 /**
  * 检查简历完整性
  */
 class CheckResume {
-
     /**
      * 0 完整
      * 1个人信息 不完善
@@ -667,11 +612,8 @@ class CheckResume {
  * 检查是否需要更新PDF
  */
 class CheckIsNeedUpdatePdf {
-
     /**
      * true 需更新 false不需要更新
      */
     var is_update = false
-
-
 }

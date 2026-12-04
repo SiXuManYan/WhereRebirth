@@ -26,18 +26,20 @@ import okhttp3.RequestBody.Companion.toRequestBody
 
 interface SettledFormView : BaseMvpView {
     fun postResult(result: Boolean)
-
 }
 
-
 class SettledFormPresenter(private var view: SettledFormView) : BaseMvpPresenter(view) {
-
     /**
      * 多图上传
      * @param commentType       0 酒店
      *                          1 旅游
      */
-    fun upLoadImage(body: MerchantSettledPost, imageUrls: ArrayList<String>, isReCommit: Boolean, reCommitMerchantId: Int) {
+    fun upLoadImage(
+        body: MerchantSettledPost,
+        imageUrls: ArrayList<String>,
+        isReCommit: Boolean,
+        reCommitMerchantId: Int
+    ) {
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -61,36 +63,31 @@ class SettledFormPresenter(private var view: SettledFormView) : BaseMvpPresenter
         })
     }
 
-
     private fun postForm(body: MerchantSettledPost, isReCommit: Boolean, reCommitMerchantId: Int) {
-
         if (isReCommit) {
-            requestApi(mRetrofit.repostMerchantSettled(reCommitMerchantId, body), object : BaseMvpObserver<JsonElement>(view) {
-                override fun onSuccess(response: JsonElement) {
+            requestApi(
+                mRetrofit.repostMerchantSettled(reCommitMerchantId, body),
+                object : BaseMvpObserver<JsonElement>(view) {
+                    override fun onSuccess(response: JsonElement) {
+                        val user = User.getInstance()
+                        user.merchantApplyStatus = 1
 
+                        val app = Utils.getApp() as BaseApplication
+                        val userDao = app.database.userDao()
+                        userDao.addUser(user)
+                        User.update()
 
-                    val user = User.getInstance()
-                    user.merchantApplyStatus = 1
+                        view.postResult(true)
+                    }
 
-                    val app = Utils.getApp() as BaseApplication
-                    val userDao = app.database.userDao()
-                    userDao.addUser(user)
-                    User.update()
-
-                    view.postResult(true)
-
-                }
-
-                override fun onError(errorResponse: ErrorResponse?) {
-                    super.onError(errorResponse)
-                    view.postResult(false)
-                }
-            })
+                    override fun onError(errorResponse: ErrorResponse?) {
+                        super.onError(errorResponse)
+                        view.postResult(false)
+                    }
+                })
         } else {
             requestApi(mRetrofit.postMerchantSettled(body), object : BaseMvpObserver<JsonElement>(view) {
                 override fun onSuccess(response: JsonElement) {
-
-
                     val user = User.getInstance()
                     user.merchantApplyStatus = 1
 
@@ -100,7 +97,6 @@ class SettledFormPresenter(private var view: SettledFormView) : BaseMvpPresenter
                     User.update()
 
                     view.postResult(true)
-
                 }
 
                 override fun onError(errorResponse: ErrorResponse?) {
@@ -109,8 +105,5 @@ class SettledFormPresenter(private var view: SettledFormView) : BaseMvpPresenter
                 }
             })
         }
-
-
     }
-
 }

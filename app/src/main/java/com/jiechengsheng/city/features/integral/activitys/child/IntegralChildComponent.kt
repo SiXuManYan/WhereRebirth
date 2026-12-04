@@ -11,24 +11,19 @@ import com.jiechengsheng.city.api.response.integral.IntegralGood
  *
  */
 
-interface IntegralChildView :BaseMvpView {
+interface IntegralChildView : BaseMvpView {
     fun bindData(toMutableList: MutableList<IntegralGood>, lastPage: Boolean)
-
 }
 
-class IntegralChildPresenter(private var view: IntegralChildView) :BaseMvpPresenter(view){
-
-
-    fun getData( page: Int , type: Int) {
-        requestApi(mRetrofit.getIntegralGood(page , type) ,object :BaseMvpObserver<PageResponse<IntegralGood>>(view){
+class IntegralChildPresenter(private var view: IntegralChildView) : BaseMvpPresenter(view) {
+    fun getData(page: Int, type: Int) {
+        requestApi(mRetrofit.getIntegralGood(page, type), object : BaseMvpObserver<PageResponse<IntegralGood>>(view) {
             override fun onSuccess(response: PageResponse<IntegralGood>) {
                 val isLastPage = response.lastPage == page
                 val data = response.data
 
                 view.bindData(data.toMutableList(), isLastPage)
             }
-
         })
     }
-
 }

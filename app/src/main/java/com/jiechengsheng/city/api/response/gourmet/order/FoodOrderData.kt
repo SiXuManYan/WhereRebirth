@@ -5,13 +5,9 @@ package com.jiechengsheng.city.api.response.gourmet.order
  *
  */
 class FoodOrderSubmitData {
-
     var orders: ArrayList<OrderResponse> = ArrayList()
-
 }
 
 class TakeawayOrderSubmitData {
-
     var order: OrderResponse = OrderResponse()
-
 }

@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.response.mall.request
  *
  */
 class MallCollection {
-
     var goods_id = 0
 }
 

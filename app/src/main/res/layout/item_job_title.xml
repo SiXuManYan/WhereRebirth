@@ -27,7 +27,6 @@
             android:textSize="@dimen/sp_16"
             android:textStyle="bold" />
 
-
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -35,14 +34,11 @@
             android:layout_centerVertical="true"
             android:src="@mipmap/ic_cv_add_tag_blue" />
 
-
     </RelativeLayout>
-
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1px"
         android:background="@color/grey_F5F5F5" />
-
 
 </LinearLayout>

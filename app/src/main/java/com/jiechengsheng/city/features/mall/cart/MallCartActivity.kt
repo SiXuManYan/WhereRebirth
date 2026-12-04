@@ -20,15 +20,16 @@ import com.jiechengsheng.city.features.mall.buy.MallOrderCommitActivity
 import com.jiechengsheng.city.features.mall.detail.sku.MallSkuFragment
 import com.jiechengsheng.city.features.mall.detail.sku.MallSkuSelectResult
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityMallCartBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/12/14 17:49.
  * 商城购物车
  */
 class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, MallSkuSelectResult {
-
     private lateinit var binding: ActivityMallCartBinding
 
     private var page = Constant.DEFAULT_FIRST_PAGE
@@ -62,7 +63,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
             onDeleteExpiredClick = View.OnClickListener {
                 presenter.clearStoreCart(1)
             }
-
         }
         binding.recyclerView.apply {
             adapter = mAdapter
@@ -71,8 +71,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         mSkuDialog = MallSkuFragment().apply {
             selectResult = this@MallCartActivity
         }
-
-
     }
 
     override fun initData() {
@@ -107,20 +105,16 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         }
 
         binding.deleteTv.setOnClickListener {
-
             if (binding.selectAllTv.isChecked) {
                 presenter.clearStoreCart(0)
 //                mAdapter.setNewInstance(null)
 //                emptyView.showEmptyDefault()
 
                 // 565665656
-
-
             } else {
                 presenter.deleteCart(mAdapter)
             }
         }
-
 
         binding.editTv.setOnClickListener {
             binding.rightVs.displayedChild = 1
@@ -140,9 +134,7 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
             binding.selectAllTv.isChecked = presenter.checkSelectAll(mAdapter)
         }
 
-
         binding.settlementTv.setOnClickListener {
-
             val selectedCount = presenter.getSelectedCount(mAdapter)
             if (selectedCount <= 0) {
                 ToastUtils.showShort(R.string.please_select_a_product)
@@ -155,8 +147,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
                 putSerializable(Constant.PARAM_DATA, selectedData)
             })
         }
-
-
     }
 
     override fun bindData(data: MutableList<MallCartGroup>, lastPage: Boolean) {
@@ -174,7 +164,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
                 binding.bottomRl.visibility = View.GONE
                 binding.bottomV.visibility = View.GONE
                 binding.rightVs.visibility = View.GONE
-
             } else {
                 loadMoreModule.loadMoreEnd()
             }
@@ -190,7 +179,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
             loadMoreModule.checkDisableLoadMoreIfNotFullPage()
         } else {
             mAdapter.addData(data)
-
         }
         if (lastPage) {
             presenter.getExpiredGoods()
@@ -198,7 +186,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
             loadMoreModule.loadMoreComplete()
         }
         getNowPrice()
-
     }
 
     override fun onRefresh() {
@@ -206,11 +193,9 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         presenter.getData(page)
     }
 
-
     override fun onChildNumberChange(cartId: Int, add: Boolean, number: Int) {
         presenter.changeCartNumber(cartId, number)
     }
-
 
     override fun onChildSelected(checked: Boolean) {
         getNowPrice()
@@ -221,9 +206,7 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         }
     }
 
-
     override fun onGroupSelected(nativeIsSelect: Boolean) {
-
         binding.selectAllTv.isChecked = if (nativeIsSelect) {
             presenter.checkSelectAll(mAdapter)
         } else {
@@ -231,7 +214,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         }
         getNowPrice()
     }
-
 
     override fun changeNumberSuccess() {
         getNowPrice()
@@ -248,13 +230,13 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
         binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, toPlainString)
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         when (baseEvent.code) {
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
 //                // 支付成功，手动调用接口删除
 //                presenter.deleteCart(mAdapter)
             }
+
             EventCode.EVENT_CANCEL_PAY -> {
                 finish()
             }
@@ -264,7 +246,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
     private var mAdapterPosition = 0
     private var mChildIndex = 0
     private lateinit var mGwcSource: MallCartItem
-
 
     override fun reselectSkuClick(childIndex: Int, adapterPosition: Int, source: MallCartItem) {
         mChildIndex = childIndex
@@ -285,7 +266,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
     }
 
     override fun selectResult(mallSpecs: MallSpecs, goodNum: Int) {
-
         // test
 
 //        if (BuildConfig.FLAVOR == "dev") {
@@ -295,7 +275,6 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
 //        }
         presenter.changeSku(mGwcSource.cart_id, mallSpecs.specs_id, goodNum, mallSpecs)
     }
-
 
     override fun changeSkuSuccess(mallSpecs: MallSpecs, number: Int) {
         ToastUtils.showShort(R.string.modify_success)
@@ -328,5 +307,4 @@ class MallCartActivity : BaseMvpActivity<MallCartPresenter>(), MallCartView, Mal
     override fun bindExpiredEmpty() {
         mAdapter.loadMoreModule.loadMoreEnd()
     }
-
 }

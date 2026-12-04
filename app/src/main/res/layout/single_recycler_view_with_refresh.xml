@@ -19,9 +19,6 @@
             tools:itemCount="10"
             tools:listitem="@layout/item_second_category" />
 
-
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-
-
 
 </LinearLayout>

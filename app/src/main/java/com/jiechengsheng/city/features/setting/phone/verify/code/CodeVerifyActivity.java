@@ -22,7 +22,6 @@ import org.greenrobot.eventbus.EventBus;
  * 验证码验证
  */
 public class CodeVerifyActivity extends BaseMvpActivity<CodeVerifyPresenter> implements CodeVerifyView {
-
     /**
      * 0 验证旧版手机号
      * 1 验证新手机号
@@ -30,7 +29,6 @@ public class CodeVerifyActivity extends BaseMvpActivity<CodeVerifyPresenter> imp
     private int mUseMode = 0;
     private String mNewAccount = "";
     private String mNewAccountCountryCode = "";
-
 
     private VerificationCodeView captcha_view;
     private TextView resend_tv, target_tv;
@@ -73,7 +71,6 @@ public class CodeVerifyActivity extends BaseMvpActivity<CodeVerifyPresenter> imp
     @Override
     protected void bindListener() {
         captcha_view.setOnCodeFinishListener(new VerificationCodeView.OnCodeFinishListener() {
-
             @Override
             public void onTextChange(View view, String content) {
             }
@@ -90,7 +87,6 @@ public class CodeVerifyActivity extends BaseMvpActivity<CodeVerifyPresenter> imp
             getVerifyCode();
         });
     }
-
 
     @Override
     public void modifyPhoneSuccess() {

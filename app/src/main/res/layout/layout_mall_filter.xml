@@ -9,13 +9,11 @@
     tools:showIn="@layout/activity_mall_second"
     tools:visibility="visible">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
         android:orientation="vertical">
-
 
         <CheckedTextView
             android:id="@+id/filter_complex_ctv"
@@ -55,7 +53,6 @@
             android:text="@string/price_up"
             android:textColor="@color/selector_black_blue"
             android:textSize="@dimen/sp_13" />
-
 
     </LinearLayout>
 

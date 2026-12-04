@@ -9,7 +9,6 @@ import java.math.BigDecimal
  * 商品详情
  */
 class MallGoodDetail {
-
     var id = 0
     var title = ""
     var main_image = ""
@@ -43,17 +42,14 @@ class MallGoodDetail {
     var count = 0
     var comments = ArrayList<HotelComment>()
 
-
     var price = BigDecimal.ZERO
     var original_cost = BigDecimal.ZERO
 
     /** 预估配送费 */
     var estimated_delivery_fee = ""
 
-
     var video: String? = null
     var video_image: String? = null
-
 }
 
 class MallAttribute : Serializable {
@@ -61,7 +57,6 @@ class MallAttribute : Serializable {
     var value = ArrayList<MallAttributeValue>()
     var nativeSelectedValue = ""
 }
-
 
 class MallAttributeValue : Serializable {
     var key = ""
@@ -85,11 +80,9 @@ class MallAttributeValue : Serializable {
      * 是否可用
      */
     var nativeEnable = false
-
 }
 
 class MallSpecs : Serializable {
-
     var id = 0
     var goods_id = 0
     var specs_id = 0
@@ -116,8 +109,5 @@ class SkuDataSource {
     /** 商品属性组合信息 */
     var specs = ArrayList<MallSpecs>()
 
-
     var original_cost = BigDecimal.ZERO
-
-
 }

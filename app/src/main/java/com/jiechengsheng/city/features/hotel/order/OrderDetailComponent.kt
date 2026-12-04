@@ -11,7 +11,6 @@ import com.jiechengsheng.city.api.response.hotel.HotelOrderDetail
  *
  */
 interface HotelOrderDetailView : BaseMvpView {
-
     /**
      * 酒店订单详情数据
      */
@@ -21,13 +20,9 @@ interface HotelOrderDetailView : BaseMvpView {
      * 订单取消成功
      */
     fun cancelSuccess()
-
-
-
 }
 
 class HotelOrderDetailPresenter(private var viewHotel: HotelOrderDetailView) : BaseMvpPresenter(viewHotel) {
-
     /**
      * 酒店订单详情数据
      */
@@ -37,7 +32,6 @@ class HotelOrderDetailPresenter(private var viewHotel: HotelOrderDetailView) : B
         })
     }
 
-
     /**
      * 取消订单
      */
@@ -46,11 +40,4 @@ class HotelOrderDetailPresenter(private var viewHotel: HotelOrderDetailView) : B
             override fun onSuccess(response: JsonElement) = viewHotel.cancelSuccess()
         })
     }
-
-
-
-
-
-
-
 }

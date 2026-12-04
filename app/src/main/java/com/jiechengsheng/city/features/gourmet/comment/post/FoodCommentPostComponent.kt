@@ -24,11 +24,7 @@ interface FoodCommentPostView : BaseMvpView {
     fun commitSuccess()
 }
 
-
-
-class FoodCommentPostPresenter (private var view: FoodCommentPostView) : BaseMvpPresenter(view) {
-
-
+class FoodCommentPostPresenter(private var view: FoodCommentPostView) : BaseMvpPresenter(view) {
     var restaurantId = 0
 
     /**
@@ -36,12 +32,10 @@ class FoodCommentPostPresenter (private var view: FoodCommentPostView) : BaseMvp
      */
     var commmentType = 0
 
-
     /**
      * 多图上传
      */
     fun upLoadImage(orderId: Int, star: Int, contentStr: String, imageUrls: ArrayList<String>) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -65,9 +59,7 @@ class FoodCommentPostPresenter (private var view: FoodCommentPostView) : BaseMvp
         })
     }
 
-
     fun commitStoreComment(orderId: Int, stars: Int, contentStr: String, imageUrls: String?) {
-
         val apply = FoodCommitComment().apply {
             images = imageUrls
             content = if (contentStr.isEmpty()) {
@@ -84,8 +76,6 @@ class FoodCommentPostPresenter (private var view: FoodCommentPostView) : BaseMvp
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
-
     }
 }

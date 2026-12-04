@@ -13,46 +13,43 @@ import com.jiechengsheng.city.api.response.mall.RemitId
  */
 interface ComplexRefundView : BaseMvpView {
     fun refundSuccess()
-
 }
 
-
 class ComplexRefundPresenter(var view: ComplexRefundView) : BaseMvpPresenter(view) {
-
     companion object {
-
         var TYPE_FOOD = 0
         var TYPE_TAKEAWAY = 1
         var TYPE_HOTEL = 2
         var TYPE_BILL = 3
     }
 
-
     /**
      * 申请退款
      */
     fun refundOrder(orderId: Int, remitId: Int, type: Int) {
-
         val remitIdBody = RemitId().apply { remit_id = remitId }
 
         when (type) {
             TYPE_FOOD -> {
-
-                requestApi(mRetrofit.delicacyOrderRefund(orderId),
+                requestApi(
+                    mRetrofit.delicacyOrderRefund(orderId),
                     object : BaseMvpObserver<JsonElement>(view) {
                         override fun onSuccess(response: JsonElement?) {
                             view.refundSuccess()
                         }
                     })
             }
-            TYPE_TAKEAWAY -> {
-                requestApi(mRetrofit.takeawayOrderRefund(orderId, remitIdBody), object : BaseMvpObserver<JsonElement>(view) {
-                    override fun onSuccess(response: JsonElement?) {
-                        view.refundSuccess()
-                    }
 
-                })
+            TYPE_TAKEAWAY -> {
+                requestApi(
+                    mRetrofit.takeawayOrderRefund(orderId, remitIdBody),
+                    object : BaseMvpObserver<JsonElement>(view) {
+                        override fun onSuccess(response: JsonElement?) {
+                            view.refundSuccess()
+                        }
+                    })
             }
+
             TYPE_HOTEL -> {
                 requestApi(mRetrofit.refundHotelOrder(orderId), object : BaseMvpObserver<JsonElement>(view) {
                     override fun onSuccess(response: JsonElement) {
@@ -76,5 +73,4 @@ class ComplexRefundPresenter(var view: ComplexRefundView) : BaseMvpPresenter(vie
             else -> {}
         }
     }
-
 }

@@ -7,7 +7,6 @@ import java.math.BigDecimal
  * 水电缴费记录
  */
 class PaymentRecord {
-
     /**
      * 	订单ID
      */
@@ -18,7 +17,7 @@ class PaymentRecord {
      */
     var bill_type = 0
 
-    var price :BigDecimal = BigDecimal.ZERO
+    var price: BigDecimal = BigDecimal.ZERO
 
     /**
      * 订单状态（1-支付审核中，2-缴费中，3-缴费成功，4-订单关闭，5-退款中，6-退款成功）
@@ -30,9 +29,5 @@ class PaymentRecord {
      */
     var trade_no = ""
 
-
     var created_at = ""
-
-
-
 }

@@ -10,7 +10,6 @@ import com.jiechengsheng.city.features.store.filter.screen.ScreenFilterFragment
  * Created by Wangsw  2021/6/10 16:12.
  */
 class StoreFilterPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentStatePagerAdapter(fm, behavior) {
-
     var pid = 0
 
     override fun getItem(position: Int): Fragment {

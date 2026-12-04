@@ -14,7 +14,6 @@ import in.srain.cube.views.ptr.PtrFrameLayout;
  */
 
 public class MyPtrClassicFrameLayout extends PtrFrameLayout {
-
     private PtrClassicDefaultHeader mPtrClassicHeader;
     private PtrClassicDefaultFooter mPtrClassicFooter;
     private float startY;
@@ -49,7 +48,6 @@ public class MyPtrClassicFrameLayout extends PtrFrameLayout {
         final ViewConfiguration configuration = ViewConfiguration.get(getContext());
         mTouchSlop = configuration.getScaledPagingTouchSlop();
     }
-
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
@@ -100,7 +98,6 @@ public class MyPtrClassicFrameLayout extends PtrFrameLayout {
         }
         return super.dispatchTouchEvent(ev);
     }
-
 
     private void initViews() {
         mPtrClassicHeader = new PtrClassicDefaultHeader(getContext());
@@ -158,6 +155,4 @@ public class MyPtrClassicFrameLayout extends PtrFrameLayout {
             mPtrClassicFooter.setLastUpdateTimeRelateObject(object);
         }
     }
-
-
 }

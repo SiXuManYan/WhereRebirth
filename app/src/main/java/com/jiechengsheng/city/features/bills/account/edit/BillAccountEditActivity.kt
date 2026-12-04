@@ -15,7 +15,8 @@ import com.jiechengsheng.city.features.bills.account.BillAccountPresenter
 import com.jiechengsheng.city.features.bills.account.BillAccountView
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityBillsAccountEditBinding
 import android.view.ViewGroup
 
@@ -24,7 +25,6 @@ import android.view.ViewGroup
  * 缴费历史账号 添加和编辑
  */
 class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAccountView {
-
     private lateinit var binding: ActivityBillsAccountEditBinding
 
     /** 账单类型（1-话费，2-水费，3-电费，4-网费） */
@@ -44,12 +44,10 @@ class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAcc
             cacheData = it.getParcelable<BillAccount>(Constant.PARAM_DATA)
         }
 
-
         val accountEt = findViewById<AppCompatEditText>(R.id.account_et)
         val accountNameEt = findViewById<AppCompatEditText>(R.id.account_name_et)
         allEditView.add(accountEt)
         allEditView.add(accountNameEt)
-
     }
 
     override fun initData() {
@@ -63,9 +61,7 @@ class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAcc
         } else {
             binding.titleTv.setText(R.string.add_account)
         }
-
     }
-
 
     override fun handleSuccess(response: JsonElement) {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_BILL_HISTORY_ACCOUNT))
@@ -88,7 +84,6 @@ class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAcc
         }
 
         binding.saveTv.setOnClickListener {
-
             val first = binding.accountEt.text.toString().trim()
             val second = binding.accountNameEt.text.toString().trim()
             if (first.isBlank() || second.isBlank()) {
@@ -96,22 +91,25 @@ class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAcc
             }
 
             if (cacheData != null) {
-                presenter.editAccount(billsType,
+                presenter.editAccount(
+                    billsType,
                     first,
                     second,
-                    binding.selectTv.isChecked, cacheData!!.id)
+                    binding.selectTv.isChecked, cacheData!!.id
+                )
             } else {
-                presenter.addAccount(billsType,
+                presenter.addAccount(
+                    billsType,
                     first,
                     second,
-                    binding.selectTv.isChecked)
+                    binding.selectTv.isChecked
+                )
             }
         }
 
         binding.selectTv.setOnClickListener {
             val checked = binding.selectTv.isChecked
             binding.selectTv.isChecked = !checked
-
         }
 
         binding.deleteTv.setOnClickListener {
@@ -123,6 +121,4 @@ class BillAccountEditActivity : BaseMvpActivity<BillAccountPresenter>(), BillAcc
                 .create().show()
         }
     }
-
-
 }

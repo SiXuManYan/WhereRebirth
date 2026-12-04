@@ -7,7 +7,6 @@
     android:paddingTop="@dimen/dp_4"
     android:paddingBottom="@dimen/dp_4">
 
-
     <LinearLayout
         android:id="@+id/container_first_ll"
         android:layout_width="match_parent"
@@ -21,11 +20,6 @@
 
         <include layout="@layout/item_category_child_for_mall" />
 
-
     </LinearLayout>
-
-
-
-
 
 </LinearLayout>

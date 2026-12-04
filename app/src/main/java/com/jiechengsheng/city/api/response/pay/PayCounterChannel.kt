@@ -7,7 +7,6 @@ import java.math.BigDecimal
  *
  */
 class PayCounterChannel {
-
     var id = 0
     var title = ""
 
@@ -28,8 +27,6 @@ class PayCounterChannel {
     var is_auth = false
 
     var nativeIsSelected = false
-
-
 }
 
 class PayCounterChannelDetail {
@@ -38,16 +35,13 @@ class PayCounterChannelDetail {
 }
 
 class PayChannelUnbind {
-
     /**
      * 渠道编码
      */
     var channel_code = ""
 }
 
-
 class PayChannelBindUrl {
-
     /**
      * 渠道编码
      */

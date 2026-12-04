@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/1/7 3:43 下午
  */
 public class SearchResponse {
-
     /**
      * id : 1044
      * name : Casa Vea Pastries Shop

@@ -12,7 +12,6 @@ public class SystemMessageResponse {
             "link": "K#c",
             "detail_type": -4422777697144884*/
 
-
     public String id = "";
 
     /**
@@ -30,9 +29,4 @@ public class SystemMessageResponse {
      * 详情类型（1：webview，2：详情页）
      */
     public int detail_type = 0;
-
-
-
-
-
 }

@@ -11,10 +11,9 @@ import com.jiechengsheng.city.api.response.order.OrderListResponse
  *
  */
 class OrderChildPresenter(val view: OrderChildView) : BaseMvpPresenter(view) {
-
-
     fun getList(orderType: Int, page: Int) {
-        requestApi(mRetrofit.getOrderList(orderType, null, page),
+        requestApi(
+            mRetrofit.getOrderList(orderType, null, page),
             object : BaseMvpObserver<PageResponse<OrderListResponse>>(view, page) {
                 override fun onSuccess(response: PageResponse<OrderListResponse>) {
                     val isLastPage = response.lastPage == page
@@ -25,15 +24,11 @@ class OrderChildPresenter(val view: OrderChildView) : BaseMvpPresenter(view) {
             })
     }
 
-
     fun confirmReceipt(orderId: Int) {
         requestApi(mRetrofit.confirmReceipt(orderId), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.confirmReceipt()
             }
-
         })
     }
-
-
 }

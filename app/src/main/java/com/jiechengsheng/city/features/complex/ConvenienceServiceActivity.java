@@ -67,7 +67,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
      */
     private List<CategoryResponse> mTabCategories;
 
-
     private int mDefaultIndex;
     private EmptyView service_empty;
     private ImageView filer_iv;
@@ -82,7 +81,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
 
     @Override
     protected void initView() {
-
         EventBus eventBus = EventBus.getDefault();
         if (!eventBus.isRegistered(this)) {
             eventBus.register(this);
@@ -98,8 +96,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
         filter_ll = findViewById(R.id.filter_ll);
         filer_iv = findViewById(R.id.filer_iv);
         sort_rg = findViewById(R.id.sort_rg);
-
-
     }
 
     @Override
@@ -109,7 +105,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
         if (eventBus.isRegistered(this)) {
             eventBus.unregister(this);
         }
-
     }
 
     @Override
@@ -142,23 +137,19 @@ public class ConvenienceServiceActivity extends BaseActivity {
         } else {
             addCategoryNamedAll();
             mTabCategories.addAll(
-                    JsonUtil.getInstance().fromJsonToList(
-                            jsonCategory, new TypeToken<List<CategoryResponse>>() {
-                            }.getType()
-                    )
+                JsonUtil.getInstance().fromJsonToList(
+                    jsonCategory, new TypeToken<List<CategoryResponse>>() {
+                    }.getType()
+                )
             );
             // 展示数据
             injectTabDataToView();
         }
-
-
     }
 
     private void getCategoriesFromNet() {
         showLoadingDialog();
         mModel.getCategories(mCategoryId, new BaseObserver<List<CategoryResponse>>() {
-
-
             @Override
             public void onSuccess(@NotNull List<CategoryResponse> categoryResponses) {
                 dismissLoadingDialog();
@@ -169,7 +160,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
                 injectTabDataToView();
             }
 
-
             @Override
             protected void onError(ErrorResponse errorResponse) {
                 dismissLoadingDialog();
@@ -179,12 +169,10 @@ public class ConvenienceServiceActivity extends BaseActivity {
                         getCategoriesFromNet();
                         service_empty.setVisibility(View.GONE);
                     });
-
                 }
             }
         });
     }
-
 
     private void getInitConvenienceService() {
         showLoadingDialog();
@@ -211,7 +199,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
                     CacheUtil.cacheWithCurrentTimeByLanguage(SPKey.K_ALL_CITIES, cities);
                 }
 
-
                 List<CategoryResponse> categories = convenienceServiceZipResponse.getCategories();
 
                 addCategoryNamedAll();
@@ -222,7 +209,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
 
                 // 展示数据
                 injectTabDataToView();
-
             }
         });
     }
@@ -279,8 +265,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
     @SuppressLint("NonConstantResourceId")
     @Override
     protected void bindListener() {
-
-
         mJcsTitle.setFirstRightIvClickListener(v -> {
             Bundle bundle = new Bundle();
             bundle.putInt(Constant.PARAM_TYPE, 2);
@@ -309,12 +293,9 @@ public class ConvenienceServiceActivity extends BaseActivity {
             }
         });
 
-
         findViewById(R.id.dismiss_view).setOnClickListener(v -> {
             handleFilterVisibility();
         });
-
-
     }
 
     private void handleFilterVisibility() {
@@ -324,7 +305,6 @@ public class ConvenienceServiceActivity extends BaseActivity {
             filter_ll.setVisibility(View.GONE);
         }
     }
-
 
     /**
      * 获得tab view
@@ -348,10 +328,7 @@ public class ConvenienceServiceActivity extends BaseActivity {
         return R.layout.activity_convenience_service;
     }
 
-
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
     }
-
 }

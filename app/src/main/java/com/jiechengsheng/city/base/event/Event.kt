@@ -4,10 +4,10 @@ import android.os.Parcel
 import android.os.Parcelable
 
 data class Event(var code: Int, var content: String?) : Parcelable {
-
     constructor(parcel: Parcel) : this(
-            parcel.readInt(),
-            parcel.readString())
+        parcel.readInt(),
+        parcel.readString()
+    )
 
     constructor(code: Int) : this(code, null)
 
@@ -29,6 +29,4 @@ data class Event(var code: Int, var content: String?) : Parcelable {
             return arrayOfNulls(size)
         }
     }
-
-
 }

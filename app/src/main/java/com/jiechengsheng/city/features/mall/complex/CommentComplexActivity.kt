@@ -13,17 +13,17 @@ import com.jiechengsheng.city.features.account.login.LoginActivity
 import com.jiechengsheng.city.features.hotel.comment.child.HotelCommentAdapter
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/5/19 15:43.
  * 商城评价
  */
 class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), CommentComplexView {
-
     private lateinit var binding: ActivityRefreshListBinding
-
 
     /**
      * 列表类型  1 2 3 4 5
@@ -37,9 +37,7 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
     /** 0 eStore 1 酒店 */
     private var useType = 0
 
-
     private lateinit var header: MallCommentHeader
-
 
     private lateinit var mAdapter: HotelCommentAdapter
 
@@ -47,7 +45,6 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
     private var page = Constant.DEFAULT_FIRST_PAGE
 
     companion object {
-
         var USE_TYPE_STORE = 0
         var USE_TYPE_HOTEL = 1
 
@@ -61,7 +58,6 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
         var TYPE_NEWEST = 6
         var TYPE_IMAGE = 7
         var TYPE_LOW = 8
-
 
         fun navigation(context: Context, goodId: Int, useType: Int? = 0) {
             val bundle = Bundle().apply {
@@ -82,11 +78,9 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
             }
             context.startActivity(intent)
         }
-
     }
 
     override fun isStatusDark() = true
-
 
     override fun getLayoutId() = R.layout.activity_refresh_list
 
@@ -97,7 +91,6 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
         mJcsTitle.setMiddleTitle(getString(R.string.evaluation))
 
         initList()
-
     }
 
     private fun initList() {
@@ -121,20 +114,16 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
         }
         binding.recycler.adapter = mAdapter
 
-
         header = MallCommentHeader(this).apply {
             initData((useType == USE_TYPE_HOTEL))
             containerClickListener = this@CommentComplexActivity
         }
         mAdapter.addHeaderView(header)
-
-
     }
 
     private fun initExtra() {
         businessId = intent.getIntExtra(Constant.PARAM_ID, 0)
         useType = intent.getIntExtra(Constant.PARAM_TYPE, 0)
-
     }
 
     override fun initData() {
@@ -174,9 +163,7 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
         mAdapter.setNewInstance(null)
         page = Constant.DEFAULT_FIRST_PAGE
         loadData()
-
     }
-
 
     override fun bindData(data: MutableList<HotelComment>, lastPage: Boolean) {
         if (binding.swipeLayout.isRefreshing) {
@@ -209,6 +196,4 @@ class CommentComplexActivity : BaseMvpActivity<CommentComplexPresenter>(), Comme
     override fun bindCount(response: MallCommentCount) {
         header.setNumber(response)
     }
-
-
 }

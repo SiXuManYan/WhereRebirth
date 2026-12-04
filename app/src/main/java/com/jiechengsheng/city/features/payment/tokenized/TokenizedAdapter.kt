@@ -13,15 +13,11 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class TokenizedAdapter : BaseQuickAdapter<PayCounterChannel, BaseViewHolder>(R.layout.item_pay_tokenized) {
-
-
     override fun convert(holder: BaseViewHolder, item: PayCounterChannel) {
-
         val channel_title_tv = holder.getView<TextView>(R.id.channel_title_tv)
         val icon_iv = holder.getView<ImageView>(R.id.icon_iv)
 
         channel_title_tv.text = item.title
         GlideUtil.load(context, item.icon, icon_iv)
-
     }
 }

@@ -8,14 +8,11 @@ import java.math.BigDecimal
  */
 
 class BillOrderDetails {
-
-
     /** 账单类型（1-话费，2-水费，3-电费，4-网费） */
     var order_type = 0
 
     /** 订单ID */
     var id = 0
-
 
     /**
      * 订单状态（0-待支付，1-缴费中，2-缴费成功，3-缴费失败，4-订单关闭，5-退款审核中，6-拒绝退款，7-退款中，8-退款成功，9-退款失败）
@@ -38,7 +35,7 @@ class BillOrderDetails {
     var refund_price = BigDecimal.ZERO
 
     /** 服务费 */
-    var service_price  = ""
+    var service_price = ""
 
     /** 订单号 */
     var trade_no = ""
@@ -62,13 +59,7 @@ class BillOrderDetails {
 
     /** 优惠券金额 */
     var coupon_price = ""
-
-
-
 }
-
-
-
 
 class BillsField {
     var key = ""

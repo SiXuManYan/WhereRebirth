@@ -13,29 +13,25 @@ import java.util.ArrayList
  */
 interface RoomDetailView : BaseMvpView {
     fun bindDetail(response: RoomDetail, mediaList: ArrayList<MediaData>)
-
 }
 
 class RoomDetailPresenter(private var view: RoomDetailView) : BaseMvpPresenter(view) {
-
     fun getDetail(roomId: Int, roomNumber: Int, startDate: String, endDate: String) {
-        requestApi(mRetrofit.getHotelRoomDetail(roomId,roomNumber,startDate,endDate),object :BaseMvpObserver<RoomDetail>(view){
-            override fun onSuccess(response: RoomDetail) {
-                val mediaList = ArrayList<MediaData>()
+        requestApi(mRetrofit.getHotelRoomDetail(roomId, roomNumber, startDate, endDate),
+            object : BaseMvpObserver<RoomDetail>(view) {
+                override fun onSuccess(response: RoomDetail) {
+                    val mediaList = ArrayList<MediaData>()
 
-                for (image in response.images) {
-                    val media = MediaData().apply {
-                        type = MediaData.IMAGE
-                        cover = image
-                        src = image
+                    for (image in response.images) {
+                        val media = MediaData().apply {
+                            type = MediaData.IMAGE
+                            cover = image
+                            src = image
+                        }
+                        mediaList.add(media)
                     }
-                    mediaList.add(media)
+                    view.bindDetail(response, mediaList)
                 }
-                view.bindDetail(response, mediaList)
-            }
-
-        })
-
+            })
     }
-
 }

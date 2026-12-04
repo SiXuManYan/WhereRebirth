@@ -3,7 +3,6 @@ package com.jiechengsheng.city.api.response;
 import java.io.Serializable;
 
 public class HotelOrderResponse implements Serializable {
-
     /**
      * id : 221
      * trade_no : 18202012081705215482

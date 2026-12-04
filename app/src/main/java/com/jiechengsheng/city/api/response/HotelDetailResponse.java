@@ -3,9 +3,6 @@ package com.jiechengsheng.city.api.response;
 import java.util.List;
 
 public class HotelDetailResponse {
-
-
-
     private int id;
     private String name;
     private String start_business_time;
@@ -24,7 +21,6 @@ public class HotelDetailResponse {
     public int im_status;
     private String facebook_link;
 
-
     public String desc;
     private List<String> images;
     private List<FacilitiesBean> facilities;
@@ -42,8 +38,7 @@ public class HotelDetailResponse {
     /**
      * 酒店星级
      */
-    public float star_level ;
-
+    public float star_level;
 
     public String uuid = "";
     public String mer_name = "";
@@ -175,7 +170,6 @@ public class HotelDetailResponse {
         public String payment;
         public String breadfast;
         public String service_desc;
-
     }
 
     public static class FacilitiesBean {

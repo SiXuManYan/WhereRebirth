@@ -5,7 +5,6 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
-
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_layout"
         android:layout_width="match_parent"
@@ -21,12 +20,12 @@
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_4"
         android:layout_above="@+id/bottom_rl"
         android:background="@drawable/shape_navigation_bar_gray" />
+
     <RelativeLayout
         android:id="@+id/bottom_rl"
         android:layout_width="match_parent"
@@ -47,7 +46,6 @@
             android:text="@string/all"
             android:textColor="@color/black_333333"
             android:textSize="@dimen/sp_14" />
-
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -75,7 +73,6 @@
                 android:textSize="@dimen/sp_18"
                 android:textStyle="bold"
                 tools:text="$1000.00" />
-
 
         </LinearLayout>
 
@@ -105,9 +102,7 @@
                 android:textColor="@color/white"
                 android:textSize="@dimen/sp_14" />
 
-
         </ViewSwitcher>
-
 
     </RelativeLayout>
 

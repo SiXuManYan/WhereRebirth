@@ -15,8 +15,8 @@ import com.jiechengsheng.city.utils.GlideUtil
  * Created by Wangsw  2022/1/25 14:39.
  *
  */
-class CollectionShopAdapter:BaseQuickAdapter<MallShopCollection,BaseViewHolder>(R.layout.item_collection_mall_shop) ,LoadMoreModule{
-
+class CollectionShopAdapter : BaseQuickAdapter<MallShopCollection, BaseViewHolder>(R.layout.item_collection_mall_shop),
+    LoadMoreModule {
     override fun convert(holder: BaseViewHolder, item: MallShopCollection) {
         holder.setText(R.id.good_name_tv, item.title)
 

@@ -16,14 +16,15 @@ import com.jiechengsheng.city.base.mvp.FixedHeightBottomSheetDialog
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.view.MyLayoutManager
-import com.jiechengsheng.city.widget.NumberView2
+import com.jiechengsheng.city.widget.NumberView2
+
 import com.jiechengsheng.city.databinding.FragmentMallSkuBinding
+
 /**
  * Created by Wangsw  2021/12/13 14:45.
  *
  */
 class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallSkuView, TargetGoodItemClickCallBack {
-
     private var _binding: FragmentMallSkuBinding? = null
     private val binding get() = _binding!!
 
@@ -32,7 +33,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
 
     lateinit var data: SkuDataSource
 
-
     private lateinit var mAdapter: SkuFirstAdapter
 
     private var value = ArrayList<MallAttributeValue>()
@@ -40,7 +40,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
     var goodNumber = 1
 
     override fun getLayoutId() = R.layout.fragment_mall_sku
-
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
         FixedHeightBottomSheetDialog(requireContext(), theme, ScreenUtils.getScreenHeight() * 8 / 10)
@@ -54,7 +53,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
     }
 
     private fun initOther() {
-
         // 原价
         val minPrice = data.min_price
         val originalCost = data.original_cost
@@ -96,13 +94,9 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
                 override fun onNumberChange(goodNum: Int, isAdd: Boolean) {
                     goodNumber = goodNum
                 }
-
             }
         }
         binding.stockTv.text = StringUtils.getString(R.string.stock_format, data.stock)
-
-
-
     }
 
     private fun initSkuLayout() {
@@ -114,8 +108,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
             layoutManager = MyLayoutManager()
             isNestedScrollingEnabled = true
         }
-
-
     }
 
     override fun initData() {
@@ -132,8 +124,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun bindListener() {
         binding.backIv.setOnClickListener {
@@ -157,7 +147,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
                     ToastUtils.showShort(getString(R.string.please_selected) + it.key)
                     return@setOnClickListener
                 }
-
             }
             if (binding.numberView.goodNum == 0) {
                 ToastUtils.showShort(getString(R.string.inventory_shortage_select))
@@ -170,7 +159,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onAttrItemClick() {
-
         // 用户选中属性
         val allSelected: ArrayList<MallAttributeValue> = presenter.getAllSelectedValue(mAdapter)
 
@@ -204,12 +192,9 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
 //                    }
 
                     item.nativeIsSelected = 2
-
                 }
-
             }
         }
-
 
         // 只选中1项目, 同组设置为可选
         if (allSelected.size == 1) {
@@ -222,7 +207,6 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
                         0 -> it.nativeIsSelected = 0
                         1 -> it.nativeIsSelected = 1
                         2 -> {
-
                             if (defaultResultValue.contains(it.name)) {
                                 // 结果集中包含选项，可选
                                 it.nativeIsSelected = 0
@@ -241,7 +225,12 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
         if (matchSpecsList.size == 1) {
             val mallSpecs = matchSpecsList[0]
             result = mallSpecs
-            BusinessUtils.setNowPriceAndOldPrice(mallSpecs.price, mallSpecs.original_cost, binding.priceTv, binding.originalPriceTv)
+            BusinessUtils.setNowPriceAndOldPrice(
+                mallSpecs.price,
+                mallSpecs.original_cost,
+                binding.priceTv,
+                binding.originalPriceTv
+            )
             val stock = mallSpecs.stock
 
             binding.stockTv.text = StringUtils.getString(R.string.stock_format, stock)
@@ -257,19 +246,20 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
                 add_iv.setImageResource(R.mipmap.ic_add_blue)
             }
         }
-
     }
 
     override fun onAttrItemClick2(secondDataItem: MallAttributeValue?) {
         val resultSkuList: ArrayList<MallSpecs> = initDefault(secondDataItem)
 
-
-
-
         if (resultSkuList.size == 1) {
             val mallSpecs = resultSkuList[0]
             result = mallSpecs
-            BusinessUtils.setNowPriceAndOldPrice(mallSpecs.price, mallSpecs.original_cost, binding.priceTv, binding.originalPriceTv)
+            BusinessUtils.setNowPriceAndOldPrice(
+                mallSpecs.price,
+                mallSpecs.original_cost,
+                binding.priceTv,
+                binding.originalPriceTv
+            )
 
             val stock = mallSpecs.stock
 
@@ -286,11 +276,9 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
                 add_iv.setImageResource(R.mipmap.ic_add_blue)
             }
         }
-
     }
 
     private fun initDefault(currentItem: MallAttributeValue?): ArrayList<MallSpecs> {
-
         // 用户选中属性
         val allSelectedItem: ArrayList<MallAttributeValue> = presenter.getAllSelectedItem2(mAdapter)
 
@@ -301,5 +289,4 @@ class MallSkuFragment : BaseBottomSheetDialogFragment<MallSkuPresenter>(), MallS
         presenter.changeViewStatus(mAdapter, resultSkuList, currentItem, allSelectedItem)
         return resultSkuList
     }
-
 }

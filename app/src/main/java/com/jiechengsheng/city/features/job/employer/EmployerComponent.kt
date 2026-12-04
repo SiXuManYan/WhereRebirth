@@ -11,31 +11,25 @@ import com.jiechengsheng.city.api.response.job.EmployerRequest
  * Created by Wangsw  2022/10/25 13:55.
  *
  */
-interface  EmployerView :BaseMvpView {
+interface EmployerView : BaseMvpView {
     fun applySuccess()
     fun showEmployerEmail(email: String)
 }
 
-
-class  EmployerPresenter (private var view: EmployerView):BaseMvpPresenter(view){
-
+class EmployerPresenter(private var view: EmployerView) : BaseMvpPresenter(view) {
     fun applyEmployer(request: EmployerRequest) {
-
-        requestApi(mRetrofit.employerApply(request),object : BaseMvpObserver <JsonElement>(view){
+        requestApi(mRetrofit.employerApply(request), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.applySuccess()
             }
-
         })
     }
-   fun getEmployerEmail() {
 
-        requestApi(mRetrofit.employersEmail,object : BaseMvpObserver <EmployerEmail>(view){
+    fun getEmployerEmail() {
+        requestApi(mRetrofit.employersEmail, object : BaseMvpObserver<EmployerEmail>(view) {
             override fun onSuccess(response: EmployerEmail) {
                 view.showEmployerEmail(response.email)
             }
-
         })
     }
-
 }

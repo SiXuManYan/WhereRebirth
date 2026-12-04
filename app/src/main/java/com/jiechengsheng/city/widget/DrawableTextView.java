@@ -26,7 +26,6 @@ import androidx.appcompat.widget.AppCompatTextView;
  */
 
 public class DrawableTextView extends AppCompatTextView {
-
     private Drawable[] drawables;
     private final StateListDrawable mRightListDrawable;
     private final int mRightListDrawableWidth;
@@ -40,10 +39,10 @@ public class DrawableTextView extends AppCompatTextView {
     public static final int BOTTOM = 3;
 
     @IntDef({
-            LEFT,
-            TOP,
-            RIGHT,
-            BOTTOM
+        LEFT,
+        TOP,
+        RIGHT,
+        BOTTOM
     })
     @Retention(RetentionPolicy.SOURCE)
     public @interface DrawGravity {
@@ -95,8 +94,8 @@ public class DrawableTextView extends AppCompatTextView {
 
     public void setDrawables(Drawable[] drawables, int[] widths, int[] heights) {
         if (drawables != null && drawables.length >= 4
-                && widths != null && widths.length >= 4
-                && heights != null && heights.length >= 4) {
+            && widths != null && widths.length >= 4
+            && heights != null && heights.length >= 4) {
             this.drawables = drawables;
             this.widths = widths;
             this.heights = heights;
@@ -121,24 +120,23 @@ public class DrawableTextView extends AppCompatTextView {
             int left = (int) (centerX - drawablePadding - halfTextWidth - widths[0]);
             int top = (int) (centerY - heights[0] / 2);
             drawables[0].setBounds(
-                    left,
-                    top,
-                    left + widths[0],
-                    top + heights[0]);
+                left,
+                top,
+                left + widths[0],
+                top + heights[0]);
             canvas.save();
             drawables[0].draw(canvas);
             canvas.restore();
         }
 
-
         if (drawables[2] != null) {
             int left = (int) (centerX + halfTextWidth + drawablePadding);
             int top = (int) (centerY - heights[2] / 2);
             drawables[2].setBounds(
-                    left,
-                    top,
-                    left + widths[2],
-                    top + heights[2]);
+                left,
+                top,
+                left + widths[2],
+                top + heights[2]);
             canvas.save();
             drawables[2].draw(canvas);
             canvas.restore();
@@ -148,29 +146,27 @@ public class DrawableTextView extends AppCompatTextView {
             int left = (int) (centerX - widths[1] / 2);
             int bottom = (int) (centerY - halfTextHeight - drawablePadding);
             drawables[1].setBounds(
-                    left,
-                    bottom - heights[1],
-                    left + widths[1],
-                    bottom);
+                left,
+                bottom - heights[1],
+                left + widths[1],
+                bottom);
             canvas.save();
             drawables[1].draw(canvas);
             canvas.restore();
         }
 
-
         if (drawables[3] != null) {
             int left = (int) (centerX - widths[3] / 2);
             int top = (int) (centerY + halfTextHeight + drawablePadding);
             drawables[3].setBounds(
-                    left,
-                    top,
-                    left + widths[3],
-                    top + heights[3]);
+                left,
+                top,
+                left + widths[3],
+                top + heights[3]);
             canvas.save();
             drawables[3].draw(canvas);
             canvas.restore();
         }
-
 
         if (mRightListDrawable != null) {
             int left = (int) (centerX + halfTextWidth + drawablePadding);
@@ -178,10 +174,10 @@ public class DrawableTextView extends AppCompatTextView {
             mRightListDrawable.selectDrawable(isSelected() ? 0 : 1);
             BitmapDrawable drawable = (BitmapDrawable) mRightListDrawable.getCurrent();
             drawable.setBounds(
-                    left,
-                    top,
-                    left + mRightListDrawableWidth,
-                    top + mRightListDrawableHeight);
+                left,
+                top,
+                left + mRightListDrawableWidth,
+                top + mRightListDrawableHeight);
             canvas.save();
             Log.e("DrawableTextView", "----onDraw---" + isSelected());
             drawable.draw(canvas);
@@ -190,7 +186,6 @@ public class DrawableTextView extends AppCompatTextView {
     }
 
     private void translateText(Canvas canvas, int drawablePadding) {
-
         int translateWidth = 0;
         if (drawables[0] != null && drawables[2] != null) {
             translateWidth = (widths[0] - widths[2]) / 2;
@@ -213,8 +208,6 @@ public class DrawableTextView extends AppCompatTextView {
             translateWidth = -(mRightListDrawableWidth + drawablePadding) / 2;
         }
 
-
         canvas.translate(translateWidth, translateHeight);
     }
-
 }

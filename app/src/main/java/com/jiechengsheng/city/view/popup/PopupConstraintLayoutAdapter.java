@@ -35,5 +35,4 @@ public abstract class PopupConstraintLayoutAdapter {
     public boolean enableAnim() {
         return true;
     }
-
 }

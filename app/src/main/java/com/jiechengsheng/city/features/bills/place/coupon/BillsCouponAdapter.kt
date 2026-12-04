@@ -18,13 +18,10 @@ import com.jiechengsheng.city.utils.BusinessUtils
  * 提交订单优惠券
  */
 class BillsCouponAdapter : BaseQuickAdapter<BillsCoupon, BaseViewHolder>(R.layout.item_coupon_order_select_bills) {
-
     /** 1 可用优惠券 2不可用 */
     var listType = 1
 
-
     override fun convert(holder: BaseViewHolder, item: BillsCoupon) {
-
         val container = holder.getView<ViewGroup>(R.id.container_view)
         val layoutParams = container.layoutParams as RecyclerView.LayoutParams
         layoutParams.apply {
@@ -38,7 +35,6 @@ class BillsCouponAdapter : BaseQuickAdapter<BillsCoupon, BaseViewHolder>(R.layou
         val name_tv = holder.getView<TextView>(R.id.name_tv)
         val time_tv = holder.getView<TextView>(R.id.time_tv)
         val checked_ck = holder.getView<ImageView>(R.id.checked_ck)
-
 
         val price_tv = holder.getView<TextView>(R.id.price_tv)
         val threshold_tv = holder.getView<TextView>(R.id.threshold_tv)
@@ -56,16 +52,10 @@ class BillsCouponAdapter : BaseQuickAdapter<BillsCoupon, BaseViewHolder>(R.layou
             } else {
                 checked_ck.setImageResource(R.mipmap.ic_un_checked)
             }
-
         } else {
             checked_ck.visibility = View.GONE
         }
 
         threshold_tv.text = item.doorsill
-
-
-
     }
-
-
 }

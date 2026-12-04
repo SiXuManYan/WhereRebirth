@@ -6,13 +6,11 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:middleTitle="@string/mine_collection_title" />
-
 
     <com.flyco.tablayout.SlidingTabLayout
         android:id="@+id/tabs"
@@ -29,12 +27,10 @@
         app:tl_underline_color="@color/grey_F5F5F5"
         app:tl_underline_height="1px" />
 
-
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/white" />
-
 
 </LinearLayout>

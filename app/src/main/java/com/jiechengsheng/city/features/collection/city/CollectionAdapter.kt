@@ -21,7 +21,6 @@ import com.jiechengsheng.city.widget.ratingstar.RatingStarView
  * 我的收藏
  */
 class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder>(), LoadMoreModule {
-
     init {
         addItemType(MyCollection.TYPE_HOTEL, R.layout.item_collection_hotel)
         addItemType(MyCollection.TYPE_TRAVEL, R.layout.item_collection_travel_general_restaurant_store)
@@ -31,9 +30,7 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
         addItemType(MyCollection.TYPE_NEWS, R.layout.item_collection_news)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: MyCollection) {
-
         val container = holder.getView<ViewGroup>(R.id.container_view)
         val layoutParams = container.layoutParams as RecyclerView.LayoutParams
         layoutParams.apply {
@@ -49,12 +46,14 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
             MyCollection.TYPE_HOTEL -> {
                 bindHotel(holder, item)
             }
+
             MyCollection.TYPE_TRAVEL,
             MyCollection.TYPE_GENERAL,
             MyCollection.TYPE_RESTAURANT,
             MyCollection.TYPE_STORE -> {
                 bindCommon(holder, item)
             }
+
             MyCollection.TYPE_NEWS -> {
                 bindNews(holder, item)
             }
@@ -66,7 +65,6 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
 
     /** 新闻收藏 */
     private fun bindNews(holder: BaseViewHolder, item: MyCollection) {
-
         val news = item.news ?: return
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val video_ll = holder.getView<LinearLayout>(R.id.video_container_ll)
@@ -81,17 +79,14 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
 
         if (news.content_type == 2) {
             video_ll.visibility = View.VISIBLE
-            holder.setText(R.id.video_duration_tv , news.video_time)
+            holder.setText(R.id.video_duration_tv, news.video_time)
         } else {
             video_ll.visibility = View.GONE
         }
-
-
     }
 
     /** 酒店收藏 */
     private fun bindHotel(holder: BaseViewHolder, item: MyCollection) {
-
         val hotel = item.hotel ?: return
 
         // 图片
@@ -114,19 +109,15 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
 
         // 距离 地点
         holder.setText(R.id.location_tv, hotel.address.replace("\n", ""))
-
     }
-
 
     /** 旅游、综合服务、餐厅、商城收藏 */
     private fun bindCommon(holder: BaseViewHolder, item: MyCollection) {
-
         val imageIv = holder.getView<ImageView>(R.id.image_iv)
         val titleTv = holder.getView<TextView>(R.id.title_tv)
         val locationTv = holder.getView<TextView>(R.id.location_tv)
 
         when (holder.itemViewType) {
-
             MyCollection.TYPE_TRAVEL -> {
                 item.travel?.let {
                     loadImage(it.images, imageIv)
@@ -134,6 +125,7 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
                     locationTv.text = it.address.replace("\n", "")
                 }
             }
+
             MyCollection.TYPE_GENERAL -> {
                 item.general?.let {
                     loadImage(it.images, imageIv)
@@ -141,6 +133,7 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
                     locationTv.text = it.address.replace("\n", "")
                 }
             }
+
             MyCollection.TYPE_RESTAURANT -> {
                 item.restaurant?.let {
                     loadImage(it.images, imageIv)
@@ -148,6 +141,7 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
                     locationTv.text = it.address.replace("\n", "")
                 }
             }
+
             MyCollection.TYPE_STORE -> {
                 item.estore?.let {
                     loadImage(it.images, imageIv)
@@ -155,12 +149,8 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
                     locationTv.text = it.address.replace("\n", "")
                 }
             }
-
         }
-
-
     }
-
 
     /**
      * 图片
@@ -172,8 +162,5 @@ class CollectionAdapter : BaseMultiItemQuickAdapter<MyCollection, BaseViewHolder
                 return@forEach
             }
         }
-
     }
-
-
 }

@@ -118,7 +118,7 @@
         app:layout_constraintTop_toBottomOf="@id/jcsTitle"
         android:layout_marginTop="@dimen/dp_136"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/verifyTitle"
@@ -129,7 +129,7 @@
         app:layout_constraintTop_toBottomOf="@id/verifyIcon"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="@dimen/dp_45"/>
+        android:layout_marginTop="@dimen/dp_45" />
 
     <TextView
         android:id="@+id/verifyDesc"
@@ -141,7 +141,7 @@
         app:layout_constraintTop_toBottomOf="@id/verifyTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="@dimen/dp_30"/>
+        android:layout_marginTop="@dimen/dp_30" />
 
     <Button
         android:id="@+id/commitTv"
@@ -156,6 +156,6 @@
         android:textColor="@color/white"
         android:textSize="@dimen/sp_16"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="@dimen/dp_144"/>
+        android:layout_marginBottom="@dimen/dp_144" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

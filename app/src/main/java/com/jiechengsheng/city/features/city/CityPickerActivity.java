@@ -37,7 +37,6 @@ import java.util.List;
  * 城市选择页面
  */
 public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> implements CityPickerView {
-
     private ListView listview_all_city;
     private SideLetterBar mLetterBar;
     private CityListAdapter mCityAdapter;
@@ -60,7 +59,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
         activity.startActivityForResult(intent, requestCode);
     }
 
-
     @Override
     protected int getLayoutId() {
         return R.layout.cp_activity_city_list;
@@ -81,7 +79,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
     @Override
     protected void initView() {
         hindCurrentLocation = getIntent().getBooleanExtra(Constant.PARAM_HIDE_CURRENT_LOCATION, false);
-
 
         location_tv = findViewById(R.id.location_tv);
         get_location_tv = findViewById(R.id.get_location_tv);
@@ -106,19 +103,16 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
         }
 
         PermissionUtils.permissionAny(this, granted -> {
-                    if (granted) {
-                        getCurrentCity();
-                    }
-                },
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                if (granted) {
+                    getCurrentCity();
+                }
+            },
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
         );
-
     }
 
     private void getCurrentCity() {
-
-
         LocationUtil.getInstance().setAddressCallback(new LocationUtil.AddressCallback() {
             @Override
             public void onGetAddress(Address address) {
@@ -137,7 +131,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
                 currentLng = lng;
             }
         });
-
     }
 
     public void getCityData() {
@@ -154,7 +147,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
                 int listSize = lists.size();
 
                 for (int i = 0; i < listSize; i++) {
-
                     CityPickerResponse.CityChild child = lists.get(i);
 
                     String name = child.name.replace("　", "");
@@ -165,7 +157,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
                     city.lng = child.lng;
                     city.pinyin = PinyinUtils.getPinYin(name);
                     cityResponses.add(city);
-
                 }
                 //set转换list
                 ArrayList<CityResponse> cities = new ArrayList<>(cityResponses);
@@ -184,7 +175,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
     }
 
     private void selectCity(String name, String id, double lat, double lng) {
-
         // old
         SPUtil.getInstance().saveString(SPKey.SELECT_AREA_ID, id);
 
@@ -198,7 +188,6 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
         intent.putExtra(Constant.PARAM_SELECT_AREA_NAME, name);
         intent.putExtra(Constant.PARAM_SELECT_AREA_ID, id);
         setResult(RESULT_OK, intent);
-
 
         finish();
     }
@@ -214,6 +203,4 @@ public class CityPickerActivity extends BaseMvpActivity<CityPickerPresenter> imp
             }
         });
     }
-
-
 }

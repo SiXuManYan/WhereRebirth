@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.OrientationHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SnapHelper;
 
-
 /**
  * Created by Wangsw  2021/6/2 15:19.
  */
@@ -25,7 +24,6 @@ public class GridPagerSnapHelper extends SnapHelper {
     private int rowCount = 1;
     private int columCount = 1;
 
-
     /**
      * @param row    行
      * @param column 列
@@ -33,7 +31,6 @@ public class GridPagerSnapHelper extends SnapHelper {
     public GridPagerSnapHelper(int row, int column) {
         this.rowCount = row;
         this.columCount = column;
-
     }
 
     @Override
@@ -91,7 +88,6 @@ public class GridPagerSnapHelper extends SnapHelper {
                 if (centerPosition == -1) {
                     return -1;
                 } else {
-
                     //　计算当前页面索引
                     int pagerIndex = centerPosition / (rowCount * columCount);
                     // 是否滑向下一页
@@ -134,7 +130,6 @@ public class GridPagerSnapHelper extends SnapHelper {
                 if (time > 0) {
                     action.update(dx, dy, time, this.mDecelerateInterpolator);
                 }
-
             }
 
             protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {

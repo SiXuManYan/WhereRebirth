@@ -11,17 +11,17 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.api.response.job.Report
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityReportBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/10/27 17:38.
  * 职位举报
  */
 class ReportActivity : BaseMvpActivity<ReportPresenter>(), ReportView {
-
     private lateinit var binding: ActivityReportBinding
-
 
     private var jobId = 0
     private var reportTitleId = 0
@@ -58,8 +58,6 @@ class ReportActivity : BaseMvpActivity<ReportPresenter>(), ReportView {
             layoutManager = LinearLayoutManager(this@ReportActivity, LinearLayoutManager.VERTICAL, false)
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary), 1, SizeUtils.dp2px(15f), 0))
         }
-
-
     }
 
     override fun initData() {
@@ -76,15 +74,12 @@ class ReportActivity : BaseMvpActivity<ReportPresenter>(), ReportView {
         }
     }
 
-
     override fun submitSuccess() {
         ToastUtils.showShort(R.string.submit_success)
         finish()
     }
 
-
     override fun bindReason(response: ArrayList<Report>) {
         mAdapter.setNewInstance(response)
     }
-
 }

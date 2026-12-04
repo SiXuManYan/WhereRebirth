@@ -7,7 +7,6 @@ import java.io.Serializable
  * 支付渠道
  */
 class PayChannel : Serializable {
-
     /**
      * 银行卡id
      */
@@ -19,13 +18,10 @@ class PayChannel : Serializable {
      */
     var card_account = ""
 
-
     /**
      * 收款账户
      */
     var card_number = ""
 
-
     var nativeSelected = false
-
 }

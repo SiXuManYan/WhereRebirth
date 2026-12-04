@@ -14,7 +14,8 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.merchant.form.SettledFormFragment
 import com.jiechengsheng.city.features.merchant.record.MerchantRecordActivity
 import com.jiechengsheng.city.features.merchant.recult.SettledResultFragment
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMerchantSettledHomeBinding
 import android.view.ViewGroup
 
@@ -23,17 +24,14 @@ import android.view.ViewGroup
  * 商家入住
  */
 class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), MerchantSettledView {
-
     private lateinit var binding: ActivityMerchantSettledHomeBinding
 
     private val pagerVp: com.jiechengsheng.city.widget.NoScrollViewPager
         get() = findViewById(R.id.pager_vp)
 
-
     override fun isStatusDark() = true
 
-     override fun getLayoutId() = R.layout.activity_merchant_settled_home
-
+    override fun getLayoutId() = R.layout.activity_merchant_settled_home
 
     override fun initView() {
         binding = ActivityMerchantSettledHomeBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -42,7 +40,6 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
             offscreenPageLimit = 3
             adapter = InnerPagerAdapter(supportFragmentManager, 0)
         }
-
     }
 
     override fun initData() {
@@ -58,18 +55,19 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
             override fun onPageScrollStateChanged(state: Int) = Unit
 
             override fun onPageSelected(position: Int) {
-
                 when (position) {
                     0 -> {
                         binding.typeFormTv.isChecked = true
                         binding.typePeriodTv.isChecked = true
                         binding.typeResultTv.isChecked = false
                     }
+
                     1 -> {
                         binding.typeFormTv.isChecked = true
                         binding.typePeriodTv.isChecked = true
                         binding.typeResultTv.isChecked = false
                     }
+
                     2 -> {
                         binding.typeFormTv.isChecked = true
                         binding.typePeriodTv.isChecked = true
@@ -85,7 +83,6 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
                 }
                 val child = binding.descLl.getChildAt(position) as AppCompatCheckedTextView
                 child.isChecked = true
-
             }
         })
 
@@ -108,17 +105,16 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
                 EventBus.getDefault().post(BaseEvent(EventCode.EVENT_MERCHANT_CHANGE_TYPE, 1))
                 binding.pagerVp.currentItem = 1
             }
+
             EventCode.EVENT_MERCHANT_RECOMMIT -> {
                 binding.pagerVp.currentItem = 0
             }
 
             EventCode.EVENT_MERCHANT_COMMIT_NEW -> {
                 binding.pagerVp.currentItem = 0
-
-
             }
-            else -> {
 
+            else -> {
             }
         }
     }
@@ -136,15 +132,14 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
                 EventBus.getDefault().post(BaseEvent(EventCode.EVENT_MERCHANT_CHANGE_TYPE, response))
                 binding.pagerVp.currentItem = 1
             }
+
             2 -> {
                 binding.pagerVp.currentItem = 2
             }
         }
     }
 
-
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = ""
 
         override fun getItem(position: Int): Fragment {
@@ -153,6 +148,7 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
                 1 -> SettledResultFragment().apply {
                     type = 1
                 }
+
                 else -> SettledResultFragment().apply {
                     type = 2
                 }
@@ -161,6 +157,4 @@ class MerchantSettledActivity : BaseMvpActivity<MerchantSettledPresenter>(), Mer
 
         override fun getCount(): Int = 3
     }
-
-
 }

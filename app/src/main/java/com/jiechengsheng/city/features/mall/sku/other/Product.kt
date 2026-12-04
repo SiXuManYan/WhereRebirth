@@ -7,7 +7,6 @@ import java.math.BigDecimal
  * Created by liufei on 2017/11/30.
  */
 class Product {
-
     var id = 0
     var title = ""
     var main_image = ""
@@ -17,5 +16,4 @@ class Product {
     var sold = 0
     var stock = 0
     var skus = ArrayList<Sku>()
-
 }

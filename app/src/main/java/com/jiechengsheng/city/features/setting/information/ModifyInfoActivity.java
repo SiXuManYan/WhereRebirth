@@ -26,14 +26,11 @@ import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-
 /**
  * Created by Wangsw  2021/2/4 12:00.
  * 修改个人信息
  */
 public class ModifyInfoActivity extends BaseMvpActivity<ModifyInfoPresenter> implements ModifyInfoView {
-
-
     private AppCompatEditText nickname_aet;
     private CircleImageView avatar_riv;
     private String mName;
@@ -50,7 +47,6 @@ public class ModifyInfoActivity extends BaseMvpActivity<ModifyInfoPresenter> imp
         nickname_aet = findViewById(R.id.nickname_aet);
         avatar_riv = findViewById(R.id.avatar_riv);
     }
-
 
     @Override
     protected boolean isStatusDark() {
@@ -69,7 +65,6 @@ public class ModifyInfoActivity extends BaseMvpActivity<ModifyInfoPresenter> imp
         if (!TextUtils.isEmpty(avatar)) {
             GlideUtil.load(this, avatar, avatar_riv);
         }
-
     }
 
     @Override
@@ -87,7 +82,6 @@ public class ModifyInfoActivity extends BaseMvpActivity<ModifyInfoPresenter> imp
             return;
         }
         presenter.modifyInfo(mLink, mName);
-
     }
 
     private void onAvatarLayoutClick(View view) {

@@ -5,8 +5,5 @@ package com.jiechengsheng.city.api.request
  *
  */
 class HotelCollectionRequest {
-
     var hotel_id = 0
-
-
 }

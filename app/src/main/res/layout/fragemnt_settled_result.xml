@@ -9,7 +9,6 @@
     android:paddingStart="@dimen/dp_15"
     android:paddingEnd="@dimen/dp_15">
 
-
     <ImageView
         android:id="@+id/type_image_iv"
         android:layout_marginTop="@dimen/dp_90"
@@ -18,7 +17,6 @@
         android:layout_gravity="center_horizontal"
         android:scaleType="centerInside"
         android:src="@mipmap/ic_auditing" />
-
 
     <TextView
         android:id="@+id/type_text_tv"
@@ -42,7 +40,6 @@
         android:textSize="@dimen/sp_14"
         tools:text="@string/merchant_verify_ing_desc" />
 
-
     <TextView
         android:id="@+id/recommit_tv"
         android:layout_width="match_parent"
@@ -56,6 +53,5 @@
         android:textSize="@dimen/sp_16"
         android:visibility="gone"
         tools:visibility="visible" />
-
 
 </LinearLayout>

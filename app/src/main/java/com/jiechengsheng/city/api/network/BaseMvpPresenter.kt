@@ -12,9 +12,6 @@ import io.reactivex.functions.Consumer
  * Created by Wangsw  2021/1/26 11:31.
  */
 open class BaseMvpPresenter(private var mBaseMvpView: BaseMvpView?) : BaseModel() {
-
-
-
     protected fun <T> requestApi(observable: Observable<JcsResponse<T>>, observer: BaseMvpObserver<T>) {
         dealResponse(observable, observer)
     }
@@ -31,16 +28,13 @@ open class BaseMvpPresenter(private var mBaseMvpView: BaseMvpView?) : BaseModel(
      * 添加RxBus 订阅
      */
     fun <T> addRxBusSubscribe(eventType: Class<T>, consumer: Consumer<T>) {
-
         val compositeDisposable = mObserver.compositeDisposable
 
         compositeDisposable?.add(
-                RxBus.toFlowable(eventType).observeOn(AndroidSchedulers.mainThread())
-                        .subscribe(consumer, Consumer {
-                            LogUtils.d(it)
-                        })
+            RxBus.toFlowable(eventType).observeOn(AndroidSchedulers.mainThread())
+                .subscribe(consumer, Consumer {
+                    LogUtils.d(it)
+                })
         )
     }
-
-
 }

@@ -7,9 +7,6 @@ import java.io.Serializable
  * Created by Wangsw  2021/4/7 11:42.
  */
 class Products : Serializable, MultiItemEntity {
-
-
-
     /** 0普通列表 ，1 美食提交订单 */
     var contentType = ShoppingCartResponse.CONTENT_TYPE_COMMON
 

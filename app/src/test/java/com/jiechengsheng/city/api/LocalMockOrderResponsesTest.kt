@@ -17,7 +17,6 @@ import java.math.BigDecimal
 
 /** 使用真实演示资产核对订单筛选、列表关联以及各 response bean 的图片字段类型。 */
 class LocalMockOrderResponsesTest {
-
     /** 各标签应显示不同集合，计数与当前资产一致；分页由通用响应层处理。 */
     @Test
     fun orderTabsMatchFilteredSnapshots() {
@@ -29,7 +28,11 @@ class LocalMockOrderResponsesTest {
             assertEquals("Tab $type", expected.getValue(type), tab["count"].asInt)
             if (type != 6) {
                 val list = response(key = "getOrderList", path = "commonapi/v2/orders?type=$type&page=1")
-                assertEquals("List $type", tab["count"].asInt, list.getAsJsonObject("data").getAsJsonArray("data").size())
+                assertEquals(
+                    "List $type",
+                    tab["count"].asInt,
+                    list.getAsJsonObject("data").getAsJsonArray("data").size()
+                )
             }
         }
     }
@@ -106,9 +109,13 @@ class LocalMockOrderResponsesTest {
             value.asJsonObject.addProperty("id", 42)
         }
         val request = Request.Builder().url("https://local.invalid/restaurantapi/v2/take_out/orders/42").build()
-        LocalMockOrderResponses.transform(key = "getTakeawayOrderDetail", request = request, root = root, readFixture = {
-            if (it == "getOrderList") list.toString() else readFixture(key = it)
-        })
+        LocalMockOrderResponses.transform(
+            key = "getTakeawayOrderDetail",
+            request = request,
+            root = root,
+            readFixture = {
+                if (it == "getOrderList") list.toString() else readFixture(key = it)
+            })
         val takeaway = Gson().fromJson(root["data"], TakeawayOrderDetail::class.java)
         assertEquals(42, takeaway.order_data.id)
         assertEquals(8, takeaway.order_data.status)

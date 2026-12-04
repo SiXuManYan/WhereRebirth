@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <CheckedTextView
         android:id="@+id/select_all_tv"
         android:layout_width="match_parent"
@@ -21,9 +20,6 @@
         android:textSize="@dimen/sp_14"
         tools:text="糖糖" />
 
-
-
-
     <LinearLayout
         android:id="@+id/child_container_ll"
         android:layout_width="match_parent"
@@ -32,9 +28,9 @@
         android:orientation="vertical">
 
         <include layout="@layout/item_shopping_cart_child_for_store" />
+
         <include layout="@layout/item_shopping_cart_child_for_store" />
 
     </LinearLayout>
-
 
 </LinearLayout>

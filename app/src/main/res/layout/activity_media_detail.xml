@@ -6,12 +6,10 @@
     android:background="@color/black_000000"
     android:orientation="vertical">
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/media_rv"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
-
 
     <com.jiechengsheng.city.widget.pager.IndicatorView2
         android:id="@+id/point_view"
@@ -32,7 +30,6 @@
         tools:text="0/0"
         tools:visibility="visible" />
 
-
     <ImageView
         android:id="@+id/back_iv"
         android:layout_width="@dimen/dp_48"
@@ -40,6 +37,5 @@
         android:layout_gravity="top"
         android:scaleType="centerInside"
         android:src="@mipmap/ic_close_preview" />
-
 
 </FrameLayout>

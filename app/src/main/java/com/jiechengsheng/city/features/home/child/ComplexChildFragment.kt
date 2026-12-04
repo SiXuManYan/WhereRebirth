@@ -24,24 +24,23 @@ import com.jiechengsheng.city.features.travel.detail.TravelDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentHomeChildBinding
+
 /**
  * Created by Wangsw  2022/6/21 14:25.
  * 首页综合推荐
  */
 class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildView, OnChildCategoryClick {
-
     private var _binding: FragmentHomeChildBinding? = null
     private val binding get() = _binding!!
-
 
     /** 轮播图 */
     var banner = ArrayList<BannerResponse>()
 
     /** 子分类 */
     var category = ArrayList<MallCategory>()
-
 
     private lateinit var mHeader: HomeChildHeader
 
@@ -56,7 +55,6 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
     private lateinit var mAdapter: HomeRecommendAdapter
 
     companion object {
-
         fun newInstance(banner: ArrayList<BannerResponse>, category: ArrayList<MallCategory>): ComplexChildFragment {
             val fragment = ComplexChildFragment()
             fragment.banner.addAll(banner)
@@ -65,7 +63,6 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         }
     }
 
-
     override fun getLayoutId() = R.layout.fragment_home_child
 
     override fun initView(view: View) {
@@ -73,7 +70,6 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         initContent()
         initHeader()
     }
-
 
     private fun initContent() {
         emptyView = EmptyView(context).apply {
@@ -93,8 +89,11 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         binding.homeChildRv.apply {
             adapter = mAdapter
             addItemDecoration(
-                DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(16f),
-                    SizeUtils.dp2px(8f), SizeUtils.dp2px(8f)))
+                DividerDecoration(
+                    Color.TRANSPARENT, SizeUtils.dp2px(16f),
+                    SizeUtils.dp2px(8f), SizeUtils.dp2px(8f)
+                )
+            )
             layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL)
         }
 
@@ -115,25 +114,26 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
                         dialog.initCalendar()
                         HotelDetailActivity2.navigation(requireContext(), data.id, dialog.startBean, dialog.endBean)
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_2_SERVICE -> {
                         startActivity(MechanismActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_ID, data.id)
                         })
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_3_FOOD -> {
                         startActivity(RestaurantDetailActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_ID, data.id)
                         })
                     }
+
                     HomeRecommendResponse.MODULE_TYPE_4_TRAVEL -> {
                         TravelDetailActivity.navigation(requireContext(), data.id)
                     }
                 }
-
             }
         }
     }
-
 
     private fun initHeader() {
         mHeader = HomeChildHeader(this@ComplexChildFragment.requireActivity())
@@ -146,7 +146,6 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
     override fun initData() {
         presenter = HomeChildPresenter(this)
         getData()
-
     }
 
     override fun onDestroyView() {
@@ -154,16 +153,10 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         _binding = null
     }
 
-    
-
-
-
     private fun getData() = presenter.getComplexRecommend(page, categoryId)
 
     override fun bindListener() {
-
     }
-
 
     override fun bindComplexRecommend(data: MutableList<HomeRecommendResponse>, lastPage: Boolean) {
         // The API can return items whose module_type is missing/unknown (0).
@@ -194,16 +187,13 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
                 loadMoreModule.loadMoreComplete()
             }
         }
-
     }
-
 
     override fun onChildCategoryClick(category: MallCategory) {
         page = Constant.DEFAULT_FIRST_PAGE
         categoryId = category.id
         getData()
     }
-
 
     override fun onError(errorResponse: ErrorResponse?) {
         val errCode = errorResponse?.getErrCode()
@@ -213,7 +203,6 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         }
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         val code = baseEvent.code
@@ -221,14 +210,12 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
             EventCode.EVENT_REFRESH_HOME_NEARBY -> {
                 getData()
             }
+
             EventCode.EVENT_SCROLL_TO_TOP -> {
                 binding.homeChildRv.scrollToPosition(0)
             }
+
             else -> {}
         }
-
-
-
     }
-
 }

@@ -28,11 +28,9 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:src="@mipmap/ic_setting_right"
-            android:layout_height="wrap_content"/>
-
+            android:layout_height="wrap_content" />
 
     </RelativeLayout>
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/child_category_rv"
@@ -41,7 +39,6 @@
         android:layout_width="match_parent"
         tools:itemCount="2"
         tools:listitem="@layout/item_mall_shop_category_child"
-        android:layout_height="wrap_content"/>
-
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

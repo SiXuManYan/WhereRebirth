@@ -14,5 +14,3 @@
     android:textSize="0sp"
     android:visibility="gone"
     tools:text="信息标题" />
-
-

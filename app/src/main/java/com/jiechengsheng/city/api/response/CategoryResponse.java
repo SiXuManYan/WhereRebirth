@@ -8,7 +8,6 @@ import java.io.Serializable;
 import java.util.List;
 
 public class CategoryResponse extends BaseNode implements Serializable {
-
     /**
      * id : 119
      * name : 居家服务
@@ -99,13 +98,13 @@ public class CategoryResponse extends BaseNode implements Serializable {
     @Override
     public String toString() {
         return "CategoryResponse{" +
-                "id='" + id + '\'' +
-                ", name='" + name + '\'' +
-                ", parentCategory=" + parentCategory +
-                ", has_children=" + has_children +
-                ", type=" + type +
-                ", icon='" + icon + '\'' +
-                ", child_categories=" + child_categories +
-                '}';
+            "id='" + id + '\'' +
+            ", name='" + name + '\'' +
+            ", parentCategory=" + parentCategory +
+            ", has_children=" + has_children +
+            ", type=" + type +
+            ", icon='" + icon + '\'' +
+            ", child_categories=" + child_categories +
+            '}';
     }
 }

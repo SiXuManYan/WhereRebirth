@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.mall.buy
 
-
 import android.app.Activity
 import android.content.Intent
 import android.os.Handler
@@ -22,7 +21,8 @@ import com.jiechengsheng.city.features.mall.buy.coupon.OrderCouponHomeFragment
 import com.jiechengsheng.city.features.payment.counter.PayCounterActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityMallOrderCommitBinding
 
 /**
@@ -30,9 +30,7 @@ import com.jiechengsheng.city.databinding.ActivityMallOrderCommitBinding
  * 鍟嗗煄涓嬪崟
  */
 class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), MallOrderCommitView {
-
     private lateinit var binding: ActivityMallOrderCommitBinding
-
 
     private var totalPrice: BigDecimal = BigDecimal.ZERO
 
@@ -63,7 +61,6 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
     /** 褰撳墠杩涜鏇存敼搴楅摵鍒哥殑 搴楅摵id */
     private var currentHandleShopId = 0
 
-
     private lateinit var mAdapter: MallOrderCommitAdapter
 
     private lateinit var mSelectedCouponDialog: OrderCouponHomeFragment
@@ -91,10 +88,8 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
                 currentHandleShopId = mallCartGroup.shop_id
 
                 if (view.id == R.id.select_shop_coupon_rl) {
-
                     // 閫夋嫨搴楅摵浼樻儬鍒?闇€瑕侀澶栦紶 shop_goods shop_id
                     mSelectedCouponDialog.apply {
-
                         alreadySelectedCouponId = mallCartGroup.nativeShopCouponId
                         goodsJsonStr = null
 
@@ -102,25 +97,19 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
                         shopGoodsJson =
                             this@MallOrderCommitActivity.presenter.getShopGoodsJsonString(
                                 this@MallOrderCommitActivity.data,
-                                mallCartGroup.shop_id)
-
+                                mallCartGroup.shop_id
+                            )
                     }
 
                     mSelectedCouponDialog.show(supportFragmentManager, mSelectedCouponDialog.tag)
-
                 }
-
-
             }
-
         }
         binding.contentRv.apply {
             adapter = mAdapter
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.white), SizeUtils.dp2px(10f), 0, 0))
         }
         mAdapter.setNewInstance(data)
-
-
     }
 
     /** 澶勭悊閫夋嫨鍦板潃 */
@@ -137,28 +126,25 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
             } else {
                 getString(R.string.lady)
             }
-            binding.addressNameTv.text = getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
+            binding.addressNameTv.text =
+                getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
             binding.phoneTv.text = selectData.contact_number
 
             presenter.getDelivery(mAdapter, selectData.city_id)
-
         }
     }
-
 
     override fun initData() {
         presenter = MallOrderCommitPresenter(this)
         handleTotalPrice()
         presenter.getDefaultCoupon(mAdapter, data, isFirstRequest = true)
         mSelectedCouponDialog = OrderCouponHomeFragment()
-
     }
 
     private fun handleTotalPrice() {
-
         // 鏈€缁堟敮浠樹环鏍?
-        totalPrice = presenter.handlePrice(mAdapter, mTotalServiceDeliveryFee, mPlatformCouponTotalMoney, mShopCouponTotalMoney)
-
+        totalPrice =
+            presenter.handlePrice(mAdapter, mTotalServiceDeliveryFee, mPlatformCouponTotalMoney, mShopCouponTotalMoney)
 
         // 鏀粯浠锋牸
         binding.totalPriceTv.text = getString(R.string.price_unit_format, totalPrice.toPlainString())
@@ -187,8 +173,10 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
 
     override fun bindListener() {
         binding.addressLl.setOnClickListener {
-            searchLauncher.launch(Intent(this, AddressActivity::class.java)
-                .putExtra(Constant.PARAM_HANDLE_SELECT, true))
+            searchLauncher.launch(
+                Intent(this, AddressActivity::class.java)
+                    .putExtra(Constant.PARAM_HANDLE_SELECT, true)
+            )
         }
         binding.submitTv.setOnClickListener {
             if (mSelectAddressData == null) {
@@ -214,33 +202,32 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
     }
 
     override fun commitSuccess(response: MallCommitResponse) {
-
-/*        startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
-            putDouble(Constant.PARAM_TOTAL_PRICE, response.total_price.toDouble())
-            putIntegerArrayList(Constant.PARAM_ORDER_IDS, response.orders)
-            putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_MALL)
-        })*/
+        /*        startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
+                    putDouble(Constant.PARAM_TOTAL_PRICE, response.total_price.toDouble())
+                    putIntegerArrayList(Constant.PARAM_ORDER_IDS, response.orders)
+                    putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_MALL)
+                })*/
 
 //        WebPayActivity.navigation(this, Constant.PAY_INFO_MALL, response.orders)
         PayCounterActivity.navigation(this, PayUrlGet.MALL, response.orders, totalPrice.toPlainString())
-
     }
-
 
     override fun bindTotalDelivery(totalServiceDeliveryFee: BigDecimal?) {
         mTotalServiceDeliveryFee = totalServiceDeliveryFee
         handleTotalPrice()
-
     }
 
-    override fun bindDefaultCoupon(platformCouponId: Int, platformCouponTotalMoney: BigDecimal, shopCouponTotalMoney: BigDecimal) {
+    override fun bindDefaultCoupon(
+        platformCouponId: Int,
+        platformCouponTotalMoney: BigDecimal,
+        shopCouponTotalMoney: BigDecimal
+    ) {
         currentPlatformCouponId = platformCouponId
         mPlatformCouponTotalMoney = platformCouponTotalMoney
         mShopCouponTotalMoney = shopCouponTotalMoney
 
         handleTotalPrice()
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -250,6 +237,7 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
                 currentPlatformCouponId = selectedPlatformCouponId
                 presenter.getDefaultCoupon(mAdapter, data, currentPlatformCouponId)
             }
+
             EventCode.EVENT_SELECTED_SHOP_COUPON -> {
                 val selectedShopCouponId = baseEvent.data as Int
                 // 鏇存崲搴楅摵浼樻儬鍒稿悗锛屽皢骞冲彴鍒哥疆绌?
@@ -259,8 +247,6 @@ class MallOrderCommitActivity : BaseMvpActivity<MallOrderCommitPresenter>(), Mal
                 // 鑾峰彇榛樿浼樻儬鍒?
                 presenter.getDefaultCoupon(mAdapter, data, currentPlatformCouponId)
             }
-
         }
     }
-
 }

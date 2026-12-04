@@ -6,7 +6,6 @@ import com.jiechengsheng.city.widget.LabelView;
 import java.util.List;
 
 public class HotelResponse implements ISearchResponse {
-
     /**
      * id : 75
      * images : ["https://whereoss.oss-cn-beijing.aliyuncs.com/hotels/16256-118839-f64451367_3xl.webp"]

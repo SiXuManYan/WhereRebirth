@@ -13,14 +13,10 @@ import com.jiechengsheng.city.utils.time.TimeUtil
  *
  */
 class TimeAdapter : BaseQuickAdapter<DeliveryTimeRetouch, BaseViewHolder>(R.layout.item_address_time) {
-
-
     /** 配送费 */
     var delivery_cost: String = "0"
 
-
     override fun convert(holder: BaseViewHolder, item: DeliveryTimeRetouch) {
-
         val time_tv = holder.getView<CheckedTextView>(R.id.time_tv)
         val adapterPosition = holder.adapterPosition
         val time = if (adapterPosition == 0) {
@@ -30,6 +26,5 @@ class TimeAdapter : BaseQuickAdapter<DeliveryTimeRetouch, BaseViewHolder>(R.layo
         }
         time_tv.text = StringUtils.getString(R.string.peso_time_format, time, delivery_cost)
         time_tv.isChecked = item.nativeSelected
-
     }
 }

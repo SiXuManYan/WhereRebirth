@@ -7,7 +7,6 @@ import com.jiechengsheng.city.utils.ThreePartyAccount;
  * Created by Wangsw  2021/1/28 16:43.
  */
 public interface LoginView extends BaseMvpView {
-
     /**
      * 登录成功（验证码、密码、第三方登录）
      */

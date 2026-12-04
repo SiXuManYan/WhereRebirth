@@ -5,7 +5,7 @@ package com.jiechengsheng.city.api.request
  *
  */
 data class StoreShopRequest(
-        var shop_name:String,
-        var delivery_fee:Float
+    var shop_name: String,
+    var delivery_fee: Float
 
 )

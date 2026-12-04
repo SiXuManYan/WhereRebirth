@@ -12,8 +12,6 @@ import com.jiechengsheng.city.api.response.bills.BillAccount
  * 缴费账号
  */
 class BillAccountAdapter : BaseQuickAdapter<BillAccount, BaseViewHolder>(R.layout.item_bill_account) {
-
-
     override fun convert(holder: BaseViewHolder, item: BillAccount) {
         holder.setText(R.id.first_field_tv, item.first_field)
         holder.setText(R.id.second_field_tv, item.second_field)
@@ -24,8 +22,5 @@ class BillAccountAdapter : BaseQuickAdapter<BillAccount, BaseViewHolder>(R.layou
         } else {
             defaultTv.visibility = View.GONE
         }
-
-
     }
-
 }

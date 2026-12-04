@@ -20,21 +20,15 @@ import java.math.BigDecimal
  */
 
 interface StoreCartView : BaseMvpView {
-
     fun deleteSuccess()
     fun bindList(deliveryCarts: ArrayList<StoreCartGroup>)
-
 }
 
-
 class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(view) {
-
-
     /**
      * 处理价格
      */
     fun handlePrice(adapter: StoreCartAdapter): BigDecimal {
-
         var totalPrice: BigDecimal = BigDecimal.ZERO
         adapter.data.forEachIndexed { _, data ->
             data.goods.forEach {
@@ -48,7 +42,6 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
         }
         return totalPrice
     }
-
 
     /**
      * 顶级是否全部选中
@@ -65,12 +58,10 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
         return !result.contains(false)
     }
 
-
     /**
      * 处理全选和非全选
      */
     fun handleSelectAll(adapter: StoreCartAdapter, select: Boolean) {
-
         adapter.data.forEach {
             it.nativeIsSelect = select
             it.goods.forEach { child ->
@@ -78,13 +69,11 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
             }
         }
         adapter.notifyDataSetChanged()
-
     }
 
     fun getSelectedCount(adapter: StoreCartAdapter): Int {
         var count = 0
         adapter.data.forEach {
-
             it.goods.forEach { child ->
                 if (child.nativeIsSelect) {
                     count += 1
@@ -95,12 +84,9 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
     }
 
     fun getSelectedData(adapter: StoreCartAdapter): ArrayList<StoreCartGroup> {
-
         var selectData: ArrayList<StoreCartGroup> = ArrayList()
 
         adapter.data.forEach {
-
-
             val group = StoreCartGroup().apply {
                 shop_id = it.shop_id
                 shop_name = it.shop_name
@@ -117,11 +103,9 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
             if (group.goods.isNotEmpty()) {
                 selectData.add(group)
             }
-
         }
         return selectData
     }
-
 
     /**
      * 修改购物车商品数量
@@ -136,10 +120,8 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
             override fun onSuccess(response: JsonElement?) {
                 ToastUtils.showShort(StringUtils.getString(R.string.successful_operation))
             }
-
         })
     }
-
 
     /**
      * 删除购物车
@@ -172,7 +154,6 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
         })
     }
 
-
     /**
      * 清空购物车
      * clearStoreCart
@@ -185,7 +166,6 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
         })
     }
 
-
     /**
      * 购物车列表
      *  @param listType 列表类型（0：自提，1：外卖）
@@ -193,7 +173,6 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
     fun getStoreCart(listType: Int) {
         requestApi(mRetrofit.storeCart, object : BaseMvpObserver<StoreCartResponse>(view) {
             override fun onSuccess(response: StoreCartResponse) {
-
                 val deliveryCarts = response.delivery_carts
                 val takeCarts = response.take_carts
 
@@ -204,11 +183,7 @@ class StoreCartPresenter(private var view: StoreCartView) : BaseMvpPresenter(vie
                 if (listType == 1) {
                     view.bindList(deliveryCarts)
                 }
-
-
             }
         })
     }
-
-
 }

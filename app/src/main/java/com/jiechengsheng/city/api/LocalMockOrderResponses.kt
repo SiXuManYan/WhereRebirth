@@ -12,7 +12,6 @@ import java.time.temporal.ChronoUnit
 
 /** 按本地订单列表关联订单详情，并保持订单标签与实际展示的记录一致。 */
 object LocalMockOrderResponses {
-
     /** 详情方法对应的订单模块；不同模块允许使用相同的订单编号。 */
     private val detailTypes = mapOf(
         "hotelOrderDetail" to 1,
@@ -33,6 +32,7 @@ object LocalMockOrderResponses {
                 val type = request.url.queryParameter("type")?.toIntOrNull() ?: 0
                 page.add("data", page.getAsJsonArray("data").filterOrders(type = type))
             }
+
             "getOrderTabs" -> {
                 val orders = readFixture.readPage(key = "getOrderList")
                 val refunds = readFixture.readPage(key = "refundOrderList")
@@ -43,6 +43,7 @@ object LocalMockOrderResponses {
                     tab.addProperty("count", count)
                 }
             }
+
             in detailTypes -> {
                 val orderId = request.url.pathSegments.lastOrNull()?.toIntOrNull() ?: return
                 val module = detailTypes.getValue(key)
@@ -58,7 +59,11 @@ object LocalMockOrderResponses {
                 val model = row.getAsJsonObject("model_data")
                 orderData.copyFields(source = row, names = arrayOf("trade_no", "created_at", "price"))
                 orderData.copyFields(source = model, names = arrayOf("comment_status"))
-                orderData.copyField(source = model, from = "order_status", to = if (module in 2..4) "status" else "order_status")
+                orderData.copyField(
+                    source = model,
+                    from = "order_status",
+                    to = if (module in 2..4) "status" else "order_status"
+                )
                 when (module) {
                     1 -> bindHotel(data = data, row = row, model = model)
                     2, 3 -> bindFood(data = data, row = row, model = model, takeaway = module == 3)
@@ -84,6 +89,7 @@ object LocalMockOrderResponses {
                     3 -> 7
                     else -> -1
                 }
+
                 3 -> {
                     val completed = status == when (module) {
                         1, 4, 5 -> 5
@@ -94,6 +100,7 @@ object LocalMockOrderResponses {
                     completed && model["comment_status"].asInt == 1 &&
                         (module != 5 || model["order_comment_status"].asInt == 1)
                 }
+
                 6 -> false
                 else -> true
             }
@@ -130,7 +137,8 @@ object LocalMockOrderResponses {
             val order = data.getAsJsonObject("order_data")
             val number = model["good_num"].asInt
             // 订单列表只有外卖商品摘要；按现有配送费、包装费计算该摘要的单价。
-            val goodsAmount = row["price"].asBigDecimal - order["delivery_cost"].asBigDecimal - order["packing_charges"].asBigDecimal
+            val goodsAmount =
+                row["price"].asBigDecimal - order["delivery_cost"].asBigDecimal - order["packing_charges"].asBigDecimal
             val goods = JsonObject().apply {
                 copyFields(source = model, names = arrayOf("good_num"))
                 copyField(source = model, from = "food_name", to = "good_name")
@@ -193,7 +201,10 @@ object LocalMockOrderResponses {
                 val product = products.firstOrNull { it.asJsonObject["id"].asInt == summary["good_id"].asInt }
                 add("good_price", product?.asJsonObject?.get("price")?.deepCopy() ?: row["price"].deepCopy())
             }
-            item.copyFields(source = summary, names = arrayOf("good_id", "good_title", "good_num", "good_specs", "status"))
+            item.copyFields(
+                source = summary,
+                names = arrayOf("good_id", "good_title", "good_num", "good_specs", "status")
+            )
             item.copyField(source = row, from = "id", to = "order_id")
             item.copyFields(source = row, names = arrayOf("created_at"))
             item.add("good_image", summary["good_image"].asImageArray().firstOrNull()?.deepCopy())

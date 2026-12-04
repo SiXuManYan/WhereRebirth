@@ -24,8 +24,6 @@ import com.jiechengsheng.city.widget.NumberView2
  *
  */
 class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layout.item_store_cart) {
-
-
     /**
      * child数量改变监听
      */
@@ -42,11 +40,9 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
     var onGroupSelectClick: OnGroupSelectClick? = null
 
     override fun convert(holder: BaseViewHolder, item: StoreCartGroup) {
-
         val store_cart_ll = holder.getView<LinearLayout>(R.id.store_cart_ll)
         val select_all_tv = holder.getView<CheckedTextView>(R.id.select_all_tv)
         val child_container_ll = holder.getView<LinearLayout>(R.id.child_container_ll)
-
 
         select_all_tv.apply {
             text = item.shop_name
@@ -65,10 +61,10 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
 
             item.goods.forEachIndexed { index, storeCartItem ->
                 storeCartItem.nativeIsSelect = item.nativeIsSelect
-                val good_checked_tv = child_container_ll.getChildAt(index).findViewById<CheckedTextView>(R.id.good_checked_tv)
+                val good_checked_tv =
+                    child_container_ll.getChildAt(index).findViewById<CheckedTextView>(R.id.good_checked_tv)
                 good_checked_tv.isChecked = item.nativeIsSelect
                 onGroupSelectClick?.onGroupSelected(item.nativeIsSelect)
-
             }
         }
 
@@ -79,19 +75,20 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
             bindChild(child, it, select_all_tv, item)
             child_container_ll.addView(child)
         }
-
-
     }
 
-    private fun bindChild(child: View, storeCartItem: StoreCartItem, groupSelectAllTv: CheckedTextView, groupData: StoreCartGroup) {
-
+    private fun bindChild(
+        child: View,
+        storeCartItem: StoreCartItem,
+        groupSelectAllTv: CheckedTextView,
+        groupData: StoreCartGroup
+    ) {
         val good_checked_tv = child.findViewById<CheckedTextView>(R.id.good_checked_tv)
         val image_iv = child.findViewById<ImageView>(R.id.image_iv)
         val good_name = child.findViewById<TextView>(R.id.good_name_tv)
         val now_price_tv = child.findViewById<TextView>(R.id.now_price_tv)
         val old_price_tv = child.findViewById<TextView>(R.id.old_price_tv)
         val number_view = child.findViewById<NumberView2>(R.id.number_view)
-
 
         val goodData = storeCartItem.good_data
 
@@ -100,10 +97,10 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
             good_name.text = goodData.title
         }
 
-
         val nowPrice: String = StringUtils.getString(R.string.price_unit_format, goodData.price)
         now_price_tv.text = nowPrice
-        val oldPrice: String = StringUtils.getString(R.string.price_unit_format, goodData.original_price.toPlainString())
+        val oldPrice: String =
+            StringUtils.getString(R.string.price_unit_format, goodData.original_price.toPlainString())
         val oldBuilder = SpanUtils().append(oldPrice).setStrikethrough().create()
         old_price_tv.text = oldBuilder
 
@@ -123,7 +120,6 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
                 override fun onNumberChange(goodNum: Int, isAdd: Boolean) {
                     storeCartItem.good_num = goodNum
                     numberChangeListener?.onChildNumberChange(storeCartItem.cart_id, isAdd, goodNum)
-
                 }
             }
         }
@@ -145,12 +141,8 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
                 groupSelectAllTv.isChecked = isGroupSelectAll
 
                 onChildSelectClick?.onChildSelected(storeCartItem.nativeIsSelect)
-
-
             }
-
         }
-
     }
 
     /**
@@ -165,10 +157,7 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
         }
         return !result.contains(false)
     }
-
-
 }
-
 
 /**
  * child数量改变监听
@@ -176,19 +165,15 @@ class StoreCartAdapter : BaseQuickAdapter<StoreCartGroup, BaseViewHolder>(R.layo
  * 2.fragment调用更改购物车数量接口
  */
 interface StoreCartValueChangeListener {
-
     /**
      * 数量改变,重新总计算价格，调用更改购物车数量接口
      * @param cartId 购物车id
      * @param add 是否是添加
      */
 
-
     fun onChildNumberChange(cartId: Int, add: Boolean, number: Int) {
-
     }
 }
-
 
 /**
  * child选中状态监听
@@ -197,8 +182,6 @@ interface StoreCartValueChangeListener {
  * 3.fragment 判断 顶级全选
  */
 interface OnChildSelectClick {
-
-
     /**
      * child 选中状态改变，重新计算总价格，判断顶级全选
      */
@@ -211,19 +194,16 @@ interface OnChildSelectClick {
  * 3.fragment 判断 顶级全选
  */
 interface OnGroupSelectClick {
-
     /**
      * group 选中状态改变，重新计算总价格，判断顶级全选
      */
     fun onGroupSelected(nativeIsSelect: Boolean)
 }
 
-
 /**
  * 重新选择SKU
  */
 interface OnChildReselectSkuClick {
-
     /**
      * @param childIndex        当前操作的商品 index
      * @param adapterPosition   当前操作的店铺，在列表中的位置
@@ -231,5 +211,4 @@ interface OnChildReselectSkuClick {
      *
      */
     fun reselectSkuClick(childIndex: Int, adapterPosition: Int, source: MallCartItem)
-
 }

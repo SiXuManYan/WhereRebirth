@@ -32,16 +32,16 @@ import com.jiechengsheng.city.features.payment.counter.PayCounterActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.time.TimeUtil
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityOrderSubmitTakeawayBinding
+
 /**
  * Created by Wangsw  2021/4/26 17:54.
  * 澶栧崠璁㈠崟鎻愪氦椤?
  */
 class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter>(), OrderSubmitTakeawayView {
-
     private lateinit var binding: ActivityOrderSubmitTakeawayBinding
-
 
     /** 椁愬巺id */
     private var mRestaurantId: String = "0"
@@ -103,12 +103,10 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
         val total = getString(R.string.price_unit_format, totalPrice)
         binding.actualPaymentTv.text = total
         binding.totalPriceTv.text = total
-
     }
 
     @SuppressLint("NotifyDataSetChanged")
     private fun initRecyclerView() {
-
         emptyView = EmptyView(this).apply {
             showEmptyDefault()
         }
@@ -133,7 +131,6 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
             adapter = mAdapter
         }
 
-
         // 閫佽揪鏃堕棿
         mTimeAdapter = TimeAdapter().apply {
             setOnItemClickListener { _, _, position ->
@@ -144,8 +141,8 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
                     2
                 }
                 mDeliveryTime = timeData.time
-                binding.deliveryTimeTv.text = getString(R.string.delivery_time_format2, TimeUtil.getFormatTimeHM(timeData.time))
-
+                binding.deliveryTimeTv.text =
+                    getString(R.string.delivery_time_format2, TimeUtil.getFormatTimeHM(timeData.time))
 
                 mTimeAdapter.data.forEachIndexed { index, deliveryTimeRetouch ->
                     deliveryTimeRetouch.nativeSelected = index == position
@@ -154,9 +151,7 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
 
                 timeDialog?.dismiss()
             }
-
         }
-
     }
 
     override fun initData() {
@@ -166,7 +161,6 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
         mAdapter.setNewInstance(dish_list)
         presenter = OrderSubmitTakeawayPresenter(this)
         presenter.getTimeList(mRestaurantId)
-
     }
 
     override fun bindListener() {
@@ -207,12 +201,8 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
             }
 
             presenter.submitOrder(apply)
-
-
         }
-
     }
-
 
     /** 澶勭悊閫夋嫨鍦板潃 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -228,11 +218,11 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
             } else {
                 getString(R.string.lady)
             }
-            binding.addressNameTv.text = getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
+            binding.addressNameTv.text =
+                getString(R.string.recipient_format, selectData.contact_name, sex, selectData.contact_number)
             binding.phoneTv.text = selectData.contact_number
         }
     }
-
 
     private fun showAddress() {
         searchLauncher.launch(Intent(this, AddressActivity::class.java).putExtra(Constant.PARAM_HANDLE_SELECT, true))
@@ -241,7 +231,6 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
     override fun bindTime(otherTimes: MutableList<DeliveryTimeRetouch>) {
         mTimeAdapter.setNewInstance(otherTimes)
     }
-
 
     private fun showTime() {
         val timeDialog = BottomSheetDialog(this)
@@ -268,15 +257,14 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
     }
 
     override fun submitSuccess(response: TakeawayOrderSubmitData) {
-
         val orderIds = ArrayList<Int>()
         orderIds.add(response.order.id)
 
-/*        startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
-            putDouble(Constant.PARAM_TOTAL_PRICE, total_price.toDouble())
-            putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
-            putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_TAKEAWAY)
-        })*/
+        /*        startActivityAfterLogin(StorePayActivity::class.java, Bundle().apply {
+                    putDouble(Constant.PARAM_TOTAL_PRICE, total_price.toDouble())
+                    putIntegerArrayList(Constant.PARAM_ORDER_IDS, orderIds)
+                    putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_TAKEAWAY)
+                })*/
 
 //        WebPayActivity.navigation(this, Constant.PAY_INFO_TAKEAWAY, orderIds)
         PayCounterActivity.navigation(this, PayUrlGet.TAKEAWAY, orderIds, totalPrice)
@@ -289,6 +277,4 @@ class OrderSubmitTakeawayActivity : BaseMvpActivity<OrderSubmitTakeawayPresenter
             EventCode.EVENT_CANCEL_PAY -> finish()
         }
     }
-
-
 }

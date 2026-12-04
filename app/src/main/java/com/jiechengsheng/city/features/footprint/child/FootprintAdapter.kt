@@ -18,8 +18,6 @@ import com.jiechengsheng.city.utils.GlideUtil
  * 我的足迹
  */
 class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(), LoadMoreModule {
-
-
     init {
         addItemType(Footprint.TYPE_HOTEL, R.layout.item_foot_print)
         addItemType(Footprint.TYPE_TRAVEL, R.layout.item_foot_print)
@@ -32,7 +30,6 @@ class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(),
         addItemType(Footprint.TYPE_TITLE, R.layout.item_foot_print_title)
     }
 
-
     override fun convert(holder: BaseViewHolder, item: Footprint) {
         when (holder.itemViewType) {
             Footprint.TYPE_HOTEL,
@@ -41,20 +38,22 @@ class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(),
             Footprint.TYPE_GENERAL,
             Footprint.TYPE_RESTAURANT,
             Footprint.TYPE_STORE,
-            -> {
+                -> {
                 bindCommonCollection(holder, item)
             }
+
             Footprint.TYPE_GOOD -> {
                 bindGoodCollection(holder, item)
             }
+
             Footprint.TYPE_TITLE -> {
                 bindTitle(holder, item)
             }
+
             else -> {
             }
         }
     }
-
 
     private fun bindCommonCollection(holder: BaseViewHolder, item: Footprint) {
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
@@ -74,7 +73,6 @@ class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(),
         loadImage(module.images, image_iv)
         title_tv.text = module.title
     }
-
 
     private fun bindGoodCollection(holder: BaseViewHolder, item: Footprint) {
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
@@ -106,7 +104,6 @@ class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(),
         holder.setText(R.id.title_tv, item.date)
     }
 
-
     fun loadImage(images: ArrayList<String>, image_iv: ImageView) {
         images.forEach {
             if (it.isNotBlank()) {
@@ -114,6 +111,5 @@ class FootprintAdapter : BaseMultiItemQuickAdapter<Footprint, BaseViewHolder>(),
                 return@forEach
             }
         }
-
     }
 }

@@ -5,10 +5,8 @@ package com.jiechengsheng.city.api.request.modify;
  * 修改手机号
  */
 public class ModifyPhoneRequest {
-
     public String phone = "";
     public String country_code = "";
-
 
     public static final class Builder {
         public String phone = "";

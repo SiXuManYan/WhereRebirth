@@ -20,7 +20,8 @@ import com.jiechengsheng.city.features.hotel.detail.media.MediaData
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.shuyu.gsyvideoplayer.GSYVideoManager
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityMediaDetailBinding
 import android.view.ViewGroup
 
@@ -29,7 +30,6 @@ import android.view.ViewGroup
  * 媒体详情页
  */
 class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetailView {
-
     private lateinit var binding: ActivityMediaDetailBinding
 
     private var selectedPosition = 0
@@ -41,7 +41,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
     override fun getLayoutId() = R.layout.activity_media_detail
 
     companion object {
-
         fun navigationOnlyStringImage(
             context: Context,
             currentPosition: Int,
@@ -75,7 +74,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
             context.startActivity(intent)
         }
 
-
         /**
          * 视频 + 图片
          */
@@ -97,7 +95,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
          * 只展示图片
          */
         fun navigationOnlyImage(context: Context, currentPosition: Int, data: MutableList<MediaData>) {
-
             // 去除视频，调整坐标
             var position = currentPosition
 
@@ -120,12 +117,10 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
             context.startActivity(intent)
         }
 
-
         /**
          * 只展示视频
          */
         fun navigationOnlyVideo(context: Context, data: MutableList<MediaData>) {
-
             val allImage = BusinessUtils.getFirstVideo(data)
 
             val bundle = Bundle().apply {
@@ -140,7 +135,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
             }
             context.startActivity(intent)
         }
-
     }
 
     override fun initView() {
@@ -176,7 +170,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
                 binding.numberPositionTv.visibility = View.GONE
                 binding.pointView.visibility = View.VISIBLE
             }
-
         }
     }
 
@@ -198,7 +191,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val layoutManager = recyclerView.layoutManager as LinearLayoutManager
 
                 val firstItemPosition = layoutManager.findFirstVisibleItemPosition()
@@ -216,7 +208,7 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
                 }
                 if (newState == RecyclerView.SCROLL_STATE_IDLE) {
                     binding.pointView.onPageSelected(firstItemPosition)
-                    binding.numberPositionTv.text = getString(R.string.image_index, firstItemPosition+1, source.size)
+                    binding.numberPositionTv.text = getString(R.string.image_index, firstItemPosition + 1, source.size)
 
                     selectedPosition = firstItemPosition
                 }
@@ -233,9 +225,7 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
         binding.mediaRv.scrollToPosition(selectedPosition)
         binding.pointView.onPageSelected(selectedPosition)
         binding.numberPositionTv.text = getString(R.string.image_index, selectedPosition + 1, source.size)
-
     }
-
 
     override fun onBackPressed() {
         if (GSYVideoManager.backFromWindowFull(this)) {
@@ -243,7 +233,6 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
         }
         super.onBackPressed()
     }
-
 
     override fun onPause() {
         super.onPause()
@@ -265,5 +254,4 @@ class MediaDetailActivity : BaseMvpActivity<MediaDetailPresenter>(), MediaDetail
         super.finish()
         overridePendingTransition(R.anim.bottom_silent, R.anim.bottom_out)
     }
-
 }

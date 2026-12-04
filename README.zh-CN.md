@@ -24,6 +24,12 @@ WhereRebirth 是一个从已停止维护的旧项目恢复而来的 Android 本�
 
 Gradle 8.13 不能在 Java 25 上运行，请把 Gradle JDK 设为 JDK 17。
 
+## 代码格式
+
+IDE 使用根目录的 [`.editorconfig`](.editorconfig)：默认缩进为 4 个空格，JSON、HTML、CSS、JS 为 2 个空格；Java、Kotlin 和 Gradle Kotlin 脚本以 120 列为参考宽度。代码块之间最多保留一个空行，块首尾不留多余空行，源码文件末尾保留一个换行；字符串、CDATA 和资源文本中的有意义空白需保留。
+
+在 Android Studio 的 `Settings > Editor > Code Style` 中，点击齿轮，选择 `Import Scheme > IntelliJ IDEA code style XML`，导入 [`tools/code-style.xml`](tools/code-style.xml)，并启用 EditorConfig 支持。随后使用 `Code > Reformat Code`；无需同时优化 import 或重排声明。
+
 ## 本地 API Mock
 
 旧服务器已停止，项目通过本地 JSON 满足 API 请求，同时保留原来的 Retrofit、RxJava 和 `BaseObserver` 调用链。

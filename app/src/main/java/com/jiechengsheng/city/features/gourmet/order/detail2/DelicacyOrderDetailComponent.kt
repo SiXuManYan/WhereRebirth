@@ -11,21 +11,15 @@ import com.jiechengsheng.city.api.response.gourmet.order.FoodOrderDetail
  *
  */
 interface DelicacyOrderDetailView : BaseMvpView {
-
     fun bindDetail(it: FoodOrderDetail)
 
     /**
      * 取消成功
      */
     fun cancelSuccess()
-
-
-
 }
 
 class DelicacyOrderDetailPresenter(private var view: DelicacyOrderDetailView) : BaseMvpPresenter(view) {
-
-
     fun getDetail(orderId: Int) {
         requestApi(mRetrofit.getFoodOrderDetail(orderId), object : BaseMvpObserver<FoodOrderDetail>(view) {
             override fun onSuccess(response: FoodOrderDetail?) {
@@ -44,10 +38,6 @@ class DelicacyOrderDetailPresenter(private var view: DelicacyOrderDetailView) : 
             override fun onSuccess(response: JsonElement?) {
                 view.cancelSuccess()
             }
-
         })
     }
-
-
-
 }

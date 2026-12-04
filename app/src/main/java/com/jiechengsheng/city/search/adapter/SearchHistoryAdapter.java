@@ -12,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
  * create by zyf on 2021/1/31 2:33 下午
  */
 public class SearchHistoryAdapter extends BaseQuickAdapter<String, BaseViewHolder> {
-
     public SearchHistoryAdapter() {
         super(R.layout.item_searchhistory);
     }

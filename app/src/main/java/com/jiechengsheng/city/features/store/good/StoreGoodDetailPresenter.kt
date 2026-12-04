@@ -13,8 +13,6 @@ import com.jiechengsheng.city.api.response.store.StoreGoodDetail
  *
  */
 class StoreGoodDetailPresenter(private var view: StoreGoodDetailView) : BaseMvpPresenter(view) {
-
-
     fun getData(goodId: Int) {
         requestApi(mRetrofit.getStoreGoodDetail(goodId), object : BaseMvpObserver<StoreGoodDetail>(view) {
             override fun onSuccess(response: StoreGoodDetail) {
@@ -22,7 +20,6 @@ class StoreGoodDetailPresenter(private var view: StoreGoodDetailView) : BaseMvpP
             }
         })
     }
-
 
     fun addCart(goodId: Int, goodNum: Int, deliveryType: Int) {
         val apply = StoreAddCart().apply {
@@ -36,6 +33,5 @@ class StoreGoodDetailPresenter(private var view: StoreGoodDetailView) : BaseMvpP
                 view.addSuccess()
             }
         })
-
     }
 }

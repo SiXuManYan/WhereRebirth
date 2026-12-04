@@ -17,17 +17,18 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.integral.order.IntegralOrderDetailActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/9/26 15:08.
  * 兑换记录
  */
-class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), IntegralRecordView, SwipeRefreshLayout.OnRefreshListener, OnItemClickListener {
-
+class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), IntegralRecordView,
+    SwipeRefreshLayout.OnRefreshListener, OnItemClickListener {
     private lateinit var binding: ActivityRefreshListBinding
-
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: IntegralRecordAdapter
@@ -49,7 +50,6 @@ class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), Integ
         emptyView.showEmptyDefault()
         addEmptyList(emptyView)
 
-
         mAdapter = IntegralRecordAdapter().apply {
             setEmptyView(emptyView)
             loadMoreModule.isEnableLoadMoreIfNotFullPage = true
@@ -60,13 +60,11 @@ class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), Integ
             setOnItemClickListener(this@IntegralRecordActivity)
         }
 
-
         val gridLayoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         binding.recycler.apply {
             adapter = mAdapter
             layoutManager = gridLayoutManager
         }
-
     }
 
     override fun initData() {
@@ -86,9 +84,7 @@ class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), Integ
         startActivity(IntegralOrderDetailActivity::class.java, Bundle().apply {
             putInt(Constant.PARAM_ID, integralRecord.id)
         })
-
     }
-
 
     override fun bindData(toMutableList: MutableList<IntegralRecord>, lastPage: Boolean) {
         if (binding.swipeLayout.isRefreshing) {
@@ -118,29 +114,24 @@ class IntegralRecordActivity : BaseMvpActivity<IntegralRecordPresenter>(), Integ
         }
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
             EventCode.EVENT_REFRESH_INTEGRAL
-            -> {
+                -> {
                 onRefresh()
             }
+
             else -> {}
         }
     }
-
 }
-
 
 interface IntegralRecordView : BaseMvpView {
     fun bindData(toMutableList: MutableList<IntegralRecord>, lastPage: Boolean)
-
 }
 
-
 class IntegralRecordPresenter(private var view: IntegralRecordView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int) {
         requestApi(mRetrofit.integralRecord(page), object : BaseMvpObserver<PageResponse<IntegralRecord>>(view) {
             override fun onSuccess(response: PageResponse<IntegralRecord>) {
@@ -151,7 +142,4 @@ class IntegralRecordPresenter(private var view: IntegralRecordView) : BaseMvpPre
             }
         })
     }
-
 }
-
-

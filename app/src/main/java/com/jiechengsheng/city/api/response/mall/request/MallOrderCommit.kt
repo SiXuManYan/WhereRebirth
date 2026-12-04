@@ -7,7 +7,6 @@ import java.math.BigDecimal
  *
  */
 
-
 class MallOrderCommit {
     var address_id: String? = null
     var specsIds = ""
@@ -15,11 +14,9 @@ class MallOrderCommit {
 
     /** 优惠券id */
     var platform_coupon_id: Int? = null
-
 }
 
 class MallOrderCommitGoodGroup {
-
     var goods = ArrayList<MallOrderCommitGoodItem>()
     var shop_id = 0
     var remark: String? = null
@@ -33,13 +30,9 @@ class MallOrderCommitGoodItem {
     var num = 0
     var specs_id = 0
     var cart_id: Int? = null
-
-
 }
 
-
 class MallCommitResponse {
-
     /**
      * 订单 id
      */
@@ -63,15 +56,12 @@ class MallOrderDefaultCoupon {
     var status: Int? = null
 }
 
-
 /**
  * 获取订单关联的可用、不可用优惠券列表
  */
 class MallOrderCoupon {
-
     /** 1可用优惠券  2 不可用优惠券 */
     var type = 0
-
 
     /** 所有商品json (平台券时使用) */
     var goods: String? = null
@@ -88,21 +78,15 @@ class MallOrderCoupon {
      * 店铺id
      */
     var shop_id: Int? = null
-
 }
 
-
 class BillCouponRequest {
-
     companion object {
-
         var MODULE_PHONE = 1
         var MODULE_WATER = 2
         var MODULE_ELECTRICITY = 3
         var MODULE_WEB = 4
-
     }
-
 
     /** 1可用优惠券  2 不可用优惠券 */
     var type = 0
@@ -115,22 +99,4 @@ class BillCouponRequest {
 
     /** 账号 */
     var pay_account = ""
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

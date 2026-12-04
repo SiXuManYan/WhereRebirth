@@ -11,8 +11,6 @@ import kotlin.jvm.JvmStatic;
  * Created by Wangsw  2021/2/3 10:51.
  */
 public class Converters {
-
-
     @TypeConverter
     @JvmStatic
     public static String beanToText(UserRongyunData data) {
@@ -24,6 +22,4 @@ public class Converters {
     public static UserRongyunData textToBean(String value) {
         return new Gson().fromJson(value, UserRongyunData.class);
     }
-
-
 }

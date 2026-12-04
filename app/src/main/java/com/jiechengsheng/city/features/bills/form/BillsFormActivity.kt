@@ -29,7 +29,8 @@ import com.jiechengsheng.city.utils.AnimationUtils
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityBillsFormBinding
 import android.view.ViewGroup
 
@@ -38,9 +39,7 @@ import android.view.ViewGroup
  * 水电表单
  */
 class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, AfterEditChanged {
-
     private lateinit var binding: ActivityBillsFormBinding
-
 
     /** 渠道名称 */
     private var billerTag = ""
@@ -61,14 +60,12 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
     private lateinit var mAdapter: BillsFormAdapter
     private lateinit var mDiscountAdapter: BillsDiscountAdapter
 
-
     private var firstMax = 100
     private var secondMax = 100
 
     override fun isStatusDark() = true
 
     companion object {
-
         fun navigation(
             context: Context,
             billerTag: String,
@@ -93,7 +90,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
         }
     }
 
-
     /** 处理选择地址 */
     private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) {
@@ -115,7 +111,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
         val alphaAnimation = AnimationUtils.getAlphaAnimation(0.5f, 0.9f, 1000)
         binding.hintLl.startAnimation(alphaAnimation)
 
-
         Handler(mainLooper).postDelayed({
             val animation = AnimationUtils.getAlphaAnimation(0.9f, 0f, 1000, object : Animation.AnimationListener {
                 override fun onAnimationStart(animation: Animation?) = Unit
@@ -125,20 +120,16 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
                 override fun onAnimationEnd(animation: Animation?) {
                     binding.hintLl.visibility = View.GONE
                 }
-
             })
             binding.hintLl.startAnimation(animation)
         }, 4500)
-
     }
-
 
     private fun initExtra() {
         intent.extras?.let {
             billsType = it.getInt(Constant.PARAM_TYPE, 0)
             billerTag = it.getString(Constant.PARAM_TAG, "")
             description = it.getString(Constant.PARAM_DESCRIPTION, "")
-
 
             val parcelableArrayList = it.getParcelableArrayList<FieldDetail>(Constant.PARAM_DATA)
             fieldDetail.addAll(parcelableArrayList!!)
@@ -147,9 +138,7 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
         binding.ruleTv.text = getString(R.string.service_charge_format, serviceCharge)
     }
 
-
     private fun initList() {
-
         binding.channelTv.text = billerTag
         binding.descTv.text = description
 
@@ -169,10 +158,14 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
         binding.channelRv.apply {
             adapter = mAdapter
             layoutManager = LinearLayoutManager(this@BillsFormActivity, LinearLayoutManager.VERTICAL, false)
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary),
-                SizeUtils.dp2px(1f),
-                SizeUtils.dp2px(15f),
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.colorPrimary),
+                    SizeUtils.dp2px(1f),
+                    SizeUtils.dp2px(15f),
+                    0
+                )
+            )
         }
 
         // 折扣
@@ -180,12 +173,15 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
         binding.discountRv.apply {
             adapter = mDiscountAdapter
             layoutManager = LinearLayoutManager(this@BillsFormActivity, LinearLayoutManager.HORIZONTAL, false)
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.transparency),
-                SizeUtils.dp2px(12f),
-                0,
-                0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.transparency),
+                    SizeUtils.dp2px(12f),
+                    0,
+                    0
+                )
+            )
         }
-
     }
 
     override fun initData() {
@@ -204,7 +200,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
 
     @SuppressLint("NotifyDataSetChanged")
     private fun setCacheData(first: String, second: String) {
-
         mAdapter.data.forEachIndexed { index, fieldDetail ->
             if (first.length > fieldDetail.Width || second.length > fieldDetail.Width) {
                 binding.nextTv.alpha = 0.6f
@@ -221,8 +216,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
     }
 
     override fun bindListener() {
-
-
         binding.amountEt.addTextChangedListener(
             afterTextChanged = {
                 val input = it.toString()
@@ -234,7 +227,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
 //        binding.amountEt.setText(BusinessUtils.formatPrice(userInputMoney))
 
         binding.nextTv.setOnClickListener {
-
             val text = binding.amountEt.text.toString().trim()
             if (text.isNullOrBlank()) {
                 ToastUtils.showShort("Please enter the amount.")
@@ -274,17 +266,18 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
                     return@setOnClickListener
                 }
                 if (it.nativeUserInput.length > it.Width) {
-
                     return@setOnClickListener
                 }
             }
 
-            BillsPlaceOrderActivity.navigation(this,
+            BillsPlaceOrderActivity.navigation(
+                this,
                 billerTag,
                 userInputMoney.toDouble(),
                 serviceCharge.toDouble(),
                 fieldDetail,
-                billsType)
+                billsType
+            )
         }
 
         binding.accountTv.setOnClickListener {
@@ -292,7 +285,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
                 putInt(Constant.PARAM_TYPE, billsType)
             }))
         }
-
     }
 
     private fun checkAlpha(input: String) {
@@ -309,7 +301,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
             BusinessUtils.setViewClickable(false, binding.nextTv)
         }
     }
-
 
     override fun onBackPressed() {
         onBackClick()
@@ -330,7 +321,6 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
             .create().show()
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
         if (baseEvent == null) {
@@ -341,11 +331,9 @@ class BillsFormActivity : BaseMvpActivity<BillsFormPresenter>(), BillsFormView, 
                 finish()
             }
         }
-
     }
 
     override fun afterTextChanged(trim: String) {
         checkAlpha(binding.amountEt.text.toString().trim())
     }
-
 }

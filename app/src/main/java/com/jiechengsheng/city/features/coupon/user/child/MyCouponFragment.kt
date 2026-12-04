@@ -16,17 +16,17 @@ import com.jiechengsheng.city.features.mall.home.MallHomeActivity
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentRefreshListBinding
+
 /**
  * Created by Wangsw  2022/3/2 15:09.
  *
  */
 class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
-
     private var _binding: FragmentRefreshListBinding? = null
     private val binding get() = _binding!!
-
 
     /** type 类型  1未使用 2 已使用 3已过期 */
     var type = 0
@@ -40,7 +40,6 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
     override fun initView(view: View?) {
         _binding = FragmentRefreshListBinding.bind(requireNotNull(view))
         binding.swipeLayout.apply {
-
             setOnRefreshListener {
                 page = Constant.DEFAULT_FIRST_PAGE
                 loadOnVisible()
@@ -62,14 +61,12 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
                 page++
                 loadOnVisible()
             }
-
         }
 
         binding.recycler.apply {
             adapter = mAdapter
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0))
         }
-
     }
 
     override fun initData() {
@@ -80,8 +77,6 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun bindListener() = Unit
 
@@ -119,7 +114,6 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
     }
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-
         if (adapter.getItemViewType(position) != UserCoupon.TYPE_COMMON) {
             return
         }
@@ -129,6 +123,7 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
             R.id.rule_tv -> {
                 BusinessUtils.showRule(requireContext(), userCoupon.rule)
             }
+
             R.id.use_tv -> {
                 val couponType = userCoupon.couponType
                 if (couponType == 1 || couponType == 2) {
@@ -139,23 +134,20 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
                 }
 
                 if (couponType == 3) {
-
                     // 2水 3电 4网 5手机充值
                     val billType = userCoupon.bill_type
                     when (billType) {
-                        2,3,4 -> startActivityAfterLogin(BillsChannelActivity::class.java, Bundle().apply {
+                        2, 3, 4 -> startActivityAfterLogin(BillsChannelActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_TYPE, billType)
                         })
+
                         5 -> startActivityAfterLogin(BillsChannelActivity::class.java, Bundle().apply {
                             putInt(Constant.PARAM_TYPE, 1)
                         })
-                        6-> startActivity(MallHomeActivity::class.java)
+
+                        6 -> startActivity(MallHomeActivity::class.java)
                     }
-
-
                 }
-
-
             }
         }
     }
@@ -167,11 +159,8 @@ class MyCouponFragment : BaseMvpFragment<MyCouponPresenter>(), MyCouponView {
                 page = Constant.DEFAULT_FIRST_PAGE
                 loadOnVisible()
             }
+
             else -> {}
         }
-
-
     }
-
-
 }

@@ -6,7 +6,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
@@ -14,7 +13,6 @@
         android:background="@color/white"
         app:middleTitle="@string/bind_refund_bank_card"
         app:middleTitleColor="@color/black_333333" />
-
 
     <TextView
         android:layout_width="match_parent"
@@ -26,7 +24,6 @@
         android:text="@string/selected_bank"
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_13" />
-
 
     <TextView
         android:id="@+id/select_bank_tv"
@@ -49,11 +46,6 @@
         android:layout_marginStart="@dimen/dp_15"
         android:background="@color/grey_F5F5F5" />
 
-
-
-
-
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -64,7 +56,6 @@
         android:text="@string/bank_account_name"
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_13" />
-
 
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/user_name_et"
@@ -88,11 +79,6 @@
         android:layout_height="1px"
         android:background="@color/grey_F5F5F5" />
 
-
-
-
-
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -103,7 +89,6 @@
         android:text="@string/payee_bank_card_number"
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_13" />
-
 
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/bank_account_et"
@@ -128,9 +113,6 @@
         android:layout_marginStart="@dimen/dp_15"
         android:background="@color/grey_F5F5F5" />
 
-
-
-
     <TextView
         android:id="@+id/next_tv"
         android:layout_width="match_parent"
@@ -145,6 +127,5 @@
         android:textColor="@color/white"
         android:textSize="@dimen/sp_17"
         android:textStyle="bold" />
-
 
 </LinearLayout>

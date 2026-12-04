@@ -20,7 +20,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.RequestResultCode
 import com.zhihu.matisse.Matisse
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.FragmentFormSettledBinding
 
 /**
@@ -28,10 +29,8 @@ import com.jiechengsheng.city.databinding.FragmentFormSettledBinding
  * 商家入住表单
  */
 class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledFormView {
-
     private var _binding: FragmentFormSettledBinding? = null
     private val binding get() = _binding!!
-
 
     private var merTypeId = 0
     private var areaId = 0
@@ -41,12 +40,9 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
     private var isReCommit = false
     private var reCommitMerchantId = 0
 
-
     private lateinit var mImageAdapter: StoreRefundAdapter
 
-
     override fun getLayoutId() = R.layout.fragment_form_settled
-
 
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val bundle = it.data?.extras ?: return@registerForActivityResult
@@ -56,12 +52,12 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
                 val area = bundle.getString(Constant.PARAM_SELECT_AREA_ID, "0")
                 areaId = area.toInt()
             }
+
             RequestResultCode.RESULT_SETTLED_TYPE_TO_MERCHANT_SETTLED -> {
                 binding.merTypeTv.text = bundle.getString("typeName", "")
                 merTypeId = bundle.getInt("typeId", 0)
             }
         }
-
     }
 
     override fun initView(view: View) {
@@ -91,8 +87,6 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
         _binding = null
     }
 
-    
-
     override fun bindListener() {
         binding.selectIv.setOnClickListener {
             val size = mImageAdapter.data.size
@@ -116,20 +110,17 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
                 R.id.yes_rb -> {
                     hasPhysicalStore = 1
                 }
+
                 R.id.no_rb -> {
                     hasPhysicalStore = 2
                 }
 
-
                 else -> {
                 }
             }
-
         }
 
-
         binding.commitTv.setOnClickListener {
-
             val apply = MerchantSettledPost().apply {
                 first_name = binding.firstNameEt.text.toString()
                 middle_name = binding.middleNameEt.text.toString()
@@ -144,7 +135,6 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
                 area_id = areaId
                 has_physical_store = hasPhysicalStore
             }
-
 
             apply.apply {
                 if (first_name.isBlank() || last_name.isBlank() || contact_number.isBlank()
@@ -167,10 +157,7 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
             binding.commitTv.postDelayed(Runnable { binding.commitTv.isClickable = true }, 2000)
             presenter.upLoadImage(apply, ArrayList(mImageAdapter.data), isReCommit, reCommitMerchantId)
         }
-
-
     }
-
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -181,7 +168,6 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
         elements.forEach {
             mImageAdapter.addData(it)
         }
-
     }
 
     override fun postResult(result: Boolean) {
@@ -189,7 +175,6 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
         EventBus.getDefault().post(BaseEvent<Boolean>(EventCode.EVENT_MERCHANT_POST_SUCCESS))
         clearCache()
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -212,15 +197,14 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
                     binding.merTelEt.setText(mer_tel)
                 }
             }
-            else -> {
 
+            else -> {
             }
         }
     }
 
     private fun clearCache() {
         for (index in 0 until binding.containerLl.childCount) {
-
             val childView = binding.containerLl.getChildAt(index)
             if (childView is AppCompatEditText) {
                 childView.setText("")
@@ -236,9 +220,5 @@ class SettledFormFragment : BaseMvpFragment<SettledFormPresenter>(), SettledForm
         isReCommit = false
         reCommitMerchantId = 0
         mImageAdapter.setNewInstance(null)
-
     }
-
-
 }
-

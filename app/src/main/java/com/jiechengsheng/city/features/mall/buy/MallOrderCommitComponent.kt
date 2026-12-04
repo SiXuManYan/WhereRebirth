@@ -29,13 +29,9 @@ interface MallOrderCommitView : BaseMvpView {
      * @param shopCouponTotalMoney      所有店铺优惠券的总金额
      */
     fun bindDefaultCoupon(platformCouponId: Int, platformCouponTotalMoney: BigDecimal, shopCouponTotalMoney: BigDecimal)
-
 }
 
-
 class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpPresenter(view) {
-
-
     /**
      * 计算最终支付价格
      * @param totalServiceDeliveryFee 总配送费
@@ -48,8 +44,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
         totalPlatformCouponMoney: BigDecimal?,
         totalShopCouponMoney: BigDecimal,
     ): BigDecimal {
-
-
         // 所有商品价格
         val allGoodPrice = getAllGoodPrice(adapter)
 
@@ -68,11 +62,8 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
         return finalPrice
     }
 
-
     /** 获取所有商品的价格（除去配送费） */
     fun getAllGoodPrice(adapter: MallOrderCommitAdapter): BigDecimal {
-
-
         // 所有商品价格
         var allGoodPrice = BigDecimal.ZERO
 
@@ -94,7 +85,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
      * 订单提交
      */
     fun orderCommit(data: ArrayList<MallCartGroup>, addressId: String?, couponId: Int?) {
-
         val bean = MallOrderCommit().apply {
             address_id = addressId
             specsIds = getSpecsIdsJsonString(data)
@@ -113,13 +103,10 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
             override fun onError(errorResponse: ErrorResponse?) {
                 super.onError(errorResponse)
             }
-
         })
     }
 
-
     private fun getSpecsIdsJsonString(data: ArrayList<MallCartGroup>): String {
-
         val specsIdsArray = ArrayList<String>()
 
         data.forEach { group ->
@@ -148,7 +135,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
     }
 
     fun getGoodsJsonString(data: ArrayList<MallCartGroup>): String {
-
         val goodsGroup = ArrayList<MallOrderCommitGoodGroup>()
         data.forEach { group ->
 
@@ -159,7 +145,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
             }
 
             group.gwc.forEach { gwc ->
-
 
                 val item = MallOrderCommitGoodItem().apply {
                     good_id = gwc.good_id
@@ -177,7 +162,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
 
     /** 具体店铺的 商品json */
     fun getShopGoodsJsonString(data: ArrayList<MallCartGroup>, shopId: Int): String {
-
         val goodsGroup = ArrayList<MallOrderCommitGoodGroup>()
         data.forEach { group ->
 
@@ -189,7 +173,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
                 }
 
                 group.gwc.forEach { gwc ->
-
 
                     val item = MallOrderCommitGoodItem().apply {
                         good_id = gwc.good_id
@@ -204,12 +187,9 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
 
                 return@forEach
             }
-
-
         }
         return Gson().toJson(goodsGroup)
     }
-
 
     /**
      * 用户选中新的店铺券后，刷新列表中的店铺券 id
@@ -227,15 +207,12 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
             val index = adapter.data.indexOfFirst { it.shop_id == shopId }
             adapter.notifyItemChanged(index)
         }
-
     }
-
 
     /**
      * 通过城市id获取店铺配送费
      */
     fun getDelivery(adapter: MallOrderCommitAdapter, cityId: Int) {
-
         val data = adapter.data
         if (data.isEmpty()) {
             return
@@ -273,7 +250,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
                     if (deliveryFeeData.containsKey(shopIdKey)) {
 //                        it.nativeShopDelivery = deliveryFeeData[shopIdKey]
                         it.delivery_fee = deliveryFeeData[shopIdKey]!!
-
                     }
                 }
                 adapter.notifyDataSetChanged()
@@ -286,25 +262,18 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
                 }
 
                 view.bindTotalDelivery(totalServiceDeliveryFee)
-
-
             }
         })
-
-
     }
-
 
     /**
      * 获取总配送费
      */
     fun getTotalDeliveryFee(adapter: MallOrderCommitAdapter): BigDecimal {
-
         var allDeliveryFee = BigDecimal.ZERO
 
         adapter.data.forEach { shop ->
             allDeliveryFee = BigDecimalUtil.add(allDeliveryFee, shop.delivery_fee)
-
         }
 
         return allDeliveryFee
@@ -321,7 +290,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
         currentPlatformCouponId: Int? = null,
         isFirstRequest: Boolean? = false,
     ) {
-
         val apply = MallOrderDefaultCoupon().apply {
             goods = getGoodsJsonString(data)
 
@@ -337,18 +305,12 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
                 } else {
                     1
                 }
-
-
             }
         }
 
         requestApi(mRetrofit.getDefaultCoupon(apply), object : BaseMvpObserver<GeCouponDefault>(view) {
-
             override fun onSuccess(response: GeCouponDefault) {
-
-
                 if (response.shop_coupon.isNotEmpty()) {
-
                     // 刷新列表中的各个店铺优惠券金额
                     response.shop_coupon.forEachIndexed { index, child ->
                         adapter.data.forEach {
@@ -364,7 +326,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
                     adapter.notifyDataSetChanged()
                 }
 
-
                 view.bindDefaultCoupon(
                     platformCouponId = BusinessUtils.getSafeInt(response.order_coupon.coupon_id),
                     platformCouponTotalMoney = BusinessUtils.getSafeBigDecimal(response.order_coupon.money),
@@ -373,10 +334,6 @@ class MallOrderCommitPresenter(private var view: MallOrderCommitView) : BaseMvpP
             }
 
             override fun onError(errorResponse: ErrorResponse?) = Unit
-
         })
-
     }
-
-
 }

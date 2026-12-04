@@ -7,8 +7,6 @@ import java.util.ArrayList;
  * 评论列表
  */
 public class CommentResponse {
-
-
 /*    {
         "id": "ID",
             "images": "图片",
@@ -27,13 +25,10 @@ public class CommentResponse {
     public String user_id = "";
     public String username = "";
     public String avatar = "";
-    public float star ;
+    public float star;
 
     /**
      * 商家回复
      */
-    public String merchant_review  = "";
-
-
-
+    public String merchant_review = "";
 }

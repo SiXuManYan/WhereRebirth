@@ -9,7 +9,6 @@ import java.util.ArrayList;
  * 堂食菜品列表
  */
 public class DishResponse implements Serializable {
-
 /*    {
         "id": 1,
             "title": "The March.",
@@ -18,7 +17,6 @@ public class DishResponse implements Serializable {
             "price": 5610,
             "original_price": 8361
     }*/
-
 
     public int id = 0;
     public String title = "";
@@ -38,8 +36,5 @@ public class DishResponse implements Serializable {
     /**
      * 用户选中的数量（外卖额外）
      */
-    public int nativeSelectCount = 0 ;
-
-
-
+    public int nativeSelectCount = 0;
 }

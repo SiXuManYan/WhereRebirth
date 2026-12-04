@@ -23,7 +23,8 @@ import com.jiechengsheng.city.view.XBanner.AbstractUrlLoader
 import com.jiechengsheng.city.view.XBanner.XBanner
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import pl.droidsonroids.gif.GifImageView
+import pl.droidsonroids.gif.GifImageView
+
 import com.jiechengsheng.city.databinding.FragmentMallHomeChildBinding
 
 /**
@@ -31,7 +32,6 @@ import com.jiechengsheng.city.databinding.FragmentMallHomeChildBinding
  * 商城首页商品
  */
 class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHomeChildView {
-
     private var _binding: FragmentMallHomeChildBinding? = null
     private val binding get() = _binding!!
 
@@ -75,12 +75,16 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
                     GlideUtil.load(context, url, image, 4)
                 }
 
-                override fun loadGifs(context: Context, url: String, gifImageView: GifImageView, scaleType: ImageView.ScaleType) {
+                override fun loadGifs(
+                    context: Context,
+                    url: String,
+                    gifImageView: GifImageView,
+                    scaleType: ImageView.ScaleType
+                ) {
                     GlideUtil.load(context, url, gifImageView, 4)
                 }
             })
     }
-
 
     private fun initBanner() {
         if (!::targetFirstCategory.isInitialized) return
@@ -111,12 +115,9 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
                 }
             }
         })
-
-
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(requireContext())
         emptyView.showEmptyDefault()
         addEmptyList(emptyView)
@@ -140,16 +141,12 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
 
     override fun initData() {
         presenter = MallHomeChildPresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
-
 
     override fun loadOnVisible() {
         if (!::targetFirstCategory.isInitialized) return
@@ -160,9 +157,7 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
         presenter.getTopBanner()
     }
 
-
     override fun bindListener() {
-
         binding.swipeLayout?.setOnRefreshListener {
             loadOnVisible()
         }
@@ -202,7 +197,6 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
                 loadMoreModule.loadMoreComplete()
             }
         }
-
     }
 
     override fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>) {
@@ -214,7 +208,6 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
         }
         binding.topBanner.setImageUrls(bannerUrls)
         binding.topBanner.setBannerPageListener(object : XBanner.BannerPageListener {
-
             override fun onBannerDragging(item: Int) = Unit
 
             override fun onBannerIdle(item: Int) = Unit
@@ -223,7 +216,6 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
                 val data = response[item]
                 BusinessUtils.handleBannerClick(context, data)
             }
-
         }).start()
     }
 
@@ -248,6 +240,4 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
         binding.topBanner?.releaseBanner()
         super.onDestroy()
     }
-
-
 }

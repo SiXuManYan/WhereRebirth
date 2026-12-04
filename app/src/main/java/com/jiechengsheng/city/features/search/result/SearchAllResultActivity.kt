@@ -17,15 +17,16 @@ import com.jiechengsheng.city.features.mechanism.MechanismActivity
 import com.jiechengsheng.city.features.travel.detail.TravelDetailActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
+import com.jiechengsheng.city.widget.calendar.JcsCalendarDialog
+
 import com.jiechengsheng.city.databinding.ActivitySearchAllResultBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/8/23 15:15.
  * 搜索结果页
  */
 class SearchAllResultActivity : BaseMvpActivity<SearchAllResultPresenter>(), SearchAllResultView, OnItemClickListener {
-
     private lateinit var binding: ActivitySearchAllResultBinding
 
     var name = ""
@@ -62,7 +63,6 @@ class SearchAllResultActivity : BaseMvpActivity<SearchAllResultPresenter>(), Sea
                 startActivityClearTop(MainActivity::class.java, null)
             }
             addEmptyList(this)
-
         }
 
         mAdapter = SearchAllAdapter().apply {
@@ -70,7 +70,6 @@ class SearchAllResultActivity : BaseMvpActivity<SearchAllResultPresenter>(), Sea
             setEmptyView(emptyView)
             keyWord = name
         }
-
 
         binding.recycler.adapter = mAdapter
     }
@@ -104,24 +103,25 @@ class SearchAllResultActivity : BaseMvpActivity<SearchAllResultPresenter>(), Sea
 //                HotelDetailActivity.goTo(this, data.id, dialog.startBean, dialog.endBean, 1, "", "", 1)
                 HotelDetailActivity2.navigation(this, data.id, dialog.startBean, dialog.endBean)
             }
+
             SearchResultResponse.TYPE_2_TRAVEL -> {
                 TravelDetailActivity.navigation(this@SearchAllResultActivity, data.id)
             }
+
             SearchResultResponse.TYPE_3_SERVICE -> {
                 startActivity(MechanismActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_ID, data.id)
                 })
             }
+
             SearchResultResponse.TYPE_4_RESTAURANT -> {
                 val bundle = Bundle()
                 bundle.putInt(Constant.PARAM_ID, data.id)
                 startActivity(RestaurantDetailActivity::class.java, bundle)
             }
+
             else -> {
             }
         }
-
-
     }
-
 }

@@ -11,7 +11,6 @@ import com.jiechengsheng.city.api.response.BannerResponse
  */
 interface PayBillsView : BaseMvpView {
     fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>)
-
 }
 
 class PayBillsPresenter(val view: PayBillsView) : BaseMvpPresenter(view) {

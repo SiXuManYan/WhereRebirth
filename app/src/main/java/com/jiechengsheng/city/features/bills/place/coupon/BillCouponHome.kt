@@ -14,14 +14,15 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseBottomSheetDialogFragment
 import com.jiechengsheng.city.base.mvp.FixedHeightBottomSheetDialog
 import com.jiechengsheng.city.features.mall.buy.coupon.OrderCouponHomePresenter
-import com.jiechengsheng.city.features.mall.buy.coupon.OrderCouponHomeView
+import com.jiechengsheng.city.features.mall.buy.coupon.OrderCouponHomeView
+
 import com.jiechengsheng.city.databinding.FragmentOrderCouponHomeBinding
+
 /**
  * Created by Wangsw  2022/10/12 14:38.
  *
  */
 class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>(), OrderCouponHomeView {
-
     private var _binding: FragmentOrderCouponHomeBinding? = null
     private val binding get() = _binding!!
 
@@ -41,7 +42,7 @@ class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>()
         arrayOf(StringUtils.getString(R.string.available), StringUtils.getString(R.string.unavailable))
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
-        FixedHeightBottomSheetDialog(requireContext(), theme, ScreenUtils.getScreenHeight() * 8/ 10)
+        FixedHeightBottomSheetDialog(requireContext(), theme, ScreenUtils.getScreenHeight() * 8 / 10)
 
     override fun getLayoutId() = R.layout.fragment_order_coupon_home
 
@@ -63,8 +64,6 @@ class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>()
         _binding = null
     }
 
-    
-
     override fun bindListener() {
         binding.closeIv.setOnClickListener {
             dismiss()
@@ -72,11 +71,9 @@ class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>()
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence = titles[position]
 
         override fun getItem(position: Int): Fragment {
-
             val apply = BillCouponChild().apply {
                 listType = position + 1
                 selectedCouponId = alreadySelectedCouponId
@@ -85,7 +82,6 @@ class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>()
                 account = this@BillCouponHome.account
             }
             return apply
-
         }
 
         override fun getCount(): Int = titles.size
@@ -97,8 +93,5 @@ class BillCouponHome : BaseBottomSheetDialogFragment<OrderCouponHomePresenter>()
             EventCode.EVENT_SELECTED_PLATFORM_COUPON -> dismiss()
             else -> {}
         }
-
-
     }
-
 }

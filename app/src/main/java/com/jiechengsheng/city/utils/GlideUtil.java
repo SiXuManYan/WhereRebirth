@@ -20,10 +20,9 @@ import java.text.DecimalFormat;
  */
 public class GlideUtil {
     static RequestOptions options = new RequestOptions()
-            .placeholder(R.mipmap.ic_empty_gray)//图片加载出来前，显示的图片
-            .fallback(R.mipmap.ic_empty_gray) //url为空的时候,显示的图片
-            .error(R.mipmap.ic_empty_gray);
-
+        .placeholder(R.mipmap.ic_empty_gray)//图片加载出来前，显示的图片
+        .fallback(R.mipmap.ic_empty_gray) //url为空的时候,显示的图片
+        .error(R.mipmap.ic_empty_gray);
 
     public static void load(Context context, String iconUrl, ImageView target) {
         Glide.with(context).load(localImage(iconUrl)).apply(options).into(target);
@@ -37,28 +36,22 @@ public class GlideUtil {
         load(context, url, imageView, radius, GlideRoundedCornersTransform.CornerType.ALL);
     }
 
-
-
-
     public static void load(Context context, String url, ImageView imageView, int radius, GlideRoundedCornersTransform.CornerType cornerType) {
-
         RequestOptions options = RequestOptions.bitmapTransform(new GlideRoundedCornersTransform(radius, cornerType))
-                .error(R.mipmap.ic_empty_gray)
-                .fallback(R.mipmap.ic_empty_gray)
-                .placeholder(R.mipmap.ic_empty_gray);
+            .error(R.mipmap.ic_empty_gray)
+            .fallback(R.mipmap.ic_empty_gray)
+            .placeholder(R.mipmap.ic_empty_gray);
 
         Glide.with(context).load(localImage(url)).apply(options).into(imageView);
     }
-
 
     public static void load(Context context, String url, ImageView imageView, int radius, GlideRoundedCornersTransform.CornerType cornerType, @DrawableRes int errResId) {
         RequestOptions options = RequestOptions.bitmapTransform(new GlideRoundedCornersTransform(radius, cornerType))
-                .error(errResId)
-                .fallback(errResId)
-                .placeholder(errResId);
+            .error(errResId)
+            .fallback(errResId)
+            .placeholder(errResId);
         Glide.with(context).load(localImage(url)).apply(options).into(imageView);
     }
-
 
     public static long getDirSize(File dir) {
         if (dir == null) {
@@ -85,12 +78,11 @@ public class GlideUtil {
             return R.drawable.mock_logo;
         }
         if (source.startsWith("android.resource://") || source.startsWith("file://")
-                || source.startsWith("content://") || source.startsWith("/")) {
+            || source.startsWith("content://") || source.startsWith("/")) {
             return Uri.parse(source);
         }
         return source;
     }
-
 
     private static final double GB = 1024L * 1024L * 1024L;
     private static final double MB = 1024L * 1024L;
@@ -111,7 +103,6 @@ public class GlideUtil {
         }
         return kSize + "B";
     }
-
 
     /**
      * 清理图片磁盘缓存
@@ -146,21 +137,16 @@ public class GlideUtil {
         }
     }
 
-
     public static void load(Context context, Uri uri, ImageView imageView, int radius) {
         load(context, uri, imageView, radius, GlideRoundedCornersTransform.CornerType.ALL);
     }
 
-    public static void load(Context context,Uri uri, ImageView imageView, int radius, GlideRoundedCornersTransform.CornerType cornerType) {
-
+    public static void load(Context context, Uri uri, ImageView imageView, int radius, GlideRoundedCornersTransform.CornerType cornerType) {
         RequestOptions options = RequestOptions.bitmapTransform(new GlideRoundedCornersTransform(radius, cornerType))
-                .error(R.mipmap.ic_empty_gray)
-                .fallback(R.mipmap.ic_empty_gray)
-                .placeholder(R.mipmap.ic_empty_gray);
+            .error(R.mipmap.ic_empty_gray)
+            .fallback(R.mipmap.ic_empty_gray)
+            .placeholder(R.mipmap.ic_empty_gray);
 
         Glide.with(context).load(uri).apply(options).into(imageView);
     }
-
-
-
 }

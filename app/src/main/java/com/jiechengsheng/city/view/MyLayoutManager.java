@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
  * Created by chengxiakuan on 2016/10/14.
  */
 public class MyLayoutManager extends RecyclerView.LayoutManager {
-
     @Override
     public boolean isAutoMeasureEnabled() {
         return true;
@@ -18,8 +17,8 @@ public class MyLayoutManager extends RecyclerView.LayoutManager {
     @Override
     public RecyclerView.LayoutParams generateDefaultLayoutParams() {
         return new RecyclerView.LayoutParams(
-                RecyclerView.LayoutParams.MATCH_PARENT,
-                124);
+            RecyclerView.LayoutParams.MATCH_PARENT,
+            124);
     }
 
     @Override
@@ -55,7 +54,5 @@ public class MyLayoutManager extends RecyclerView.LayoutManager {
                 lastLineMaxHeight = height;
             }
         }
-
     }
-
 }

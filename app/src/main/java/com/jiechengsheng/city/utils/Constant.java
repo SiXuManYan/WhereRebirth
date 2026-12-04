@@ -5,8 +5,6 @@ package com.jiechengsheng.city.utils;
  * create by zyf on 2021/1/8 10:59 上午
  */
 public class Constant {
-
-
     /**
      * 防连点时间间隔
      **/
@@ -66,7 +64,6 @@ public class Constant {
     public static final String PARAM_CATEGORY_ID = "param_category_id";
     public static final String PARAM_CATEGORY_NAME = "param_category_name";
     public static final String PARAM_LAST_PAY_URL = "param_last_pay_url";
-
 
     /**
      * 账号
@@ -130,7 +127,6 @@ public class Constant {
      */
     public static final String PARAM_DELIVERY_COST = "param_delivery_cost";
 
-
     /**
      * 第三方登录类型
      * （1：Facebook，2：google，3：Twitter）
@@ -147,12 +143,10 @@ public class Constant {
      */
     public static final int VERIFY_CODE_TYPE_2_REGISTER = 2;
 
-
     /**
      * 验证码类型 3 忘记密码
      */
     public static final int VERIFY_CODE_TYPE_3_FORGET_PASSWORD = 3;
-
 
     /**
      * 验证码类型 4 更换手机号
@@ -174,7 +168,6 @@ public class Constant {
      */
     public static final int LOGIN_TYPE_PASSWORD = 2;
 
-
     /**
      * 验证码等待时间
      */
@@ -185,14 +178,12 @@ public class Constant {
      */
     public static final long WAIT_DELAYS_PAY = 60 * 30;
 
-
     /**
      * 验证页面使用类型
      * 0 验证旧版手机号
      * 1 验证新手机号
      */
     public static final String PARAM_VERIFY_USE_MODE = "param_verify_use_mode";
-
 
     public static final int IMG = 1;
     public static final int GIF = 2;
@@ -213,14 +204,12 @@ public class Constant {
     public static final String SP_YELLOW_PAGE_ALL_FIRST_CATEGORY_ID = "sp_yellow_page_all_first_category_id";
     public static final String SP_CHARGES_PHONE = "sp_charges_phone";
 
-
     public static final String PARAM_ADDRESS_ID = "param_address_id";
     public static final String PARAM_ADDRESS = "param_address";
     public static final String PARAM_RECIPIENT = "param_recipient";
     public static final String PARAM_SEX_MAN = "param_sex_man";
     public static final String PARAM_SEX = "param_sex";
     public static final String PARAM_PHONE = "param_phone";
-
 
     public static final int PAY_INFO_ESTORE = 0;
     public static final int PAY_INFO_BILLS = 1;
@@ -268,7 +257,6 @@ public class Constant {
     public static final String CHANNEL_GLOBE = "GLOBE";
     public static final String CHANNEL_SMART = "SMART";
 
-
     public static final String salaryType = "salaryType";
     public static final String minSalary = "minSalary";
     public static final String maxSalary = "maxSalary";
@@ -277,14 +265,9 @@ public class Constant {
     public static final String eduLevel = "eduLevel";
     public static final String experienceLevel = "experienceLevel";
 
-
     public static final String salaryCache = "salaryCache";
     public static final String areasCache = "areasCache";
     public static final String companyTypeCache = "companyTypeCache";
     public static final String eduCache = "eduCache";
     public static final String experienceCache = "experienceCache";
-
-
-
 }
-

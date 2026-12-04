@@ -17,7 +17,6 @@ import com.jiechengsheng.city.api.response.mall.MallCommentCount
  *
  */
 class MallCommentHeader(context: Context?) : LinearLayout(context) {
-
     init {
         initView()
     }
@@ -60,23 +59,18 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
         star_two_ll = view.findViewById(R.id.star_two_ll)
         star_one_ll = view.findViewById(R.id.star_one_ll)
 
-
         all_num_tv = view.findViewById(R.id.all_num_tv)
         newest_num_tv = view.findViewById(R.id.newest_num_tv)
         has_image_num_tv = view.findViewById(R.id.has_image_num_tv)
-
 
         star_five_num_tv = view.findViewById(R.id.star_five_num_tv)
         star_four_num_tv = view.findViewById(R.id.star_four_num_tv)
         star_three_num_tv = view.findViewById(R.id.star_three_num_tv)
         star_two_num_tv = view.findViewById(R.id.star_two_num_tv)
         star_one_num_tv = view.findViewById(R.id.star_one_num_tv)
-
-
     }
 
     fun initData(isDiamond: Boolean) {
-
         containerList.add(all_ll)
         containerList.add(newest_ll)
         containerList.add(has_image_ll)
@@ -107,7 +101,6 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
                 }
             }
         }
-
     }
 
     private fun setClick() {
@@ -117,12 +110,9 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
                 containerClickListener?.onClick(view)
                 setContainerSelected(it, true)
                 setChildSelected(it, true)
-
             }
         }
-
     }
-
 
     private fun clearSelected() {
         containerList.forEach {
@@ -130,7 +120,6 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
             setChildSelected(it, false)
         }
     }
-
 
     private fun setContainerSelected(container: LinearLayout, selected: Boolean) {
         if (selected) {
@@ -140,7 +129,6 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
         }
     }
 
-
     private fun setChildSelected(it: LinearLayout, isSelected: Boolean) {
         it.forEach { child ->
             if (child is CheckedTextView) {
@@ -148,7 +136,6 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
             }
         }
     }
-
 
     fun setNumber(response: MallCommentCount) {
         updateNumber(all_num_tv, response.all)
@@ -166,10 +153,7 @@ class MallCommentHeader(context: Context?) : LinearLayout(context) {
         textView.text = "($number)"
     }
 
-
     interface CommentHeaderClickListener {
         fun onClick(it: View)
     }
-
-
 }

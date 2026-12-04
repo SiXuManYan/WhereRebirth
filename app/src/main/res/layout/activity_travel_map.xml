@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-
     <RelativeLayout
         android:id="@+id/search_rl"
         android:layout_width="match_parent"
@@ -26,7 +25,6 @@
             android:layout_marginEnd="@dimen/dp_8"
             android:scaleType="centerInside"
             android:src="@mipmap/ic_back_black" />
-
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -65,7 +63,6 @@
                 android:textColorHint="@color/grey_999999"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -77,9 +74,7 @@
                 android:src="@mipmap/ic_close_circle"
                 android:visibility="gone" />
 
-
         </RelativeLayout>
-
 
         <ImageView
             android:id="@+id/type_iv"
@@ -91,9 +86,7 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_type_map" />
 
-
     </RelativeLayout>
-
 
     <LinearLayout
         android:id="@+id/category_ll"
@@ -103,7 +96,6 @@
         android:background="@color/white"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
 
         <LinearLayout
             android:id="@+id/select_category_ll"
@@ -134,9 +126,7 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_arrow_filter_black" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/selected_city_ll"
@@ -167,9 +157,7 @@
 
         </LinearLayout>
 
-
     </LinearLayout>
-
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_layout"
@@ -182,13 +170,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-
             <fragment
                 android:id="@+id/map"
                 android:name="com.google.android.gms.maps.SupportMapFragment"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/bottom_sheet_content_rv"
@@ -196,7 +182,6 @@
                 android:layout_height="match_parent"
                 android:background="@color/white"
                 android:orientation="vertical" />
-
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/bottom_sheet_rv"
@@ -210,15 +195,13 @@
                 tools:itemCount="1"
                 tools:listitem="@layout/item_hotel_recommend_card" />
 
-
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-
     <!-- 绛涢€?-->
-    <include layout="@layout/layout_travel_filter_content"  android:id="@+id/travel_filter"/>
-
+    <include
+        layout="@layout/layout_travel_filter_content"
+        android:id="@+id/travel_filter" />
 
 </RelativeLayout>

@@ -88,12 +88,13 @@ class ApiRequestContractsTest {
     @Test
     fun endpointDeclarationsContainNoWhitespace() {
         RetrofitApi::class.java.declaredMethods.forEach { method ->
-            method.annotations.forEach annotationLoop@ { annotation ->
+            method.annotations.forEach annotationLoop@{ annotation ->
                 val annotationType = annotation.annotationClass.java
                 val path = when {
                     annotation is HTTP -> annotation.path
                     annotationType.simpleName in HTTP_METHODS ->
                         annotationType.getMethod("value").invoke(annotation) as String
+
                     else -> return@annotationLoop
                 }
                 assertFalse("${method.name} 的接口路径为空", path.isBlank())
@@ -123,8 +124,10 @@ class ApiRequestContractsTest {
     /** 四种协议入口支持中英语言参数，且页面的 CSS、脚本与其他依赖均随包提供。 */
     @Test
     fun bundledWebPagesAndDependenciesExist() {
-        val entries = listOf(Html5Url.USER_AGREEMENT_URL, Html5Url.PRIVACY_POLICY,
-            Html5Url.DISCLAIMER, Html5Url.CONDITION_AGREEMENT)
+        val entries = listOf(
+            Html5Url.USER_AGREEMENT_URL, Html5Url.PRIVACY_POLICY,
+            Html5Url.DISCLAIMER, Html5Url.CONDITION_AGREEMENT
+        )
         entries.forEach { entry ->
             listOf("zh-CN", "en", "zh", "auto").forEach { language ->
                 val url = String.format(Locale.ROOT, entry, language)
@@ -138,8 +141,11 @@ class ApiRequestContractsTest {
             HTML_DEPENDENCY.findAll(html).forEach { match ->
                 val url = match.groupValues[1]
                 val dependency = if (url.startsWith(ASSET_PREFIX)) assetFile(url)
-                    else File(page.parentFile, url.substringBefore('?').substringBefore('#'))
-                assertFalse("本地网页包含外部依赖：${page.name}: $url", url.contains("://") && !url.startsWith(ASSET_PREFIX))
+                else File(page.parentFile, url.substringBefore('?').substringBefore('#'))
+                assertFalse(
+                    "本地网页包含外部依赖：${page.name}: $url",
+                    url.contains("://") && !url.startsWith(ASSET_PREFIX)
+                )
                 assertTrue("网页依赖不存在：${page.name}: $url", dependency.isFile)
             }
         }
@@ -151,11 +157,25 @@ class ApiRequestContractsTest {
     ) {
         when {
             element.isJsonObject -> element.asJsonObject.entrySet().forEach { (name, value) ->
-                checkFixtureReferences(element = value, owner = owner, resources = resources, errors = errors, fieldName = name)
+                checkFixtureReferences(
+                    element = value,
+                    owner = owner,
+                    resources = resources,
+                    errors = errors,
+                    fieldName = name
+                )
             }
+
             element.isJsonArray -> element.asJsonArray.forEach { value ->
-                checkFixtureReferences(element = value, owner = owner, resources = resources, errors = errors, fieldName = fieldName)
+                checkFixtureReferences(
+                    element = value,
+                    owner = owner,
+                    resources = resources,
+                    errors = errors,
+                    fieldName = fieldName
+                )
             }
+
             element.isJsonPrimitive && element.asJsonPrimitive.isString -> {
                 val text = element.asString
                 if (fieldName == "video_link" && text.isNotBlank() && !text.startsWith("android.resource://")) {
@@ -191,11 +211,14 @@ class ApiRequestContractsTest {
         MultipartBody.Part::class.java -> MultipartBody.Part.createFormData(
             "file", "local.txt", "local".toRequestBody("text/plain".toMediaType())
         )
+
         else -> when {
             type.typeName.startsWith("java.util.Map<") ->
                 mapOf("file" to "local".toRequestBody("text/plain".toMediaType()))
+
             type.typeName.startsWith("java.util.List<") || type.typeName.startsWith("java.util.ArrayList<") ->
                 Gson().fromJson<Any>("[]", type)
+
             else -> Gson().fromJson<Any>("{}", type)
         }
     }

@@ -10,4 +10,3 @@
     android:orientation="vertical"
     android:scaleType="centerCrop"
     tools:src="@tools:sample/backgrounds/scenic" />
-

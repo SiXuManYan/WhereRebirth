@@ -7,8 +7,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical">
 
-
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
@@ -16,8 +14,7 @@
         android:background="@color/white"
         app:middleTitle="@string/refund_method"
         app:middleTitleColor="@color/black_333333"
-      />
-
+        />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_view"
@@ -27,7 +24,6 @@
         android:layout_below="@+id/jcsTitle"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_refund_method" />
-
 
     <View
         android:id="@+id/line_v"
@@ -50,6 +46,5 @@
         android:text="@string/add_refund_methods"
         android:textColor="@color/white"
         android:textSize="@dimen/sp_17" />
-
 
 </RelativeLayout>

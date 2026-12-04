@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.response.bills
  *
  */
 class BillsCoupon {
-
     var id = 0
     var name = ""
     var start_time = ""
@@ -30,5 +29,4 @@ class BillsCoupon {
     var bill_type = ""
 
     var nativeSelected = false
-
 }

@@ -15,7 +15,8 @@ import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 import android.view.ViewGroup
 
@@ -24,9 +25,7 @@ import android.view.ViewGroup
  * 领券中心
  */
 class CouponCenterActivity : BaseMvpActivity<CouponCenterPresenter>(), CouponCenterView {
-
     private lateinit var binding: ActivityRefreshListBinding
-
 
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: CouponCenterAdapter
@@ -70,7 +69,6 @@ class CouponCenterActivity : BaseMvpActivity<CouponCenterPresenter>(), CouponCen
         }
     }
 
-
     override fun initData() {
         presenter = CouponCenterPresenter(this)
         loadData()
@@ -109,7 +107,6 @@ class CouponCenterActivity : BaseMvpActivity<CouponCenterPresenter>(), CouponCen
                 loadMoreModule.loadMoreComplete()
             }
         }
-
     }
 
     override fun onItemChildClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
@@ -121,13 +118,14 @@ class CouponCenterActivity : BaseMvpActivity<CouponCenterPresenter>(), CouponCen
             R.id.rule_tv -> {
                 BusinessUtils.showRule(this, userCoupon.rule)
             }
+
             R.id.get_tv -> {
                 presenter.getCoupon(userCoupon.id, userCoupon.couponType)
             }
+
             else -> {}
         }
-        Handler(mainLooper).postDelayed({ view.isClickable = true },2000)
-
+        Handler(mainLooper).postDelayed({ view.isClickable = true }, 2000)
     }
 
     override fun getCouponResult(message: String) {
@@ -135,6 +133,5 @@ class CouponCenterActivity : BaseMvpActivity<CouponCenterPresenter>(), CouponCen
         page = Constant.DEFAULT_FIRST_PAGE
         loadData()
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_COUPON_GET))
-
     }
 }

@@ -7,5 +7,3 @@
     android:layout_height="@dimen/dp_76"
     android:scaleType="centerInside"
     tools:src="@mipmap/ic_upload_image" />
-
-

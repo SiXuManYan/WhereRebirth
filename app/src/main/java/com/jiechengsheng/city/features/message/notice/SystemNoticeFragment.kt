@@ -24,25 +24,29 @@ import org.greenrobot.eventbus.EventBus
  * Created by Wangsw  2021/2/20 15:14.
  * 系统通知
  */
-class SystemNoticeFragment : BaseMvpFragment<SystemNoticePresenter>(), SystemNoticeView, SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
-
-    private   var page = Constant.DEFAULT_FIRST_PAGE
+class SystemNoticeFragment : BaseMvpFragment<SystemNoticePresenter>(), SystemNoticeView,
+    SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
+    private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var swipe_layout: SwipeRefreshLayout
-    private  lateinit var recycler: RecyclerView
-    private  lateinit var mAdapter: SystemMessageAdapter
+    private lateinit var recycler: RecyclerView
+    private lateinit var mAdapter: SystemMessageAdapter
     var id = ArrayList<String>()
 
-    private  lateinit var emptyView: EmptyView
+    private lateinit var emptyView: EmptyView
 
-    override fun getLayoutId()  = R.layout.fragment_refresh_list
+    override fun getLayoutId() = R.layout.fragment_refresh_list
 
     override fun initView(view: View) {
         swipe_layout = view.findViewById(R.id.swipe_layout)
         recycler = view.findViewById(R.id.recycler)
-        recycler.addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-            SizeUtils.dp2px(1f),
-            SizeUtils.dp2px(15f),
-            0))
+        recycler.addItemDecoration(
+            DividerDecoration(
+                ColorUtils.getColor(R.color.grey_F5F5F5),
+                SizeUtils.dp2px(1f),
+                SizeUtils.dp2px(15f),
+                0
+            )
+        )
         emptyView = EmptyView(requireContext())
         emptyView!!.setEmptyImage(R.mipmap.ic_empty_un_notice)
         emptyView!!.setEmptyHint(R.string.no_notice_yet)
@@ -76,7 +80,6 @@ class SystemNoticeFragment : BaseMvpFragment<SystemNoticePresenter>(), SystemNot
                 presenter!!.setMessageRead(id)
             }
             EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_GET_MESSAGE_COUNT))
-
         }
     }
 

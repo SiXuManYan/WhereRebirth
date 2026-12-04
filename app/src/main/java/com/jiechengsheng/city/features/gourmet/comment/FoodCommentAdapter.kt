@@ -21,17 +21,13 @@ import de.hdodenhof.circleimageview.CircleImageView
  * 餐厅评论列表
  */
 class FoodCommentAdapter : BaseQuickAdapter<CommentResponse, BaseViewHolder>(R.layout.item_comment), LoadMoreModule {
-
-
     override fun convert(holder: BaseViewHolder, item: CommentResponse) {
-
         val avatar_civ = holder.getView<CircleImageView>(R.id.avatar_civ)
         val name_tv = holder.getView<TextView>(R.id.name_tv)
         val star_rs = holder.getView<RatingStarView>(R.id.star_rs)
         val comment_time_tv = holder.getView<TextView>(R.id.comment_time_tv)
         val content_tv = holder.getView<TextView>(R.id.content_tv)
         val image_container_ll = holder.getView<LinearLayout>(R.id.image_container_ll)
-
 
         GlideUtil.load(context, item.avatar, avatar_civ)
         name_tv.text = item.username
@@ -41,9 +37,14 @@ class FoodCommentAdapter : BaseQuickAdapter<CommentResponse, BaseViewHolder>(R.l
         val images = item.images
 
         if (images != null && images.isNotEmpty()) {
-            val options = RequestOptions.bitmapTransform(GlideRoundedCornersTransform(2, GlideRoundedCornersTransform.CornerType.ALL))
-                    .error(R.mipmap.ic_empty_gray)
-                    .placeholder(R.mipmap.ic_empty_gray)
+            val options = RequestOptions.bitmapTransform(
+                GlideRoundedCornersTransform(
+                    2,
+                    GlideRoundedCornersTransform.CornerType.ALL
+                )
+            )
+                .error(R.mipmap.ic_empty_gray)
+                .placeholder(R.mipmap.ic_empty_gray)
 
             image_container_ll.removeAllViews()
             for (i in images.indices) {
@@ -60,9 +61,5 @@ class FoodCommentAdapter : BaseQuickAdapter<CommentResponse, BaseViewHolder>(R.l
                 image_container_ll.addView(imageView)
             }
         }
-
-
     }
-
-
 }

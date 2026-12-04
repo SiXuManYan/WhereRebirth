@@ -51,8 +51,6 @@ public class SearchModel extends BaseModel {
      */
     public void getMechanismList(String categoryId,
                                  String search, BaseObserver<PageResponse<MechanismResponse>> observer) {
-
-
         LatLng latLng = CacheUtil.getSafeSelectLatLng();
         String areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "");
 
@@ -65,7 +63,6 @@ public class SearchModel extends BaseModel {
 //            lat = null;
 //            lng = null;
         }
-        dealResponse(mRetrofit.getMechanismListById3(1, categoryId, search, lat, lng, areaId,null), observer);
-
+        dealResponse(mRetrofit.getMechanismListById3(1, categoryId, search, lat, lng, areaId, null), observer);
     }
 }

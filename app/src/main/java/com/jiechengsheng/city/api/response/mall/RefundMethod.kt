@@ -9,7 +9,6 @@ import com.chad.library.adapter.base.entity.MultiItemEntity
  *
  */
 class RefundMethod() : Parcelable {
-
     var id = 0
     var user_name: String? = ""
     var account: String? = ""
@@ -45,22 +44,16 @@ class RefundMethod() : Parcelable {
             return arrayOfNulls(size)
         }
     }
-
-
 }
 
-class RefundChannel  : MultiItemEntity {
-
+class RefundChannel : MultiItemEntity {
     companion object {
-
-        var TYPE_NORMAL  = 0
+        var TYPE_NORMAL = 0
 
         var TYPE_TITLE = 1000
-
     }
 
     var isSelected = false
-
 
     var channel_code = ""
     var channel_category = ""
@@ -69,24 +62,18 @@ class RefundChannel  : MultiItemEntity {
 
     var amount_limits: AmountLimits? = null
 
-
     /** 类型 0普通 1 分割线  */
     var type = 0
 
     override val itemType: Int
         get() = type
-
-
 }
-
 
 class AmountLimits {
     var minimum = ""
     var maximum = ""
     var minimum_increment = ""
-
 }
-
 
 class RefundBankSelected {
     var abbr = ""
@@ -95,10 +82,8 @@ class RefundBankSelected {
 }
 
 class RefundBindRequest {
-
     /** 用户名 */
     var user_name = ""
-
 
     /** 账号 */
     var account = ""
@@ -118,7 +103,6 @@ class RemitId {
 }
 
 class FoodRefundInfo {
-
     companion object {
         var TYPE_FOOD = 1
         var TYPE_TAKEAWAY = 2
@@ -132,6 +116,4 @@ class FoodRefundInfo {
      * 退款账户详情
      */
     var remit_info: RefundMethod? = null
-
-
 }

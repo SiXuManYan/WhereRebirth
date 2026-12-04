@@ -7,11 +7,10 @@ import android.os.Parcelable;
  * Created by Wangsw  2021/4/23 13:39.
  */
 public class OrderResponse implements Parcelable {
-
     /**
      * 订单id
      */
-    public int id  = 0;
+    public int id = 0;
     /**
      * 订单号
      */

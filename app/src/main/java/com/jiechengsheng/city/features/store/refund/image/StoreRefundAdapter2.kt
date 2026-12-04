@@ -16,8 +16,6 @@ import java.io.Serializable
  * 图片选择、图片展示
  */
 class RefundImage : MultiItemEntity, Serializable {
-
-
     companion object {
         var TYPE_EDIT = 0
         var TYPE_SHOW = 1
@@ -41,7 +39,6 @@ class RefundImage : MultiItemEntity, Serializable {
 
     var tempParentIndex = 0
     var tempRealImageUrl = ""
-
 }
 
 /**
@@ -49,7 +46,6 @@ class RefundImage : MultiItemEntity, Serializable {
  *
  */
 class StoreRefundAdapter2 : BaseMultiItemQuickAdapter<RefundImage, BaseViewHolder>() {
-
     init {
         addItemType(RefundImage.TYPE_EDIT, R.layout.item_refund_image_show)
         addItemType(RefundImage.TYPE_SHOW, R.layout.item_refund_image_show)
@@ -57,21 +53,18 @@ class StoreRefundAdapter2 : BaseMultiItemQuickAdapter<RefundImage, BaseViewHolde
     }
 
     override fun convert(holder: BaseViewHolder, item: RefundImage) {
-
         when (holder.itemViewType) {
             RefundImage.TYPE_EDIT, RefundImage.TYPE_SHOW -> {
                 bindImage(holder, item)
             }
+
             RefundImage.TYPE_ADD -> {
                 bindAdd(holder, item)
             }
         }
-
     }
 
-
     private fun bindImage(holder: BaseViewHolder, item: RefundImage) {
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val delete_iv = holder.getView<ImageView>(R.id.delete_iv)
         val image_show_rl = holder.getView<RelativeLayout>(R.id.image_show_rl)
@@ -85,9 +78,7 @@ class StoreRefundAdapter2 : BaseMultiItemQuickAdapter<RefundImage, BaseViewHolde
         } else {
             delete_iv.visibility = View.VISIBLE
         }
-
     }
-
 
     private fun bindAdd(holder: BaseViewHolder, item: RefundImage) {
         val imageAdd = holder.getView<ImageView>(R.id.image_add_iv)

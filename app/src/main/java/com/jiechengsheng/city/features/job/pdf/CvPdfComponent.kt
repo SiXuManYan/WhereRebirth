@@ -11,18 +11,14 @@ import com.jiechengsheng.city.api.network.BaseMvpView
  */
 interface CvPdfView : BaseMvpView {
     fun generateSuccess()
-
 }
 
-class CvPdfPresenter(private var view: CvPdfView) : BaseMvpPresenter(view){
-
-    fun generatePdf(){
-        requestApi(mRetrofit.generatePdf() , object :BaseMvpObserver<JsonElement>(view) {
+class CvPdfPresenter(private var view: CvPdfView) : BaseMvpPresenter(view) {
+    fun generatePdf() {
+        requestApi(mRetrofit.generatePdf(), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
                 view.generateSuccess()
             }
-
         })
     }
-
 }

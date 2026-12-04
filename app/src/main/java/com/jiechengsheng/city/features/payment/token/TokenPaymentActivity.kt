@@ -15,17 +15,17 @@ import com.jiechengsheng.city.features.payment.counter.PayCounterPresenter
 import com.jiechengsheng.city.features.payment.counter.PayCounterView
 import com.jiechengsheng.city.features.payment.result.PayResultActivity
 import com.jiechengsheng.city.storage.entity.User
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityTokenPaymentBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2023/3/14 14:07.
  * 令牌支付
  */
 class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterView {
-
     private lateinit var binding: ActivityTokenPaymentBinding
-
 
     /** 订单 Id */
     private var orderIds = java.util.ArrayList<Int>()
@@ -53,9 +53,7 @@ class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterV
 
     override fun getLayoutId() = R.layout.activity_token_payment
 
-
     companion object {
-
         fun navigation(
             context: Context,
             moduleType: String,
@@ -91,7 +89,6 @@ class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterV
         initExtra()
     }
 
-
     private fun initExtra() {
         intent.extras?.let {
             val ids = it.getIntegerArrayList(Constant.PARAM_ORDER_IDS)
@@ -104,28 +101,22 @@ class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterV
             channelCode = it.getString(Constant.PARAM_CHANNEL_CODE, "")
             binding.amountTv.text = amountToPaid
             binding.channelNameTv.text = channelName
-
         }
     }
-
 
     override fun finish() {
         super.finish()
         overridePendingTransition(R.anim.bottom_silent, R.anim.bottom_out)
     }
 
-
     override fun initData() {
         presenter = PayCounterPresenter(this)
-        presenter.getChannelBalance(channelCode,channelName)
+        presenter.getChannelBalance(channelCode, channelName)
     }
 
-
-    override fun bindChannelBalance(response: PayCounterChannelDetail,channelName:String) {
-
+    override fun bindChannelBalance(response: PayCounterChannelDetail, channelName: String) {
         binding.balanceTv.text = response.balance.stripTrailingZeros().toPlainString()
     }
-
 
     override fun bindListener() {
         binding.payBt.setOnClickListener {
@@ -138,8 +129,6 @@ class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterV
         finish()
     }
 
-
-
 //    override fun onEventReceived(baseEvent: BaseEvent<*>) {
 //        super.onEventReceived(baseEvent)
 //        when (baseEvent.code) {
@@ -149,5 +138,4 @@ class TokenPaymentActivity : BaseMvpActivity<PayCounterPresenter>(), PayCounterV
 //            else -> {}
 //        }
 //    }
-
 }

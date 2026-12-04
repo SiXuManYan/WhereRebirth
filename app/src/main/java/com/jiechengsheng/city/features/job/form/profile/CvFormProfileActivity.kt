@@ -29,19 +29,17 @@ import com.jiechengsheng.city.features.job.form.city.CvCityFragment
 import com.jiechengsheng.city.features.job.form.city.OnSelectedCity
 import com.jiechengsheng.city.utils.*
 import org.greenrobot.eventbus.EventBus
-import java.util.*
+import java.util.*
+
 import com.jiechengsheng.city.databinding.ActivityJobCvProfileBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2022/9/29 14:58.
  * 简历-个人信息表单
  */
 class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, OnSelectedCity {
-
     private lateinit var binding: ActivityJobCvProfileBinding
-
 
     /**
      * 个人信息id， 不为0时为修改
@@ -55,7 +53,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
 
     /** 婚姻状况（0-未婚，1-已婚） */
     private var civilStatus = 0
-
 
     private var cityId = 0
 
@@ -76,7 +73,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
     val maxNumPhotosAndVideos = 10
     var currentAvatarUrlOrUriPath: String? = ""
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_job_cv_profile
@@ -93,7 +89,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
     }
 
     private fun initDraft() {
-
         draftData?.let {
             draftProfileId = it.id
             cityId = it.city_id
@@ -105,6 +100,7 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
                 1 -> {
                     binding.sexTv.text = getString(R.string.male)
                 }
+
                 2 -> binding.sexTv.text = getString(R.string.female)
             }
 
@@ -118,13 +114,13 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
                 0 -> {
                     binding.civilStatusTv.text = getString(R.string.single)
                 }
+
                 1 -> binding.civilStatusTv.text = getString(R.string.married)
             }
 
             val avatar = it.avatar
             currentAvatarUrlOrUriPath = avatar
             GlideUtil.load(this, avatar, avatarIv, 24)
-
         }
     }
 
@@ -134,19 +130,13 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
         requiredEdit.add(binding.lastNameEt)
         requiredEdit.add(binding.emailEt)
         requiredEdit.add(binding.contactNumberEt)
-
     }
 
-
     override fun bindListener() {
-
-
         binding.changeAvatarRl.setOnClickListener {
             BusinessUtils.createBottomDialog(this, 1, avatarSource, object : OnBottomSelectedIndex {
                 override fun onIndexSelect(selectedIndex: Int) {
-
                     if (selectedIndex == 0) {
-
                         PermissionUtils.permissionAny(this@CvFormProfileActivity, { granted: Boolean ->
                             if (granted) {
                                 val uri = FeaturesUtil.takePicture(this@CvFormProfileActivity, REQUEST_IMAGE_CAPTURE)
@@ -155,24 +145,22 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
                                 ToastUtils.showShort(R.string.open_permission)
                             }
                         }, Manifest.permission.CAMERA)
-
-
                     } else {
-
-                        PermissionUtils.permissionAny(this@CvFormProfileActivity, { granted: Boolean ->
-                            if (granted) {
-                                val intent = Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-                                startActivityForResult(intent, REQUEST_SELECT_IMAGE)
-
-                            } else {
-                                ToastUtils.showShort(R.string.open_permission)
-                            }
-                        },
-                            Manifest.permission.READ_EXTERNAL_STORAGE)
-
+                        PermissionUtils.permissionAny(
+                            this@CvFormProfileActivity, { granted: Boolean ->
+                                if (granted) {
+                                    val intent = Intent(
+                                        Intent.ACTION_PICK,
+                                        android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI
+                                    )
+                                    startActivityForResult(intent, REQUEST_SELECT_IMAGE)
+                                } else {
+                                    ToastUtils.showShort(R.string.open_permission)
+                                }
+                            },
+                            Manifest.permission.READ_EXTERNAL_STORAGE
+                        )
                     }
-
-
                 }
             })
         }
@@ -190,7 +178,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
             })
         }
 
-
         binding.civilStatusTv.setOnClickListener {
             BusinessUtils.createBottomDialog(this, civilStatus, civilData, object : OnBottomSelectedIndex {
                 override fun onIndexSelect(selectedIndex: Int) {
@@ -204,7 +191,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
             selectBirthday(binding.birthTv)
         }
 
-
         binding.cityTv.setOnClickListener {
             cityDialog.lastCityData = mCityData
             cityDialog.lastSelectedCityId = cityId
@@ -212,9 +198,7 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
         }
 
         binding.saveTv.setOnClickListener(object : ClickUtils.OnDebouncingClickListener(500) {
-
             override fun onDebouncingClick(v: View?) {
-
                 requiredEdit.forEach {
                     if (it.text.isNullOrBlank()) {
                         ToastUtils.showShort(R.string.please_enter)
@@ -236,7 +220,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
                     ToastUtils.showShort("Please select Civil Status")
                     return
                 }
-
 
                 if (binding.cityTv.text.isNullOrBlank() || cityId == 0) {
                     ToastUtils.showShort("Please select Work City")
@@ -262,31 +245,27 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
 
                 presenter.handleAvatar(draftProfileId, apply, currentAvatarUrlOrUriPath)
             }
-
         })
-
-
     }
-
 
     override fun handleSuccess() {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_CV_PROFILE))
         finish()
     }
 
-
-    override fun onSelectedCity(cityChild: CityPickerResponse.CityChild, allData: MutableList<CityPickerResponse.CityChild>) {
+    override fun onSelectedCity(
+        cityChild: CityPickerResponse.CityChild,
+        allData: MutableList<CityPickerResponse.CityChild>
+    ) {
         mCityData.clear()
         mCityData.addAll(allData)
         cityId = cityChild.id.toInt()
         binding.cityTv.text = cityChild.name
-
     }
 
     override fun onDismiss() {
         window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
     }
-
 
     private fun selectBirthday(textView: TextView) {
         val ca = Calendar.getInstance()
@@ -304,7 +283,6 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
         datePickerDialog.show()
     }
 
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (resultCode != RESULT_OK) {
@@ -312,13 +290,13 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
         }
         when (requestCode) {
             REQUEST_IMAGE_CAPTURE -> {
-
                 if (mImageUri == null) {
                     return
                 }
                 GlideUtil.load(this, mImageUri, avatarIv, 24)
                 currentAvatarUrlOrUriPath = getImagePath(mImageUri)
             }
+
             REQUEST_SELECT_IMAGE -> {
                 if (data == null) {
                     return
@@ -326,15 +304,13 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
                 val imageUri: Uri = data.data ?: return
                 GlideUtil.load(this, imageUri, avatarIv, 24)
                 currentAvatarUrlOrUriPath = getImagePath(imageUri)
-
             }
+
             else -> {}
         }
-
     }
 
     private fun getImagePath(uri: Uri?): String {
-
         var path = ""
 
         if (uri == null) {
@@ -343,7 +319,8 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
 
         try {
             val filePathColumn = arrayOf(MediaStore.Images.Media.DATA)
-            val cursor: Cursor = contentResolver.query(uri, filePathColumn, null, null, null) ?: return "" //从系统表中查询指定Uri对应的照片
+            val cursor: Cursor =
+                contentResolver.query(uri, filePathColumn, null, null, null) ?: return "" //从系统表中查询指定Uri对应的照片
 
             cursor.moveToFirst()
             val columnIndex: Int = cursor.getColumnIndex(filePathColumn[0])
@@ -355,6 +332,4 @@ class CvFormProfileActivity : BaseMvpActivity<CvFormPresenter>(), CvFormView, On
 
         return path
     }
-
-
 }

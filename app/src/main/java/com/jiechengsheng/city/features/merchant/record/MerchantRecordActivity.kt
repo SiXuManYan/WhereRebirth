@@ -11,15 +11,17 @@ import com.jiechengsheng.city.api.response.PageResponse
 import com.jiechengsheng.city.api.response.merchant.MerchantApplyRecord
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.Constant
-import com.jiechengsheng.city.view.empty.EmptyView
+import com.jiechengsheng.city.view.empty.EmptyView
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/1/11 15:02.
  * 申请记录
  */
-class MerchantRecordActivity :BaseMvpActivity<MerchantRecordPresenter>(),MerchantRecordView, SwipeRefreshLayout.OnRefreshListener {
-
+class MerchantRecordActivity : BaseMvpActivity<MerchantRecordPresenter>(), MerchantRecordView,
+    SwipeRefreshLayout.OnRefreshListener {
     private lateinit var binding: ActivityRefreshListBinding
 
     private var page = Constant.DEFAULT_FIRST_PAGE
@@ -57,8 +59,6 @@ class MerchantRecordActivity :BaseMvpActivity<MerchantRecordPresenter>(),Merchan
     }
 
     override fun bindListener() {
-
-
     }
 
     override fun bindData(data: MutableList<MerchantApplyRecord>, lastPage: Boolean) {
@@ -94,25 +94,23 @@ class MerchantRecordActivity :BaseMvpActivity<MerchantRecordPresenter>(),Merchan
         page = Constant.DEFAULT_FIRST_PAGE
         presenter.getData(page)
     }
-
 }
 
-
-interface MerchantRecordView:BaseMvpView{
+interface MerchantRecordView : BaseMvpView {
     fun bindData(toMutableList: MutableList<MerchantApplyRecord>, lastPage: Boolean)
-
 }
 
-class MerchantRecordPresenter(private var view:MerchantRecordView):BaseMvpPresenter(view){
-
+class MerchantRecordPresenter(private var view: MerchantRecordView) : BaseMvpPresenter(view) {
     fun getData(page: Int) {
-        requestApi(mRetrofit.merchantApplyRecord(page), object : BaseMvpObserver<PageResponse<MerchantApplyRecord>>(view,page){
-            override fun onSuccess(response: PageResponse<MerchantApplyRecord>) {
-                val isLastPage = response.lastPage == page
-                val data = response.data
+        requestApi(
+            mRetrofit.merchantApplyRecord(page),
+            object : BaseMvpObserver<PageResponse<MerchantApplyRecord>>(view, page) {
+                override fun onSuccess(response: PageResponse<MerchantApplyRecord>) {
+                    val isLastPage = response.lastPage == page
+                    val data = response.data
 
-                view.bindData(data.toMutableList(), isLastPage)
-            }
-        })
+                    view.bindData(data.toMutableList(), isLastPage)
+                }
+            })
     }
 }

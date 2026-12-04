@@ -22,12 +22,9 @@ interface TravelHomeView : BaseMvpView {
     fun bindTopBannerData(bannerUrls: ArrayList<String>, response: ArrayList<BannerResponse>)
     fun bindPlateData(toMutableList: MutableList<Category>)
     fun bindRecommendData(data: MutableList<HomeRecommendResponse>, lastPage: Boolean)
-
 }
 
 class TravelHomePresenter(private var view: TravelHomeView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取顶部轮播图
      */
@@ -47,38 +44,32 @@ class TravelHomePresenter(private var view: TravelHomeView) : BaseMvpPresenter(v
         })
     }
 
-
     /**
      * 功能区
      */
     fun getCategories(categories: ArrayList<Int>) {
-
         val toJson = Gson().toJson(categories)
 
         requestApi(mRetrofit.getCategoriesList(2, toJson, null), object : BaseMvpObserver<ArrayList<Category>>(view) {
             override fun onSuccess(response: ArrayList<Category>) {
-
                 val default = Category().apply {
                     nativeIsWebType = true
                 }
-                response.add(response.size,default)
+                response.add(response.size, default)
                 view.bindPlateData(response.toMutableList())
             }
         })
     }
 
-
     /**
      * 推荐列表
      */
     fun getRecommendList() {
-
         val latLng = CacheUtil.getSafeSelectLatLng()
         val areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "")
 
-
         requestApi(
-            mRetrofit.getTravelRecommends(areaId,latLng.latitude.toString(),latLng.longitude.toString()),
+            mRetrofit.getTravelRecommends(areaId, latLng.latitude.toString(), latLng.longitude.toString()),
             object : BaseMvpObserver<PageResponse<HomeRecommendResponse>>(view) {
                 override fun onSuccess(response: PageResponse<HomeRecommendResponse>) {
 //                    val isLastPage = response.lastPage == page
@@ -87,5 +78,4 @@ class TravelHomePresenter(private var view: TravelHomeView) : BaseMvpPresenter(v
                 }
             })
     }
-
 }

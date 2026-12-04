@@ -22,7 +22,6 @@ import com.blankj.utilcode.util.SizeUtils;
 import com.jiechengsheng.city.R;
 
 public abstract class BaseDialog extends DialogFragment {
-
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -52,7 +51,6 @@ public abstract class BaseDialog extends DialogFragment {
 
     protected abstract void bindListener();
 
-
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -81,18 +79,13 @@ public abstract class BaseDialog extends DialogFragment {
         return dialog;
     }
 
-
     protected boolean isTransparent() {
         return false;
     }
 
-
-
     protected String getDialogTag() {
         return getClass().getSimpleName();
     }
-
-
 
     protected boolean isBottom() {
         return false;
@@ -102,16 +95,13 @@ public abstract class BaseDialog extends DialogFragment {
      *  fix 外部快速点击时 ：Android java.lang.IllegalStateException: Fragment already added
      */
     public void show(FragmentManager fm) {
-
-        String tag = getDialogTag()  ;
+        String tag = getDialogTag();
         Fragment fragment = fm.findFragmentByTag(tag);
-        if (fragment!=null) {
+        if (fragment != null) {
             return;
         }
         FragmentTransaction fragmentTransaction = fm.beginTransaction();
-        fragmentTransaction.add(this,tag);
+        fragmentTransaction.add(this, tag);
         fragmentTransaction.commitAllowingStateLoss();
     }
-
-
 }

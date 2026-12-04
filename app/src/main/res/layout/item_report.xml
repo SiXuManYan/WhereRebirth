@@ -20,7 +20,6 @@
         android:textSize="@dimen/sp_16"
         tools:text="@tools:sample/lorem/random" />
 
-
     <ImageView
         android:id="@+id/selected_iv"
         android:layout_width="wrap_content"

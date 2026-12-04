@@ -16,14 +16,15 @@ import com.jiechengsheng.city.features.job.home.JobHomeView
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentJobCollectionBinding
+
 /**
  * Created by Wangsw  2022/12/15 11:05.
  * 职位收藏
  */
 class JobCollectionFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, SwipeRefreshLayout.OnRefreshListener {
-
     private var _binding: FragmentJobCollectionBinding? = null
     private val binding get() = _binding!!
 
@@ -58,27 +59,22 @@ class JobCollectionFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, 
             }
         }
 
-
         val manager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recycler.apply {
             adapter = mAdapter
             layoutManager = manager
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5), SizeUtils.dp2px(4f), 0, 0))
         }
-
     }
 
     override fun initData() {
         presenter = JobHomePresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         onRefresh()
@@ -140,9 +136,8 @@ class JobCollectionFragment : BaseMvpFragment<JobHomePresenter>(), JobHomeView, 
                     onRefresh()
                 }
             }
+
             else -> {}
         }
     }
-
-
 }

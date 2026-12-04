@@ -17,16 +17,17 @@ import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.refund.add.channel.RefundChannelActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.ActivityRefundMethodListBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2022/4/25 16:11.
  * 退款方式列表
  */
 class RefundMethodActivity : BaseMvpActivity<RefundMethodPresenter>(), RefundMethodView, OnItemChildClickListener,
     OnItemClickListener {
-
     private lateinit var binding: ActivityRefundMethodListBinding
 
     private lateinit var emptyView: EmptyView
@@ -60,8 +61,6 @@ class RefundMethodActivity : BaseMvpActivity<RefundMethodPresenter>(), RefundMet
             adapter = mAdapter
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.colorPrimary), SizeUtils.dp2px(1f), 0, 0))
         }
-
-
     }
 
     override fun initData() {
@@ -74,7 +73,6 @@ class RefundMethodActivity : BaseMvpActivity<RefundMethodPresenter>(), RefundMet
             startActivity(RefundChannelActivity::class.java)
         }
     }
-
 
     override fun bindData(toMutableList: MutableList<RefundMethod>) {
         if (toMutableList.isNullOrEmpty()) {
@@ -101,8 +99,6 @@ class RefundMethodActivity : BaseMvpActivity<RefundMethodPresenter>(), RefundMet
                         dialogInterface.dismiss()
                     }
                     .create().show()
-
-
             }
         }
     }
@@ -130,5 +126,4 @@ class RefundMethodActivity : BaseMvpActivity<RefundMethodPresenter>(), RefundMet
             }
         }
     }
-
 }

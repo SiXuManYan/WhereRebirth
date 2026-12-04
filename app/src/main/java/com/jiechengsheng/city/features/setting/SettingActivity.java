@@ -40,7 +40,6 @@ import java.io.File;
  * 设置
  */
 public class SettingActivity extends BaseActivity {
-
     private TextView phone_tv, clear_cache_tv;
 
     @Override
@@ -57,7 +56,6 @@ public class SettingActivity extends BaseActivity {
         TextView version_name_tv = findViewById(R.id.version_name_tv);
         version_name_tv.setText(BuildConfig.VERSION_NAME);
     }
-
 
     @Override
     protected void onDestroy() {
@@ -121,35 +119,31 @@ public class SettingActivity extends BaseActivity {
         findViewById(R.id.refund_rl).setOnClickListener(v -> {
             startActivityAfterLogin(RefundMethodActivity.class);
         });
-
     }
 
     private void onSignOutClick(View view) {
         new AlertDialog.Builder(this)
-                .setTitle(R.string.prompt)
-                .setMessage(R.string.sign_out_hint)
-                .setCancelable(false)
-                .setPositiveButton(R.string.ensure, (dialogInterface, i) -> {
-                    // 登出友盟
+            .setTitle(R.string.prompt)
+            .setMessage(R.string.sign_out_hint)
+            .setCancelable(false)
+            .setPositiveButton(R.string.ensure, (dialogInterface, i) -> {
+                // 登出友盟
 
-                    // 断开融云连接
-                    BusinessUtils.INSTANCE.loginOut();
+                // 断开融云连接
+                BusinessUtils.INSTANCE.loginOut();
 
-                    startActivity(LoginActivity.class);
-                    finish();
-                    dialogInterface.dismiss();
-                })
-                .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
-                    dialogInterface.dismiss();
-                })
-                .create().show();
-
+                startActivity(LoginActivity.class);
+                finish();
+                dialogInterface.dismiss();
+            })
+            .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
+                dialogInterface.dismiss();
+            })
+            .create().show();
     }
-
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     public void onEventReceived(BaseEvent<?> baseEvent) {
-
         int code = baseEvent.code;
         switch (code) {
             case EventCode.EVENT_REFRESH_USER_INFO:
@@ -159,6 +153,4 @@ public class SettingActivity extends BaseActivity {
                 break;
         }
     }
-
-
 }

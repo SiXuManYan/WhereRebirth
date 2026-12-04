@@ -15,7 +15,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.refund.method.RefundMethodActivity
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityRefundComplexBinding
 import android.view.ViewGroup
 
@@ -24,9 +25,7 @@ import android.view.ViewGroup
  * 美食、外卖、酒店、账单申请退款
  */
 class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), ComplexRefundView {
-
     private lateinit var binding: ActivityRefundComplexBinding
-
 
     /** 商品订单id */
     private var orderId = 0
@@ -37,13 +36,11 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
     /** 0美食 1外卖 2缴费账单*/
     private var type = 0
 
-
     override fun isStatusDark() = true
 
     override fun getLayoutId() = R.layout.activity_refund_complex
 
     companion object {
-
         fun navigation(
             context: Context,
             orderId: Int,
@@ -51,7 +48,6 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
             totalPrice: String,
             useType: Int = ComplexRefundPresenter.TYPE_FOOD,
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ORDER_ID, orderId)
                 putString(Constant.PARAM_REFUND_PRICE, refundPrice)
@@ -69,7 +65,6 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
         }
     }
 
-
     private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         val bundle = it.data?.extras ?: return@registerForActivityResult
         when (it.resultCode) {
@@ -78,9 +73,7 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
                 loadRefundMethod(refundMethod)
             }
         }
-
     }
-
 
     override fun initView() {
         binding = ActivityRefundComplexBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -97,7 +90,6 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
 
             binding.refundPriceTv.text = StringUtils.getString(R.string.price_unit_format, refundPrice)
             binding.totalPriceTv.text = StringUtils.getString(R.string.price_unit_format, totalPrice)
-
         }
 
         if (type == ComplexRefundPresenter.TYPE_TAKEAWAY) {
@@ -112,10 +104,11 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
     }
 
     override fun bindListener() {
-
         binding.refundMethodTv.setOnClickListener {
-            launcher.launch(Intent(this, RefundMethodActivity::class.java)
-                .putExtra(Constant.PARAM_HANDLE_SELECT, true))
+            launcher.launch(
+                Intent(this, RefundMethodActivity::class.java)
+                    .putExtra(Constant.PARAM_HANDLE_SELECT, true)
+            )
         }
         binding.confirmTv.setOnClickListener {
             if (remitId == 0 && type == ComplexRefundPresenter.TYPE_TAKEAWAY) {
@@ -125,7 +118,6 @@ class ComplexRefundActivity : BaseMvpActivity<ComplexRefundPresenter>(), Complex
             presenter.refundOrder(orderId, remitId, type)
         }
     }
-
 
     private fun loadRefundMethod(refundMethod: RefundMethod) {
         remitId = refundMethod.id

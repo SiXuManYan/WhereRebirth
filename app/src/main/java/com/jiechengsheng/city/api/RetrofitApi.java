@@ -224,13 +224,11 @@ import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface RetrofitApi {
-
     /**
      * 获得首页金刚圈的信息
      */
     @GET("commonapi/v2/modules")
     Observable<JcsResponse<List<ModulesResponse>>> getModules();
-
 
     /**
      * 获得分类列表
@@ -297,7 +295,6 @@ public interface RetrofitApi {
     @HTTP(method = "DELETE", path = "hotelapi/v2/collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> delCollectHotel(@Body HotelCollectionRequest request);
 
-
     /**
      * 获得订单列表
      */
@@ -306,11 +303,9 @@ public interface RetrofitApi {
                                                                           @Query("search_input") @Nullable String keyword,
                                                                           @Query("page") int page);
 
-
     @Headers("baseUrl:google/map")
     @GET("maps/api/geocode/json?key=LOCAL_MOCK")
     Observable<JcsResponse<String>> getLocation(@Query("latlng") String latlng);
-
 
     /**
      * 获得机构列表数据
@@ -322,16 +317,15 @@ public interface RetrofitApi {
      */
     @GET("generalapi/v2/infos")
     Observable<JcsResponse<PageResponse<MechanismResponse>>> getMechanismListById3(
-            @Query("page") int page,
-            @Query("cate_id") String categoryId,
-            @Query("search_input") String search,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng,
-            @Query("area_id") String area_id,
-            @Query("recommend") @Nullable Integer recommend
+        @Query("page") int page,
+        @Query("cate_id") String categoryId,
+        @Query("search_input") String search,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng,
+        @Query("area_id") String area_id,
+        @Query("recommend") @Nullable Integer recommend
 
     );
-
 
     /**
      * 根据机构id，获取机构详情
@@ -412,7 +406,6 @@ public interface RetrofitApi {
     @GET("commonapi/v2/sign")
     Observable<JcsResponse<SignListResponse>> getSignList();
 
-
     /**
      * 立即签到
      */
@@ -467,7 +460,6 @@ public interface RetrofitApi {
     @DELETE("newsapi/v2/follows")
     Observable<JcsResponse<SuccessResponse>> delFollowNewsPublisher(@Query("publisher_id") int publisherId);
 
-
     /**
      * 登录
      */
@@ -504,12 +496,12 @@ public interface RetrofitApi {
      */
     @GET("hotelapi/v2/hotels")
     Observable<JcsResponse<PageResponse<HotelResponse>>> getHotelListByInputAtSearch(
-            @Query("area_id") String areaId,
-            @Query("search_input") String input,
-            @Query("lat") double lat,
-            @Query("lng") double lng,
-            @Query("page") int page,
-            @Query("hotel_type_ids") String hotelTypeIds
+        @Query("area_id") String areaId,
+        @Query("search_input") String input,
+        @Query("lat") double lat,
+        @Query("lng") double lng,
+        @Query("page") int page,
+        @Query("hotel_type_ids") String hotelTypeIds
     );
 
     /**
@@ -520,7 +512,7 @@ public interface RetrofitApi {
 
     @GET("newsapi/v2/news")
     Observable<JcsResponse<PageResponse<NewsResponse>>> getNewsListByInputAtSearch(
-            @Query("search_input") String input
+        @Query("search_input") String input
     );
 
     /**
@@ -535,7 +527,6 @@ public interface RetrofitApi {
     @GET("generalapi/v2/hot/searches")
     Observable<JcsResponse<List<String>>> getHotConvenienceServiceListAtSearch();
 
-
     /**
      * 第三方登录
      * 404：账号不存在，需要跳转绑定手机号界面
@@ -548,7 +539,6 @@ public interface RetrofitApi {
      */
     @PATCH("userapi/v2/bind/phone")
     Observable<JcsResponse<LoginResponse>> bindPhone(@Body BindPhoneRequest request);
-
 
     /**
      * 获得足迹列表
@@ -568,7 +558,6 @@ public interface RetrofitApi {
     @PUT("userapi/v2/users/phone")
     Observable<JcsResponse<JsonElement>> modifyPhone(@Body ModifyPhoneRequest request);
 
-
     /**
      * 校验密码
      * 类型（1：手机号，2：邮箱）
@@ -586,7 +575,6 @@ public interface RetrofitApi {
     @POST("commonapi/v2/file")
     Observable<JcsResponse<UploadFileResponse>> uploadFile(@Part("type") RequestBody type, @Part MultipartBody.Part file);
 
-
     /**
      * 多文件上传
      */
@@ -594,13 +582,11 @@ public interface RetrofitApi {
     @POST("commonapi/v2/file")
     Observable<JcsResponse<UploadFileResponse2>> uploadMultiImages(@Part("type") RequestBody type, @PartMap Map<String, RequestBody> maps);
 
-
     /**
      * 系统通知消息列表
      */
     @GET("messageapi/v2/getMessageList")
     Observable<JcsResponse<PageResponse<SystemMessageResponse>>> getSystemMessage(@Query("page") int page);
-
 
     /**
      * 修改消息状态
@@ -629,7 +615,6 @@ public interface RetrofitApi {
     @GET("userapi/v2/merchant/types/{level}")
     Observable<JcsResponse<List<MerchantTypeResponse>>> getMerchantSettledType(@Path("level") String level, @Query("pid") int pid);
 
-
     /**
      * 获得商家入驻信息
      */
@@ -641,34 +626,31 @@ public interface RetrofitApi {
      */
     @GET("commonapi/v2/recommends")
     Observable<JcsResponse<PageResponse<HomeRecommendResponse>>> getRecommends(
-            @Query("page") int page,
-            @Query("lat") String lat,
-            @Query("lng") String lng,
-            @Query("area_id") String area_id,
-            @Query("categoryId") @Nullable Integer categoryId
+        @Query("page") int page,
+        @Query("lat") String lat,
+        @Query("lng") String lng,
+        @Query("area_id") String area_id,
+        @Query("categoryId") @Nullable Integer categoryId
     );
-
 
     /**
      * 推荐列表(旅游)
      */
     @GET("travelapi/v2/recommends")
     Observable<JcsResponse<PageResponse<HomeRecommendResponse>>> getTravelRecommends(
-            @Query("area_id") String area_id,
-            @Query("lat") String lat,
-            @Query("lng") String lng
+        @Query("area_id") String area_id,
+        @Query("lat") String lat,
+        @Query("lng") String lng
 
     );
-
 
     /**
      * app 版本检测
      */
     @GET("commonapi/v2/version")
     Observable<JcsResponse<VersionResponse>> checkAppVersion(
-            @Query("current_version") String current_version,
-            @Query("device") String device);
-
+        @Query("current_version") String current_version,
+        @Query("device") String device);
 
     /**
      * 收货地址列表
@@ -681,16 +663,14 @@ public interface RetrofitApi {
      */
     @PATCH("commonapi/v2/addresses/{address_id}")
     Observable<JcsResponse<JsonElement>> editAddress(
-            @Path("address_id") String address_id,
-            @Body AddressRequest body);
-
+        @Path("address_id") String address_id,
+        @Body AddressRequest body);
 
     /**
      * 添加收货地址
      */
     @POST("commonapi/v2/addresses")
     Observable<JcsResponse<JsonElement>> addAddress(@Body AddressRequest body);
-
 
     /**
      * 删除收货地址
@@ -713,16 +693,15 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/restaurants")
     Observable<JcsResponse<PageResponse<RestaurantResponse>>> getRestaurantList(
-            @Query("page") int page,
-            @Query("trading_area_id") @Nullable String trading_area_id,
-            @Query("per_price") @Nullable String per_price,
-            @Query("service") @Nullable String service,
-            @Query("sort") int sort,
-            @Query("search_input") @Nullable String search_input,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng,
-            @Query("category_id") @Nullable Integer category_id);
-
+        @Query("page") int page,
+        @Query("trading_area_id") @Nullable String trading_area_id,
+        @Query("per_price") @Nullable String per_price,
+        @Query("service") @Nullable String service,
+        @Query("sort") int sort,
+        @Query("search_input") @Nullable String search_input,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng,
+        @Query("category_id") @Nullable Integer category_id);
 
     /**
      * 美食地图商品列表
@@ -734,15 +713,14 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/map/restaurants")
     Observable<JcsResponse<ArrayList<RestaurantResponse>>> getRestaurantMapMarker(
-            @Query("trading_area_id") @Nullable String trading_area_id,
-            @Query("per_price") @Nullable String per_price,
-            @Query("service") @Nullable String service,
-            @Query("sort") int sort,
-            @Query("search_input") @Nullable String search_input,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng,
-            @Query("category_id") @Nullable Integer category_id);
-
+        @Query("trading_area_id") @Nullable String trading_area_id,
+        @Query("per_price") @Nullable String per_price,
+        @Query("service") @Nullable String service,
+        @Query("sort") int sort,
+        @Query("search_input") @Nullable String search_input,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng,
+        @Query("category_id") @Nullable Integer category_id);
 
     /**
      * 获取分类
@@ -767,10 +745,9 @@ public interface RetrofitApi {
      */
     @GET("commonapi/v2/categories")
     Observable<JcsResponse<ArrayList<Category>>> getCategoriesList(
-            @Query("level") int level,
-            @Query("pid") String pid,
-            @Query("type") @Nullable Integer type);
-
+        @Query("level") int level,
+        @Query("pid") String pid,
+        @Query("type") @Nullable Integer type);
 
     /**
      * 获取商业区列表
@@ -778,17 +755,15 @@ public interface RetrofitApi {
     @GET("restaurantapi/v2/trading/areas")
     Observable<JcsResponse<List<AreaResponse>>> getAreasList();
 
-
     /**
      * 餐厅详情
      */
     @GET("restaurantapi/v2/restaurants/{restaurant_id}")
     Observable<JcsResponse<RestaurantDetailResponse>> getRestaurantDetail(
-            @Path("restaurant_id") int restaurant_id,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng
+        @Path("restaurant_id") int restaurant_id,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng
     );
-
 
     /**
      * 餐厅评论列表
@@ -797,18 +772,17 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/comments")
     Observable<JcsResponse<PageResponse<HotelComment>>> getFoodCommentList(
-            @Query("page") int page,
-            @Query("type") int type,
-            @Query("restaurant_id") String restaurant_id
+        @Query("page") int page,
+        @Query("type") int type,
+        @Query("restaurant_id") String restaurant_id
     );
-
 
     /**
      * 堂食菜品详情
      */
     @GET("restaurantapi/v2/eat_in_foods/{eat_in_food_id}")
     Observable<JcsResponse<DishDetailResponse>> getDishDetail(
-            @Path("eat_in_food_id") int eat_in_food_id
+        @Path("eat_in_food_id") int eat_in_food_id
     );
 
     /**
@@ -816,7 +790,7 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/carts")
     Observable<JcsResponse<PageResponse<ShoppingCartResponse>>> getShoppingCartList(
-            @Query("page") int page
+        @Query("page") int page
     );
 
     /**
@@ -830,16 +804,15 @@ public interface RetrofitApi {
      */
     @GET("commonapi/v2/categories/follow/list")
     Observable<JcsResponse<UserCategory>> getEditableCategory(
-            @Query("device_id") String device_id
+        @Query("device_id") String device_id
     );
-
 
     /**
      * 获得可编辑分类列表
      */
     @POST("commonapi/v2/categories/follow/list")
     Observable<JcsResponse<JsonElement>> followCategory(
-            @Body FollowCategoryRequest followCategory
+        @Body FollowCategoryRequest followCategory
     );
 
     /**
@@ -847,8 +820,8 @@ public interface RetrofitApi {
      */
     @PATCH("restaurantapi/v2/carts/numbers")
     Observable<JcsResponse<JsonElement>> changeCartNumber(
-            @Query("cart_id") int cart_id,
-            @Query("number") int number
+        @Query("cart_id") int cart_id,
+        @Query("number") int number
     );
 
     /**
@@ -858,58 +831,52 @@ public interface RetrofitApi {
     @HTTP(method = "DELETE", path = "restaurantapi/v2/carts", hasBody = true)
     Observable<JcsResponse<JsonElement>> deleteCart(@Body CartDeleteRequest cart_id);
 
-
     /**
      * 美食下单接口
      */
     @POST("restaurantapi/v2/eat_in/orders")
     Observable<JcsResponse<FoodOrderSubmitData>> orderSubmit(
-            @Body OrderSubmitRequest request
+        @Body OrderSubmitRequest request
     );
-
 
     /**
      * 外卖详情
      */
     @GET("restaurantapi/v2/take_out/restaurants/{restaurant_id}")
     Observable<JcsResponse<TakeawayDetailResponse>> takeawayDetail(
-            @Path("restaurant_id") String restaurant_id
+        @Path("restaurant_id") String restaurant_id
     );
-
 
     /**
      * 外卖下单接口
      */
     @POST("restaurantapi/v2/take_out/orders")
     Observable<JcsResponse<TakeawayOrderSubmitData>> takeawayOrderSubmit(
-            @Body OrderSubmitTakeawayRequest request
+        @Body OrderSubmitTakeawayRequest request
     );
-
 
     /**
      * 外卖送达时间
      */
     @GET("restaurantapi/v2/take_out/delivery/times")
     Observable<JcsResponse<DeliveryTime>> timeList(
-            @Query("restaurant_id") String restaurant_id
+        @Query("restaurant_id") String restaurant_id
     );
-
 
     /**
      * 加入购物车商品数量
      */
     @POST("restaurantapi/v2/carts")
     Observable<JcsResponse<JsonElement>> addCartNumber(
-            @Body AddCartRequest request
+        @Body AddCartRequest request
     );
-
 
     /**
      * 收藏餐厅
      */
     @POST("restaurantapi/v2/collects")
     Observable<JcsResponse<JsonElement>> collectsRestaurant(
-            @Body CollectionRestaurantRequest request
+        @Body CollectionRestaurantRequest request
     );
 
     /**
@@ -917,25 +884,23 @@ public interface RetrofitApi {
      */
     @HTTP(method = "DELETE", path = "restaurantapi/v2/collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> unCollectsRestaurant(
-            @Body CollectionRestaurantRequest request
+        @Body CollectionRestaurantRequest request
     );
-
 
     /**
      * 券码详情
      */
     @POST("restaurantapi/v2/eat_in/coupon/{order_id}")
     Observable<JcsResponse<QrResponse>> getQrDetail(
-            @Path("order_id") String order_id
+        @Path("order_id") String order_id
     );
-
 
     /**
      * 美食订单详情
      */
     @GET("restaurantapi/v2/eat_in/orders/{order_id}")
     Observable<JcsResponse<FoodOrderDetail>> getFoodOrderDetail(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
 
     /**
@@ -943,18 +908,16 @@ public interface RetrofitApi {
      */
     @DELETE("restaurantapi/v2/eat_in/orders/{order_id}")
     Observable<JcsResponse<JsonElement>> cancelFoodOrder(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
-
 
     /**
      * 外卖订单详情
      */
     @GET("restaurantapi/v2/take_out/orders/{order_id}")
     Observable<JcsResponse<TakeawayOrderDetail>> getTakeawayOrderDetail(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
-
 
     /**
      * 美食地图商品列表
@@ -966,10 +929,10 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/map/restaurants")
     Observable<JcsResponse<ArrayList<RestaurantResponse>>> getRestaurantMapList(
-            @Query("search_input") @Nullable String search_input,
-            @Query("lat") @Nullable String lat,
-            @Query("lng") @Nullable String lng,
-            @Query("category_id") @Nullable String category_id);
+        @Query("search_input") @Nullable String search_input,
+        @Query("lat") @Nullable String lat,
+        @Query("lng") @Nullable String lng,
+        @Query("category_id") @Nullable String category_id);
 
     /**
      * 商城推荐
@@ -983,7 +946,6 @@ public interface RetrofitApi {
     @GET("generalapi/v2/categories/first")
     Observable<JcsResponse<ArrayList<Category>>> getStoreCategoryFirst();
 
-
     /**
      * 商城列表
      *
@@ -994,15 +956,14 @@ public interface RetrofitApi {
      */
     @GET("generalapi/v2/shops")
     Observable<JcsResponse<PageResponse<StoreRecommend>>> getStoreList(
-            @Query("page") int page,
-            @Query("lat") Float lat,
-            @Query("lng") Float lng,
-            @Query("cate_id") @Nullable String cate_id,
-            @Query("search_input") @Nullable String search_input,
-            @Query("delivery_type") @Nullable Integer delivery_type,
-            @Query("sort_type") @Nullable Integer sort_type
+        @Query("page") int page,
+        @Query("lat") Float lat,
+        @Query("lng") Float lng,
+        @Query("cate_id") @Nullable String cate_id,
+        @Query("search_input") @Nullable String search_input,
+        @Query("delivery_type") @Nullable Integer delivery_type,
+        @Query("sort_type") @Nullable Integer sort_type
     );
-
 
     /**
      * 商城二三级级分类
@@ -1010,41 +971,36 @@ public interface RetrofitApi {
     @GET("generalapi/v2/categories/second_third")
     Observable<JcsResponse<ArrayList<Category>>> getStoreCategoryNext(@Query("pid") int pid);
 
-
     /**
      * 商城二三级级分类
      */
     @GET("generalapi/v2/shops/{shop_id}")
     Observable<JcsResponse<StoreDetail>> getStoreDetail(@Path("shop_id") int shop_id);
 
-
     /**
      * 商城商品列表
      */
     @GET("generalapi/v2/goods")
     Observable<JcsResponse<PageResponse<StoreGoods>>> getStoreGoodList(
-            @Query("page") int page,
-            @Query("shop_id") int shop_id
+        @Query("page") int page,
+        @Query("shop_id") int shop_id
     );
-
 
     /**
      * 商城商品列表
      */
     @GET("generalapi/v2/goods/{good_id}")
     Observable<JcsResponse<StoreGoodDetail>> getStoreGoodDetail(
-            @Path("good_id") int good_id
+        @Path("good_id") int good_id
     );
-
 
     /**
      * 提交订单
      */
     @POST("generalapi/v2/orders")
     Observable<JcsResponse<StoreOrderInfoResponse>> storeOrderCommit(
-            @Body StoreOrderCommit request
+        @Body StoreOrderCommit request
     );
-
 
     /**
      * 支付渠道
@@ -1052,68 +1008,61 @@ public interface RetrofitApi {
     @GET("commonapi/v2/cards")
     Observable<JcsResponse<ArrayList<PayChannel>>> getPayChannel();
 
-
     /**
      * 商城银行卡转账支付（上传支付信息）
      */
     @POST("generalapi/v2/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadPayAccountInfo(
-            @Body UpLoadPayAccountInfo request
+        @Body UpLoadPayAccountInfo request
     );
-
 
     /**
      * 商城订单详情
      */
     @GET("generalapi/v2/orders/{order_id}")
     Observable<JcsResponse<StoreOrderDetail>> getStoreOrderDetail(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
-
 
     /**
      * 水电银行卡转账支付（上传支付信息）
      */
     @POST("generalapi/v2/pay_bills/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadBillsPayAccountInfo(
-            @Body UpLoadBillsPayAccountInfo request
+        @Body UpLoadBillsPayAccountInfo request
     );
-
 
     /**
      * 商城申请退款/退货
      */
     @POST("generalapi/v2/order/refunds")
     Observable<JcsResponse<JsonElement>> storeRefund(
-            @Body StoreRefundRequest request
+        @Body StoreRefundRequest request
     );
-
 
     /**
      * mall商城申请退款/退货
      */
     @POST("estoreapi/v2/order/refunds/{order_id}")
     Observable<JcsResponse<JsonElement>> mallRefund(
-            @Path("order_id") int orderId,
-            @Body MallRefundRequest request
+        @Path("order_id") int orderId,
+        @Body MallRefundRequest request
     );
-
 
     /**
      * 商城退货详情
      */
     @GET("generalapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<RefundDetail>> storeRefundDetail(
-            @Path("orderId") int orderId
+        @Path("orderId") int orderId
     );
-
 
     /**
      * mall 商城退货详情
      */
     @GET("estoreapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<RefundDetailMall>> mallRefundDetail(
-            @Path("orderId") int orderId
+        @Path("orderId") int orderId
     );
 
     /**
@@ -1121,7 +1070,7 @@ public interface RetrofitApi {
      */
     @DELETE("generalapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<JsonElement>> cancelStoreRefund(
-            @Path("orderId") int orderId
+        @Path("orderId") int orderId
     );
 
     /**
@@ -1129,17 +1078,16 @@ public interface RetrofitApi {
      */
     @DELETE("estoreapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<JsonElement>> cancelMallRefund(
-            @Path("orderId") int orderId
+        @Path("orderId") int orderId
     );
-
 
     /**
      * 商城  修改申请退款
      */
     @PATCH("generalapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<JsonElement>> storeRefundModify(
-            @Path("orderId") int orderId,
-            @Body StoreRefundModifyRequest request
+        @Path("orderId") int orderId,
+        @Body StoreRefundModifyRequest request
     );
 
     /**
@@ -1147,10 +1095,9 @@ public interface RetrofitApi {
      */
     @PATCH("estoreapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<JsonElement>> mallRefundModify(
-            @Path("orderId") int orderId,
-            @Body MallRefundModifyRequest request
+        @Path("orderId") int orderId,
+        @Body MallRefundModifyRequest request
     );
-
 
     /**
      * 商城购物车
@@ -1158,16 +1105,14 @@ public interface RetrofitApi {
     @GET("generalapi/v2/carts")
     Observable<JcsResponse<StoreCartResponse>> getStoreCart();
 
-
     /**
      * 修改商城购物车商品数量
      */
     @PATCH("generalapi/v2/carts/numbers")
     Observable<JcsResponse<JsonElement>> changeStoreCartNumber(
-            @Query("cart_id") int cart_id,
-            @Query("number") int number
+        @Query("cart_id") int cart_id,
+        @Query("number") int number
     );
-
 
     /**
      * 删除购物车
@@ -1181,13 +1126,11 @@ public interface RetrofitApi {
     @HTTP(method = "DELETE", path = "estoreapi/v2/carts", hasBody = true)
     Observable<JcsResponse<JsonElement>> deleteMallCart(@Body CartDeleteRequest cart_id);
 
-
     /**
      * 清空商城购物车
      */
     @DELETE("generalapi/v2/carts/clears")
     Observable<JcsResponse<JsonElement>> clearStoreCart();
-
 
     /**
      * 清空mall商城购物车
@@ -1197,13 +1140,11 @@ public interface RetrofitApi {
     @DELETE("estoreapi/v2/carts/clears")
     Observable<JcsResponse<JsonElement>> clearMallCart(@Query("clear") int clear);
 
-
     /**
      * 商城添加商城购物车
      */
     @POST("generalapi/v2/carts")
     Observable<JcsResponse<JsonElement>> addToStoreCart(@Body StoreAddCart request);
-
 
     /**
      * 取消订单
@@ -1211,20 +1152,17 @@ public interface RetrofitApi {
     @DELETE("generalapi/v2/orders/{order_id}")
     Observable<JcsResponse<JsonElement>> cancelStoreOrder(@Path("order_id") int order_id);
 
-
     /**
      * 商城提交评价
      */
     @POST("generalapi/v2/comments")
     Observable<JcsResponse<JsonElement>> commitStoreComment(@Body StoreCommitComment request);
 
-
     /**
      * 商城评价详情
      */
     @GET("generalapi/v2/comments/{order_id}")
     Observable<JcsResponse<StoreCommentDetail>> storeCommentDetail(@Path("order_id") int order_id);
-
 
     /**
      * 商城评论列表
@@ -1233,18 +1171,17 @@ public interface RetrofitApi {
      */
     @GET("generalapi/v2/comments")
     Observable<JcsResponse<PageResponse<HotelComment>>> getStoreCommentList2(
-            @Query("page") int page,
-            @Query("shop_id") String shop_id,
-            @Query("type") int type
+        @Query("page") int page,
+        @Query("shop_id") String shop_id,
+        @Query("type") int type
     );
-
 
     /**
      * 商城收藏
      */
     @POST("generalapi/v2/estore/collects")
     Observable<JcsResponse<JsonElement>> storeCollects(
-            @Body MallShopCollection request
+        @Body MallShopCollection request
     );
 
     /**
@@ -1252,16 +1189,14 @@ public interface RetrofitApi {
      */
     @HTTP(method = "DELETE", path = "generalapi/v2/estore/collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> StoreCancelCollects(
-            @Body MallShopCollection request
+        @Body MallShopCollection request
     );
-
 
     /**
      * 商城评价列表数量
      */
     @GET("generalapi/v2/comments/numbers/{shop_id}")
     Observable<JcsResponse<StoreCommentCount>> getStoreCommentCount(@Path("shop_id") int shop_id);
-
 
     /**
      * 美食-外卖取消订单
@@ -1274,18 +1209,17 @@ public interface RetrofitApi {
      */
     @HTTP(method = "DELETE", path = "restaurantapi/v2/take_out/orders/refund/{order_id}", hasBody = true)
     Observable<JcsResponse<JsonElement>> takeawayOrderRefund(
-            @Path("order_id") int order_id,
-            @Body RemitId request
+        @Path("order_id") int order_id,
+        @Body RemitId request
 
     );
-
 
     /**
      * 美食-商城银行卡转账支付（上传支付信息）
      */
     @POST("restaurantapi/v2/eat_in/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadFoodPayAccountInfo(
-            @Body UpLoadPayAccountInfo request
+        @Body UpLoadPayAccountInfo request
     );
 
     /**
@@ -1293,16 +1227,14 @@ public interface RetrofitApi {
      */
     @POST("restaurantapi/v2/take_out/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadTakeawayPayAccountInfo(
-            @Body UpLoadBillsPayAccountInfo request
+        @Body UpLoadBillsPayAccountInfo request
     );
-
 
     /**
      * 获取订单tab
      */
     @GET("commonapi/v2/orders/filters")
     Observable<JcsResponse<ArrayList<OrderTabResponse>>> getOrderTabs();
-
 
     /**
      * 酒店订单详情
@@ -1324,7 +1256,6 @@ public interface RetrofitApi {
 //                                                          @Body RemitId request
     );
 
-
     /**
      * 酒店下订单
      */
@@ -1336,9 +1267,8 @@ public interface RetrofitApi {
      */
     @POST("hotelapi/v2/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadHotelPayAccountInfo(
-            @Body UpLoadBillsPayAccountInfo request
+        @Body UpLoadBillsPayAccountInfo request
     );
-
 
     /**
      * 酒店评论列表
@@ -1347,11 +1277,10 @@ public interface RetrofitApi {
      */
     @GET("hotelapi/v2/hotel/{hotel_id}/comments")
     Observable<JcsResponse<PageResponse<HotelComment>>> getHotelCommentList(
-            @Path("hotel_id") int hotel_id,
-            @Query("type") int type,
-            @Query("page") int page
+        @Path("hotel_id") int hotel_id,
+        @Query("type") int type,
+        @Query("page") int page
     );
-
 
     /**
      * 酒店提交评价
@@ -1359,20 +1288,17 @@ public interface RetrofitApi {
     @POST("hotelapi/v2/hotel/comment")
     Observable<JcsResponse<JsonElement>> commitHotelComment(@Body HotelCommitComment request);
 
-
     /**
      * 旅游提交评价
      */
     @POST("travelapi/v2/comments")
     Observable<JcsResponse<JsonElement>> commitTravelComment(@Body TravelCommitComment request);
 
-
     /**
      * 美食提交评价
      */
     @POST("restaurantapi/v2/comments")
     Observable<JcsResponse<JsonElement>> commitFoodComment(@Body FoodCommitComment request);
-
 
     /**
      * 获得机构列表数据(带分页)
@@ -1383,28 +1309,26 @@ public interface RetrofitApi {
      */
     @GET("generalapi/v2/infos")
     Observable<JcsResponse<PageResponse<MechanismResponse>>> getMechanismList(
-            @Query("page") int page,
-            @Query("cate_id") String categoryId,
-            @Query("area_id") @Nullable String area_id,
-            @Query("search_input") @Nullable String search,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng
+        @Query("page") int page,
+        @Query("cate_id") String categoryId,
+        @Query("area_id") @Nullable String area_id,
+        @Query("search_input") @Nullable String search,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng
 
     );
-
 
     /**
      * 获得展示在地图上的机构数据
      */
     @GET("generalapi/v2/map/infos")
     Observable<JcsResponse<ArrayList<MechanismResponse>>> getMechanismListToMap(
-            @Query("cate_id") int categoryId,
-            @Query("area_id") @Nullable String area_id,
-            @Query("search_input") @Nullable String search,
-            @Query("lat") double lat,
-            @Query("lng") double lng
+        @Query("cate_id") int categoryId,
+        @Query("area_id") @Nullable String area_id,
+        @Query("search_input") @Nullable String search,
+        @Query("lat") double lat,
+        @Query("lng") double lng
     );
-
 
     /**
      * 酒店猜你喜欢的酒店列表
@@ -1422,33 +1346,31 @@ public interface RetrofitApi {
      */
     @GET("hotelapi/v2/hotels")
     Observable<JcsResponse<PageResponse<HotelHomeRecommend>>> hotelChildList(
-            @Query("page") int page,
-            @Query("area_id") @Nullable String area_id,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng,
-            @Query("search_input") @Nullable String search_input,
-            @Query("star_level") @Nullable String star_level,
-            @Query("hotel_type_ids") @Nullable String hotel_type_ids,
-            @Query("price_range") @Nullable String price_range,
-            @Query("grade") @Nullable String grade
+        @Query("page") int page,
+        @Query("area_id") @Nullable String area_id,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng,
+        @Query("search_input") @Nullable String search_input,
+        @Query("star_level") @Nullable String star_level,
+        @Query("hotel_type_ids") @Nullable String hotel_type_ids,
+        @Query("price_range") @Nullable String price_range,
+        @Query("grade") @Nullable String grade
 
     );
-
 
     /**
      * 获取所有酒店地图 Maker 信息
      */
     @GET("hotelapi/v2/map/hotels")
     Observable<JcsResponse<ArrayList<HotelHomeRecommend>>> getHotelMapMaker(
-            @Query("area_id") String area_id,
-            @Query("lat") String lat,
-            @Query("lng") String lng,
-            @Query("search_input") @Nullable String search_input,
-            @Query("star_level") @Nullable String star_level,
-            @Query("price_range") @Nullable String price_range,
-            @Query("hotel_type_ids") @Nullable Integer hotelTypeIds
+        @Query("area_id") String area_id,
+        @Query("lat") String lat,
+        @Query("lng") String lng,
+        @Query("search_input") @Nullable String search_input,
+        @Query("star_level") @Nullable String star_level,
+        @Query("price_range") @Nullable String price_range,
+        @Query("hotel_type_ids") @Nullable Integer hotelTypeIds
     );
-
 
     /**
      * 获取酒店房间列表
@@ -1456,12 +1378,11 @@ public interface RetrofitApi {
      */
     @GET("hotelapi/v2/hotel/{hotel_id}/rooms")
     Observable<JcsResponse<ArrayList<HotelRoomListResponse>>> getHotelRooms(
-            @Path("hotel_id") int hotelId,
-            @Query("start_date") String starDate,
-            @Query("end_date") String endDate,
-            @Query("room_num") int roomNum
+        @Path("hotel_id") int hotelId,
+        @Query("start_date") String starDate,
+        @Query("end_date") String endDate,
+        @Query("room_num") int roomNum
     );
-
 
     /**
      * 获取酒店详情
@@ -1469,51 +1390,46 @@ public interface RetrofitApi {
     @GET("hotelapi/v2/hotel/{id}")
     Observable<JcsResponse<HotelDetail>> hotelDetail(@Path("id") int hotelId);
 
-
     /**
      * 酒店房间详情
      */
     @GET("hotelapi/v2/hotel/room/{room_id}")
     Observable<JcsResponse<RoomDetail>> getHotelRoomDetail(
-            @Path("room_id") int roomId,
-            @Query("room_num") int roomNum,
-            @Query("start_date") String starDate,
-            @Query("end_date") String endDate
+        @Path("room_id") int roomId,
+        @Query("room_num") int roomNum,
+        @Query("start_date") String starDate,
+        @Query("end_date") String endDate
     );
-
 
     /**
      * 旅游景点列表
      */
     @GET("travelapi/v2/travels?version=2")
     Observable<JcsResponse<PageResponse<TravelChild>>> getTravelChildList(
-            @Query("page") int page,
-            @Query("category_id") int categoryId,
-            @Query("search_input") @Nullable String search,
-            @Query("lat") @Nullable Double lat,
-            @Query("lng") @Nullable Double lng,
-            @Query("area_id") @Nullable String area_id
+        @Query("page") int page,
+        @Query("category_id") int categoryId,
+        @Query("search_input") @Nullable String search,
+        @Query("lat") @Nullable Double lat,
+        @Query("lng") @Nullable Double lng,
+        @Query("area_id") @Nullable String area_id
 
     );
-
 
     /**
      * 旅游景点地图marker
      */
     @GET("travelapi/v2/map/travels?version=2")
     Observable<JcsResponse<ArrayList<TravelChild>>> getTravelMarker(
-            @Query("category_id") int categoryId,
-            @Query("search_input") @Nullable String search,
-            @Query("lat") double lat,
-            @Query("lng") double lng);
-
+        @Query("category_id") int categoryId,
+        @Query("search_input") @Nullable String search,
+        @Query("lat") double lat,
+        @Query("lng") double lng);
 
     /**
      * 旅游详情
      */
     @GET("travelapi/v2/travels/{travel_id}")
     Observable<JcsResponse<TravelDetail>> getTravelDetail(@Path("travel_id") int travelId);
-
 
     /**
      * 收藏旅游景点
@@ -1527,16 +1443,14 @@ public interface RetrofitApi {
     @DELETE("travelapi/v2/collects/{travel_id}")
     Observable<JcsResponse<JsonElement>> travelUnCollection(@Path("travel_id") int travelId);
 
-
     /**
      * 旅游评论
      */
     @GET("travelapi/v2/comments/{travel_id}")
     Observable<JcsResponse<PageResponse<HotelComment>>> travelComment(
-            @Path("travel_id") int touristAttractionId,
-            @Query("page") int page
+        @Path("travel_id") int touristAttractionId,
+        @Query("page") int page
     );
-
 
     /**
      * 收藏
@@ -1545,17 +1459,15 @@ public interface RetrofitApi {
      */
     @GET("commonapi/v2/collects?type=1")
     Observable<JcsResponse<PageResponse<MyCollection>>> getCollection(
-            @Query("page") int page,
-            @Query("type") int type
+        @Query("page") int page,
+        @Query("type") int type
     );
-
 
     /**
      * 获得足迹列表
      */
     @GET("commonapi/v2/histories")
     Observable<JcsResponse<PageResponse<Footprint>>> getFootprint(@Query("page") int page);
-
 
     /**
      * 提交商家入驻信息
@@ -1569,13 +1481,11 @@ public interface RetrofitApi {
     @GET("userapi/v2/merchants/info")
     Observable<JcsResponse<MerchantSettledData>> getMerchantSettled();
 
-
     /**
      * 重新提交商家入驻信息
      */
     @PATCH("userapi/v2/merchants/{merchant_id}")
     Observable<JcsResponse<JsonElement>> repostMerchantSettled(@Path("merchant_id") int merchant_id, @Body MerchantSettledPost request);
-
 
     /**
      * 获取商城一二级分类
@@ -1588,17 +1498,15 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/goods/rand")
     Observable<JcsResponse<PageResponse<MallGood>>> getMallRecommendGood(
-            @Query("version") int version,
-            @Query("page") int page,
-            @Query("categoryId") Integer categoryId);
-
+        @Query("version") int version,
+        @Query("page") int page,
+        @Query("categoryId") Integer categoryId);
 
     /**
      * 获取商城三级级分类
      */
     @GET("estoreapi/v2/categories/three")
     Observable<JcsResponse<ArrayList<MallCategory>>> getMallThirdCategory(@Query("categoryId") int categoryId);
-
 
     /**
      * 获取商城商品列表
@@ -1615,18 +1523,17 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/goods")
     Observable<JcsResponse<PageResponse<MallGood>>> getMallGoodList(
-            @Query("page") int page,
-            @Query("order") @Nullable String order,
-            @Query("title") @Nullable String title,
-            @Query("categoryId") @Nullable Integer categoryId,
-            @Query("start") @Nullable String startPrice,
-            @Query("end") @Nullable String endPrice,
-            @Query("sold") @Nullable String sold,
-            @Query("shopId") @Nullable Integer shopId,
-            @Query("shop_categoryId") @Nullable Integer shop_categoryId,
-            @Query("recommend") @Nullable Integer recommend,
-            @Query("coupon_id") @Nullable Integer coupon_id
-
+        @Query("page") int page,
+        @Query("order") @Nullable String order,
+        @Query("title") @Nullable String title,
+        @Query("categoryId") @Nullable Integer categoryId,
+        @Query("start") @Nullable String startPrice,
+        @Query("end") @Nullable String endPrice,
+        @Query("sold") @Nullable String sold,
+        @Query("shopId") @Nullable Integer shopId,
+        @Query("shop_categoryId") @Nullable Integer shop_categoryId,
+        @Query("recommend") @Nullable Integer recommend,
+        @Query("coupon_id") @Nullable Integer coupon_id
 
     );
 
@@ -1642,31 +1549,28 @@ public interface RetrofitApi {
     @GET("estoreapi/v2/carts")
     Observable<JcsResponse<PageResponse<MallCartGroup>>> mallCartList(@Query("page") int page);
 
-
     /**
      * 提交订单
      */
     @POST("estoreapi/v2/orders")
     Observable<JcsResponse<MallCommitResponse>> mallOrderCommit(
-            @Body MallOrderCommit request
+        @Body MallOrderCommit request
     );
-
 
     /**
      * 新版商城支付（上传支付信息）
      */
     @POST("estoreapi/v2/bank_card/pay")
     Observable<JcsResponse<JsonElement>> upLoadMallAccountInfo(
-            @Body UpLoadMallPayAccountInfo request
+        @Body UpLoadMallPayAccountInfo request
     );
-
 
     /**
      * 收藏新版商城店铺
      */
     @POST("estoreapi/v2/collects")
     Observable<JcsResponse<JsonElement>> collectsMallShop(
-            @Body MallCollection request
+        @Body MallCollection request
     );
 
     /**
@@ -1674,44 +1578,39 @@ public interface RetrofitApi {
      */
     @HTTP(method = "DELETE", path = "estoreapi/v2/collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> unCollectsMallShop(
-            @Body UnCollection request
+        @Body UnCollection request
     );
-
 
     /**
      * 修改新商城购物车商品数量
      */
     @PATCH("estoreapi/v2/carts/numbers")
     Observable<JcsResponse<JsonElement>> changeMallCartNumber(
-            @Query("cart_id") int cart_id,
-            @Query("number") int number
+        @Query("cart_id") int cart_id,
+        @Query("number") int number
     );
-
 
     /**
      * 商城加入购物车
      */
     @POST("estoreapi/v2/carts")
     Observable<JcsResponse<JsonElement>> mallAddCart(
-            @Body MallAddCart request
+        @Body MallAddCart request
     );
-
 
     /**
      * 新商城订单详情
      */
     @GET("estoreapi/v2/order/{order_id}")
     Observable<JcsResponse<MallOrderDetail>> mallOrderDetail(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
-
 
     /**
      * 取消订单
      */
     @DELETE("estoreapi/v2/order/{order_id}")
     Observable<JcsResponse<JsonElement>> cancelMallOrder(@Path("order_id") int order_id);
-
 
     /**
      * 新版商城评论列表
@@ -1722,18 +1621,16 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/comments")
     Observable<JcsResponse<PageResponse<HotelComment>>> getMallCommentList(
-            @Query("goods_id") int goods_id,
-            @Query("type") int type,
-            @Query("page") int page
+        @Query("goods_id") int goods_id,
+        @Query("type") int type,
+        @Query("page") int page
     );
-
 
     /**
      * mall商城提交评价
      */
     @POST("estoreapi/v2/comments")
     Observable<JcsResponse<JsonElement>> commitMallComment(@Body StoreCommitComment request);
-
 
     /**
      * mall商城评价数量
@@ -1746,8 +1643,8 @@ public interface RetrofitApi {
      */
     @GET("hotelapi/v2/hotel/{hotel_id}/comment/nums")
     Observable<JcsResponse<MallCommentCount>> hotelCommentCount(
-            @Path("hotel_id") int hotel_id,
-            @Query("version") String version
+        @Path("hotel_id") int hotel_id,
+        @Query("version") String version
     );
 
     /**
@@ -1756,13 +1653,12 @@ public interface RetrofitApi {
     @GET("estoreapi/v2/comments/{comments_id}")
     Observable<JcsResponse<StoreCommentDetail>> mallCommentDetail(@Path("comments_id") int comments_id);
 
-
     /**
      * 商品收藏列表
      */
     @GET("estoreapi/v2/collects")
     Observable<JcsResponse<PageResponse<MallGoodCollection>>> collectionGoodList(
-            @Query("page") int page
+        @Query("page") int page
     );
 
     /**
@@ -1777,26 +1673,23 @@ public interface RetrofitApi {
     @POST("estoreapi/v2/order/confirm/{order_id}")
     Observable<JcsResponse<JsonElement>> confirmReceipt(@Path("order_id") int order_id);
 
-
     /**
      * 商家入驻申请记录
      */
     @GET("userapi/v2/merchants")
     Observable<JcsResponse<PageResponse<MerchantApplyRecord>>> merchantApplyRecord(
-            @Query("page") int page
+        @Query("page") int page
     );
-
 
     /**
      * 修改新商城购物车SKU属性
      */
     @PATCH("estoreapi/v2/carts/cart_specs")
     Observable<JcsResponse<JsonElement>> changeMallSku(
-            @Query("cart_id") int cart_id,
-            @Query("specs_id") int specs_id,
-            @Query("nums") int nums
+        @Query("cart_id") int cart_id,
+        @Query("specs_id") int specs_id,
+        @Query("nums") int nums
     );
-
 
     /**
      * 失效商品
@@ -1804,13 +1697,11 @@ public interface RetrofitApi {
     @GET("estoreapi/v2/carts_efficacy")
     Observable<JcsResponse<ArrayList<MallExpired>>> expiredGoods();
 
-
     /**
      * mall店铺详情
      */
     @GET("estoreapi/v2/shop/{id}")
     Observable<JcsResponse<MallShop>> mallShopDetail(@Path("id") int id);
-
 
     /**
      * 收藏 mall 店铺
@@ -1818,20 +1709,17 @@ public interface RetrofitApi {
     @POST("estoreapi/v2/shop_collects")
     Observable<JcsResponse<JsonElement>> mallShopCollection(@Body MallShopCollection collection);
 
-
     /**
      * 取消收藏 mall 店铺
      */
     @HTTP(method = "DELETE", path = "estoreapi/v2/shop_collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> mallShopUnCollection(@Body MallShopUnCollection collection);
 
-
     /**
      * mall店铺详情
      */
     @GET("estoreapi/v2/shop_category")
     Observable<JcsResponse<ArrayList<MallShopCategory>>> mallShopCategory(@Query("shop_id") int shop_id);
-
 
     /**
      * 店铺收藏列表
@@ -1845,20 +1733,17 @@ public interface RetrofitApi {
     @GET("commonapi/v2/histories_goods")
     Observable<JcsResponse<PageResponse<Footprint>>> getGoodFootprint(@Query("page") int page);
 
-
     /**
      * 商城购物车商品数量
      */
     @GET("estoreapi/v2/carts/cart_goods_nums")
     Observable<JcsResponse<CartNumberResponse>> getMallCartCount();
 
-
     /**
      * 餐厅购物车商品数量
      */
     @GET("restaurantapi/v2/carts/cart_goods_nums")
     Observable<JcsResponse<CartNumberResponse>> getFoodCartCount();
-
 
     /**
      * 店铺推荐
@@ -1873,16 +1758,14 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/coupon_user")
     Observable<JcsResponse<PageResponse<UserCoupon>>> couponUser(
-            @Query("page") int page,
-            @Query("type") int type);
-
+        @Query("page") int page,
+        @Query("type") int type);
 
     /**
      * 领券中心
      */
     @GET("estoreapi/v2/coupon")
     Observable<JcsResponse<PageResponse<Coupon>>> couponCenter(@Query("page") int page);
-
 
     /**
      * 领取优惠券
@@ -1892,10 +1775,9 @@ public interface RetrofitApi {
      */
     @POST("estoreapi/v2/coupon")
     Observable<JcsResponse<GetCouponResult>> getCoupon(
-            @Query("coupon_id") int coupon_id,
-            @Query("type") int type
+        @Query("coupon_id") int coupon_id,
+        @Query("type") int type
     );
-
 
     /**
      * 提交订单获取默认优惠券
@@ -1909,25 +1791,22 @@ public interface RetrofitApi {
     @POST("estoreapi/v2/order_coupon")
     Observable<JcsResponse<ArrayList<UserCoupon>>> getOrderCoupon(@Body MallOrderCoupon request);
 
-
     /**
      * 缴费账单选择优惠券
      */
     @GET("billsapi/v2/order_discounts_coupon")
     Observable<JcsResponse<ArrayList<BillsCoupon>>> getBillOrderCoupon(
 
-            @Query("type") int type,
-            @Query("module") int module,
-            @Query("price") String price,
-            @Query("pay_account") String pay_account);
-
+        @Query("type") int type,
+        @Query("module") int module,
+        @Query("price") String price,
+        @Query("pay_account") String pay_account);
 
     /**
      * 获取当前店铺优惠券
      */
     @GET("estoreapi/v2/shop_coupon")
     Observable<JcsResponse<ArrayList<Coupon>>> mallShopCoupon(@Query("shop_id") int shop_id);
-
 
     /**
      * 商品售后信息
@@ -1937,8 +1816,8 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<MallRefundInfo>> mallRefundInfo(
-            @Path("orderId") int orderId,
-            @Query("refund_id") int refund_id);
+        @Path("orderId") int orderId,
+        @Query("refund_id") int refund_id);
 
     /**
      * 商品售后详情
@@ -1948,25 +1827,23 @@ public interface RetrofitApi {
      */
     @GET("estoreapi/v2/order/refunds_info/{orderId}")
     Observable<JcsResponse<MallRefundInfo>> mallRefundOrderDetail(
-            @Path("orderId") int orderId,
-            @Query("refund_id") int refund_id);
+        @Path("orderId") int orderId,
+        @Query("refund_id") int refund_id);
 
     /**
      * mall商城  取消 申请退款
      */
     @PATCH("estoreapi/v2/order/refunds/{orderId}")
     Observable<JcsResponse<JsonElement>> cancelRefund(
-            @Path("orderId") int orderId
+        @Path("orderId") int orderId
     );
-
 
     /**
      * 售后订单列表
      */
     @GET("estoreapi/v2/order/refunds_list")
     Observable<JcsResponse<PageResponse<RefundOrder>>> refundOrderList(
-            @Query("page") int page);
-
+        @Query("page") int page);
 
     /**
      * 批量评价
@@ -1974,20 +1851,17 @@ public interface RetrofitApi {
     @POST("estoreapi/v2/comments_order")
     Observable<JcsResponse<JsonElement>> batchComment(@Body BatchComment batchComment);
 
-
     /**
      * estore订单投诉
      */
     @POST("estoreapi/v2/order/complaint")
     Observable<JcsResponse<JsonElement>> mallComplaint(@Body ComplaintRequest batchComment);
 
-
     /**
      * 美食外卖订单投诉
      */
     @POST("restaurantapi/v2/order/complaint")
     Observable<JcsResponse<JsonElement>> complaintFood(@Body ComplaintRequest batchComment);
-
 
     /**
      * 酒店订单投诉
@@ -2001,14 +1875,13 @@ public interface RetrofitApi {
     @POST("commonapi/v2/payment")
     Observable<JcsResponse<PayUrl>> getWebPayUrl(@Body PayUrlGet payUrlGet);
 
-
     /**
      * 获取 web 支付状态
      */
     @GET("commonapi/v2/order_status")
     Observable<JcsResponse<PayStatus>> getPayStatus(
-            @Query("module") String module,
-            @Query("id") int orderId
+        @Query("module") String module,
+        @Query("id") int orderId
     );
 
     /**
@@ -2017,13 +1890,11 @@ public interface RetrofitApi {
     @GET("commonapi/v2/account")
     Observable<JcsResponse<ArrayList<RefundMethod>>> getRefundMethod();
 
-
     /**
      * 取消绑定支付方式
      */
     @HTTP(method = "DELETE", path = "commonapi/v2/unbundle", hasBody = true)
     Observable<JcsResponse<JsonElement>> unbindRefundMethod(@Body IdRequest idRequest);
-
 
     /**
      * 获取 退款渠道
@@ -2037,7 +1908,6 @@ public interface RetrofitApi {
     @GET("commonapi/v2/bank")
     Observable<JcsResponse<ArrayList<RefundBankSelected>>> getBankList();
 
-
     /**
      * 校验验证码
      *
@@ -2048,12 +1918,11 @@ public interface RetrofitApi {
      */
     @POST("userapi/v2/verify/code")
     Observable<JcsResponse<JsonElement>> checkVerifyCode(
-            @Query("type") int type,
-            @Query("verification_code") String verification_code,
-            @Query("phone") @Nullable String phone,
-            @Query("email") @Nullable String email
+        @Query("type") int type,
+        @Query("verification_code") String verification_code,
+        @Query("phone") @Nullable String phone,
+        @Query("email") @Nullable String email
     );
-
 
     /**
      * 保存用户退款账户信息
@@ -2061,16 +1930,14 @@ public interface RetrofitApi {
     @POST("commonapi/v2/remit_account")
     Observable<JcsResponse<JsonElement>> bindRefundInfo(@Body RefundBindRequest request);
 
-
     /**
      * 美食-餐厅退款
      */
     @HTTP(method = "DELETE", path = "restaurantapi/v2/eat_in/orders/refund/{order_id}", hasBody = true)
     Observable<JcsResponse<JsonElement>> delicacyOrderRefund(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
 //            @Body RemitId request
     );
-
 
     /**
      * 获取 美食外卖退款信息详情
@@ -2079,17 +1946,16 @@ public interface RetrofitApi {
      */
     @GET("restaurantapi/v2/refunds/{order_id}")
     Observable<JcsResponse<FoodRefundInfo>> getFoodRefundInfo(
-            @Path("order_id") int order_id,
-            @Query("type") int type
+        @Path("order_id") int order_id,
+        @Query("type") int type
     );
-
 
     /**
      * 获取 酒店外卖退款信息详情
      */
     @GET("hotelapi/v2/refunds/{order_id}")
     Observable<JcsResponse<FoodRefundInfo>> getHotelRefundInfo(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
 
     /**
@@ -2099,9 +1965,8 @@ public interface RetrofitApi {
      */
     @GET("billsapi/v2/bills")
     Observable<JcsResponse<ArrayList<BillsChannel>>> payBillsList(
-            @Query("bill_type") int bill_type
+        @Query("bill_type") int bill_type
     );
-
 
     /**
      * 缴费账单统一下单
@@ -2109,20 +1974,19 @@ public interface RetrofitApi {
     @POST("billsapi/v2/bills/orders")
     Observable<JcsResponse<HotelOrderCommitResponse>> billsPlaceOrder(@Body BillsPlaceOrder request);
 
-
     /**
      * 缴费记录
      */
     @GET("billsapi/v2/bills/orders")
     Observable<JcsResponse<PageResponse<BillsRecord>>> billsRecord(
-            @Query("page") int page);
+        @Query("page") int page);
 
     /**
      * 缴费取消订单（退款）
      */
     @PUT("billsapi/v2/bills/orders/cancel")
     Observable<JcsResponse<JsonElement>> billsCancelOrder(
-            @Body BillCancelOrder request);
+        @Body BillCancelOrder request);
 
     /**
      * 执行账单交易(重新提交)
@@ -2136,20 +2000,17 @@ public interface RetrofitApi {
     @POST("billsapi/v2/topups/transaction")
     Observable<JcsResponse<JsonElement>> billsRecommit4Phone(@Body BillRecommit request);
 
-
     /**
      * 账单缴费状态
      */
     @GET("billsapi/v2/bills/transaction/status")
     Observable<JcsResponse<BillStatus>> billsStatus(@Query("order_id") int order_id);
 
-
     /**
      * 水电订单详情
      */
     @GET("billsapi/v2/bills/orders/{order_id}")
     Observable<JcsResponse<BillOrderDetails>> billOrderDetail(@Path("order_id") int order_id);
-
 
     /**
      * 获取 账单退款信息详情
@@ -2158,9 +2019,8 @@ public interface RetrofitApi {
      */
     @GET("billsapi/v2/bills/refund")
     Observable<JcsResponse<FoodRefundInfo>> getBillRefundInfo(
-            @Query("order_id") int order_id
+        @Query("order_id") int order_id
     );
-
 
     /**
      * 获取 首页推荐数据
@@ -2168,13 +2028,11 @@ public interface RetrofitApi {
     @GET("commonapi/v2/recommends/models")
     Observable<JcsResponse<ArrayList<HomeChild>>> getHomeChild();
 
-
     /**
      * 话费充值渠道列表
      */
     @GET("billsapi/v2/topups")
     Observable<JcsResponse<ArrayList<CallChargeChannel>>> callChargesPayBillsList();
-
 
     /**
      * 账单缴费获取折扣价格 & 最终支付价格
@@ -2185,10 +2043,10 @@ public interface RetrofitApi {
      */
     @GET("billsapi/v2/order_discounts")
     Observable<JcsResponse<BillsOrderDiscount>> billsOrderDiscount(
-            @Query("module") int module,
-            @Query("price") String price,
-            @Query("pay_account") String pay_account,
-            @Query("coupon_id") @Nullable Integer coupon_id
+        @Query("module") int module,
+        @Query("price") String price,
+        @Query("pay_account") String pay_account,
+        @Query("coupon_id") @Nullable Integer coupon_id
     );
 
     /**
@@ -2198,9 +2056,8 @@ public interface RetrofitApi {
      */
     @GET("billsapi/v2/bills_discounts")
     Observable<JcsResponse<ArrayList<String>>> getBillsDiscountList(
-            @Query("module") int module
+        @Query("module") int module
     );
-
 
     /**
      * 活动中心
@@ -2209,8 +2066,8 @@ public interface RetrofitApi {
      */
     @GET("integralapi/v2/goods")
     Observable<JcsResponse<PageResponse<IntegralGood>>> getIntegralGood(
-            @Query("page") int page,
-            @Query("type") int type
+        @Query("page") int page,
+        @Query("type") int type
     );
 
     /**
@@ -2218,27 +2075,24 @@ public interface RetrofitApi {
      */
     @GET("integralapi/v2/goods/{id}")
     Observable<JcsResponse<IntegralGoodDetail>> getIntegralGoodDetail(
-            @Path("id") int id
+        @Path("id") int id
     );
-
 
     /**
      * 兑换券商品详情
      */
     @POST("integralapi/v2/orders")
     Observable<JcsResponse<IntegralPlaceOrderResponse>> integralPlaceOrder(
-            @Body IntegralPlaceOrder request
+        @Body IntegralPlaceOrder request
     );
-
 
     /**
      * 兑换券商品详情
      */
     @GET("integralapi/v2/order/{order_id}")
     Observable<JcsResponse<IntegralOrderDetail>> integralOrderDetail(
-            @Path("order_id") int order_id
+        @Path("order_id") int order_id
     );
-
 
     /**
      * 兑换记录
@@ -2248,36 +2102,33 @@ public interface RetrofitApi {
      */
     @GET("integralapi/v2/order")
     Observable<JcsResponse<PageResponse<IntegralRecord>>> integralRecord(
-            @Query("page") int page
+        @Query("page") int page
     );
-
 
     /**
      * 职位列表
      */
     @GET("jobapi/v2/jobs")
     Observable<JcsResponse<PageResponse<Job>>> jobList(
-            @Query("page") int page,
-            @Query("search_input") @Nullable String search_input,
+        @Query("page") int page,
+        @Query("search_input") @Nullable String search_input,
 
-            @Query("salary_type") @Nullable Integer salary_type,
-            @Query("min_salary") @Nullable String min_salary,
-            @Query("max_salary") @Nullable String max_salary,
-            @Query("area") @Nullable String area,
-            @Query("company_type") @Nullable String company_type,
-            @Query("education_id") @Nullable String education_id,
-            @Query("experience") @Nullable String experience
+        @Query("salary_type") @Nullable Integer salary_type,
+        @Query("min_salary") @Nullable String min_salary,
+        @Query("max_salary") @Nullable String max_salary,
+        @Query("area") @Nullable String area,
+        @Query("company_type") @Nullable String company_type,
+        @Query("education_id") @Nullable String education_id,
+        @Query("experience") @Nullable String experience
     );
-
 
     /**
      * 收藏列表
      */
     @GET("jobapi/v2/resumes/collects")
     Observable<JcsResponse<PageResponse<Job>>> jobCollectionList(
-            @Query("page") int page
+        @Query("page") int page
     );
-
 
     /**
      * 投递和面试列表
@@ -2286,29 +2137,26 @@ public interface RetrofitApi {
      */
     @GET("jobapi/v2/send_records")
     Observable<JcsResponse<PageResponse<Job>>> jobCollectionList(
-            @Query("page") int page,
-            @Query("status") int status
+        @Query("page") int page,
+        @Query("status") int status
     );
-
 
     /**
      * 职位详情
      */
     @GET("jobapi/v2/jobs/{job_id}")
     Observable<JcsResponse<JobDetail>> jobDetail(
-            @Path("job_id") int job_id,
-            @Query("version") int version
+        @Path("job_id") int job_id,
+        @Query("version") int version
     );
-
 
     /**
      * 发送简历
      */
     @POST("jobapi/v2/send/records")
     Observable<JcsResponse<JsonElement>> jobSendCv(
-            @Body JobSendCv request
+        @Body JobSendCv request
     );
-
 
     /**
      * 个人信息详情
@@ -2328,15 +2176,13 @@ public interface RetrofitApi {
     @GET("jobapi/v2/resumes/educations")
     Observable<JcsResponse<ArrayList<JobExperience>>> eduBackgroundList();
 
-
     /**
      * 创建简历个人信息
      */
     @POST("jobapi/v2/resumes/profile")
     Observable<JcsResponse<JsonElement>> createCvProfile(
-            @Body CreateProfileDetail request
+        @Body CreateProfileDetail request
     );
-
 
     /**
      * 修改简历个人信息
@@ -2345,19 +2191,17 @@ public interface RetrofitApi {
      */
     @PUT("jobapi/v2/resumes/profile/{profile_id}")
     Observable<JcsResponse<JsonElement>> modifyCvProfile(
-            @Path("profile_id") int profile_id,
-            @Body CreateProfileDetail request
+        @Path("profile_id") int profile_id,
+        @Body CreateProfileDetail request
     );
-
 
     /**
      * 创建工作经历
      */
     @POST("jobapi/v2/resumes/experiences")
     Observable<JcsResponse<JsonElement>> createCvExperiences(
-            @Body CreateJobExperience request
+        @Body CreateJobExperience request
     );
-
 
     /**
      * 修改工作经历
@@ -2366,10 +2210,9 @@ public interface RetrofitApi {
      */
     @PUT("jobapi/v2/resumes/experiences/{experience_id}")
     Observable<JcsResponse<JsonElement>> modifyCvExperiences(
-            @Path("experience_id") int experience_id,
-            @Body CreateJobExperience request
+        @Path("experience_id") int experience_id,
+        @Body CreateJobExperience request
     );
-
 
     /**
      * 意见反馈分类列表
@@ -2382,10 +2225,9 @@ public interface RetrofitApi {
      */
     @GET("helpapi/v2/help_category_question")
     Observable<JcsResponse<ArrayList<FeedbackCategoryAndQuestion>>> feedbackQuestion(
-            @Query("category_id") int category_id,
-            @Query("question") @Nullable String question
+        @Query("category_id") int category_id,
+        @Query("question") @Nullable String question
     );
-
 
     /**
      * 活动中心标题
@@ -2393,22 +2235,20 @@ public interface RetrofitApi {
     @GET("integralapi/v2/filters")
     Observable<JcsResponse<ArrayList<IntegralTag>>> activityCenterTab();
 
-
     /**
      * 发布意见反馈
      */
     @POST("commonapi/v2/feedbacks")
     Observable<JcsResponse<JsonElement>> postFeedback(
-            @Body FeedbackPost request
+        @Body FeedbackPost request
     );
-
 
     /**
      * 意见反馈记录
      */
     @GET("commonapi/v2/feedbacks")
     Observable<JcsResponse<PageResponse<FeedbackRecord>>> feedbackRecord(
-            @Query("page") int page
+        @Query("page") int page
     );
 
     /**
@@ -2417,13 +2257,12 @@ public interface RetrofitApi {
     @GET("commonapi/v2/settings")
     Observable<JcsResponse<About>> about();
 
-
     /**
      * 收藏职位
      */
     @POST("jobapi/v2/resumes/collects")
     Observable<JcsResponse<JsonElement>> jobCollection(
-            @Body JobCollection request
+        @Body JobCollection request
     );
 
     /**
@@ -2431,18 +2270,16 @@ public interface RetrofitApi {
      */
     @HTTP(method = "DELETE", path = "jobapi/v2/resumes/collects", hasBody = true)
     Observable<JcsResponse<JsonElement>> jobDelCollection(
-            @Body JobCollection request
+        @Body JobCollection request
     );
-
 
     /**
      * 教育背景详情
      */
     @GET("jobapi/v2/resumes/educations/{education_id}")
     Observable<JcsResponse<EduDet>> eduBackgroundDet(
-            @Path("education_id") int education_id
+        @Path("education_id") int education_id
     );
-
 
     /**
      * 学历列表
@@ -2455,28 +2292,25 @@ public interface RetrofitApi {
      */
     @POST("jobapi/v2/resumes/educations")
     Observable<JcsResponse<JsonElement>> addEduBackground(
-            @Body EduRequest request
+        @Body EduRequest request
     );
-
 
     /**
      * 添加教育背景
      */
     @PUT("jobapi/v2/resumes/educations/{education_id}")
     Observable<JcsResponse<JsonElement>> editEduBackground(
-            @Path("education_id") int education_id,
-            @Body EduRequest request
+        @Path("education_id") int education_id,
+        @Body EduRequest request
     );
-
 
     /**
      * 雇主申请
      */
     @POST("jobapi/v2/employers")
     Observable<JcsResponse<JsonElement>> employerApply(
-            @Body EmployerRequest request
+        @Body EmployerRequest request
     );
-
 
     /**
      * 举报原因
@@ -2484,13 +2318,11 @@ public interface RetrofitApi {
     @GET("jobapi/v2/jobs/report_titles")
     Observable<JcsResponse<ArrayList<Report>>> reportReason();
 
-
     /**
      * 举报职位
      */
     @POST("jobapi/v2/jobs/reports")
     Observable<JcsResponse<JsonElement>> reportJob(@Body ReportRequest request);
-
 
     /**
      * 公司详情
@@ -2504,13 +2336,12 @@ public interface RetrofitApi {
     @GET("jobapi/v2/jobs/companies/images/{company_id}")
     Observable<JcsResponse<CompanyAlbum>> companyAlbum(@Path("company_id") int company_id);
 
-
     /**
      * 删除工作经历
      */
     @DELETE("jobapi/v2/resumes/experiences/{experience_id}")
     Observable<JcsResponse<JsonElement>> deleteExperiences(
-            @Path("experience_id") int experience_id
+        @Path("experience_id") int experience_id
     );
 
     /**
@@ -2518,9 +2349,8 @@ public interface RetrofitApi {
      */
     @DELETE("jobapi/v2/resumes/educations/{education_id}")
     Observable<JcsResponse<JsonElement>> deleteEducation(
-            @Path("education_id") int education_id
+        @Path("education_id") int education_id
     );
-
 
     /**
      * 职位筛选项
@@ -2555,16 +2385,14 @@ public interface RetrofitApi {
      */
     @PATCH("billsapi/v2/bills/account/{id}")
     Observable<JcsResponse<JsonElement>> editBillsAccount(
-            @Path("id") int id,
-            @Body BillAccountEdit request);
-
+        @Path("id") int id,
+        @Body BillAccountEdit request);
 
     /**
      * 删除水电网历史缴费账号列表
      */
     @DELETE("billsapi/v2/bills/account")
     Observable<JcsResponse<JsonElement>> deleteBillsAccount(@Query("id") int id);
-
 
     /**
      * 商品停留时间
@@ -2584,7 +2412,6 @@ public interface RetrofitApi {
     @POST("jobapi/v2/jobs/collection/daus")
     Observable<JcsResponse<JsonElement>> mtjClickHomeJob(@Body MtjClickHomeJob request);
 
-
     /**
      * 获取简历状态更新通知
      */
@@ -2597,15 +2424,13 @@ public interface RetrofitApi {
     @GET("jobapi/v2/resumes/certificate")
     Observable<JcsResponse<ArrayList<JobExperience>>> getCvCertificate();
 
-
     /**
      * 添加简历证书
      */
     @POST("jobapi/v2/resumes/certificate")
     Observable<JcsResponse<JsonElement>> createCvExperiences(
-            @Body CreateCertificate request
+        @Body CreateCertificate request
     );
-
 
     /**
      * 修改简历证书
@@ -2614,19 +2439,17 @@ public interface RetrofitApi {
      */
     @PUT("jobapi/v2/resumes/certificates/{certificate_id}")
     Observable<JcsResponse<JsonElement>> modifyCvCertificate(
-            @Path("certificate_id") int certificate_id,
-            @Body CreateCertificate request
+        @Path("certificate_id") int certificate_id,
+        @Body CreateCertificate request
     );
-
 
     /**
      * 删除资格证书
      */
     @DELETE("jobapi/v2/resumes/certificates/{certificate_id}")
     Observable<JcsResponse<JsonElement>> deleteCertificate(
-            @Path("certificate_id") int certificate_id
+        @Path("certificate_id") int certificate_id
     );
-
 
     /**
      * 获取雇主邮箱
@@ -2634,13 +2457,11 @@ public interface RetrofitApi {
     @GET("jobapi/v2/employers")
     Observable<JcsResponse<EmployerEmail>> getEmployersEmail();
 
-
     /**
      * 检查简历完整性
      */
     @GET("jobapi/v2/resumes/check_resume")
     Observable<JcsResponse<CheckResume>> checkResume();
-
 
     /**
      * 简历生成Pdf
@@ -2653,7 +2474,6 @@ public interface RetrofitApi {
      */
     @GET("jobapi/v2/resumes/check_pdf")
     Observable<JcsResponse<CheckIsNeedUpdatePdf>> checkIsNeedUpdatePdf();
-
 
     /**
      * 收银台支付渠道列表
@@ -2673,7 +2493,6 @@ public interface RetrofitApi {
     @GET("commonapi/v2/auth_payment_channels")
     Observable<JcsResponse<ArrayList<PayCounterChannel>>> getBoundChannel();
 
-
     /**
      * 取消支付账号绑定
      */
@@ -2686,13 +2505,9 @@ public interface RetrofitApi {
     @POST("commonapi/v2/payment/account_linking")
     Observable<JcsResponse<PayChannelBindUrl>> getBindTokenUrl(@Body PayChannelUnbind request);
 
-
-
     /**
      * 支付接口
      */
     @POST("commonapi/v2/payment")
     Observable<JcsResponse<PayUrl>> doWherePay(@Body PayUrlGet request);
-
-
 }

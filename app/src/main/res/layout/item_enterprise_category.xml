@@ -12,4 +12,3 @@
     android:textColor="@color/selector_black_blue"
     android:textSize="@dimen/sp_12"
     tools:text="@tools:sample/cities" />
-

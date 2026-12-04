@@ -1,6 +1,5 @@
 package com.jiechengsheng.city.features.mall.sku.view;
 
-
 import com.jiechengsheng.city.features.mall.sku.bean.Sku;
 import com.jiechengsheng.city.features.mall.sku.bean.SkuAttribute;
 

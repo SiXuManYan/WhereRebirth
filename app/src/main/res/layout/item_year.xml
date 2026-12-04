@@ -5,7 +5,7 @@
     android:id="@+id/time_parent"
     android:layout_height="@dimen/dp_55"
     android:background="?android:attr/selectableItemBackground"
-  >
+    >
 
     <CheckedTextView
         android:id="@+id/time_tv"
@@ -19,8 +19,5 @@
         android:textColor="@color/selector_black_pruple"
         android:textSize="@dimen/sp_20"
         tools:text="本科" />
-
-
-
 
 </RelativeLayout>

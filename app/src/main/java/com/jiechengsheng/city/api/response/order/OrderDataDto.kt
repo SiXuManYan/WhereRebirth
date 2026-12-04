@@ -6,8 +6,6 @@ import java.math.BigDecimal
  * 订单列表
  */
 open class OrderModelData {
-
-
     var order_status = 0
 
     /** 房间数量 */
@@ -28,7 +26,6 @@ open class OrderModelData {
     /** 房间名称 */
     var room_name: String = ""
 
-
     // ######## 美食 ########
 
     /** 食物图片 */
@@ -40,7 +37,6 @@ open class OrderModelData {
     /**  商品数量 */
     var good_num = 0
 
-
     // ####### 外卖 #########
 
     /** 商品名称 */
@@ -48,13 +44,11 @@ open class OrderModelData {
 
     // ######### 商城 #######
 
-
     /** 配送方式（1:自提，2:商家配送） */
     var delivery_type = 0
 
     /** 商城商品信息 */
     var goods: ArrayList<OrderMallGoods> = ArrayList()
-
 
     /** 评论状态（1-未评论，2-已评论，3-已超时） */
     var comment_status = 0
@@ -63,9 +57,6 @@ open class OrderModelData {
     var order_comment_status = 0
 
     // #### ##### 新版商城 #####
-
-
-
 }
 
 /**
@@ -73,7 +64,6 @@ open class OrderModelData {
  *  酒店订单
  */
 class OrderHotel {
-
     // 订单状态（1-待付款，2-支付审核中，3-商家待确认，4-待使用，5-交易成功，6-订单取消（未支付时取消），7-交易关闭，8-退款中，9-退款成功）
     var order_status = 0
 
@@ -94,14 +84,12 @@ class OrderHotel {
 
     /** 房间名称 */
     var room_name: String = ""
-
 }
 
 /**
  * 美食订单
  */
 class OrderFood {
-
     /** 订单状态（1-待支付，2-支付审核中，3-交易取消，4-交易关闭，5-待使用，6-交易成功，7-退款中，8-退款成功）*/
     var order_status = 0
 
@@ -119,7 +107,6 @@ class OrderFood {
  * 外卖订单
  */
 class OrderTakeOut {
-
     /** 订单状态（1：待支付，2：未接单，3：已接单，4：已取消，5：已完成，6：支付失败，7：退款中，8：已退款，9：退款失败，10：待评价） */
     var order_status = 0
 
@@ -131,7 +118,6 @@ class OrderTakeOut {
  * 商城订单
  */
 class OrderStore {
-
     /**
      * 订单状态，
      *
@@ -147,32 +133,27 @@ class OrderStore {
 
     /** 商城商品信息 */
     var goods: ArrayList<OrderMallGoods> = ArrayList()
-
 }
 
 /**
  * 商城商品信息
  */
 class OrderStoreGoods {
-
     /** 商品id */
     var id = 0
 
     /** 商品名称 */
     var title = ""
 
-
     var good_image: ArrayList<String> = ArrayList()
     var good_title = ""
     var good_num = 0
 }
 
-
 /**
  * 商城商品信息
  */
-class OrderMallGoods  {
-
+class OrderMallGoods {
     /** 商品id */
     var good_id = 0
 
@@ -191,6 +172,4 @@ class OrderMallGoods  {
 
     /** 订单中的商品状态  1 待售后 2 商家审核中 3商家待收货 4商家拒绝退货 5退款中 6退款成功 7取消售后 */
     var status = 0
-
-
 }

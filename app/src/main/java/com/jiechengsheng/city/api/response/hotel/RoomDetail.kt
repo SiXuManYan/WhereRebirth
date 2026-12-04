@@ -7,7 +7,6 @@ import java.math.BigDecimal
  * 酒店房间详情
  */
 class RoomDetail {
-
     var id = 0
     var images: ArrayList<String> = ArrayList()
     var name = ""
@@ -29,8 +28,6 @@ class RoomDetail {
     var room_num = 0
     var remain_room_num = 0
     var is_cancel = 0
-    var price :BigDecimal = BigDecimal.ZERO
+    var price: BigDecimal = BigDecimal.ZERO
     var facilities: ArrayList<Facilities> = ArrayList()
-
-
 }

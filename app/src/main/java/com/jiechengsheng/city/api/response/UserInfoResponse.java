@@ -7,7 +7,6 @@ import com.jiechengsheng.city.storage.entity.UserRongyunData;
  * create by zyf on 2021/1/9 11:29 下午
  */
 public class UserInfoResponse {
-
     /**
      * id : 46
      * nickname : user_SmMc75
@@ -72,12 +71,12 @@ public class UserInfoResponse {
      * 商家入驻审核状态
      * 审核状态（1：待审核，2：审核通过，3：审核未通过）
      */
-    public int is_verify = 0 ;
+    public int is_verify = 0;
 
     /**
      * 邀请链接，H5剪切板中数据格式（json字符串）：{"whereCode": "code"}
      */
-    public String invite_link ;
+    public String invite_link;
 
     public Long getId() {
         return id;

@@ -42,7 +42,7 @@
         android:layout_marginStart="@dimen/dp_5"
         android:layout_marginBottom="@dimen/dp_10"
         android:textColor="@color/grey_999999"
-        android:textSize="@dimen/sp_11"/>
+        android:textSize="@dimen/sp_11" />
 
     <TextView
         android:id="@+id/newsTimeTv"
@@ -53,7 +53,7 @@
         android:layout_marginBottom="@dimen/dp_10"
         android:layout_marginStart="@dimen/dp_10"
         android:textColor="@color/grey_999999"
-        android:textSize="@dimen/sp_11"/>
+        android:textSize="@dimen/sp_11" />
 
     <View
         android:id="@+id/newsVideoDurationView"
@@ -63,7 +63,7 @@
         android:background="@color/grey_60666666"
         app:layout_constraintBottom_toBottomOf="@id/newsIconIv"
         app:layout_constraintEnd_toEndOf="@id/newsIconIv"
-        android:layout_marginBottom="@dimen/dp_5"/>
+        android:layout_marginBottom="@dimen/dp_5" />
 
     <ImageView
         android:id="@+id/newsPlayIv"
@@ -86,6 +86,5 @@
         app:layout_constraintEnd_toEndOf="@id/newsVideoDurationView"
         app:layout_constraintStart_toEndOf="@id/newsPlayIv"
         app:layout_constraintTop_toTopOf="@id/newsVideoDurationView" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

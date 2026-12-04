@@ -13,9 +13,7 @@ interface IntegralOrderDetailView : BaseMvpView {
     fun bindData(response: IntegralOrderDetail)
 }
 
-
 class IntegralOrderDetailPresenter(private var view: IntegralOrderDetailView) : BaseMvpPresenter(view) {
-
     fun getData(orderId: Int) {
         requestApi(mRetrofit.integralOrderDetail(orderId), object : BaseMvpObserver<IntegralOrderDetail>(view) {
             override fun onSuccess(response: IntegralOrderDetail) {
@@ -23,5 +21,4 @@ class IntegralOrderDetailPresenter(private var view: IntegralOrderDetailView) : 
             }
         })
     }
-
 }

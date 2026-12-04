@@ -41,7 +41,6 @@ public class PopupConstraintLayout extends ConstraintLayout {
     }
 
     private void mDeployAnimator() {
-
         mSlideTop = ValueAnimator.ofInt(mAdapter.getMinHeight(), mAdapter.getMaxHeight());
         mSlideTop.addUpdateListener(this::topUpdateListener);
         mSlideTop.addListener(new Animator.AnimatorListener() {
@@ -60,17 +59,14 @@ public class PopupConstraintLayout extends ConstraintLayout {
 
             @Override
             public void onAnimationCancel(Animator animation) {
-
             }
 
             @Override
             public void onAnimationRepeat(Animator animation) {
-
             }
         });
 
         mSlideTop.setDuration(mAdapter.getDuration());
-
 
         mSlideBottom = ValueAnimator.ofInt(mAdapter.getMaxHeight(), mAdapter.getMinHeight());
         mSlideBottom.addUpdateListener(this::bottomUpdateListener);
@@ -89,16 +85,13 @@ public class PopupConstraintLayout extends ConstraintLayout {
 
             @Override
             public void onAnimationCancel(Animator animation) {
-
             }
 
             @Override
             public void onAnimationRepeat(Animator animation) {
-
             }
         });
         mSlideBottom.setDuration(mAdapter.getDuration());
-
     }
 
     private void topUpdateListener(ValueAnimator animation) {
@@ -133,10 +126,8 @@ public class PopupConstraintLayout extends ConstraintLayout {
         }
     }
 
-
     private void mDeployShadow() {
         if (mAdapter.showShadow()) {
-
             ViewGroup viewGroup = (ViewGroup) getParent();
             LayoutParams layoutParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0);
             layoutParams.topToBottom = this.getId();
@@ -163,7 +154,7 @@ public class PopupConstraintLayout extends ConstraintLayout {
         mIsShow = !mIsShow;
     }
 
-    public boolean isShow(){
+    public boolean isShow() {
         return mIsShow;
     }
 
@@ -209,10 +200,8 @@ public class PopupConstraintLayout extends ConstraintLayout {
         }
     }
 
-
     private void mDeployDefaultListener() {
         setOnClickListener(v -> {
-
         });
     }
 
@@ -231,4 +220,3 @@ public class PopupConstraintLayout extends ConstraintLayout {
         mDeployDefaultListener();
     }
 }
-

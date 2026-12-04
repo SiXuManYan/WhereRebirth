@@ -17,7 +17,6 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
  * Created by Wangsw  2021/3/4 11:25.
  */
 public class DividerDecoration extends RecyclerView.ItemDecoration {
-
     private ColorDrawable mColorDrawable;
     private int mHeight;
     private int mPaddingLeft;
@@ -78,7 +77,6 @@ public class DividerDecoration extends RecyclerView.ItemDecoration {
     }
 
     public void onDraw(Canvas c, RecyclerView parent, RecyclerView.State state) {
-
         if (parent.getAdapter() == null) {
             return;
         }
@@ -96,13 +94,11 @@ public class DividerDecoration extends RecyclerView.ItemDecoration {
             headerCount = ((BaseQuickAdapter<?, ?>) parent.getAdapter()).getHeaderLayoutCount();
             footerCount = ((BaseQuickAdapter<?, ?>) parent.getAdapter()).getFooterLayoutCount();
             dataCount = ((BaseQuickAdapter<?, ?>) parent.getAdapter()).getData().size();
-
         } else {
             dataCount = parent.getAdapter().getItemCount();
         }
         int dataStartPosition = headerCount;
         int dataEndPosition = headerCount + dataCount;
-
 
         RecyclerView.LayoutManager layoutManager = parent.getLayoutManager();
         if (layoutManager instanceof StaggeredGridLayoutManager) {
@@ -127,10 +123,9 @@ public class DividerDecoration extends RecyclerView.ItemDecoration {
             int position = parent.getChildAdapterPosition(child);
 
             if (position >= dataStartPosition && position < dataEndPosition - 1//数据项除了最后一项
-                    || (position == dataEndPosition - 1 && mDrawLastItem)//数据项最后一项
-                    || (!(position >= dataStartPosition && position < dataEndPosition) && mDrawHeaderFooter)//header&footer且可绘制
+                || (position == dataEndPosition - 1 && mDrawLastItem)//数据项最后一项
+                || (!(position >= dataStartPosition && position < dataEndPosition) && mDrawHeaderFooter)//header&footer且可绘制
             ) {
-
                 if (orientation == OrientationHelper.VERTICAL) {
                     RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) child.getLayoutParams();
                     int top = child.getBottom() + params.bottomMargin;
@@ -147,5 +142,4 @@ public class DividerDecoration extends RecyclerView.ItemDecoration {
             }
         }
     }
-
 }

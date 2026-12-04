@@ -5,5 +5,6 @@ package com.jiechengsheng.city.search.bean;
  */
 public interface ISearchResponse {
     String getName();
+
     Integer getId();
 }

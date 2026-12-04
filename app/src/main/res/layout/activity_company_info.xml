@@ -7,14 +7,12 @@
     android:background="@color/colorPrimary"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
         app:middleTitle="@string/company_introduce"
         android:layout_height="wrap_content"
         android:background="@color/white_FEFEFE" />
-
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"

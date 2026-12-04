@@ -13,10 +13,7 @@ import com.jiechengsheng.city.api.response.integral.IntegralTag
  * 活动中心分类
  */
 class CenterTagAdapter : BaseQuickAdapter<IntegralTag, BaseViewHolder>(R.layout.item_enterprise_third_category) {
-
-
     override fun convert(holder: BaseViewHolder, item: IntegralTag) {
-
         val third_category = holder.getView<CheckedTextView>(R.id.third_category)
         third_category.apply {
             text = item.title
@@ -31,8 +28,5 @@ class CenterTagAdapter : BaseQuickAdapter<IntegralTag, BaseViewHolder>(R.layout.
                 layoutParams.marginStart = 0
             }
         }
-
-
-
     }
 }

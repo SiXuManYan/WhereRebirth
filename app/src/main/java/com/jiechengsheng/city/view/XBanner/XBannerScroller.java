@@ -9,9 +9,7 @@ import android.widget.Scroller;
  */
 
 public class XBannerScroller extends Scroller {
-
     private int mDuration = 200;
-
 
     public XBannerScroller(Context context) {
         super(context);
@@ -24,7 +22,6 @@ public class XBannerScroller extends Scroller {
     public XBannerScroller(Context context, Interpolator interpolator, boolean flywheel) {
         super(context, interpolator, flywheel);
     }
-
 
     public void setDuration(int duration) {
         mDuration = duration;
@@ -39,5 +36,4 @@ public class XBannerScroller extends Scroller {
     public void startScroll(int startX, int startY, int dx, int dy) {
         super.startScroll(startX, startY, dx, dy);
     }
-
 }

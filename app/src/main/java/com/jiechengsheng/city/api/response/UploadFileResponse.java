@@ -5,5 +5,4 @@ package com.jiechengsheng.city.api.response;
  */
 public class UploadFileResponse {
     public String link = "";
-
 }

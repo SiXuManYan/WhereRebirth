@@ -21,18 +21,14 @@ import com.jiechengsheng.city.utils.SPKey
  *
  */
 interface EnterprisePageView : BaseMvpView, SwipeRefreshLayout.OnRefreshListener, OnLoadMoreListener {
-
     /** 填充分类 */
-    fun bindCategory(response:ArrayList<Category>)
+    fun bindCategory(response: ArrayList<Category>)
 
     /** 填充内容列表 */
     fun bindList(data: MutableList<MechanismResponse>, lastPage: Boolean)
-
 }
 
 class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPresenter(view) {
-
-
     /**
      * 获取企业黄页内的所有分类
      * @param firstCategoryIds 企业所有黄页一级分类id
@@ -47,8 +43,6 @@ class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPre
 
         requestApi(mRetrofit.getCategoriesList(1, toJson, 2), object : BaseMvpObserver<ArrayList<Category>>(view) {
             override fun onSuccess(response: ArrayList<Category>) {
-
-
                 // 一级分类增加全部
                 val firstAll = Category().apply {
 //                    name = StringUtils.getString(R.string.all)
@@ -59,19 +53,16 @@ class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPre
                 }
                 response.add(0, firstAll)
 
-
                 // 二级增加全部
                 response.forEach { first ->
 
-
                     if (first.has_children == 2 && first.child_categories.isNotEmpty()) {
-
                         // 所有二级分类，增加全部
                         val secondAll = Category().apply {
                             name = StringUtils.getString(R.string.all)
                             id = first.id // 分类使用当前一级分类id
                             has_children = 1
-                            parentName =  first.name
+                            parentName = first.name
                         }
                         first.child_categories.add(0, secondAll)
                     }
@@ -81,15 +72,13 @@ class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPre
                 response.forEach { first ->
 
                     if (first.has_children == 2 && first.child_categories.isNotEmpty()) {
-
                         first.child_categories.forEach { second ->
 
                             // 匹配高亮
                             if (second.id == currentCategoryId) {
                                 second.nativeIsSelected = true
                             }
-                            if (second.has_children == 2 &&  second.child_categories.isNotEmpty()){
-
+                            if (second.has_children == 2 && second.child_categories.isNotEmpty()) {
                                 val thirdAll = Category().apply {
                                     name = StringUtils.getString(R.string.all)
                                     id = second.id // 分类使用当前二级分类id
@@ -101,21 +90,17 @@ class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPre
                             }
                         }
                     }
-
                 }
-
 
                 view.bindCategory(response)
             }
         })
     }
 
-
     /**
      * 内容列表
      */
-    fun getData(page: Int, categoryId: Int,recommend :Int?) {
-
+    fun getData(page: Int, categoryId: Int, recommend: Int?) {
         val latLng = CacheUtil.getSafeSelectLatLng()
         var areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "")
 
@@ -126,16 +111,13 @@ class EnterprisePagePresenter(private var view: EnterprisePageView) : BaseMvpPre
             areaId = null
         }
 
-
-        requestApi(mRetrofit.getMechanismListById3(page,categoryId.toString(),"",lat,lng,areaId ,recommend),object :BaseMvpObserver<PageResponse<MechanismResponse>>(view){
-            override fun onSuccess(response: PageResponse<MechanismResponse>) {
-                val data = response.data
-                val isLastPage = response.lastPage == page
-                view.bindList(data.toMutableList(),isLastPage)
-            }
-
-        })
+        requestApi(mRetrofit.getMechanismListById3(page, categoryId.toString(), "", lat, lng, areaId, recommend),
+            object : BaseMvpObserver<PageResponse<MechanismResponse>>(view) {
+                override fun onSuccess(response: PageResponse<MechanismResponse>) {
+                    val data = response.data
+                    val isLastPage = response.lastPage == page
+                    view.bindList(data.toMutableList(), isLastPage)
+                }
+            })
     }
-
-
 }

@@ -6,7 +6,6 @@ import android.os.Parcelable;
 import java.util.List;
 
 public class RoomDetailBean implements Parcelable {
-
     public static final Creator<RoomDetailBean> CREATOR = new Creator<RoomDetailBean>() {
         @Override
         public RoomDetailBean createFromParcel(Parcel in) {

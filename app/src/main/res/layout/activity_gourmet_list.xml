@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:fitsSystemWindows="true">
 
-
     <RelativeLayout
         android:id="@+id/title_rl"
         android:layout_width="match_parent"
@@ -24,7 +23,6 @@
             android:paddingBottom="@dimen/dp_10"
             android:src="@mipmap/ic_back_black" />
 
-
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/dp_30"
@@ -33,7 +31,6 @@
             android:layout_toStartOf="@+id/type_ll"
             android:layout_toEndOf="@+id/back_iv"
             android:background="@drawable/bg_search">
-
 
             <ImageView
                 android:id="@+id/searchIcon"
@@ -60,7 +57,6 @@
                 android:textColorHint="@color/grey_999999"
                 android:textSize="@dimen/sp_13" />
 
-
             <ImageView
                 android:id="@+id/delete_iv"
                 android:layout_width="wrap_content"
@@ -74,7 +70,6 @@
                 tools:visibility="visible" />
 
         </RelativeLayout>
-
 
         <LinearLayout
             android:id="@+id/type_ll"
@@ -94,7 +89,6 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_type_map" />
 
-
             <!-- 2022-08-05 隐藏购物车 -->
             <ImageView
                 android:id="@+id/cart_iv"
@@ -108,9 +102,7 @@
 
         </LinearLayout>
 
-
     </RelativeLayout>
-
 
     <LinearLayout
         android:id="@+id/category_ll"
@@ -119,7 +111,6 @@
         android:layout_below="@+id/title_rl"
         android:gravity="center_vertical"
         android:orientation="horizontal">
-
 
         <LinearLayout
             android:id="@+id/area_filter_ll"
@@ -151,9 +142,7 @@
                 android:scaleType="centerInside"
                 android:src="@mipmap/ic_arrow_filter_black" />
 
-
         </LinearLayout>
-
 
         <LinearLayout
             android:id="@+id/food_filter_ll"
@@ -186,7 +175,6 @@
 
         </LinearLayout>
 
-
         <LinearLayout
             android:id="@+id/other_filter_ll"
             android:layout_width="0dp"
@@ -207,7 +195,6 @@
                 android:textSize="@dimen/sp_13"
                 tools:text="asdasdaasdasdsadsdadasdasdasaasd" />
 
-
             <ImageView
                 android:id="@+id/thirdArrowIv"
                 android:layout_width="@dimen/dp_8"
@@ -218,9 +205,7 @@
 
         </LinearLayout>
 
-
     </LinearLayout>
-
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe_layout"
@@ -228,51 +213,46 @@
         android:layout_height="match_parent"
         android:layout_below="@+id/category_ll">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/category_ll">
-
-        <fragment
-            android:id="@+id/map"
-            android:name="com.google.android.gms.maps.SupportMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler"
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/category_ll"
-            android:background="@color/white"
-            android:paddingStart="@dimen/dp_8"
-            android:paddingEnd="@dimen/dp_8"
-            tools:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
-            tools:listitem="@layout/item_delicacy_list" />
+            android:layout_below="@+id/category_ll">
 
+            <fragment
+                android:id="@+id/map"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/bottom_sheet_rv"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="@dimen/dp_16"
-            android:paddingBottom="@dimen/dp_50"
-            app:behavior_hideable="true"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            app:layout_behavior="@string/bottom_sheet_behavior"
-            tools:itemCount="1"
-            tools:listitem="@layout/item_delicacy_list_card" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/category_ll"
+                android:background="@color/white"
+                android:paddingStart="@dimen/dp_8"
+                android:paddingEnd="@dimen/dp_8"
+                tools:layoutManager="androidx.recyclerview.widget.StaggeredGridLayoutManager"
+                tools:listitem="@layout/item_delicacy_list" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/bottom_sheet_rv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/dp_16"
+                android:paddingBottom="@dimen/dp_50"
+                app:behavior_hideable="true"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_behavior="@string/bottom_sheet_behavior"
+                tools:itemCount="1"
+                tools:listitem="@layout/item_delicacy_list_card" />
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <include
         android:id="@+id/filter_layout"
         layout="@layout/layout_filter" />
-
 
 </RelativeLayout>

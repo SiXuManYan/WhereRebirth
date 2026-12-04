@@ -25,25 +25,23 @@ import org.greenrobot.eventbus.EventBus;
  * 注册页，【设置密码】
  */
 public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> implements RegisterView {
-
     private AppCompatEditText
-            password_aet,
-            password_confirm_aet;
+        password_aet,
+        password_confirm_aet;
 
     private ImageView
-            password_rule_iv,
-            password_confirm_rule_iv;
+        password_rule_iv,
+        password_confirm_rule_iv;
 
     private String
-            mAccount,
-            mVerifyCode,
-            mCountryCode;
+        mAccount,
+        mVerifyCode,
+        mCountryCode;
 
     /**
      * 密码是否为密文
      */
     private boolean mIsCipherText = true;
-
 
     /**
      * 确认密码是否为密文
@@ -90,12 +88,10 @@ public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> impleme
         password_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -108,8 +104,6 @@ public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> impleme
                     if (!TextUtils.isEmpty(confirm)) {
                         register_tv.setAlpha(1.0f);
                     }
-
-
                 }
             }
         });
@@ -117,12 +111,10 @@ public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> impleme
         password_confirm_aet.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
             }
 
             @Override
@@ -135,14 +127,10 @@ public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> impleme
                     if (!TextUtils.isEmpty(password)) {
                         register_tv.setAlpha(1.0f);
                     }
-
-
                 }
             }
         });
-
     }
-
 
     private void onPasswordRuleClick(View view) {
         if (mIsCipherText) {
@@ -167,7 +155,6 @@ public class RegisterActivity extends BaseMvpActivity<RegisterPresenter> impleme
         String passwordConfirm = password_confirm_aet.getText().toString().trim();
         presenter.register(mAccount, mVerifyCode, mCountryCode, password, passwordConfirm);
     }
-
 
     @Override
     public void registerSuccess() {

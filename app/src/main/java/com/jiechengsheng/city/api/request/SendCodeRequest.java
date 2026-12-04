@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/1/9 2:55 下午
  */
 public class SendCodeRequest {
-
     /**
      * phone : 18524110702
      * type : 1
@@ -15,7 +14,6 @@ public class SendCodeRequest {
 
     @SerializedName("phone")
     public String phone;
-
 
     /**
      * 发送类型（1：登录，2：注册，3：忘记密码，4：更换手机号）

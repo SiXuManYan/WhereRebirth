@@ -60,7 +60,6 @@ public class SubscribeBean implements Parcelable {
     }
 
     public SubscribeBean() {
-
     }
 
     @Override

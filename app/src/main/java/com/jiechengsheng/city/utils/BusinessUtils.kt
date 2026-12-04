@@ -55,14 +55,11 @@ import org.greenrobot.eventbus.EventBus
 import java.math.BigDecimal
 import java.text.DecimalFormat
 
-
 /**
  * Created by Wangsw  2021/7/21 17:10.
  * 业务逻辑统一处理
  */
 object BusinessUtils {
-
-
     fun getCommentRatingText(rating: Int): String = when (rating) {
         0, 1 -> StringUtils.getString(R.string.comment_rating_1)
         2 -> StringUtils.getString(R.string.comment_rating_2)
@@ -105,7 +102,6 @@ object BusinessUtils {
         else -> StringUtils.getString(R.string.line_split)
     }
 
-
     /**
      * 外卖订单状态文案
      * 订单状态（1-待支付，2-支付审核中，3-交易取消，4-交易关闭，5-待接单，6-已接单，7-待收货，8-交易成功，9-退款中，10-退款成功
@@ -129,7 +125,6 @@ object BusinessUtils {
         else -> ""
     }
 
-
     /**
      * 外卖描述文案
      * 订单状态（1-待支付，2-支付审核中，3-交易取消，4-交易关闭，5-待接单，6-已接单，7-待收货，8-交易成功，9-退款中，10-退款成功 11-商家审核中 12-拒绝售后 13-退款失败
@@ -143,7 +138,6 @@ object BusinessUtils {
         13 -> StringUtils.getString(R.string.refund_fail_desc)
         else -> StringUtils.getString(R.string.line_split)
     }
-
 
     /**
      * 酒店订单状态文案
@@ -165,7 +159,6 @@ object BusinessUtils {
         else -> ""
     }
 
-
     /**
      * 酒店售后状态描述
      * 订单状态（1-待付款，2-支付审核中，3-商家待确认，4-待使用，5-交易成功，6-订单取消（未支付时取消），7-交易关闭，8-退款中，9-退款成功, 10-商家审核中, 11-商家拒绝售后, 12-退款失败）
@@ -182,7 +175,6 @@ object BusinessUtils {
         else -> StringUtils.getString(R.string.line_split)
     }
 
-
     fun getSafeStock(inventory: String?): Int {
         return if (inventory.isNullOrBlank()) {
             99
@@ -194,16 +186,13 @@ object BusinessUtils {
                 } else {
                     value
                 }
-
             } catch (e: IllegalArgumentException) {
                 0
             }
         }
     }
 
-
     fun getSafeInt(string: String?): Int {
-
         return if (string.isNullOrBlank()) {
             0
         } else {
@@ -227,16 +216,13 @@ object BusinessUtils {
         }
     }
 
-
     fun getSafeBigDecimalString(price: BigDecimal?): String {
-
         return if (price == null) {
             "0"
         } else {
             price.toPlainString()
         }
     }
-
 
     /**
      * 启动融云会话页面(使用内置方法)
@@ -269,7 +255,6 @@ object BusinessUtils {
         dialog.window?.setLayout(ScreenUtils.getScreenWidth() / 10 * 9, LinearLayout.LayoutParams.WRAP_CONTENT)
     }
 
-
     /**
      * 设置格式化金额
      *
@@ -280,7 +265,6 @@ object BusinessUtils {
      * @param text2DpSize 金额字体大小 dp
      */
     fun setFormatText(textView: TextView, text1: String, text2: String, text1DpSize: Int, text2DpSize: Int) {
-
         val stringBuilder = SpannableStringBuilder(text1 + text2)
         stringBuilder.setSpan(AbsoluteSizeSpan(text1DpSize, true), 0, text1.length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
         stringBuilder.setSpan(
@@ -293,9 +277,7 @@ object BusinessUtils {
     }
 
     fun loginOut() {
-
         try {
-
             // 断开融云连接
             User.clearAllUser()
             CacheUtil.saveToken("")
@@ -304,11 +286,8 @@ object BusinessUtils {
 
             EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_SIGN_OUT))
         } catch (e: Exception) {
-
         }
-
     }
-
 
     /**
      * 商城售后文案
@@ -371,19 +350,16 @@ object BusinessUtils {
 
     fun isBankChannel(channel: String?): Boolean = channel == "BANK"
 
-
     fun setNowPriceAndOldPrice(
         price: BigDecimal, oldPrice: BigDecimal,
         priceTv: TextView, oldPriceTv: TextView,
     ) {
-
         price.setScale(2, BigDecimal.ROUND_HALF_UP)
         oldPrice.setScale(2, BigDecimal.ROUND_HALF_UP)
         val decimalFormat = DecimalFormat("0.00#")
 
         val nowPriceStr = decimalFormat.format(price)
         val oldPriceStr = decimalFormat.format(oldPrice)
-
 
         // 现价
         SpanUtils.with(priceTv)
@@ -413,7 +389,6 @@ object BusinessUtils {
      * 支付账单订单状态
      */
     fun getBillsStatusText(orderStatus: Int): String {
-
         return when (orderStatus) {
             0 -> StringUtils.getString(R.string.bills_status_0)
             1 -> StringUtils.getString(R.string.bills_status_1)
@@ -427,9 +402,7 @@ object BusinessUtils {
             9 -> StringUtils.getString(R.string.bills_status_9)
             else -> ""
         }
-
     }
-
 
     /**
      * 支付账单订单描述
@@ -437,7 +410,6 @@ object BusinessUtils {
      * 订单状态（0-待支付，1-缴费中，2-缴费成功，3-缴费失败，4-订单关闭，5-退款审核中，6-拒绝退款，7-退款中，8-退款成功，9-退款失败）
      */
     fun getBillsStatusDesc(orderStatus: Int): String {
-
         return when (orderStatus) {
             1 -> StringUtils.getString(R.string.bills_desc_1)
             3 -> StringUtils.getString(R.string.bills_desc_3)
@@ -449,9 +421,7 @@ object BusinessUtils {
             9 -> StringUtils.getString(R.string.bills_desc_9)
             else -> StringUtils.getString(R.string.line_split)
         }
-
     }
-
 
     fun formatPrice(price: BigDecimal): String {
         price.setScale(2, BigDecimal.ROUND_HALF_UP)
@@ -459,10 +429,7 @@ object BusinessUtils {
         return decimalFormat.format(price)
     }
 
-
     fun initTag(tags: ArrayList<String>, tagRv: RecyclerView) {
-
-
         val tagAdapter = HomeTagAdapter()
         tagAdapter.setNewInstance(tags)
 
@@ -482,9 +449,7 @@ object BusinessUtils {
             layoutManager = manager
             layoutParams = params
         }
-
     }
-
 
     /**
      * 获取友盟app渠道
@@ -501,7 +466,6 @@ object BusinessUtils {
     } */
 
     fun getDeepLinksTargetIntent(module: String?, moduleId: String?, context: Context): Intent? {
-
         var facebookIntent: Intent? = null
 
         if (module.isNullOrBlank() || moduleId.isNullOrBlank()) {
@@ -520,12 +484,14 @@ object BusinessUtils {
                 }
                 facebookIntent = Intent(context, HotelDetailActivity2::class.java).putExtras(bundle)
             }
+
             Html5Url.MODEL_NEWS -> {
                 bundle.apply {
                     putString(Constant.PARAM_NEWS_ID, moduleId)
                 }
                 facebookIntent = Intent(context, NewsDetailActivity::class.java).putExtras(bundle)
             }
+
             Html5Url.MODEL_TRAVEL -> {
                 bundle.apply {
                     putInt(Constant.PARAM_ID, moduleId.toInt())
@@ -567,6 +533,7 @@ object BusinessUtils {
                 }
                 facebookIntent = Intent(context, JobDetailActivity::class.java).putExtras(bundle)
             }
+
             Html5Url.MODEL_JOB_APPLY_STATUS -> {
                 if (User.isLogon()) {
                     bundle.apply {
@@ -577,9 +544,9 @@ object BusinessUtils {
                         .putExtras(bundle)
                 }
             }
+
             else -> {}
         }
-
 
         facebookIntent?.let {
             if (context !is Activity) {
@@ -610,7 +577,6 @@ object BusinessUtils {
         return source
     }
 
-
     /**
      * 轮播图点击处理
      */
@@ -627,13 +593,13 @@ object BusinessUtils {
         }
 
         if (data.redirect_type == 2) {
-
             when (data.target_type) {
                 1 -> {
                     val dialog = JcsCalendarDialog()
                     dialog.initCalendar()
                     HotelDetailActivity2.navigation(context, data.target_id, dialog.startBean, dialog.endBean)
                 }
+
                 2 -> TravelDetailActivity.navigation(context, data.target_id)
                 3 -> {
                     val intent = Intent(context, NewsDetailActivity::class.java)
@@ -644,18 +610,17 @@ object BusinessUtils {
 
                     context.startActivity(intent)
                 }
+
                 4 -> MechanismActivity.navigation(context, data.target_id)
                 5 -> RestaurantDetailActivity.navigation(context, data.target_id)
                 6 -> MallDetailActivity.navigation(context, data.target_id)
                 //  7 -> startActivityAfterLogin(CouponCenterActivity::class.java)
                 else -> {
-
                 }
             }
             return
         }
     }
-
 
     fun createBottomDialog(
         context: Context,
@@ -663,7 +628,6 @@ object BusinessUtils {
         array: Array<String>,
         onCountryCodeSelectListener: OnBottomSelectedIndex,
     ) {
-
         val dialog = BottomSheetDialog(context)
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_job_prefix, null)
         dialog.setContentView(view)
@@ -671,7 +635,6 @@ object BusinessUtils {
             val parent = view.parent as ViewGroup
             parent.setBackgroundResource(android.R.color.transparent)
         } catch (ignored: java.lang.Exception) {
-
         }
 
         val first = view.findViewById<CheckedTextView>(R.id.first_tv)
@@ -692,6 +655,7 @@ object BusinessUtils {
             0 -> {
                 first.isChecked = true
             }
+
             1 -> {
                 second.isChecked = true
             }
@@ -703,13 +667,10 @@ object BusinessUtils {
         dialog.show()
     }
 
-
     @SuppressLint("NotifyDataSetChanged")
     fun showWorkDialog(context: FragmentActivity, listener: OnWorkTimeSelected?): BottomDialog? {
-
         var month = ""
         var year = ""
-
 
         val monthAdapter = WorkTimeAdapter()
         val yearAdapter = WorkTimeAdapter()
@@ -725,7 +686,6 @@ object BusinessUtils {
             } else {
                 monthIndex.toString()
             }
-
         }
 
         yearAdapter.setOnItemClickListener { _, _, position ->
@@ -737,41 +697,47 @@ object BusinessUtils {
             year = yearAdapter.data[position].name
         }
 
-
         val dialog = BottomDialog.create(context.supportFragmentManager)
 
         dialog.setLayoutRes(R.layout.layout_select_year_month)
             .setViewListener {
-
                 val monthRv = it.findViewById<RecyclerView>(R.id.month_rv)
                 monthRv.apply {
                     adapter = monthAdapter
-                    addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5), 1, SizeUtils.dp2px(40f), 0))
+                    addItemDecoration(
+                        DividerDecoration(
+                            ColorUtils.getColor(R.color.grey_F5F5F5),
+                            1,
+                            SizeUtils.dp2px(40f),
+                            0
+                        )
+                    )
                     layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
                 }
-
 
                 val yearRv = it.findViewById<RecyclerView>(R.id.year_rv)
                 yearRv.apply {
                     adapter = yearAdapter
-                    addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5), 1, 0, SizeUtils.dp2px(40f)))
+                    addItemDecoration(
+                        DividerDecoration(
+                            ColorUtils.getColor(R.color.grey_F5F5F5),
+                            1,
+                            0,
+                            SizeUtils.dp2px(40f)
+                        )
+                    )
                     layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
                 }
-
 
                 yearAdapter.setNewInstance(WorkTimeUtil.getAllYear())
                 monthAdapter.setNewInstance(WorkTimeUtil.getAllMonth())
                 month = "1"
                 year = yearAdapter.data[0].name
 
-
                 it.findViewById<TextView>(R.id.confirm_tv).setOnClickListener {
-
                     val result = "$year.$month"
                     listener?.onWorkTimeSelected(result)
                     dialog.dismiss()
-
-
                 }
                 it.findViewById<ImageView>(R.id.close_iv).setOnClickListener {
                     dialog.dismiss()
@@ -796,10 +762,8 @@ object BusinessUtils {
         return legal
     }
 
-
     @SuppressLint("NotifyDataSetChanged")
     fun showYearDialog(context: FragmentActivity, listener: OnWorkTimeSelected?): BottomDialog? {
-
         var year = ""
 
         val yearAdapter = WorkTimeAdapter()
@@ -813,17 +777,22 @@ object BusinessUtils {
             year = yearAdapter.data[position].name
         }
 
-
         val dialog = BottomDialog.create(context.supportFragmentManager)
 
         dialog.setLayoutRes(R.layout.layout_select_year)
             .setViewListener {
-
                 val yearRv = it.findViewById<RecyclerView>(R.id.year_rv)
 
                 yearRv.apply {
                     adapter = yearAdapter
-                    addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5), 1, 0, SizeUtils.dp2px(40f)))
+                    addItemDecoration(
+                        DividerDecoration(
+                            ColorUtils.getColor(R.color.grey_F5F5F5),
+                            1,
+                            0,
+                            SizeUtils.dp2px(40f)
+                        )
+                    )
                     layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
                 }
                 yearAdapter.setNewInstance(WorkTimeUtil.getAllYear())
@@ -841,9 +810,7 @@ object BusinessUtils {
             }
 
         return dialog
-
     }
-
 
     fun checkEditBlank(vararg editView: EditText): Boolean {
         var isBlank = false
@@ -871,9 +838,7 @@ object BusinessUtils {
         return isBlank
     }
 
-
     fun setViewClickable(clickable: Boolean, view: TextView) {
-
         if (clickable) {
             view.alpha = 1.0f
         } else {
@@ -883,14 +848,12 @@ object BusinessUtils {
     }
 
     fun setViewAlpha(clickable: Boolean, view: TextView) {
-
         if (clickable) {
             view.alpha = 1.0f
         } else {
             view.alpha = 0.5f
         }
     }
-
 
     fun copyText(context: Context, textCopied: String) {
         val clipboardManager = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -910,7 +873,6 @@ object BusinessUtils {
         onCancelClickListener: View.OnClickListener?,
         onConfirmClickListener: View.OnClickListener?,
     ) {
-
         val timeDialog = BottomSheetDialog(context)
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_pay_balance, null)
         timeDialog.setContentView(view)
@@ -927,7 +889,6 @@ object BusinessUtils {
         val balance_tv = view.findViewById<TextView>(R.id.balance_tv)
         val cancel_bt = view.findViewById<Button>(R.id.cancel_bt)
         val confirm_bt = view.findViewById<Button>(R.id.confirm_bt)
-
 
         title_tv.text = title
         pay_channel_tv.text = channelName
@@ -955,23 +916,16 @@ object BusinessUtils {
         }
 
         timeDialog.show()
-
     }
-
-
 }
 
 interface OnWorkTimeSelected {
     fun onWorkTimeSelected(string: String)
 }
 
-
 interface OnBottomSelectedIndex {
     fun onIndexSelect(selectedIndex: Int)
 }
 
 interface OnBalanceClickListener {
-
 }
-
-

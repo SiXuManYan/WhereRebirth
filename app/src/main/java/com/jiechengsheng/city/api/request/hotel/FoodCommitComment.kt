@@ -5,8 +5,6 @@ package com.jiechengsheng.city.api.request.hotel
  * 提交美食评价
  */
 class FoodCommitComment {
-
-
     /**
      * "["ssssss","xxxxx"]"
      */
@@ -21,7 +19,4 @@ class FoodCommitComment {
      * 评价类型（1：堂食菜品，2：外卖）
      */
     var type: Int = 0
-
-
-
 }

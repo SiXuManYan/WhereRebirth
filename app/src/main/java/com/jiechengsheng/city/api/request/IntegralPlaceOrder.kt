@@ -5,9 +5,6 @@ package com.jiechengsheng.city.api.request
  *
  */
 class IntegralPlaceOrder {
-
-    var address_id :String?= null
+    var address_id: String? = null
     var goods_id = ""
-
 }
-

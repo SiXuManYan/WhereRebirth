@@ -20,7 +20,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.BusinessUtils
 import com.jiechengsheng.city.utils.Constant
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityEmployerBinding
 import android.view.ViewGroup
 
@@ -29,7 +30,6 @@ import android.view.ViewGroup
  * 雇主注册
  */
 class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
-
     private lateinit var binding: ActivityEmployerBinding
 
     private var allEditView: ArrayList<AppCompatEditText> = ArrayList()
@@ -105,12 +105,9 @@ class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
             }
             showConfirmDialog(apply)
         }
-
     }
 
-
     private fun showConfirmDialog(apply: EmployerRequest) {
-
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         val inflater = LayoutInflater.from(this)
         val view: View = inflater.inflate(R.layout.dialog_employer_confirm, null)
@@ -120,15 +117,12 @@ class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
         val contentTv = view.findViewById<TextView>(R.id.content_tv)
         contentTv.text = apply.email
 
-
         val alertDialog: AlertDialog = builder.create()
         alertDialog.setCancelable(false)
         alertDialog.show()
 
-
         val window: Window? = alertDialog.window
         if (window != null) {
-
             // 更改背景
             window.clearFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM)
             window.setContentView(view)
@@ -139,7 +133,6 @@ class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
             lp.copyFrom(window.attributes)
             lp.width = ScreenUtils.getScreenWidth() - SizeUtils.dp2px(80f)
             window.attributes = lp
-
         }
         cancelTv.setOnClickListener {
             alertDialog.dismiss()
@@ -150,7 +143,6 @@ class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
 
             alertDialog.dismiss()
         }
-
     }
 
     override fun applySuccess() {
@@ -163,6 +155,4 @@ class EmployerActivity : BaseMvpActivity<EmployerPresenter>(), EmployerView {
     override fun showEmployerEmail(email: String) {
         binding.emailTv.text = getString(R.string.application_email_format, email)
     }
-
-
 }

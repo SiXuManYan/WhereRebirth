@@ -11,15 +11,16 @@ import com.jiechengsheng.city.api.response.SignListResponse
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.utils.LocalLanguageUtil
 import com.jiechengsheng.city.utils.ShareUtil
-import com.jiechengsheng.city.utils.SPKey
+import com.jiechengsheng.city.utils.SPKey
+
 import com.jiechengsheng.city.databinding.SignInBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/11/24 16:32.
  * 每日签到
  */
 class SignInActivity : BaseMvpActivity<SignInPresenter>(), SignInView {
-
     private lateinit var binding: SignInBinding
 
     private var inviteLink = ""
@@ -37,7 +38,6 @@ class SignInActivity : BaseMvpActivity<SignInPresenter>(), SignInView {
             binding.inviteTv.isChecked = false
             binding.inviteTv.isClickable = true
         }
-
     }
 
     private fun initLanguage() {
@@ -88,9 +88,7 @@ class SignInActivity : BaseMvpActivity<SignInPresenter>(), SignInView {
         binding.signInTv.isChecked = isSigned
     }
 
-
     override fun bindSignInList(response: SignListResponse) {
-
         val data = response.data
 
         data.forEachIndexed { index, dataBean ->
@@ -112,14 +110,11 @@ class SignInActivity : BaseMvpActivity<SignInPresenter>(), SignInView {
                 } else {
                     binding.finalContainerRl.setBackgroundResource(R.drawable.shape_sign_in_radius_4_normal)
                 }
-
             }
         }
-
     }
 
     private fun bindCommonItem(index: Int, dataBean: SignListResponse.DataBean, container: LinearLayout) {
-
         val signStatus = dataBean.signStatus
         val integral = dataBean.integral
 
@@ -139,10 +134,8 @@ class SignInActivity : BaseMvpActivity<SignInPresenter>(), SignInView {
         }
     }
 
-
     override fun signInSuccess() {
         bindUserIntegral(true)
         presenter.getSignInList()
     }
-
 }

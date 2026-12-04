@@ -20,10 +20,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class StoreGoodAdapter : BaseQuickAdapter<StoreGoods, BaseViewHolder>(R.layout.item_store_good_2), LoadMoreModule {
-
-
     override fun convert(holder: BaseViewHolder, item: StoreGoods) {
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val good_name_tv = holder.getView<TextView>(R.id.good_name_tv)
 
@@ -32,7 +29,6 @@ class StoreGoodAdapter : BaseQuickAdapter<StoreGoods, BaseViewHolder>(R.layout.i
         val express_tv = holder.getView<TextView>(R.id.express_tv)
         val self_tv = holder.getView<TextView>(R.id.self_tv)
         val container = holder.getView<RelativeLayout>(R.id.child_container_rl)
-
 
         val layoutParams = container.layoutParams as RecyclerView.LayoutParams
         layoutParams.apply {
@@ -43,13 +39,9 @@ class StoreGoodAdapter : BaseQuickAdapter<StoreGoods, BaseViewHolder>(R.layout.i
             }
         }
 
-
-
-
         if (item.images.isNotEmpty()) {
             GlideUtil.load(context, item.images[0], image_iv, 4)
         }
-
 
         good_name_tv.text = item.title
         now_price_tv.text = StringUtils.getString(R.string.price_unit_format, item.price.toPlainString())
@@ -58,15 +50,16 @@ class StoreGoodAdapter : BaseQuickAdapter<StoreGoods, BaseViewHolder>(R.layout.i
         old_price_tv.text = builder
 
         when (item.delivery_type) {
-
             1 -> {
                 self_tv.visibility = View.VISIBLE
                 express_tv.visibility = View.GONE
             }
+
             2 -> {
                 self_tv.visibility = View.GONE
                 express_tv.visibility = View.VISIBLE
             }
+
             3 -> {
                 self_tv.visibility = View.VISIBLE
                 express_tv.visibility = View.VISIBLE
@@ -74,7 +67,5 @@ class StoreGoodAdapter : BaseQuickAdapter<StoreGoods, BaseViewHolder>(R.layout.i
         }
 
         holder.setText(R.id.sold_tv, StringUtils.getString(R.string.sale_format, item.sale_num))
-
-
     }
 }

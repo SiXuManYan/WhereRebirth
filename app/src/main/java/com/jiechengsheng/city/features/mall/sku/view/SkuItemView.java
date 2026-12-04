@@ -11,7 +11,6 @@ import androidx.appcompat.widget.AppCompatTextView;
 import com.blankj.utilcode.util.SizeUtils;
 import com.jiechengsheng.city.R;
 
-
 /**
  * Created by wuhenzhizao on 2017/7/31.
  */
@@ -36,7 +35,7 @@ public class SkuItemView extends AppCompatTextView {
 
     private void init() {
         setBackgroundResource(R.drawable.sku_item_selector);
-        setTextColor(getResources().getColorStateList(R.color.sku_item_text_selector,null));
+        setTextColor(getResources().getColorStateList(R.color.sku_item_text_selector, null));
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         setSingleLine();
         setGravity(Gravity.CENTER);

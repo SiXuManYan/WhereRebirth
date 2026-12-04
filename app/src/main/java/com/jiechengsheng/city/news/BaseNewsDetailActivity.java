@@ -60,7 +60,6 @@ public abstract class BaseNewsDetailActivity extends BaseActivity {
         mWebView.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
     }
 
-
     @Override
     protected void initData() {
         mModel = new NewsDetailModel();
@@ -103,7 +102,6 @@ public abstract class BaseNewsDetailActivity extends BaseActivity {
     @Override
     protected void bindListener() {
         mToFollowTv.setOnClickListener(this::onFollowedClicked);
-
 
         mJcsTitle.setSecondRightIvClickListener(this::onCollectClicked);
         mJcsTitle.setFirstRightIvClickListener(v -> {
@@ -150,7 +148,6 @@ public abstract class BaseNewsDetailActivity extends BaseActivity {
         } else {
             toFollow(publisherId);
         }
-
     }
 
     protected void toCancelFollow(int id) {

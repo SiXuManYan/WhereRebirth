@@ -8,10 +8,7 @@ import java.math.BigDecimal
  * 用户券包
  */
 class UserCoupon : MultiItemEntity {
-
-
     companion object {
-
         /** 优惠券 */
         var TYPE_COMMON = 0
 
@@ -54,27 +51,21 @@ class UserCoupon : MultiItemEntity {
     /** 支付账单优惠券类型( 2水 3电 4网 5手机充值) 6estore 优惠券 */
     var bill_type = 0
 
-
     override val itemType: Int
         get() = nativeListType
-
 }
 
 /**
  * 优惠券列表
  */
 class Coupon : MultiItemEntity {
-
-
     companion object {
-
         /** 领券中心 */
         var TYPE_COMMON = 0
 
         /** 店铺页横向优惠券 */
         var TYPE_FOR_SHOP_HOME_PAGE = 1
     }
-
 
     var id: Int = 0
     var name: String = ""
@@ -89,7 +80,6 @@ class Coupon : MultiItemEntity {
 
     /** 领取数量 */
     var get_num = BigDecimal.ZERO
-
 
     /** 优惠券面值 */
     var money: String = ""
@@ -112,8 +102,6 @@ class Coupon : MultiItemEntity {
 
     override val itemType: Int
         get() = nativeListType
-
-
 }
 
 class GetCouponResult {
@@ -121,13 +109,10 @@ class GetCouponResult {
 }
 
 class GeCouponDefault {
-
     /** 店铺优惠券总金额 */
     var shop_total_coupon = ""
     var shop_coupon = ArrayList<DefaultShopCoupon>()
     var order_coupon = DefaultPlatformCoupon()
-
-
 }
 
 class GeCouponDefaultChild {
@@ -141,13 +126,7 @@ class DefaultShopCoupon {
     var shop_id = 0
 }
 
-
 class DefaultPlatformCoupon {
     var coupon_id = ""
     var money = ""
 }
-
-
-
-
-

@@ -19,7 +19,6 @@
         android:textStyle="bold"
         tools:text="金智科技" />
 
-
     <TextView
         android:id="@+id/degree_tv"
         android:layout_width="match_parent"
@@ -31,8 +30,6 @@
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_14"
         tools:text="@tools:sample/full_names" />
-
-
 
     <TextView
         android:id="@+id/create_time_tv"
@@ -48,7 +45,6 @@
         android:textSize="@dimen/sp_12"
         tools:text="2018.04.11-2018.04.11" />
 
-
     <TextView
         android:id="@+id/course_tv"
         android:layout_width="match_parent"
@@ -62,6 +58,5 @@
         android:textColor="@color/grey_666666"
         android:textSize="@dimen/sp_14"
         tools:text="@tools:sample/full_names" />
-
 
 </LinearLayout>

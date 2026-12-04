@@ -19,7 +19,8 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
 
 /**
@@ -27,7 +28,6 @@ import com.jiechengsheng.city.databinding.ActivityRefreshListBinding
  * 宸茬粦瀹氭笭閬撳垪琛?
  */
 class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, OnItemChildClickListener {
-
     private lateinit var binding: ActivityRefreshListBinding
 
     private var index = -1
@@ -49,7 +49,6 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
     }
 
     private fun initContent() {
-
         emptyView = EmptyView(this).apply {
             showEmptyDefault()
             addEmptyList(this)
@@ -67,7 +66,6 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
             layoutManager = manager
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, 1, SizeUtils.dp2px(16f), 0))
         }
-
     }
 
     override fun initData() {
@@ -94,14 +92,12 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
             R.id.unbind_tv -> {
                 unBind(payCounter.title, payCounter.channel_code)
             }
+
             else -> {}
         }
-
     }
 
-
     private fun unBind(channelTitle: String, channelCode: String) {
-
         val timeDialog = BottomSheetDialog(this)
         val view = LayoutInflater.from(this).inflate(R.layout.dialog_pay_unbind_token, null)
         timeDialog.setContentView(view)
@@ -118,14 +114,11 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
         val cancel_bt = view.findViewById<Button>(R.id.cancel_bt)
         val confirm_bt = view.findViewById<Button>(R.id.confirm_bt)
 
-
         title_tv.text = getString(R.string.unbind_token_title_format, channelTitle)
         pay_channel_tv.text = getString(R.string.unbind_token_hint_format, channelTitle)
 
-
         cancel_bt.setOnClickListener {
             timeDialog.dismiss()
-
         }
         confirm_bt.setOnClickListener {
             timeDialog.dismiss()
@@ -133,7 +126,6 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
         }
 
         timeDialog.show()
-
     }
 
     override fun unBindSuccess() {
@@ -142,6 +134,4 @@ class TokenizedActivity : BaseMvpActivity<TokenizedPresenter>(), TokenizedView, 
         }
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_UNBIND_PAY_TOKEN_SUCCESS))
     }
-
-
 }

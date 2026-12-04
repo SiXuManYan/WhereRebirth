@@ -24,12 +24,9 @@ interface PayCounterView : BaseMvpView {
      * 支付完成
      */
     fun payFinish(redirectUrl: String) {}
-
 }
 
 class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(view) {
-
-
     /**
      * 支付渠道列表
      */
@@ -38,7 +35,6 @@ class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(v
             override fun onSuccess(response: ArrayList<PayCounterChannel>) {
                 view.bindPayCounter(response.toMutableList())
             }
-
         })
     }
 
@@ -57,7 +53,6 @@ class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(v
      * 获取绑定渠道Token 链接
      */
     fun getBindTokenUrl(channelCode: String) {
-
         val apply = PayChannelUnbind().apply {
             channel_code = channelCode
         }
@@ -66,10 +61,8 @@ class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(v
             override fun onSuccess(response: PayChannelBindUrl) {
                 view.setBindTokenUrl(response.auth_h5_url)
             }
-
         })
     }
-
 
     /**
      *
@@ -77,7 +70,6 @@ class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(v
      * @param channelCode 支付渠道编码
      */
     fun doWherePay(moduleType: String, orderIds: ArrayList<Int>, channelCode: String, paymentMethod: String) {
-
         val apply = PayUrlGet().apply {
             module = moduleType
             order_ids = Gson().toJson(orderIds)
@@ -86,16 +78,10 @@ class PayCounterPresenter(private var view: PayCounterView) : BaseMvpPresenter(v
             channel_code = channelCode
         }
 
-
-
         requestApi(mRetrofit.doWherePay(apply), object : BaseMvpObserver<PayUrl>(view) {
             override fun onSuccess(response: PayUrl) {
                 view.payFinish(response.redirectUrl)
             }
-
-
         })
     }
-
-
 }

@@ -21,7 +21,6 @@
         android:layout_height="match_parent"
         android:fadeScrollbars="true">
 
-
         <LinearLayout
             android:id="@+id/parent_ll"
             android:layout_width="match_parent"
@@ -32,7 +31,6 @@
             android:paddingTop="@dimen/dp_30"
             android:paddingEnd="@dimen/dp_15"
             android:paddingBottom="@dimen/dp_30">
-
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -53,9 +51,7 @@
                     android:textStyle="bold"
                     tools:text="欢迎来到where" />
 
-
             </RelativeLayout>
-
 
             <TextView
                 android:id="@+id/content_tv"
@@ -73,7 +69,6 @@
 
 只好把岁月化成歌 留在山河" />
 
-
             <TextView
                 android:id="@+id/date_tv"
                 android:layout_width="match_parent"
@@ -83,10 +78,8 @@
                 android:textSize="@dimen/sp_13"
                 tools:text="2020-08-02" />
 
-
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>
-
 
 </LinearLayout>

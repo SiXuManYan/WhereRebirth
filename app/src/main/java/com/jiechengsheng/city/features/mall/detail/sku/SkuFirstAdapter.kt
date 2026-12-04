@@ -14,7 +14,6 @@ import com.jiechengsheng.city.view.MyLayoutManager
  *
  */
 class SkuFirstAdapter : BaseQuickAdapter<MallAttribute, BaseViewHolder>(R.layout.item_sku_first) {
-
     var targetGoodItemClickCallBack: TargetGoodItemClickCallBack? = null
 
     override fun convert(holder: BaseViewHolder, item: MallAttribute) {
@@ -26,7 +25,6 @@ class SkuFirstAdapter : BaseQuickAdapter<MallAttribute, BaseViewHolder>(R.layout
 
     @SuppressLint("NotifyDataSetChanged")
     private fun initChildItem(holder: BaseViewHolder, item: MallAttribute, secondRv: RecyclerView) {
-
         val secondAdapter = SkuSecondAdapter().apply {
             setNewInstance(item.value)
         }
@@ -46,8 +44,6 @@ class SkuFirstAdapter : BaseQuickAdapter<MallAttribute, BaseViewHolder>(R.layout
                 secondAdapter.notifyDataSetChanged()
                 targetGoodItemClickCallBack?.onAttrItemClick2(secondDataItem)
             }
-
-
         }
 
         secondRv.apply {
@@ -55,7 +51,6 @@ class SkuFirstAdapter : BaseQuickAdapter<MallAttribute, BaseViewHolder>(R.layout
             layoutManager = MyLayoutManager()
         }
     }
-
 
     /**
      * 获取用户选中的组坐标
@@ -76,11 +71,9 @@ class SkuFirstAdapter : BaseQuickAdapter<MallAttribute, BaseViewHolder>(R.layout
 
         return resultIndex
     }
-
 }
 
 interface TargetGoodItemClickCallBack {
     fun onAttrItemClick()
     fun onAttrItemClick2(secondDataItem: MallAttributeValue?)
-
 }

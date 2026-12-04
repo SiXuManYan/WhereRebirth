@@ -5,17 +5,14 @@ package com.jiechengsheng.city.api.response.area;
  * 商业区
  */
 public class AreaResponse {
-
-
     /**
      * 商业区id
      */
-    public String id ;
+    public String id;
 
     /**
      * 商业区名称
      */
-    public String name ;
+    public String name;
     public boolean nativeIsSelected = false;
-
 }

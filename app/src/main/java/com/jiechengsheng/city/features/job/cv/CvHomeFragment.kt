@@ -31,14 +31,15 @@ import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import de.hdodenhof.circleimageview.CircleImageView
+import de.hdodenhof.circleimageview.CircleImageView
+
 import com.jiechengsheng.city.databinding.FragmentJobCvHomeBinding
+
 /**
  * Created by Wangsw  2022/12/15 11:18.
  * 个人简历
  */
 class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemClickListener {
-
     private var _binding: FragmentJobCvHomeBinding? = null
     private val binding get() = _binding!!
 
@@ -57,7 +58,6 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
     }
 
     private fun initContent(view: View) {
-
         avatarIv = view.findViewById(R.id.avatar_iv)
         mAdapter = JobExperienceEduAdapter().apply {
             setOnItemClickListener(this@CvHomeFragment)
@@ -67,12 +67,15 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
         binding.contentRv.apply {
             adapter = mAdapter
             layoutManager = manager
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-                1,
-                SizeUtils.dp2px(16f),
-                SizeUtils.dp2px(16f)))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.grey_F5F5F5),
+                    1,
+                    SizeUtils.dp2px(16f),
+                    SizeUtils.dp2px(16f)
+                )
+            )
         }
-
     }
 
     override fun initData() {
@@ -83,8 +86,6 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         if (!User.isLogon()) {
@@ -110,7 +111,6 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
     }
 
     override fun getProfile(response: ProfileDetail?) {
-
         response?.let {
             GlideUtil.load(requireContext(), response.avatar, avatarIv, 24)
             if (it.pdf_time.isNullOrBlank()) {
@@ -119,7 +119,6 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                 binding.refreshTimeTv.text = getString(R.string.refresh_time_format, it.pdf_time)
                 binding.refreshTimeTv.visibility = View.VISIBLE
             }
-
         }
         profileDetail = response
 
@@ -147,12 +146,10 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
         mAdapter.setNewInstance(toMutableList)
     }
 
-
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
         val item = mAdapter.data[position]
 
         when (adapter.getItemViewType(position)) {
-
             JobExperience.TYPE_TITLE -> {
                 val titleType = item.nativeTitleType
 
@@ -171,26 +168,26 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                     startActivity(CertificateFromActivity::class.java)
                 }
             }
+
             JobExperience.TYPE_JOB_EXPERIENCE -> {
                 startActivity(CvFormJobExperienceActivity::class.java, Bundle().apply {
                     putParcelable(Constant.PARAM_DATA, item)
                 })
             }
+
             JobExperience.TYPE_EDU_BACKGROUND -> {
                 startActivity(CvFormEduActivity::class.java, Bundle().apply {
                     putInt(Constant.PARAM_ID, item.id)
                 })
             }
+
             JobExperience.TYPE_CERTIFICATION -> {
                 CertificateFromActivity.navigation(requireContext(), item)
             }
 
             else -> {}
         }
-
-
     }
-
 
     private fun deleteTypeItem(deleteId: Int, itemViewType: Int) {
         var position = -1
@@ -215,7 +212,7 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
     }
 
     /**
-         * @param model 0 完整 1个人信息 不完善 2 教育经历 不完善 3工作经验 不完善
+     * @param model 0 完整 1个人信息 不完善 2 教育经历 不完善 3工作经验 不完善
      */
     private fun showDegree(model: Int) {
         val timeDialog = BottomSheetDialog(requireContext())
@@ -236,15 +233,16 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
             else -> ""
         }
 
-
         val result = getString(R.string.complete_format, modelStr)
         val start = result.indexOf(modelStr)
 
         val builder = SpannableStringBuilder(result)
-        builder.setSpan(ForegroundColorSpan(ColorUtils.getColor(R.color.blue_377BFF)),
+        builder.setSpan(
+            ForegroundColorSpan(ColorUtils.getColor(R.color.blue_377BFF)),
             start,
             start + modelStr.length,
-            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE)
+            SpannableStringBuilder.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
         contentTv.text = builder
 
         view.findViewById<Button>(R.id.ok).setOnClickListener {
@@ -254,14 +252,12 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
     }
 
     override fun checkIsNeedUpdatePdf(isUpdate: Boolean) {
-
         if (isUpdate) {
             binding.updateHintLl.visibility = View.VISIBLE
         } else {
             binding.updateHintLl.visibility = View.INVISIBLE
         }
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -273,19 +269,22 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                     loadOnVisible()
                 }
             }
+
             EventCode.EVENT_REFRESH_CV_PROFILE -> {
                 presenter.getProfile()
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             EventCode.EVENT_REFRESH_CV_EXPERIENCE,
             EventCode.EVENT_REFRESH_CV_EDU,
             EventCode.EVENT_REFRESH_CV_CERTIFICATE,
-            -> {
+                -> {
                 presenter.getJobExperience()
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             EventCode.EVENT_DELETE_CV_EXPERIENCE -> {
                 // 删除工作经历
                 val draftExperienceId = baseEvent.data as Int
@@ -294,6 +293,7 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             EventCode.EVENT_DELETE_CV_EDU -> {
                 // 删除教育背景
                 val draftEduId = baseEvent.data as Int
@@ -302,6 +302,7 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             EventCode.EVENT_DELETE_CV_CERTIFICATE -> {
                 // 删除资格证书
                 val draftEduId = baseEvent.data as Int
@@ -310,14 +311,15 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             EventCode.EVENT_PDF_GENERATE_SUCCESS -> {
                 presenter.getProfile()
                 presenter.checkIsNeedUpdatePdf()
                 showCvToast(toastStr)
             }
+
             else -> {}
         }
-
     }
 
     private fun showCvToast(toastStr: String) {
@@ -326,5 +328,4 @@ class CvHomeFragment : BaseMvpFragment<CvHomePresenter>(), CvHomeView, OnItemCli
             .setGravity(Gravity.CENTER, 0, 0)
             .show(toastStr)
     }
-
 }

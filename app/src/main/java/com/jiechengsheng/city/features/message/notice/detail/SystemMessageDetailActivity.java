@@ -15,11 +15,10 @@ import com.jiechengsheng.city.utils.Constant;
  * 系统消息详情
  */
 public class SystemMessageDetailActivity extends BaseActivity {
-
     private TextView
-            title_tv,
-            content_tv,
-            date_tv;
+        title_tv,
+        content_tv,
+        date_tv;
 
     @Override
     protected int getLayoutId() {
@@ -37,7 +36,6 @@ public class SystemMessageDetailActivity extends BaseActivity {
     protected boolean isStatusDark() {
         return true;
     }
-
 
     public static void goTo(Context context, String title, String content, String createDate) {
         Intent intent = new Intent(context, SystemMessageDetailActivity.class);
@@ -65,7 +63,5 @@ public class SystemMessageDetailActivity extends BaseActivity {
 
     @Override
     protected void bindListener() {
-
     }
-
 }

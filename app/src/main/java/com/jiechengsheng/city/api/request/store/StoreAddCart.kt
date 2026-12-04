@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.request.store
  * 添加商品至商城购物车
  */
 class StoreAddCart {
-
     /**
      * 商品ID
      */
@@ -20,6 +19,4 @@ class StoreAddCart {
      * 配送类型（1:自提，2:商家配送）
      */
     var delivery_type = 1
-
-
 }

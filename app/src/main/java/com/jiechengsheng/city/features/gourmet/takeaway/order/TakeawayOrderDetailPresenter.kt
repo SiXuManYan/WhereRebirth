@@ -9,9 +9,7 @@ import com.jiechengsheng.city.api.response.gourmet.order.TakeawayOrderDetail
  * Created by Wangsw  2021/5/11 14:54.
  *
  */
-class TakeawayOrderDetailPresenter (val view: TakeawayOrderDetailView) : BaseMvpPresenter(view) {
-
-
+class TakeawayOrderDetailPresenter(val view: TakeawayOrderDetailView) : BaseMvpPresenter(view) {
     /**
      * 外卖订单详情
      */
@@ -25,7 +23,6 @@ class TakeawayOrderDetailPresenter (val view: TakeawayOrderDetailView) : BaseMvp
         })
     }
 
-
     /**
      * 取消订单
      */
@@ -36,9 +33,4 @@ class TakeawayOrderDetailPresenter (val view: TakeawayOrderDetailView) : BaseMvp
             }
         })
     }
-
-
-
-
-
 }

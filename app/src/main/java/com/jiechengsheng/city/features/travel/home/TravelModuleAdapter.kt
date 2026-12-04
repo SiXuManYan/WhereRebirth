@@ -14,11 +14,7 @@ import com.jiechengsheng.city.utils.GlideUtil
  *
  */
 class TravelModuleAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.item_travel_stay_module) {
-
-
     override fun convert(holder: BaseViewHolder, item: Category) {
-
-
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val name_tv = holder.getView<TextView>(R.id.name_tv)
 
@@ -29,6 +25,5 @@ class TravelModuleAdapter : BaseQuickAdapter<Category, BaseViewHolder>(R.layout.
             GlideUtil.load(context, item.icon, image_iv)
             name_tv.text = item.name
         }
-
     }
 }

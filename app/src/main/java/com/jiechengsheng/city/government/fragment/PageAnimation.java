@@ -17,11 +17,11 @@ class PageAnimation implements ViewPager.PageTransformer {
     @Override
     public void transformPage(@NotNull View page, float position) {
         float scale = (position < 0)
-                ? ((1 - SCALE_MAX) * position + 1)
-                : ((SCALE_MAX - 1) * position + 1);
+            ? ((1 - SCALE_MAX) * position + 1)
+            : ((SCALE_MAX - 1) * position + 1);
         float alpha = (position < 0)
-                ? ((1 - ALPHA_MAX) * position + 1)
-                : ((ALPHA_MAX - 1) * position + 1);
+            ? ((1 - ALPHA_MAX) * position + 1)
+            : ((ALPHA_MAX - 1) * position + 1);
         //为了滑动过程中，page间距不变，这里做了处理
         if (position < 0) {
             page.setPivotX(page.getWidth());

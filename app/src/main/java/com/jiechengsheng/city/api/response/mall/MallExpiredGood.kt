@@ -6,7 +6,7 @@ import java.io.Serializable
  * Created by Wangsw  2022/1/14 19:16.
  *
  */
-class MallExpired  : Serializable {
+class MallExpired : Serializable {
     var cart_id = 0
     var good_data = MallExpiredGood()
 }

@@ -10,7 +10,6 @@
     android:paddingTop="@dimen/dp_0"
     android:paddingBottom="@dimen/dp_4">
 
-
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -22,9 +21,7 @@
             android:scaleType="centerCrop"
             tools:src="@tools:sample/backgrounds/scenic[7]" />
 
-
     </FrameLayout>
-
 
     <TextView
         android:id="@+id/title_tv"
@@ -38,7 +35,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="@tools:sample/lorem/random" />
 
-
     <TextView
         android:id="@+id/location_tv"
         android:layout_width="match_parent"
@@ -50,7 +46,6 @@
         android:textSize="@dimen/sp_11"
         tools:text="Ivana,Cagayan Valley" />
 
-
     <TextView
         android:id="@+id/distance_tv"
         android:layout_width="wrap_content"
@@ -60,7 +55,6 @@
         android:textSize="@dimen/sp_11"
         tools:text="@string/distance_format" />
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/home_tag_rv"
         android:layout_width="match_parent"
@@ -69,6 +63,5 @@
         android:background="@color/white"
         tools:itemCount="1"
         tools:listitem="@layout/item_home_tag" />
-
 
 </LinearLayout>

@@ -12,17 +12,14 @@ import com.jiechengsheng.city.api.response.bills.BillAccount
 interface BillsFormView : BaseMvpView {
     fun bindDiscountList(response: ArrayList<String>)
     fun bindDefaultAccount(response: BillAccount)
-
 }
 
 class BillsFormPresenter(private var view: BillsFormView) : BaseMvpPresenter(view) {
-
     fun getDiscountList(billsType: Int) {
         requestApi(mRetrofit.getBillsDiscountList(billsType), object : BaseMvpObserver<ArrayList<String>>(view) {
             override fun onSuccess(response: ArrayList<String>) {
                 view.bindDiscountList(response)
             }
-
         })
     }
 
@@ -32,12 +29,10 @@ class BillsFormPresenter(private var view: BillsFormView) : BaseMvpPresenter(vie
     fun getDefaultAccount(module: Int) {
         requestApi(mRetrofit.getBillsDefaultAccount(module), object : BaseMvpObserver<BillAccount?>(view) {
             override fun onSuccess(response: BillAccount?) {
-                if (response!=null) {
+                if (response != null) {
                     view.bindDefaultAccount(response)
                 }
             }
-
         })
     }
-
 }

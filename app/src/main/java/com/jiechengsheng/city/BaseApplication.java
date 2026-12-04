@@ -14,8 +14,6 @@ import com.jiechengsheng.city.utils.LocalLanguageUtil;
 import com.jiechengsheng.city.utils.SPUtil;
 
 public class BaseApplication extends Application {
-
-
     private WhereDataBase database = null;
 
     public WhereDataBase getDatabase() {
@@ -38,11 +36,9 @@ public class BaseApplication extends Application {
         crashHandler.init(this);
     }
 
-
     public void changeLanguage() {
         LocalLanguageUtil.getInstance().setApplicationLanguage(this);
     }
-
 
     @Override
     protected void attachBaseContext(Context base) {
@@ -56,5 +52,4 @@ public class BaseApplication extends Application {
         toLogin.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         mApplicationContext.startActivity(toLogin);
     }
-
 }

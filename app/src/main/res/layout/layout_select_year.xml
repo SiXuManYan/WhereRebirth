@@ -8,7 +8,6 @@
     android:paddingTop="@dimen/dp_0"
     android:paddingBottom="@dimen/dp_10">
 
-
     <RelativeLayout
         android:layout_width="match_parent"
 
@@ -34,7 +33,6 @@
             android:scaleType="centerInside"
             android:src="@mipmap/ic_close_black" />
 
-
         <TextView
             android:id="@+id/confirm_tv"
             android:layout_width="wrap_content"
@@ -49,13 +47,11 @@
 
     </RelativeLayout>
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/year_rv"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_222"
         android:nestedScrollingEnabled="false"
         tools:itemCount="1" />
-
 
 </LinearLayout>

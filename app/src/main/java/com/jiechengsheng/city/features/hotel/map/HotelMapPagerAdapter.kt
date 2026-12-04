@@ -11,18 +11,16 @@ import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
  *
  */
 class HotelMapPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_SET_USER_VISIBLE_HINT) {
-
     var starLevel: String? = null
     var priceRange: String? = null
     var grade: String? = null
     var category: ArrayList<Category> = ArrayList()
 
     /** 房间数量 */
-     var roomNumberCount = 1
+    var roomNumberCount = 1
 
-
-     lateinit var startDateBean: JcsCalendarAdapter.CalendarBean
-     lateinit var endDateBean: JcsCalendarAdapter.CalendarBean
+    lateinit var startDateBean: JcsCalendarAdapter.CalendarBean
+    lateinit var endDateBean: JcsCalendarAdapter.CalendarBean
 
     override fun getPageTitle(position: Int): CharSequence = category[position].name
 
@@ -36,6 +34,5 @@ class HotelMapPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAV
         mStartDateBean = startDateBean
         mEndDateBean = endDateBean
         roomNumber = roomNumberCount
-
     }
 }

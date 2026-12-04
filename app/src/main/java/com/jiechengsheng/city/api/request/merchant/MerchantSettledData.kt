@@ -5,25 +5,24 @@ package com.jiechengsheng.city.api.request.merchant
  * 商家入驻表单提交
  */
 class MerchantSettledData {
-
-/*
-  first_name:名
-    middle_name:中间名
-    last_name:姓
-    contact_number:联系电话
-    email:邮箱
-    mer_name:商家名称
-    mer_type_id:商家类型ID
-    area_id:区域ID
-    mer_address:商家地址
-    mer_tel:商家电话
-    mer_extension_tel:商家电话分机
-    mer_site:商家网站
-    mer_facebook:商家FaceBook
-    mer_email:商家邮箱
-    has_physical_store:是否有实体店（1：有，2：没有）
-    business_license:营业执照（json数组形式）
-    */
+    /*
+      first_name:名
+        middle_name:中间名
+        last_name:姓
+        contact_number:联系电话
+        email:邮箱
+        mer_name:商家名称
+        mer_type_id:商家类型ID
+        area_id:区域ID
+        mer_address:商家地址
+        mer_tel:商家电话
+        mer_extension_tel:商家电话分机
+        mer_site:商家网站
+        mer_facebook:商家FaceBook
+        mer_email:商家邮箱
+        has_physical_store:是否有实体店（1：有，2：没有）
+        business_license:营业执照（json数组形式）
+        */
 
     var first_name = ""
     var middle_name = ""
@@ -40,8 +39,7 @@ class MerchantSettledData {
     var mer_facebook = ""
     var mer_email = ""
     var has_physical_store = 0
-    var business_license :ArrayList<String> = ArrayList()
-
+    var business_license: ArrayList<String> = ArrayList()
 
     /// 获取信息
 
@@ -57,7 +55,4 @@ class MerchantSettledData {
      * 备注
      */
     var notes: String = ""
-
-
-
 }

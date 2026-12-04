@@ -18,19 +18,15 @@ interface CommentComplexView : BaseMvpView, SwipeRefreshLayout.OnRefreshListener
     MallCommentHeader.CommentHeaderClickListener {
     fun bindData(data: MutableList<HotelComment>, lastPage: Boolean)
     fun bindCount(response: MallCommentCount)
-
 }
 
 class CommentComplexPresenter(private var view: CommentComplexView) : BaseMvpPresenter(view) {
-
-
     fun getCommentList(businessId: Int, page: Int, type: Int, useType: Int) {
-
         when (useType) {
             0 -> {
-                requestApi(mRetrofit.getMallCommentList(businessId, type, page),
+                requestApi(
+                    mRetrofit.getMallCommentList(businessId, type, page),
                     object : BaseMvpObserver<PageResponse<HotelComment>>(view, page) {
-
                         override fun onSuccess(response: PageResponse<HotelComment>) {
                             val isLastPage = response.lastPage == page
                             val data = response.data
@@ -38,51 +34,42 @@ class CommentComplexPresenter(private var view: CommentComplexView) : BaseMvpPre
                         }
                     })
             }
+
             1 -> {
-                requestApi(mRetrofit.getHotelCommentList(businessId, type, page),
+                requestApi(
+                    mRetrofit.getHotelCommentList(businessId, type, page),
                     object : BaseMvpObserver<PageResponse<HotelComment>>(view, page) {
-
                         override fun onSuccess(response: PageResponse<HotelComment>) {
                             val isLastPage = response.lastPage == page
                             val data = response.data
                             view.bindData(data.toMutableList(), isLastPage)
                         }
-
                     })
-
             }
+
             else -> {}
         }
-
-
     }
 
     fun loadCount(businessId: Int, useType: Int) {
-
         when (useType) {
-
             0 -> {
                 requestApi(mRetrofit.mallCommentCount(businessId), object : BaseMvpObserver<MallCommentCount>(view) {
                     override fun onSuccess(response: MallCommentCount) {
                         view.bindCount(response)
                     }
-
                 })
-
             }
+
             else -> {
-                requestApi(mRetrofit.hotelCommentCount(businessId, "newest"), object : BaseMvpObserver<MallCommentCount>(view) {
-                    override fun onSuccess(response: MallCommentCount) {
-                        view.bindCount(response)
-                    }
-
-                })
-
+                requestApi(
+                    mRetrofit.hotelCommentCount(businessId, "newest"),
+                    object : BaseMvpObserver<MallCommentCount>(view) {
+                        override fun onSuccess(response: MallCommentCount) {
+                            view.bindCount(response)
+                        }
+                    })
             }
         }
-
-
     }
-
-
 }

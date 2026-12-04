@@ -15,20 +15,16 @@ import java.util.ArrayList
 interface ReportView : BaseMvpView {
     fun submitSuccess()
     fun bindReason(response: ArrayList<Report>)
-
 }
 
 class ReportPresenter(private var view: ReportView) : BaseMvpPresenter(view) {
-
-    fun getReportReason(){
-        requestApi(mRetrofit.reportReason(),object :BaseMvpObserver<ArrayList<Report>>(view){
+    fun getReportReason() {
+        requestApi(mRetrofit.reportReason(), object : BaseMvpObserver<ArrayList<Report>>(view) {
             override fun onSuccess(response: ArrayList<Report>) {
                 view.bindReason(response)
             }
-
         })
     }
-
 
     fun report(jobId: Int, reportTitleId: Int) {
         val apply = ReportRequest().apply {
@@ -36,11 +32,10 @@ class ReportPresenter(private var view: ReportView) : BaseMvpPresenter(view) {
             report_title_id = reportTitleId
         }
 
-        requestApi(mRetrofit.reportJob(apply),object :BaseMvpObserver<JsonElement>(view){
+        requestApi(mRetrofit.reportJob(apply), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement) {
                 view.submitSuccess()
             }
         })
     }
-
 }

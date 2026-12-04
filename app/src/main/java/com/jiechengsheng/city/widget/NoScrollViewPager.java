@@ -10,7 +10,6 @@ import androidx.viewpager.widget.ViewPager;
  * Created by Wangsw  2021/6/30 17:04.
  */
 public class NoScrollViewPager extends ViewPager {
-
     private boolean noScroll = false;
 
     public NoScrollViewPager(Context context, AttributeSet attrs) {
@@ -55,5 +54,4 @@ public class NoScrollViewPager extends ViewPager {
     public void setCurrentItem(int item) {
         super.setCurrentItem(item);
     }
-
 }

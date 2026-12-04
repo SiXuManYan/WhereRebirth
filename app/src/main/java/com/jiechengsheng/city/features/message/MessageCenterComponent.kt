@@ -14,13 +14,12 @@ interface MessageCenterView : BaseMvpView {
     fun bindUnreadMessageCount(apiUnreadMessageCount: Int)
 }
 
-class MessageCenterPresenter(private var view: MessageCenterView):BaseMvpPresenter(view){
-
+class MessageCenterPresenter(private var view: MessageCenterView) : BaseMvpPresenter(view) {
     fun getUnreadMessageCount() {
         if (!User.isLogon()) {
             return
         }
-        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view,false) {
+        requestApi(mRetrofit.unreadMessageCount, object : BaseMvpObserver<UnReadMessage>(view, false) {
             override fun onSuccess(response: UnReadMessage) {
                 val apiUnreadMessageCount = response.count
                 view.bindUnreadMessageCount(apiUnreadMessageCount)
@@ -29,10 +28,6 @@ class MessageCenterPresenter(private var view: MessageCenterView):BaseMvpPresent
             override fun onError(e: Throwable) {
                 view.bindUnreadMessageCount(0)
             }
-
         })
-
-
     }
-
 }

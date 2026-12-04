@@ -16,7 +16,6 @@ import com.jiechengsheng.city.R
  * 列表缺省页
  */
 class EmptyView : LinearLayout {
-
     lateinit var empty_iv: ImageView
     lateinit var empty_message_tv: TextView
     lateinit var empty_hint_tv: TextView
@@ -27,7 +26,6 @@ class EmptyView : LinearLayout {
     constructor(context: Context?) : super(context) {
         initView()
     }
-
 
     constructor(context: Context?, attrs: AttributeSet?) : super(context, attrs) {
         initView()
@@ -53,12 +51,7 @@ class EmptyView : LinearLayout {
         empty_hint_tv = view.findViewById(R.id.empty_hint_tv)
         action_tv = view.findViewById(R.id.action_tv)
         parent_ll = view.findViewById(R.id.parent_ll)
-
     }
-
-
-
-
 
     fun setEmptyImage(@DrawableRes imageId: Int) {
         empty_iv.setImageResource(imageId)
@@ -83,7 +76,6 @@ class EmptyView : LinearLayout {
         hideEmptyContainer()
     }
 
-
     fun setEmptyHint(hint: String) {
         empty_hint_tv.setText(hint)
         empty_hint_tv.visibility = VISIBLE
@@ -102,7 +94,6 @@ class EmptyView : LinearLayout {
         hideEmptyContainer()
     }
 
-
     /**
      * 网络错误
      */
@@ -120,9 +111,7 @@ class EmptyView : LinearLayout {
             action_tv.visibility = View.VISIBLE
             action_tv.setOnClickListener(it)
         }
-
     }
-
 
     fun setEmptyActionOnClickListener(listener: OnClickListener?) {
         action_tv.setOnClickListener(listener)
@@ -169,23 +158,19 @@ class EmptyView : LinearLayout {
         hideEmptyContainer()
     }
 
-
     fun showEmptyContainer() {
         parent_ll.visibility = VISIBLE
     }
 
-     fun hideEmptyContainer() {
+    fun hideEmptyContainer() {
         parent_ll.visibility = GONE
     }
 
-
-     fun showEmptyLoading() {
+    fun showEmptyLoading() {
         empty_iv.setImageResource(R.mipmap.ic_empty_card_coupon)
         empty_message_tv.visibility = View.INVISIBLE
         empty_hint_tv.visibility = View.VISIBLE
         empty_hint_tv.setText(R.string.empty_view_default_message)
         action_tv.visibility = View.GONE
-
     }
-
 }

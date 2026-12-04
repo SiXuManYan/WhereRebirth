@@ -27,17 +27,16 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.GlideUtil
 import org.greenrobot.eventbus.EventBus
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityOrderDetailBinding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/8/3 14:45.
  * 酒店订单详情
  */
 class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), HotelOrderDetailView {
-
     private lateinit var binding: ActivityOrderDetailBinding
 
     var order_id = 0
@@ -61,25 +60,22 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
 
     override fun initView() {
         binding = ActivityOrderDetailBinding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
-        findViewById<View>(android.R.id.content).background = ResourceUtils.getDrawable(R.drawable.shape_gradient_hotel_detail)
+        findViewById<View>(android.R.id.content).background =
+            ResourceUtils.getDrawable(R.drawable.shape_gradient_hotel_detail)
         val bundle = intent.extras
         if (bundle == null) {
             finish()
             return
         }
         order_id = bundle.getInt(Constant.PARAM_ORDER_ID, 0)
-
     }
 
     override fun initData() {
-
         presenter = HotelOrderDetailPresenter(this)
         presenter.getDetail(order_id)
-
     }
 
     override fun bindListener() {
-
         binding.navLl.setOnClickListener {
             FeaturesUtil.startNaviGoogle(this, lat, lng)
         }
@@ -172,7 +168,8 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
         }
 
         binding.roomContentTv.text = getString(R.string.room_content_format, breakfast, wifi)
-        binding.timeTv.text = getString(R.string.room_time_format, roomData.start_date, roomData.end_date, roomData.days)
+        binding.timeTv.text =
+            getString(R.string.room_time_format, roomData.start_date, roomData.end_date, roomData.days)
         binding.userNameTv.text = roomData.username
         binding.userPhoneTv.text = roomData.phone
         binding.orderNumberTv.text = order_data.trade_no
@@ -196,10 +193,12 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                                                 putInt(Constant.PARAM_TYPE, Constant.PAY_INFO_HOTEL)
                                             })*/
 //                        WebPayActivity.navigation(this@HotelOrderDetailActivity, Constant.PAY_INFO_HOTEL, orderIds)
-                        PayCounterActivity.navigation(this@HotelOrderDetailActivity,
+                        PayCounterActivity.navigation(
+                            this@HotelOrderDetailActivity,
                             PayUrlGet.HOTEL,
                             orderIds,
-                            price.toPlainString())
+                            price.toPlainString()
+                        )
                     }
                 }
 
@@ -207,7 +206,6 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                     text = getString(R.string.to_cancel_order)
                     visibility = View.VISIBLE
                     setOnClickListener {
-
                         AlertDialog.Builder(this@HotelOrderDetailActivity)
                             .setTitle(R.string.prompt)
                             .setMessage(R.string.cancel_order_confirm)
@@ -219,8 +217,8 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                             .create().show()
                     }
                 }
-
             }
+
             3, 4 -> {
                 binding.bottomLl.visibility = View.VISIBLE
                 binding.leftTv.visibility = View.GONE
@@ -236,6 +234,7 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                     }
                 }
             }
+
             5 -> {
                 binding.leftTv.apply {
                     if (order_data.comment_status == 1) {
@@ -250,6 +249,7 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                 }
                 binding.rightTv.visibility = View.GONE
             }
+
             8, 9, 10, 11 -> {
                 binding.bottomLl.visibility = View.VISIBLE
                 binding.leftTv.visibility = View.GONE
@@ -261,6 +261,7 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                     }
                 }
             }
+
             12 -> {
                 binding.bottomLl.visibility = View.VISIBLE
                 binding.leftTv.apply {
@@ -278,11 +279,11 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
                     }
                 }
             }
+
             else -> {
                 binding.bottomLl.visibility = View.GONE
             }
         }
-
 
         // 退款失败原因
         if (status == 12) {
@@ -300,8 +301,6 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
         } else {
             binding.complaintTv.visibility = View.GONE
         }
-
-
     }
 
     override fun cancelSuccess() {
@@ -309,17 +308,17 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
         presenter.getDetail(order_id)
     }
 
-
     private fun doRefund(price: BigDecimal) {
-        ComplexRefundActivity.navigation(this,
+        ComplexRefundActivity.navigation(
+            this,
             order_id,
             price.toPlainString(),
             price.toPlainString(),
-            ComplexRefundPresenter.TYPE_HOTEL)
+            ComplexRefundPresenter.TYPE_HOTEL
+        )
     }
 
     private fun viewRefundInfo() = FoodRefundInfoActivity.navigation(this, order_id, FoodRefundInfoPresenter.TYPE_HOTEL)
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
         super.onEventReceived(baseEvent)
@@ -331,11 +330,9 @@ class HotelOrderDetailActivity : BaseMvpActivity<HotelOrderDetailPresenter>(), H
             EventCode.EVENT_REFRESH_ORDER_LIST -> {
                 presenter.getDetail(order_id)
             }
-            else -> {
 
+            else -> {
             }
         }
     }
-
-
 }

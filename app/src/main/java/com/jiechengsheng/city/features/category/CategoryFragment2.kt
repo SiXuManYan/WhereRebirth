@@ -12,17 +12,17 @@ import com.jiechengsheng.city.base.EventCode
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.features.category.edit.CategoryEditActivity
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.FragmentCategory2Binding
+
 /**
  * Created by Wangsw  2021/4/15 15:12.
  *
  */
 class CategoryFragment2 : BaseMvpFragment<CategoryPresenter>(), CategoryView {
-
     private var _binding: FragmentCategory2Binding? = null
     private val binding get() = _binding!!
-
 
     private lateinit var mAdapter: CategoryAdapter2
 
@@ -52,21 +52,16 @@ class CategoryFragment2 : BaseMvpFragment<CategoryPresenter>(), CategoryView {
             adapter = mAdapter
             addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.white), SizeUtils.dp2px(5f), 0, 0))
         }
-
-
     }
 
     override fun initData() {
         presenter = CategoryPresenter(this)
-
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         presenter.getCategoryList()
@@ -113,11 +108,10 @@ class CategoryFragment2 : BaseMvpFragment<CategoryPresenter>(), CategoryView {
                     }
                 }
             }
+
             else -> {
             }
         }
-
-
     }
 
     override fun onError(errorResponse: ErrorResponse?) {
@@ -128,6 +122,4 @@ class CategoryFragment2 : BaseMvpFragment<CategoryPresenter>(), CategoryView {
             presenter.getCategoryList()
         }
     }
-
-
 }

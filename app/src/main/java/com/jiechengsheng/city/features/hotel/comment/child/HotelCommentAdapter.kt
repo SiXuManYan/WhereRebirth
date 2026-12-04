@@ -25,12 +25,10 @@ import de.hdodenhof.circleimageview.CircleImageView
  * Created by Wangsw  2021/8/17 14:05.
  *  酒店评价
  */
-class HotelCommentAdapter : BaseQuickAdapter<HotelComment, BaseViewHolder>(R.layout.item_comment_hotel), LoadMoreModule {
-
-
+class HotelCommentAdapter : BaseQuickAdapter<HotelComment, BaseViewHolder>(R.layout.item_comment_hotel),
+    LoadMoreModule {
     var singleLineImage = true
     var isDiamond = false
-
 
     override fun convert(holder: BaseViewHolder, item: HotelComment) {
         val avatar_civ = holder.getView<CircleImageView>(R.id.avatar_civ)
@@ -82,7 +80,14 @@ class HotelCommentAdapter : BaseQuickAdapter<HotelComment, BaseViewHolder>(R.lay
             } else {
                 layoutManager = grid
                 if (itemDecorationCount == 0) {
-                    addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.transplant), SizeUtils.dp2px(10f), 0, 0))
+                    addItemDecoration(
+                        DividerDecoration(
+                            ColorUtils.getColor(R.color.transplant),
+                            SizeUtils.dp2px(10f),
+                            0,
+                            0
+                        )
+                    )
                 }
             }
             adapter = imageAdapter
@@ -97,6 +102,5 @@ class HotelCommentAdapter : BaseQuickAdapter<HotelComment, BaseViewHolder>(R.lay
             merchant_ll.visibility = View.GONE
             merchant_iv.visibility = View.GONE
         }
-
     }
 }

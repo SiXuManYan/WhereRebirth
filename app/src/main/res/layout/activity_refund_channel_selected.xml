@@ -7,7 +7,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <com.jiechengsheng.city.widget.JcsTitle
         android:id="@+id/jcsTitle"
         android:layout_width="match_parent"
@@ -15,7 +14,6 @@
         android:background="@color/white"
         app:middleTitle="@string/selected_refund_channel"
         app:middleTitleColor="@color/black_333333" />
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/channel_rv"
@@ -26,14 +24,12 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         tools:listitem="@layout/item_refund_channel" />
 
-
     <View
         android:id="@+id/bottom_v"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dp_4"
         android:layout_above="@+id/next_tv"
         android:background="@drawable/shape_navigation_bar_gray" />
-
 
     <TextView
         android:id="@+id/next_tv"
@@ -50,6 +46,5 @@
         android:textColor="@color/white"
         android:textSize="@dimen/sp_17"
         android:textStyle="bold" />
-
 
 </RelativeLayout>

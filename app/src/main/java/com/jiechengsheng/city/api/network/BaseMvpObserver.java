@@ -12,7 +12,6 @@ import io.reactivex.disposables.Disposable;
  * Created by Wangsw  2021/1/26 15:31.
  */
 public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
-
     private final BaseMvpView view;
 
     public boolean needShowLoading = true;
@@ -22,7 +21,6 @@ public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
     public BaseMvpObserver(BaseMvpView view) {
         this.view = view;
     }
-
 
     public BaseMvpObserver(BaseMvpView view, Boolean showLoading) {
         this.view = view;
@@ -34,13 +32,11 @@ public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
         this.page = page;
     }
 
-
     public BaseMvpObserver(BaseMvpView view, Boolean showLoading, Integer page) {
         this.view = view;
         this.needShowLoading = showLoading;
         this.page = page;
     }
-
 
     @Override
     public void onSubscribe(Disposable d) {
@@ -49,7 +45,6 @@ public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
             view.showLoading();
         }
     }
-
 
     @Override
     public void onNext(@NonNull JcsResponse<T> tJcsResponse) {
@@ -70,5 +65,4 @@ public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
             view.showLoading();
         }
     }
-
 }

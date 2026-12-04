@@ -14,17 +14,17 @@ import com.jiechengsheng.city.features.hotel.home.HotelHomeRecommendAdapter
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.calendar.JcsCalendarAdapter
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.SingleRecyclerViewWithRefreshBinding
+
 /**
  * Created by Wangsw  2021/9/27 15:48.
  * 酒店列表
  */
 class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildView {
-
     private var _binding: SingleRecyclerViewWithRefreshBinding? = null
     private val binding get() = _binding!!
-
 
     var searchInput: String? = null
     var star_level: String? = null
@@ -41,13 +41,11 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
     /** 搜索改变时，延时刷新 */
     private var needRefresh = false
 
-
     private var page = Constant.DEFAULT_FIRST_PAGE
     private lateinit var mAdapter: HotelHomeRecommendAdapter
     private lateinit var emptyView: EmptyView
 
     override fun getLayoutId() = R.layout.single_recycler_view_with_refresh
-
 
     override fun initView(view: View) {
         _binding = SingleRecyclerViewWithRefreshBinding.bind(requireNotNull(view))
@@ -60,7 +58,6 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
             addEmptyList(this)
         }
 
-
         mAdapter = HotelHomeRecommendAdapter().apply {
             setEmptyView(emptyView)
             setOnItemClickListener(this@HotelChildFragment)
@@ -71,13 +68,17 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
 
         binding.contentRv.apply {
             adapter = mAdapter
-            addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(16f), SizeUtils.dp2px(15f), SizeUtils.dp2px(15f)))
-
+            addItemDecoration(
+                DividerDecoration(
+                    Color.TRANSPARENT,
+                    SizeUtils.dp2px(16f),
+                    SizeUtils.dp2px(15f),
+                    SizeUtils.dp2px(15f)
+                )
+            )
         }
         val padding = SizeUtils.dp2px(15f)
         binding.contentRv.setPaddingRelative(padding, 0, padding, 0)
-
-
     }
 
     override fun initData() {
@@ -88,8 +89,6 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         if (isViewVisible) {
@@ -110,7 +109,6 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
     }
 
     override fun bindList(toMutableList: MutableList<HotelHomeRecommend>, lastPage: Boolean) {
-
         val loadMoreModule = mAdapter.loadMoreModule
         if (toMutableList.isEmpty()) {
             if (page == Constant.DEFAULT_FIRST_PAGE) {
@@ -125,7 +123,6 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(toMutableList)
             loadMoreModule.checkDisableLoadMoreIfNotFullPage()
-
         } else {
             mAdapter.addData(toMutableList)
             if (lastPage) {
@@ -156,7 +153,6 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
             loadOnVisible()
             needRefresh = false
         }
-
     }
 
     override fun onEventReceived(baseEvent: BaseEvent<*>?) {
@@ -175,16 +171,14 @@ class HotelChildFragment : BaseMvpFragment<HotelChildPresenter>(), HotelChildVie
                     needRefresh = true
                 }
             }
+
             EventCode.EVENT_REFRESH_CHILD_START_DATE -> {
                 mStartDateBean = baseEvent.data as JcsCalendarAdapter.CalendarBean
-
             }
+
             EventCode.EVENT_REFRESH_CHILD_END_DATE -> {
                 mEndDateBean = baseEvent.data as JcsCalendarAdapter.CalendarBean
             }
-
         }
     }
-
-
 }

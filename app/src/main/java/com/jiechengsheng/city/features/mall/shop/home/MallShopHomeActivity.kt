@@ -22,7 +22,8 @@ import com.jiechengsheng.city.features.search.SearchAllActivity
 import com.jiechengsheng.city.frames.common.Html5Url
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
-import com.jiechengsheng.city.utils.ShareUtil
+import com.jiechengsheng.city.utils.ShareUtil
+
 import com.jiechengsheng.city.databinding.ActivityMallShopHomeBinding
 import android.view.ViewGroup
 
@@ -31,12 +32,10 @@ import android.view.ViewGroup
  * 店铺首页
  */
 class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopHomeView {
-
     private lateinit var binding: ActivityMallShopHomeBinding
 
     private lateinit var mData: MallShop
     private var shopId = 0
-
 
     override fun isStatusDark() = true
 
@@ -45,7 +44,8 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
     val tabTitle = arrayOf(
         StringUtils.getString(R.string.news_recommend),
         StringUtils.getString(R.string.all_products),
-        StringUtils.getString(R.string.view_category))
+        StringUtils.getString(R.string.view_category)
+    )
 
     companion object {
         fun navigation(context: Context, shopId: Int) {
@@ -78,7 +78,6 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
     }
 
     override fun bindListener() {
-
         binding.followBt.setOnClickListener {
             if (mData.collect_status == 0) {
                 presenter.collection(shopId, binding.followBt)
@@ -102,11 +101,9 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
         binding.shopNameTv.setOnClickListener {
             MallShopInfoActivity.navigation(this, mData)
         }
-
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
         override fun getPageTitle(position: Int): CharSequence? = tabTitle[position]
 
         override fun getItem(position: Int): Fragment {
@@ -114,19 +111,19 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
                 0 -> {
                     MallShopRecommendFragment.newInstance(shopId)
                 }
+
                 1 -> {
                     MallShopGoodFragment.newInstance(shopId, hideListShopName = true)
                 }
+
                 else -> {
                     MallShopCategoryFragment.newInstance(shopId)
                 }
             }
-
         }
 
         override fun getCount(): Int = tabTitle.size
     }
-
 
     override fun bindDetail(response: MallShop) {
         this.mData = response
@@ -158,7 +155,6 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
                     mData.collect_count = 0
                 }
             }
-
         } else {
             binding.followBt.setBackgroundResource(R.drawable.stock_white_radius_16)
             binding.followBt.text = getString(R.string.shop_following)
@@ -167,7 +163,6 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
             }
         }
     }
-
 
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
@@ -178,10 +173,8 @@ class MallShopHomeActivity : BaseMvpActivity<MallShopHomePresenter>(), MallShopH
                 mData.collect_count = collectionHandle.fansCount
                 setLikeImage(false)
             }
+
             else -> {}
         }
-
-
     }
-
 }

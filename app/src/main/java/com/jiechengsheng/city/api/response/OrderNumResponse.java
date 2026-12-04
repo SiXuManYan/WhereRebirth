@@ -4,7 +4,6 @@ package com.jiechengsheng.city.api.response;
  * create by zyf on 2020/12/11 8:12 PM
  */
 public class OrderNumResponse {
-
     /**
      * all : 21
      * pay : 0

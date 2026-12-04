@@ -18,10 +18,9 @@ import com.jiechengsheng.city.utils.GlideUtil
  * Created by Wangsw  2022/3/26 10:44.
  *
  */
-class RefundOrderAdapter : BaseQuickAdapter<RefundOrder, BaseViewHolder>(R.layout.item_order_list_refund),LoadMoreModule {
-
+class RefundOrderAdapter : BaseQuickAdapter<RefundOrder, BaseViewHolder>(R.layout.item_order_list_refund),
+    LoadMoreModule {
     override fun convert(holder: BaseViewHolder, item: RefundOrder) {
-
         val title_rl = holder.getView<RelativeLayout>(R.id.title_rl)
         val image_iv = holder.getView<ImageView>(R.id.image_iv)
         val view_detail_tv = holder.getView<TextView>(R.id.view_detail_tv)
@@ -35,18 +34,16 @@ class RefundOrderAdapter : BaseQuickAdapter<RefundOrder, BaseViewHolder>(R.layou
 
         holder.setText(R.id.good_sku_tv, goodInfo.good_specs)
 
-
-        holder.setText(R.id.total_number_tv , StringUtils.getString(R.string.pieces_format , goodInfo.good_num))
-        holder.setText(R.id.total_price_tv , StringUtils.getString(R.string.total_price_format , goodInfo.refund_money))
-
+        holder.setText(R.id.total_number_tv, StringUtils.getString(R.string.pieces_format, goodInfo.good_num))
+        holder.setText(R.id.total_price_tv, StringUtils.getString(R.string.total_price_format, goodInfo.refund_money))
 
         title_rl.setOnClickListener {
             MallShopHomeActivity.navigation(context, item.shop_id)
         }
-        GlideUtil.load(context,goodInfo.good_image,image_iv)
+        GlideUtil.load(context, goodInfo.good_image, image_iv)
 
         view_detail_tv.setOnClickListener {
-            MallRefundInfoActivity.navigation(context,goodInfo.order_id,goodInfo.refund_id)
+            MallRefundInfoActivity.navigation(context, goodInfo.order_id, goodInfo.refund_id)
         }
     }
 }

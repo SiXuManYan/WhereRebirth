@@ -12,7 +12,6 @@
     app:cardPreventCornerOverlap="true"
     app:cardUseCompatPadding="false">
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,6 +20,5 @@
         <include layout="@layout/item_hotel_recommend" />
 
     </LinearLayout>
-
 
 </androidx.cardview.widget.CardView>

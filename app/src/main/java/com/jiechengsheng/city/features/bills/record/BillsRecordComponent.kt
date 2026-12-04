@@ -15,7 +15,6 @@ import com.jiechengsheng.city.api.response.bills.BillsRecord
 interface BillsRecordView : BaseMvpView {
     fun bindList(toMutableList: MutableList<BillsRecord>, lastPage: Boolean)
     fun recommitSuccess(orderId: Int)
-
 }
 
 class BillsRecordPresenter(private var view: BillsRecordView) : BaseMvpPresenter(view) {
@@ -26,16 +25,11 @@ class BillsRecordPresenter(private var view: BillsRecordView) : BaseMvpPresenter
                 val data = response.data
                 val toMutableList = data.toMutableList()
                 view.bindList(toMutableList, isLastPage)
-
             }
-
         })
     }
 
-
     fun recommit(orderId: Int, orderType: Int) {
-
-
         val apply = BillRecommit().apply {
             order_id = orderId
         }
@@ -48,17 +42,14 @@ class BillsRecordPresenter(private var view: BillsRecordView) : BaseMvpPresenter
                     }
                 })
             }
+
             else -> {
                 requestApi(mRetrofit.billsRecommit(apply), object : BaseMvpObserver<JsonElement>(view) {
                     override fun onSuccess(response: JsonElement) {
                         view.recommitSuccess(orderId)
                     }
-
                 })
             }
         }
-
-
     }
-
 }

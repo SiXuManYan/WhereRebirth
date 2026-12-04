@@ -17,7 +17,6 @@
         android:scaleType="centerCrop"
         tools:src="@tools:sample/avatars" />
 
-
     <TextView
         android:id="@+id/dish_name_tv"
         android:layout_width="match_parent"
@@ -42,7 +41,6 @@
         android:textSize="@dimen/sp_13"
         tools:text="已售1234" />
 
-
     <TextView
         android:id="@+id/now_price_tv"
         android:layout_width="wrap_content"
@@ -66,14 +64,11 @@
         android:textSize="@dimen/sp_13"
         tools:text="$1000.00" />
 
-
     <com.jiechengsheng.city.widget.NumberView2
         android:id="@+id/number_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true" />
-
-
 
 </RelativeLayout>

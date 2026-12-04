@@ -12,7 +12,6 @@ import com.jiechengsheng.city.utils.DimenUtil;
 import androidx.annotation.Nullable;
 
 public class StarView extends LinearLayout {
-
     /**
      * 评级最多五星
      */
@@ -63,12 +62,9 @@ public class StarView extends LinearLayout {
         }
     }
 
-
     public void setStartNum(double startNum) {
         this.mStarNum = startNum;
         addStar();
         invalidate();
     }
-
-
 }

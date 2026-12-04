@@ -17,7 +17,6 @@ import java.net.URLEncoder
  * @property readFixture 按不带扩展名的方法键读取 JSON；缺失时返回 null。
  */
 class LocalMockResponses(private val readFixture: (String) -> String?) {
-
     /** 保留分页边界和错误响应中的显式 null，以及可编辑 JSON 的可读格式。 */
     private val gson = GsonBuilder().serializeNulls().setPrettyPrinting().create()
 
@@ -51,8 +50,18 @@ class LocalMockResponses(private val readFixture: (String) -> String?) {
         val root = JsonParser.parseString(json).asJsonObject
         // 错误示例必须原样进入原有 onError 链路，不能被成功数据覆盖。
         if (root["code"].asInt == 200 && key != null) {
-            LocalMockCategoryResponses.transform(key = key, request = request, root = root, readFixture = ::readRelatedFixture)
-            LocalMockOrderResponses.transform(key = key, request = request, root = root, readFixture = ::readRelatedFixture)
+            LocalMockCategoryResponses.transform(
+                key = key,
+                request = request,
+                root = root,
+                readFixture = ::readRelatedFixture
+            )
+            LocalMockOrderResponses.transform(
+                key = key,
+                request = request,
+                root = root,
+                readFixture = ::readRelatedFixture
+            )
             if (key == "getNewsDetail") bindNewsDetail(request = request, root = root)
             filterCollection(key = key, request = request, root = root)
             filterSearch(key = key, request = request, root = root)
@@ -110,6 +119,7 @@ class LocalMockResponses(private val readFixture: (String) -> String?) {
                     child.asString.contains(other = keyword, ignoreCase = true)
             }
         }
+
         else -> false
     }
 
@@ -136,13 +146,20 @@ class LocalMockResponses(private val readFixture: (String) -> String?) {
         val baseUrl = request.url.newBuilder().removeAllQueryParameters("page").build()
         data.addProperty("path", baseUrl.toString())
         data.addProperty("first_page_url", baseUrl.newBuilder().setQueryParameter("page", "1").build().toString())
-        data.addProperty("last_page_url", baseUrl.newBuilder().setQueryParameter("page", lastPage.toString()).build().toString())
-        data.add("next_page_url", if (page < lastPage) {
-            JsonPrimitive(baseUrl.newBuilder().setQueryParameter("page", (page + 1).toString()).build().toString())
-        } else JsonNull.INSTANCE)
-        data.add("prev_page_url", if (page > 1) {
-            JsonPrimitive(baseUrl.newBuilder().setQueryParameter("page", (page - 1).toString()).build().toString())
-        } else JsonNull.INSTANCE)
+        data.addProperty(
+            "last_page_url",
+            baseUrl.newBuilder().setQueryParameter("page", lastPage.toString()).build().toString()
+        )
+        data.add(
+            "next_page_url", if (page < lastPage) {
+                JsonPrimitive(baseUrl.newBuilder().setQueryParameter("page", (page + 1).toString()).build().toString())
+            } else JsonNull.INSTANCE
+        )
+        data.add(
+            "prev_page_url", if (page > 1) {
+                JsonPrimitive(baseUrl.newBuilder().setQueryParameter("page", (page - 1).toString()).build().toString())
+            } else JsonNull.INSTANCE
+        )
     }
 
     /** 详情沿用被点击新闻的编号、标题和媒体类型，正文保持明确的本地演示说明。 */
@@ -150,32 +167,54 @@ class LocalMockResponses(private val readFixture: (String) -> String?) {
         val id = request.url.pathSegments.last().toIntOrNull() ?: return
         val detail = root.getAsJsonObject("data")
         val news = newsRecords().firstOrNull { it["id"]?.asInt == id } ?: return
-        listOf("id", "content_type", "title", "publisher", "video_link", "video_time", "read_num",
-            "follow_status", "collect_status", "created_at").forEach { field ->
+        listOf(
+            "id", "content_type", "title", "publisher", "video_link", "video_time", "read_num",
+            "follow_status", "collect_status", "created_at"
+        ).forEach { field ->
             news[field]?.let { detail.add(field, it.deepCopy()) }
         }
         // 收藏列表中的简化发布者不含头像，需要保留详情中的默认头像。
         if (detail.getAsJsonObject("publisher")?.has("avatar") == false) {
-            detail.getAsJsonObject("publisher").addProperty("avatar", "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1")
+            detail.getAsJsonObject("publisher")
+                .addProperty("avatar", "android.resource://com.jiechengsheng.city/drawable/mock_avatar_1")
         }
         detail.addProperty("uuid", "local-news-$id")
         // 保留主 fixture 中已编辑的第一篇完整文章，其他新闻按各自标题生成离线摘要。
         if (id != 1) {
             val title = escapeHtml(news["title"].asString)
-            val html = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font:16px/1.7 sans-serif;padding:20px"><h1>$title</h1><p>WhereRebirth 本地演示 / Local offline demo</p><p>此页面来自应用内的 JSON 演示数据，不代表真实新闻发布。视频入口播放应用自带的静音演示片。</p><p>This preview uses bundled JSON data. It is not a live news report. Video entries play the bundled silent demo clip.</p></body></html>"""
-            detail.addProperty("article_link", "data:text/html;charset=utf-8," + URLEncoder.encode(html, "UTF-8").replace("+", "%20"))
+            val html =
+                """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font:16px/1.7 sans-serif;padding:20px"><h1>$title</h1><p>WhereRebirth 本地演示 / Local offline demo</p><p>此页面来自应用内的 JSON 演示数据，不代表真实新闻发布。视频入口播放应用自带的静音演示片。</p><p>This preview uses bundled JSON data. It is not a live news report. Video entries play the bundled silent demo clip.</p></body></html>"""
+            detail.addProperty(
+                "article_link",
+                "data:text/html;charset=utf-8," + URLEncoder.encode(html, "UTF-8").replace("+", "%20")
+            )
         }
     }
 
     /** 从各新闻入口读取相互独立的演示条目，兼容首页分组和收藏的精简结构。 */
     private fun newsRecords(): List<JsonObject> = buildList {
-        listOf("getNews", "getRecommendNews", "getNewsListByInputAtSearch", "getHomeNewsList", "getCollection").forEach { key ->
-            val data = readRelatedFixture(key)?.let { JsonParser.parseString(it).asJsonObject["data"] } ?: return@forEach
-            val records = if (data.isJsonArray) data.asJsonArray else data.asJsonObject.getAsJsonArray("data") ?: return@forEach
+        listOf(
+            "getNews",
+            "getRecommendNews",
+            "getNewsListByInputAtSearch",
+            "getHomeNewsList",
+            "getCollection"
+        ).forEach { key ->
+            val data =
+                readRelatedFixture(key)?.let { JsonParser.parseString(it).asJsonObject["data"] } ?: return@forEach
+            val records =
+                if (data.isJsonArray) data.asJsonArray else data.asJsonObject.getAsJsonArray("data") ?: return@forEach
             records.forEach { record ->
                 when (key) {
-                    "getHomeNewsList" -> record.asJsonObject.getAsJsonArray("news_list").forEach { add(it.asJsonObject) }
-                    "getCollection" -> if (record.asJsonObject["type"].asInt == 3) add(record.asJsonObject.getAsJsonObject("news"))
+                    "getHomeNewsList" -> record.asJsonObject.getAsJsonArray("news_list")
+                        .forEach { add(it.asJsonObject) }
+
+                    "getCollection" -> if (record.asJsonObject["type"].asInt == 3) add(
+                        record.asJsonObject.getAsJsonObject(
+                            "news"
+                        )
+                    )
+
                     else -> add(record.asJsonObject)
                 }
             }

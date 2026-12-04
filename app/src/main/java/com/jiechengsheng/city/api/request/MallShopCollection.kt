@@ -5,14 +5,10 @@ package com.jiechengsheng.city.api.request
  *
  */
 class MallShopCollection {
-
     var shop_id = 0
 }
 
-
 class MallShopUnCollection {
-
     // [1,2]
     var shop_id = ""
 }
-

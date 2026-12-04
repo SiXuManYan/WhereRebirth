@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/dp_48"
     android:background="?android:attr/selectableItemBackground"
-  >
+    >
 
     <CheckedTextView
         android:id="@+id/time_tv"
@@ -17,8 +17,5 @@
         android:textColor="@color/selector_grey_blue"
         android:textSize="@dimen/sp_13"
         tools:text="11:20(2.0Peso配送费)" />
-
-
-
 
 </RelativeLayout>

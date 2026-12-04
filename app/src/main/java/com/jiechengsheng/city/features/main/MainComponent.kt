@@ -15,22 +15,14 @@ import java.math.BigDecimal
 interface MainView : BaseMvpView {
 }
 
-
-class MainPresenter(private var view: MainView) : BaseMvpPresenter(view){
-
-
-    fun mtjDuration( mtj : MtjDuration){
-
+class MainPresenter(private var view: MainView) : BaseMvpPresenter(view) {
+    fun mtjDuration(mtj: MtjDuration) {
         val div = BigDecimalUtil.div(BigDecimal(mtj.time), BigDecimal(1000)).toLong()
         mtj.time = div
 
-        requestApi(mRetrofit.mtjDuration(mtj),object :BaseMvpObserver<JsonElement>(view){
+        requestApi(mRetrofit.mtjDuration(mtj), object : BaseMvpObserver<JsonElement>(view) {
             override fun onSuccess(response: JsonElement?) {
-
             }
-
         })
     }
-
 }
-

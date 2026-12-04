@@ -6,7 +6,6 @@ import com.google.gson.annotations.SerializedName;
  * create by zyf on 2021/1/9 2:32 下午
  */
 public class LoginRequest {
-
     /**
      * type : 2
      * phone : 18667007550

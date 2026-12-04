@@ -4,7 +4,6 @@ package com.jiechengsheng.city.bean;
  * Created by Wangsw  2021/4/22 16:15.
  */
 public class OrderSubmitTakeawayRequest {
-
     /**
      * 商品信息
      * [{"good_id": 1, "good_num": 1}, {"good_id": 2, "good_num": 2}]

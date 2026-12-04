@@ -19,10 +19,10 @@ import com.jiechengsheng.city.utils.FeaturesUtil
 import com.jiechengsheng.city.utils.GlideUtil
 import com.zhihu.matisse.Matisse
 
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityCommentPost2Binding
 import android.view.ViewGroup
-
 
 /**
  * Created by Wangsw  2021/10/19 15:04.
@@ -32,7 +32,6 @@ import android.view.ViewGroup
  * 2 商城
  */
 class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView {
-
     private lateinit var binding: ActivityCommentPost2Binding
 
     /** 订单id */
@@ -50,7 +49,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
     /** 头像 */
     private var avatar = ""
 
-
     private lateinit var mImageAdapter: StoreRefundAdapter
 
     override fun getLayoutId() = R.layout.activity_comment_post_2
@@ -58,7 +56,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
     override fun isStatusDark(): Boolean = true
 
     companion object {
-
         /**
          * @param commentType  评论类型( 0 酒店 , 1 旅游)
          * @param targetId 业务id （酒店、旅游,商品）
@@ -75,14 +72,12 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
             name: String? = "",
             avatar: String? = "",
         ) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_TYPE, commentType)
 
                 targetId?.let {
                     putInt(Constant.PARAM_ID, it)
                 }
-
 
                 orderId?.let {
                     putInt(Constant.PARAM_ORDER_ID, it)
@@ -95,7 +90,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
                 avatar?.let {
                     putString(Constant.PARAM_AVATAR, it)
                 }
-
             }
             val intent = Intent(context, CommentPostActivity::class.java)
                 .putExtras(bundle)
@@ -107,7 +101,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
             context.startActivity(intent)
         }
     }
-
 
     override fun initView() {
         binding = ActivityCommentPost2Binding.bind(findViewById<ViewGroup>(android.R.id.content).getChildAt(0)!!)
@@ -142,7 +135,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
             binding.targetUserLl.visibility = View.GONE
         }
 
-
         if (commentType == 0) {
             binding.commentStarView.apply {
                 setCheckStarDrawable(R.mipmap.ic_comment_diamond_yellow)
@@ -150,13 +142,11 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
                 refreshView()
             }
         }
-
     }
 
     override fun initData() {
         presenter = CommentPostPresenter(this)
         presenter.targetId = targetId
-
     }
 
     override fun bindListener() {
@@ -186,8 +176,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
                 else -> {
                 }
             }
-
-
         }
 
         binding.commentStarView.setStoreItemOnClickListener {
@@ -209,7 +197,6 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
         }
     }
 
-
     override fun commitSuccess() {
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFRESH_ORDER_LIST))
         startActivity(CommentSuccessActivity::class.java)
@@ -220,5 +207,4 @@ class CommentPostActivity : BaseMvpActivity<CommentPostPresenter>(), CommentView
         super.onError(errorResponse)
         binding.commitTv.isClickable = true
     }
-
 }

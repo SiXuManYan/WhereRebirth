@@ -19,7 +19,6 @@ import androidx.annotation.Nullable;
  * create by zyf on 2021/2/20 7:59 下午
  */
 public class SelectStarView extends LinearLayout {
-
     /**
      * 评级最多五星
      */
@@ -96,7 +95,7 @@ public class SelectStarView extends LinearLayout {
         mListener.onStarSelect(mStarNum, mSatisfaction.get(clicked));
     }
 
-    public int getScore(){
+    public int getScore() {
         return mStarNum;
     }
 

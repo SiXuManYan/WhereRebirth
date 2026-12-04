@@ -12,9 +12,7 @@ import com.jiechengsheng.city.api.response.mall.RefundBankSelected
  */
 @Deprecated("新版绑定退款渠道不必区分银行和第三方")
 class BankAdapter : BaseQuickAdapter<RefundBankSelected, BaseViewHolder>(R.layout.item_refund_channel) {
-
     override fun convert(holder: BaseViewHolder, item: RefundBankSelected) {
-
         val channelTv = holder.getView<CheckedTextView>(R.id.channel_tv)
         channelTv.text = item.all
 
@@ -23,8 +21,5 @@ class BankAdapter : BaseQuickAdapter<RefundBankSelected, BaseViewHolder>(R.layou
         } else {
             channelTv.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, 0, 0)
         }
-
-
-
     }
 }

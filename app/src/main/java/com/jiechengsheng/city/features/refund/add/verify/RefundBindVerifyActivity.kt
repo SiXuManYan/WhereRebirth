@@ -14,7 +14,8 @@ import com.jiechengsheng.city.features.account.login.LoginActivity
 import com.jiechengsheng.city.storage.entity.User
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.widget.verify.VerificationCodeView
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityVerifyByCode4RefundBinding
 import android.view.ViewGroup
 
@@ -23,7 +24,6 @@ import android.view.ViewGroup
  * 短信验证后， 直接绑定绑定退款方式
  */
 class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), RefundBindVerifyView {
-
     private lateinit var binding: ActivityVerifyByCode4RefundBinding
 
     /** 渠道名 */
@@ -35,14 +35,12 @@ class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), R
     /** 账号 */
     private var accountNumber = ""
 
-
     private var channelCode = ""
     private var channelCategory = ""
 
     private var verifyCode = ""
 
     companion object {
-
         fun navigation(
             context: Context,
             channelName: String,
@@ -85,7 +83,6 @@ class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), R
             override fun onComplete(view: View?, content: String) {
                 verifyCode = content
             }
-
         }
     }
 
@@ -97,14 +94,12 @@ class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), R
             channelCode = it.getString(Constant.PARAM_REFUND_CHANNEL_CODE, "")
             channelCategory = it.getString(Constant.PARAM_REFUND_CHANNEL_CATEGORY, "")
         }
-
     }
 
     override fun initData() {
         presenter = RefundBindVerifyPresenter(this)
         presenter.getVerifyCode(binding.resendTv, binding.targetTv)
     }
-
 
     override fun bindListener() {
         binding.confirmTv.setOnClickListener {
@@ -116,7 +111,6 @@ class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), R
         }
     }
 
-
     override fun verified() {
         presenter.bindRefundMethod(channelName, userName, accountNumber, channelCode, channelCategory)
     }
@@ -125,6 +119,4 @@ class RefundBindVerifyActivity : BaseMvpActivity<RefundBindVerifyPresenter>(), R
         EventBus.getDefault().post(BaseEvent<Any>(EventCode.EVENT_REFUND_METHOD_ADD_SUCCESS))
         finish()
     }
-
-
 }

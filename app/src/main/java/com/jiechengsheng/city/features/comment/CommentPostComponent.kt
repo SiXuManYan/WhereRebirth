@@ -27,8 +27,6 @@ interface CommentView : BaseMvpView {
 }
 
 class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(view) {
-
-
     /**
      * 业务id 如：
      * 酒店id
@@ -43,7 +41,6 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
      *                          1 旅游
      */
     fun upLoadImage(commentType: Int, orderId: Int, star: Int, contentStr: String, imageUrls: ArrayList<String>) {
-
         val map: HashMap<String, RequestBody> = HashMap()
         imageUrls.forEach {
             if (!RegexUtils.isURL(it)) {
@@ -67,9 +64,11 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
                     0 -> {
                         postHotelComment(orderId, star, contentStr, descImages)
                     }
+
                     1 -> {
                         postTravelComment(star, contentStr, descImages)
                     }
+
                     2 -> {
                         commitMallComment(orderId, star, contentStr, descImages)
                     }
@@ -77,17 +76,14 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
                     else -> {
                     }
                 }
-
             }
         })
     }
-
 
     /**
      * 发表酒店评价
      */
     fun postHotelComment(orderId: Int, stars: Int, contentStr: String, imageUrls: String? = null) {
-
         val apply = HotelCommitComment().apply {
             images = imageUrls
             content = if (contentStr.isEmpty()) {
@@ -103,16 +99,13 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
-
     }
 
     /**
      * 发表旅游评价
      */
     fun postTravelComment(stars: Int, contentStr: String, imageUrls: String? = null) {
-
         val apply = TravelCommitComment().apply {
             images = imageUrls
             content = if (contentStr.isEmpty()) {
@@ -127,7 +120,6 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
     }
 
@@ -135,7 +127,6 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
      * mall 商城评价
      */
     fun commitMallComment(orderId: Int, stars: Int, contentStr: String, imageUrls: String?) {
-
         val apply = StoreCommitComment().apply {
             images = imageUrls
             content = if (contentStr.isEmpty()) {
@@ -150,10 +141,6 @@ class CommentPostPresenter(private var view: CommentView) : BaseMvpPresenter(vie
             override fun onSuccess(response: JsonElement) {
                 view.commitSuccess()
             }
-
         })
-
     }
-
-
 }

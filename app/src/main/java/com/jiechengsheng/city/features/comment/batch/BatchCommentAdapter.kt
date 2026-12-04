@@ -28,9 +28,7 @@ import com.jiechengsheng.city.widget.comment.StarView
  * 批量评价
  */
 class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R.layout.item_comment_batch) {
-
     var onImageAddClickListener: OnImageAddClickListener? = null
-
 
     override fun convert(holder: BaseViewHolder, item: BatchCommentItem) {
         resetHeight(holder)
@@ -47,7 +45,6 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
     }
 
     private fun initDefault(holder: BaseViewHolder, item: BatchCommentItem) {
-
         val good_image_iv = holder.getView<ImageView>(R.id.good_image_iv)
         val good_name_tv = holder.getView<TextView>(R.id.good_name_tv)
         val count_tv = holder.getView<TextView>(R.id.count_tv)
@@ -64,10 +61,7 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
             comment_value_tv.text = BusinessUtils.getCommentRatingText(it + 1)
             item.star = it + 1
         }
-
-
     }
-
 
     @SuppressLint("ClickableViewAccessibility")
     private fun initEdit(holder: BaseViewHolder, item: BatchCommentItem) {
@@ -85,13 +79,10 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
         content_et.doAfterTextChanged {
             item.content = it.toString().trim()
         }
-
     }
-
 
     private fun initMedia(holder: BaseViewHolder, item: BatchCommentItem) {
         val image_rv = holder.getView<RecyclerView>(R.id.image_rv)
-
 
         val mImageAdapter = StoreRefundAdapter2().apply {
             addChildClickViewIds(R.id.delete_iv, R.id.image_iv, R.id.image_add_iv)
@@ -109,14 +100,15 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
                     val max = 7 - size
                     onImageAddClickListener?.handleMediaSelect(holder.adapterPosition, max)
                 }
+
                 R.id.image_iv -> {
                     // 展示图片
                 }
+
                 R.id.delete_iv -> mImageAdapter.removeAt(position)
                 else -> {
                 }
             }
-
         }
 
         // 添加数据
@@ -124,7 +116,6 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
 
         // 添加默认
         if (mImageAdapter.data.size == 0) {
-
             val addItem = RefundImage().apply {
                 type = RefundImage.TYPE_ADD
             }
@@ -134,15 +125,10 @@ class BatchCommentAdapter : BaseQuickAdapter<BatchCommentItem, BaseViewHolder>(R
         image_rv.apply {
             adapter = mImageAdapter
             layoutManager = GridLayoutManager(context, 4, GridLayoutManager.VERTICAL, false)
-
         }
-
     }
-
 }
-
 
 interface OnImageAddClickListener {
     fun handleMediaSelect(adapterPosition: Int, max: Int)
-
 }

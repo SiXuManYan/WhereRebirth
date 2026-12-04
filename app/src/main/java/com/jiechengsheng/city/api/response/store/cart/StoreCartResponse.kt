@@ -7,20 +7,17 @@ import java.math.BigDecimal
  * 商城购物车
  */
 class StoreCartResponse {
-
     /** 自提商品 */
     var take_carts: ArrayList<StoreCartGroup> = ArrayList()
 
     /** 配送商品 */
     var delivery_carts: ArrayList<StoreCartGroup> = ArrayList()
-
 }
 
 /**
  * 购物车组
  */
 class StoreCartGroup {
-
     /** 餐厅ID */
     var shop_id = 0
     var shop_name = ""
@@ -29,14 +26,12 @@ class StoreCartGroup {
 
     /** 本地记录是否选中 */
     var nativeIsSelect = false
-
 }
 
 /**
  * 购物车子项
  */
 class StoreCartItem {
-
     /** 购物车ID */
     var cart_id = 0
     var good_num = 0
@@ -46,12 +41,10 @@ class StoreCartItem {
     var nativeIsSelect = false
 }
 
-
 /**
  * 购物车商品
  */
 class StoreCart {
-
     /** 商品ID */
     var id = 0
     var title = ""
@@ -65,6 +58,4 @@ class StoreCart {
 
     /** 商品库存（""：不受库存数量限制，"0":库存为空） */
     var inventory = ""
-
-
 }

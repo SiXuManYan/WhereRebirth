@@ -12,12 +12,11 @@ import com.jiechengsheng.city.api.response.order.RefundOrder
  */
 interface RefundOrderView : BaseMvpView {
     fun bindList(toMutableList: MutableList<RefundOrder>, lastPage: Boolean)
-
 }
 
 class RefundOrderPresenter(private var view: RefundOrderView) : BaseMvpPresenter(view) {
     fun getList(page: Int) {
-        requestApi(mRetrofit.refundOrderList(  page), object : BaseMvpObserver<PageResponse<RefundOrder>>(view,page) {
+        requestApi(mRetrofit.refundOrderList(page), object : BaseMvpObserver<PageResponse<RefundOrder>>(view, page) {
             override fun onSuccess(response: PageResponse<RefundOrder>) {
                 val isLastPage = response.lastPage == page
                 val data = response.data
@@ -26,5 +25,4 @@ class RefundOrderPresenter(private var view: RefundOrderView) : BaseMvpPresenter
             }
         })
     }
-
 }

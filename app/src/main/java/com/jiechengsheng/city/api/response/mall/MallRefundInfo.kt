@@ -5,7 +5,6 @@ package com.jiechengsheng.city.api.response.mall
  *
  */
 class MallRefundInfo {
-
     /** 订单id */
     var id = 0
 
@@ -20,7 +19,7 @@ class MallRefundInfo {
 
     var money_info = MallRefundMoneyInfo()
 
-    var address_info  = MallRefundAddressInfo()
+    var address_info = MallRefundAddressInfo()
 
     /**
      * 0 可申诉
@@ -31,14 +30,13 @@ class MallRefundInfo {
     /**
      * 退款账户详情
      */
-    var remit_info :RefundMethod? = null
+    var remit_info: RefundMethod? = null
 
     /** 退款失败原因 */
     var error_reason = ""
 }
 
 class MallRefundMoneyInfo {
-
     /** 退款金额 */
     var refund_money = ""
 
@@ -56,10 +54,7 @@ class MallRefundMoneyInfo {
 
     /** 售后编号 */
     var serial_number: String? = ""
-
-
 }
-
 
 class MallRefundAddressInfo {
     var name = ""

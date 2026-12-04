@@ -10,16 +10,16 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.api.response.feedback.About
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.web.WebViewActivity
-import com.jiechengsheng.city.utils.FeaturesUtil
+import com.jiechengsheng.city.utils.FeaturesUtil
+
 import com.jiechengsheng.city.databinding.ActivityAboutBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/2/3 16:48.
  */
 class AboutActivity : BaseMvpActivity<AboutPresenter>(), AboutView {
-
     private lateinit var binding: ActivityAboutBinding
-
 
     private lateinit var userAgreementTv: TextView
     private lateinit var privacyPolicyTv: TextView
@@ -38,27 +38,19 @@ class AboutActivity : BaseMvpActivity<AboutPresenter>(), AboutView {
         }
         binding.versionTv.text = getString(R.string.version_format, buffer.toString())
 
-
         userAgreementTv = findViewById(R.id.user_agreement_tv)
         privacyPolicyTv = findViewById(R.id.privacy_policy_tv)
         disclaimerTv = findViewById(R.id.disclaimer_tv)
 
         handleTerms()
-
-
     }
-
 
     /**
      * 条款声明
      */
     private fun handleTerms() {
-
         // 用户协议
         val userAgreement = FeaturesUtil.getUserAgreement()
-
-
-
 
         SpanUtils.with(userAgreementTv).append(getString(R.string.office_address_home_page_1))
             .append(userAgreement)
@@ -89,7 +81,6 @@ class AboutActivity : BaseMvpActivity<AboutPresenter>(), AboutView {
             })
             .create()
 
-
         // 免责声明
         val disclaimer = FeaturesUtil.getDisclaimer()
 
@@ -105,8 +96,6 @@ class AboutActivity : BaseMvpActivity<AboutPresenter>(), AboutView {
                 }
             })
             .create()
-
-
     }
 
     override fun initData() {
@@ -120,8 +109,6 @@ class AboutActivity : BaseMvpActivity<AboutPresenter>(), AboutView {
         binding.emailUsTv.append("\r\n" + response.contact_email)
     }
 
-
     override fun bindListener() {
-
     }
 }

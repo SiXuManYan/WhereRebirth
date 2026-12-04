@@ -21,9 +21,7 @@ import com.jiechengsheng.city.widget.list.DividerDecoration
  * 工作经历
  */
 class JobExperienceAdapter : BaseQuickAdapter<JobExperience, BaseViewHolder>(R.layout.item_job_experience) {
-
     override fun convert(holder: BaseViewHolder, item: JobExperience) {
-
         holder.setText(R.id.company_tv, item.company)
         holder.setText(R.id.job_tv, item.job_title)
         holder.setText(R.id.create_time_tv, item.start_date + "-" + item.end_date)
@@ -31,62 +29,53 @@ class JobExperienceAdapter : BaseQuickAdapter<JobExperience, BaseViewHolder>(R.l
     }
 }
 
-
 /**
  * Created by Wangsw  2022/10/18 15:20.
  * 工作经历、教育背景
  */
 class JobExperienceEduAdapter : BaseMultiItemQuickAdapter<JobExperience, BaseViewHolder>() {
-
     init {
         addItemType(JobExperience.TYPE_TITLE, R.layout.item_job_title)
         addItemType(JobExperience.TYPE_JOB_EXPERIENCE, R.layout.item_job_experience)
         addItemType(JobExperience.TYPE_EDU_BACKGROUND, R.layout.item_job_edu_background)
         addItemType(JobExperience.TYPE_CERTIFICATION, R.layout.item_job_certification)
 
-
         addItemType(JobExperience.TYPE_TITLE_PDF, R.layout.item_job_title_pdf)
         addItemType(JobExperience.TYPE_JOB_EXPERIENCE_PDF, R.layout.item_job_experience_pdf)
         addItemType(JobExperience.TYPE_EDU_BACKGROUND_PDF, R.layout.item_job_edu_background_pdf)
         addItemType(JobExperience.TYPE_CERTIFICATION_PDF, R.layout.item_job_certification_pdf)
-
     }
-
 
     override fun convert(holder: BaseViewHolder, item: JobExperience) {
         when (holder.itemViewType) {
             JobExperience.TYPE_TITLE,
             JobExperience.TYPE_TITLE_PDF,
-            -> bindTitle(holder, item)
+                -> bindTitle(holder, item)
 
             JobExperience.TYPE_JOB_EXPERIENCE,
             JobExperience.TYPE_JOB_EXPERIENCE_PDF,
-            -> bindJobExperience(holder, item)
+                -> bindJobExperience(holder, item)
 
             JobExperience.TYPE_EDU_BACKGROUND,
             JobExperience.TYPE_EDU_BACKGROUND_PDF,
-            -> bindEduBackground(holder, item)
+                -> bindEduBackground(holder, item)
 
             JobExperience.TYPE_CERTIFICATION,
             JobExperience.TYPE_CERTIFICATION_PDF
-            -> bindCertification(holder, item)
+                -> bindCertification(holder, item)
         }
     }
-
 
     private fun bindTitle(holder: BaseViewHolder, item: JobExperience) {
         holder.setText(R.id.title_tv, item.nativeTitleValue)
     }
 
-
     private fun bindJobExperience(holder: BaseViewHolder, item: JobExperience) {
-
         holder.setText(R.id.company_tv, item.company)
         holder.setText(R.id.job_tv, item.job_title)
         holder.setText(R.id.create_time_tv, item.start_date + "-" + item.end_date)
         holder.setText(R.id.desc_tv, item.job_desc)
     }
-
 
     private fun bindEduBackground(holder: BaseViewHolder, item: JobExperience) {
         holder.setText(R.id.school_tv, item.educational_attainment)
@@ -111,11 +100,9 @@ class JobExperienceEduAdapter : BaseMultiItemQuickAdapter<JobExperience, BaseVie
         } else {
             createTimeTv.visibility = View.GONE
         }
-
     }
 
     private fun bindCertification(holder: BaseViewHolder, item: JobExperience) {
-
         val imageAdapter = CertificationPhotoAdapter()
 
         if (holder.itemViewType == JobExperience.TYPE_CERTIFICATION) {
@@ -132,17 +119,12 @@ class JobExperienceEduAdapter : BaseMultiItemQuickAdapter<JobExperience, BaseVie
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(16f)))
         }
         imageAdapter.setNewInstance(item.images)
-
     }
-
 }
 
 class CertificationPhotoAdapter : BaseQuickAdapter<String, BaseViewHolder>(R.layout.item_job_certification_photo) {
-
     override fun convert(holder: BaseViewHolder, item: String) {
         val imageIv = holder.getView<ImageView>(R.id.image_iv)
         GlideUtil.load(context, item, imageIv, 5)
-
     }
-
 }

@@ -18,15 +18,16 @@ import com.jiechengsheng.city.features.map.government.GovernmentActivity
 import com.jiechengsheng.city.features.mechanism.MechanismActivity
 import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.view.empty.EmptyView
-import com.jiechengsheng.city.widget.list.DividerDecoration
+import com.jiechengsheng.city.widget.list.DividerDecoration
+
 import com.jiechengsheng.city.databinding.SingleRecyclerViewBinding
+
 /**
  * Created by Wangsw  2021/8/26 14:27.
  * 机构列表
  */
 class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), MechanismChildView, OnItemClickListener,
     OnLoadMoreListener {
-
     private var _binding: SingleRecyclerViewBinding? = null
     private val binding get() = _binding!!
 
@@ -40,7 +41,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
 
     /** 搜索改变时，延时刷新 */
     private var needRefresh = false
-
 
     override fun getLayoutId() = R.layout.single_recycler_view
 
@@ -64,7 +64,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
             DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(15f), 0, 0).apply {
                 setDrawHeaderFooter(true)
             })
-
     }
 
     override fun initData() {
@@ -75,8 +74,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
         super.onDestroyView()
         _binding = null
     }
-
-    
 
     override fun loadOnVisible() {
         if (isViewVisible) {
@@ -99,7 +96,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
     }
 
     override fun bindData(response: MutableList<MechanismResponse>, isLastPage: Boolean, total: Int) {
-
         totalCount = total
         updateActivityCount()
 
@@ -117,7 +113,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(response)
             loadMoreModule.checkDisableLoadMoreIfNotFullPage()
-
         } else {
             mAdapter.addData(response)
             if (isLastPage) {
@@ -135,7 +130,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
         }
 
         when (baseEvent.code) {
-
             EventCode.EVENT_REFRESH_MECHANISM -> {
                 page = Constant.DEFAULT_FIRST_PAGE
                 categoryId = baseEvent.message
@@ -158,7 +152,6 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
         }
     }
 
-
     override fun setUserVisibleHint(isVisibleToUser: Boolean) {
         super.setUserVisibleHint(isVisibleToUser)
         if (isVisibleToUser) {
@@ -168,9 +161,7 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
                 needRefresh = false
             }
         }
-
     }
-
 
     private fun updateActivityCount() {
         if (isViewVisible && activity != null) {
@@ -178,6 +169,4 @@ class MechanismChildFragment : BaseMvpFragment<MechanismChildPresenter>(), Mecha
             governmentActivity.getTotalCountView().text = getString(R.string.total_list_count_format, totalCount)
         }
     }
-
-
 }

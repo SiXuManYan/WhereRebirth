@@ -46,7 +46,8 @@ import com.jiechengsheng.city.view.empty.EmptyView
 import com.jiechengsheng.city.widget.NumberView2
 import com.jiechengsheng.city.widget.list.DividerDecoration
 import com.shuyu.gsyvideoplayer.GSYVideoManager
-import java.math.BigDecimal
+import java.math.BigDecimal
+
 import com.jiechengsheng.city.databinding.ActivityRestaurantDetail2Binding
 
 /**
@@ -54,9 +55,7 @@ import com.jiechengsheng.city.databinding.ActivityRestaurantDetail2Binding
  * 椁愬巺璇︽儏
  */
 class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), RestaurantDetailView {
-
     private lateinit var binding: ActivityRestaurantDetail2Binding
-
 
     /**
      * 椁愬巺id
@@ -100,11 +99,8 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
     private lateinit var emptyView: EmptyView
     private lateinit var emptyView2: EmptyView
 
-
     companion object {
-
         fun navigation(context: Context, id: Int) {
-
             val bundle = Bundle().apply {
                 putInt(Constant.PARAM_ID, id)
             }
@@ -135,7 +131,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
         }
     }
 
-
     private fun initMedia() {
         mMediaAdapter = DetailMediaAdapter()
         PagerSnapHelper().attachToRecyclerView(binding.mediaRv)
@@ -146,7 +141,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
         binding.mediaRv.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             @SuppressLint("NotifyDataSetChanged")
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
-
                 val layoutManager = recyclerView.layoutManager as LinearLayoutManager
 
                 val firstItemPosition = layoutManager.findFirstVisibleItemPosition()
@@ -175,7 +169,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
         }
     }
 
-
     private fun initScroll() {
         binding.useView.setBackgroundColor(getColor(R.color.white))
         binding.toolbar.setBackgroundColor(getColor(R.color.white))
@@ -201,7 +194,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
             changeStatusTextColor()
         }
 
-
         emptyView = EmptyView(this).apply {
             empty_iv.visibility = View.GONE
             parent_ll.layoutParams.height = SizeUtils.dp2px(92f)
@@ -213,9 +205,7 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
             parent_ll.layoutParams.height = SizeUtils.dp2px(92f)
             setEmptyHint(R.string.no_content)
         }
-
     }
-
 
     private fun initComment() {
         mCommentAdapter = HotelCommentAdapter().apply {
@@ -231,11 +221,9 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
                 }
             }
         }
-
     }
 
     private fun initDish() {
-
         mDishAdapter = DishAdapter().apply {
             setEmptyView(emptyView2)
             addChildClickViewIds(R.id.buy_tv)
@@ -294,7 +282,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
                     putInt(Constant.PARAM_GOOD_NUMBER, this@RestaurantDetailActivity.goodNumber)
                     putString(Constant.PARAM_RESTAURANT_NAME, mRestaurantName)
                 })
-
             }
         }
         binding.dishRv.apply {
@@ -307,9 +294,7 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
             }
             addItemDecoration(DividerDecoration(Color.TRANSPARENT, SizeUtils.dp2px(16f), 0, 0))
         }
-
     }
-
 
     override fun initData() {
         presenter = RestaurantDetailPresenter(this)
@@ -456,8 +441,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
             }
         }
 
-
-
         data.introduction.apply {
             if (isNotBlank()) {
                 binding.descTv.text = this
@@ -498,14 +481,12 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
         }
         mCommentAdapter.setNewInstance(comments)
 
-
         val goods = data.goods
         if (goods.isNullOrEmpty()) {
             emptyView2.showEmptyContainer()
         }
         mDishAdapter.setNewInstance(goods)
     }
-
 
     override fun collectionHandleSuccess(collectionStatus: Boolean) {
         if (collectionStatus) {
@@ -519,7 +500,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
     }
 
     private fun setLikeImage() {
-
         binding.likeIv.setImageResource(
             if (collect_status == 1) {
                 if (isToolbarDark) {
@@ -558,7 +538,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
     }
 
     private fun showCompanyDialog(dish: DishResponse) {
-
         goodNumber = 1
 
         val addressDialog = BottomSheetDialog(this, R.style.bottom_sheet_edit)
@@ -597,7 +576,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
                 override fun onNumberChange(goodNum: Int, isAdd: Boolean) {
                     this@RestaurantDetailActivity.goodNumber = goodNum
                 }
-
             }
         }
 
@@ -646,7 +624,6 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
         binding.shoppingCart.setMessageCount(nums)
     }
 
-
     override fun onEventReceived(baseEvent: BaseEvent<*>) {
         super.onEventReceived(baseEvent)
         when (baseEvent.code) {
@@ -655,9 +632,8 @@ class RestaurantDetailActivity : BaseMvpActivity<RestaurantDetailPresenter>(), R
                 binding.mediaRv.scrollToPosition(position)
                 binding.pointView.onPageSelected(position)
             }
+
             else -> {}
         }
-
     }
-
 }

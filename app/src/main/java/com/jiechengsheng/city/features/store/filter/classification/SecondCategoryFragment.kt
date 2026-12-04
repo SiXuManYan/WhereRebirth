@@ -10,7 +10,8 @@ import com.jiechengsheng.city.base.BaseEvent
 import com.jiechengsheng.city.base.mvp.BaseMvpFragment
 import com.jiechengsheng.city.utils.Constant
 import org.greenrobot.eventbus.EventBus
-import java.util.*
+import java.util.*
+
 import com.jiechengsheng.city.databinding.SingleRecyclerViewBinding
 
 /**
@@ -18,7 +19,6 @@ import com.jiechengsheng.city.databinding.SingleRecyclerViewBinding
  * 二级分类
  */
 class SecondCategoryFragment : BaseMvpFragment<SecondCategoryPresenter>(), SecondCategoryView, OnItemClickListener {
-
     private var _binding: SingleRecyclerViewBinding? = null
     private val binding get() = _binding!!
 
@@ -26,7 +26,6 @@ class SecondCategoryFragment : BaseMvpFragment<SecondCategoryPresenter>(), Secon
     lateinit var mAdapter: SecondCategoryAdapter
 
     companion object {
-
         /**
          * @param pid 一级分类
          */
@@ -38,10 +37,7 @@ class SecondCategoryFragment : BaseMvpFragment<SecondCategoryPresenter>(), Secon
             fragment.arguments = bundle
             return fragment
         }
-
     }
-
-
 
     override fun getLayoutId() = R.layout.single_recycler_view
 
@@ -66,19 +62,16 @@ class SecondCategoryFragment : BaseMvpFragment<SecondCategoryPresenter>(), Secon
         _binding = null
     }
 
-    
-
     override fun bindListener() = Unit
 
     override fun bindData(response: ArrayList<Category>) = mAdapter.setNewInstance(response)
 
     override fun onItemClick(adapter: BaseQuickAdapter<*, *>, view: View, position: Int) {
-        mAdapter.data .forEachIndexed { index, category ->
+        mAdapter.data.forEachIndexed { index, category ->
             category.nativeIsSelected = index == position
         }
         mAdapter.notifyDataSetChanged()
         val category = mAdapter.data[position]
         EventBus.getDefault().post(BaseEvent(category))
     }
-
 }

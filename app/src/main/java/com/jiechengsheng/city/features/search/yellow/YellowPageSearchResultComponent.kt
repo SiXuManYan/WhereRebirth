@@ -16,13 +16,10 @@ import com.jiechengsheng.city.utils.SPKey
 
 interface YellowPageSearchResultView : BaseMvpView {
     fun bindData(response: MutableList<MechanismResponse>, isLastPage: Boolean)
-
 }
 
 class YellowPageSearchResultPresenter(private var view: YellowPageSearchResultView) : BaseMvpPresenter(view) {
-
     fun getData(page: Int, categoryId: String, search: String) {
-
         val latLng = CacheUtil.getSafeSelectLatLng()
         var areaId = SPUtils.getInstance().getString(SPKey.SELECT_AREA_ID, "")
 
@@ -35,10 +32,10 @@ class YellowPageSearchResultPresenter(private var view: YellowPageSearchResultVi
 //            lat = null
 //            lng = null
         }
-        requestApi(mRetrofit.getMechanismListById3(page, categoryId, search, lat, lng, areaId,null),
+        requestApi(
+            mRetrofit.getMechanismListById3(page, categoryId, search, lat, lng, areaId, null),
             object : BaseMvpObserver<PageResponse<MechanismResponse>>(view, page) {
                 override fun onSuccess(response: PageResponse<MechanismResponse>) {
-
                     val total = response.total
                     val isLastPage = response.lastPage == page
                     val data = response.data
@@ -47,6 +44,4 @@ class YellowPageSearchResultPresenter(private var view: YellowPageSearchResultVi
                 }
             })
     }
-
-
 }

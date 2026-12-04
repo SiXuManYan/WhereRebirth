@@ -5,8 +5,7 @@
     android:background="@drawable/shape_white_radius_8_top"
     android:orientation="vertical"
     android:paddingTop="@dimen/dp_0"
->
-
+    >
 
     <ImageView
         android:id="@+id/close_iv"
@@ -33,7 +32,6 @@
         android:textColor="@color/black_000000"
         android:textStyle="bold"
         android:textSize="@dimen/sp_22" />
-
 
     <Button
         android:id="@+id/ok"

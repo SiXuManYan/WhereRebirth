@@ -7,10 +7,10 @@ import java.math.BigDecimal
  *
  */
 
-
 class MallDeliveryRequest {
     var city_id = 0
-//    var goods = ArrayList<ArrayList<MallDeliverItem>>()
+
+    //    var goods = ArrayList<ArrayList<MallDeliverItem>>()
     var goods = ""
 }
 

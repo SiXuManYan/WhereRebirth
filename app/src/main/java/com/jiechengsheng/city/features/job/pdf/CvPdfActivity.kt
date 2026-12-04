@@ -20,7 +20,8 @@ import com.jiechengsheng.city.utils.Constant
 import com.jiechengsheng.city.utils.GlideUtil
 import com.jiechengsheng.city.utils.time.TimeUtil
 import com.jiechengsheng.city.widget.list.DividerDecoration
-import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.EventBus
+
 import com.jiechengsheng.city.databinding.ActivityJobCvPdfPreviewBinding
 
 /**
@@ -28,7 +29,6 @@ import com.jiechengsheng.city.databinding.ActivityJobCvPdfPreviewBinding
  * pdf棰勮
  */
 class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
-
     private lateinit var binding: ActivityJobCvPdfPreviewBinding
 
     /** 涓汉淇℃伅 */
@@ -47,7 +47,6 @@ class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
         initExtra()
         initContent()
     }
-
 
     private fun initExtra() {
         intent?.extras?.let {
@@ -75,16 +74,13 @@ class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
 
                 JobExperience.TYPE_CERTIFICATION ->
                     it.nativeItemViewType = JobExperience.TYPE_CERTIFICATION_PDF
+
                 else -> {}
             }
-
         }
-
-
     }
 
     private fun initContent() {
-
         header = PdfHeader(this)
         mAdapter = JobExperienceEduAdapter()
         mAdapter.addHeaderView(header)
@@ -92,27 +88,28 @@ class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
         binding.contentRv.apply {
             adapter = mAdapter
             layoutManager = manager
-            addItemDecoration(DividerDecoration(ColorUtils.getColor(R.color.grey_F5F5F5),
-                1,
-                0, 0))
+            addItemDecoration(
+                DividerDecoration(
+                    ColorUtils.getColor(R.color.grey_F5F5F5),
+                    1,
+                    0, 0
+                )
+            )
         }
 
         // 涓汉淇℃伅
         profileDetail?.let {
             header.apply {
-
                 GlideUtil.load(this@CvPdfActivity, it.avatar, avatar, 48)
 
-                (it.first_name + " " +  it.last_name).also { name.text = it }
+                (it.first_name + " " + it.last_name).also { name.text = it }
 
                 try {
                     val split = it.birthday.split(".")
 
                     val ageStr = TimeUtil.getAge(split[0].toInt(), split[1].toInt(), split[2].toInt())
                     age.text = getString(R.string.age_format, ageStr)
-
                 } catch (e: Exception) {
-
                 }
 
                 val gender = when (it.gender) {
@@ -130,18 +127,15 @@ class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
                 (gender + " | " + it.city + " | " + marry).also { info.text = it }
                 phone.text = it.contact_number
                 email.text = it.email
-
             }
         }
 
         // 绠€鍘?
         mAdapter.setNewInstance(jobData)
-
     }
 
     override fun initData() {
         presenter = CvPdfPresenter(this)
-
     }
 
     override fun bindListener() {
@@ -179,5 +173,4 @@ class CvPdfActivity : BaseMvpActivity<CvPdfPresenter>(), CvPdfView {
         }
         timeDialog.show()
     }
-
 }

@@ -10,24 +10,26 @@ import com.jiechengsheng.city.R
 import com.jiechengsheng.city.api.response.store.comment.StoreCommentCount
 import com.jiechengsheng.city.base.mvp.BaseMvpActivity
 import com.jiechengsheng.city.features.store.detail.comment.chiild.StoreCommentChildFragment
-import com.jiechengsheng.city.utils.Constant
+import com.jiechengsheng.city.utils.Constant
+
 import com.jiechengsheng.city.databinding.ActivityStoreCommentBinding
 import android.view.ViewGroup
+
 /**
  * Created by Wangsw  2021/7/17 15:54.
  * 全部评价
  */
 class StoreCommentActivity : BaseMvpActivity<StoreCommentListPresenter>(), StoreCommentListView {
-
     private lateinit var binding: ActivityStoreCommentBinding
 
     var shop_id: Int = 0
 
     val TAB_TITLES =
-            arrayOf(StringUtils.getString(R.string.all),
-                    StringUtils.getString(R.string.has_image_format),
-                    StringUtils.getString(R.string.newest_format)
-            )
+        arrayOf(
+            StringUtils.getString(R.string.all),
+            StringUtils.getString(R.string.has_image_format),
+            StringUtils.getString(R.string.newest_format)
+        )
 
     override fun getLayoutId() = R.layout.activity_store_comment
 
@@ -53,7 +55,6 @@ class StoreCommentActivity : BaseMvpActivity<StoreCommentListPresenter>(), Store
     }
 
     override fun bindListener() {
-
         binding.typeRg.setOnCheckedChangeListener { group, checkedId ->
             when (checkedId) {
                 R.id.all_rb -> binding.pager.setCurrentItem(0, true)
@@ -62,7 +63,6 @@ class StoreCommentActivity : BaseMvpActivity<StoreCommentListPresenter>(), Store
             }
         }
         binding.pager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) = Unit
 
             override fun onPageScrollStateChanged(state: Int) = Unit
@@ -71,28 +71,21 @@ class StoreCommentActivity : BaseMvpActivity<StoreCommentListPresenter>(), Store
                 val child = binding.typeRg.getChildAt(position) as MaterialRadioButton
                 child.isChecked = true
             }
-
         })
-
-
     }
 
     private inner class InnerPagerAdapter(fm: FragmentManager, behavior: Int) : FragmentPagerAdapter(fm, behavior) {
-
-
         override fun getPageTitle(position: Int): CharSequence? = TAB_TITLES[position]
 
-
         override fun getItem(position: Int): Fragment =
-                StoreCommentChildFragment.newInstance(shop_id, true, position + 1)
+            StoreCommentChildFragment.newInstance(shop_id, true, position + 1)
 
         override fun getCount(): Int = TAB_TITLES.size
     }
 
     override fun bindCount(response: StoreCommentCount) {
-        binding.allRb.text = getString(R.string.all_format , response.all)
-        binding.imageRb.text = getString(R.string.has_image_format , response.image)
-        binding.newestRb.text = getString(R.string.newest_format , response.newest)
+        binding.allRb.text = getString(R.string.all_format, response.all)
+        binding.imageRb.text = getString(R.string.has_image_format, response.image)
+        binding.newestRb.text = getString(R.string.newest_format, response.newest)
     }
-
 }

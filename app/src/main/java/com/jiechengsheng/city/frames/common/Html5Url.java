@@ -5,7 +5,6 @@ package com.jiechengsheng.city.frames.common;
  * 应用内网页入口；演示协议从随包资产读取，外部旅游网站保留原入口。
  */
 public class Html5Url {
-
     /**
      * 用户协议
      */
@@ -46,6 +45,4 @@ public class Html5Url {
      * 旅游管理 URL
      */
     public static final String TOURISM_MANAGEMENT_URL = "https://www.beholdbataan.ph/";
-
-
 }

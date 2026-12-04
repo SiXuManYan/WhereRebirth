@@ -59,7 +59,6 @@ public class JcsBanner extends ConstraintLayout {
         mViewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
-
             }
 
             @Override
@@ -73,7 +72,6 @@ public class JcsBanner extends ConstraintLayout {
 
             @Override
             public void onPageScrollStateChanged(int state) {
-
             }
         });
 
@@ -89,7 +87,6 @@ public class JcsBanner extends ConstraintLayout {
     }
 
     public void setPicData(List<String> picData) {
-
         this.mPicData.clear();
         this.mPicData.addAll(picData);
         addDot(picData.size());
@@ -155,7 +152,6 @@ public class JcsBanner extends ConstraintLayout {
     }
 
     class Adapter extends PagerAdapter {
-
         @Override
         public int getCount() {
             return mPicData.size();
@@ -169,9 +165,8 @@ public class JcsBanner extends ConstraintLayout {
         @NonNull
         @Override
         public Object instantiateItem(@NonNull ViewGroup container, int position) {
-
             View view = LayoutInflater.from(container.getContext())
-                    .inflate(R.layout.page_banner, container, false);
+                .inflate(R.layout.page_banner, container, false);
             view.setTag(position);
             RoundedImageView photoIv = view.findViewById(R.id.iconIv);
             String picUrl = mPicData.get(position);

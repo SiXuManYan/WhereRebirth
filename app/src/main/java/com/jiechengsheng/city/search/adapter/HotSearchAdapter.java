@@ -12,7 +12,6 @@ import org.jetbrains.annotations.NotNull;
  * create by zyf on 2021/1/31 2:33 下午
  */
 public class HotSearchAdapter extends BaseQuickAdapter<String, BaseViewHolder> {
-
     public HotSearchAdapter() {
         super(R.layout.item_searchhistory);
     }

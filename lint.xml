@@ -12,12 +12,9 @@
     <!-- 更改检查问题归属的严重性 -->
     <issue id="HardcodedText" severity="error" />
 
-
-
     <!-- 忽略指定文件中的 UselessLeaf 问题 -->
     <issue id="UselessLeaf">
         <ignore path="res/layout/main.xml" />
     </issue>
-
 
 </lint>

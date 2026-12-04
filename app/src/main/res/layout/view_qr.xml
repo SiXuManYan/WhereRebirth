@@ -6,7 +6,6 @@
     android:background="@color/white"
     android:orientation="vertical">
 
-
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,12 +17,10 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/dp_34">
 
-
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@mipmap/ic_qr_scan" />
-
 
         <ImageView
             android:id="@+id/qr_iv"
@@ -34,7 +31,6 @@
             tools:src="@tools:sample/backgrounds/scenic[3]" />
 
     </FrameLayout>
-
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -53,7 +49,6 @@
                 android:layout_height="wrap_content"
                 android:src="@mipmap/ic_qr_logo" />
 
-
             <View
                 android:id="@+id/split"
                 android:layout_width="@dimen/dp_1"
@@ -61,7 +56,6 @@
                 android:layout_margin="@dimen/dp_8"
                 android:layout_toEndOf="@+id/logo_iv"
                 android:background="@color/color_E7E7E7" />
-
 
             <TextView
                 android:layout_width="match_parent"
@@ -82,8 +76,6 @@
 
         </RelativeLayout>
 
-
     </FrameLayout>
-
 
 </LinearLayout>

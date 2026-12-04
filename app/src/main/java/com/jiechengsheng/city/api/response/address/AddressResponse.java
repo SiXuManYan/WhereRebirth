@@ -6,7 +6,6 @@ import java.io.Serializable;
  * Created by Wangsw  2021/3/22 13:49.
  */
 public class AddressResponse implements Serializable {
-
 /*    {
         "id": 5,
             "address": "xxxxxx.xxxx.xxx",
@@ -14,7 +13,6 @@ public class AddressResponse implements Serializable {
             "sex": 1,
             "contact_number": "123456789"
     }*/
-
 
     public String id = "";
 
@@ -27,5 +25,4 @@ public class AddressResponse implements Serializable {
     public String contact_number = "";
     public String city_name = "";
     public int city_id = 0;
-
 }

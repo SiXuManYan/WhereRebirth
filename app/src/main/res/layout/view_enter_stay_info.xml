@@ -12,7 +12,6 @@
         android:layout_marginEnd="@dimen/dp_130"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <TextView
         android:id="@+id/enterStayPrompt"
         android:layout_width="wrap_content"
@@ -23,8 +22,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginStart="@dimen/dp_15"
-        android:layout_marginTop="@dimen/dp_10"/>
-
+        android:layout_marginTop="@dimen/dp_10" />
 
     <TextView
         android:id="@+id/startDayTv"
@@ -35,7 +33,6 @@
         android:layout_marginTop="8dp"
         android:textColor="@color/black_333333"
         android:textSize="13sp" />
-
 
     <TextView
         android:id="@+id/totalStayDayTv"
@@ -65,7 +62,6 @@
         android:textColor="@color/grey_999999"
         android:textSize="13sp" />
 
-
     <TextView
         android:id="@+id/endDayTv"
         android:layout_width="wrap_content"
@@ -74,7 +70,6 @@
         app:layout_constraintStart_toStartOf="@id/leaveStayPrompt"
         android:textColor="@color/black_333333"
         android:textSize="13sp" />
-
 
     <TextView
         android:id="@+id/roomNumPrompt"
@@ -87,7 +82,6 @@
         android:textColor="@color/black_333333"
         android:textSize="14sp" />
 
-
     <ImageView
         android:id="@+id/roomReduceIv"
         android:layout_width="wrap_content"
@@ -96,7 +90,7 @@
         app:layout_constraintTop_toTopOf="@id/roomNumPrompt"
         app:layout_constraintBottom_toBottomOf="@id/roomNumPrompt"
         android:src="@mipmap/ic_hotel_reduce"
-        android:layout_marginStart="@dimen/dp_18"/>
+        android:layout_marginStart="@dimen/dp_18" />
 
     <TextView
         android:id="@+id/roomNumTv"
@@ -108,7 +102,7 @@
         android:textSize="13sp"
         app:layout_constraintTop_toTopOf="@id/roomNumPrompt"
         app:layout_constraintBottom_toBottomOf="@id/roomNumPrompt"
-        app:layout_constraintStart_toEndOf="@id/roomReduceIv"/>
+        app:layout_constraintStart_toEndOf="@id/roomReduceIv" />
 
     <ImageView
         android:id="@+id/roomAddIv"
@@ -118,6 +112,5 @@
         app:layout_constraintTop_toTopOf="@id/roomReduceIv"
         app:layout_constraintBottom_toBottomOf="@id/roomReduceIv"
         android:src="@mipmap/ic_hotel_add" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
