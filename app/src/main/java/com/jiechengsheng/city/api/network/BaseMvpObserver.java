@@ -61,8 +61,6 @@ public abstract class BaseMvpObserver<T> extends BaseObserver<T> {
     @Override
     protected void onError(ErrorResponse errorResponse) {
         view.onError(errorResponse);
-        if (needShowLoading && page <= 1) {
-            view.showLoading();
-        }
+        view.hideLoading();
     }
 }
