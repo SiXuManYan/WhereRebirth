@@ -26,7 +26,6 @@ android {
         versionCode = 1
         versionName = "0.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        multiDexEnabled = true
 
         ndk {
             abiFilters += setOf("armeabi-v7a", "arm64-v8a")
@@ -98,11 +97,6 @@ android {
         }
     }
 
-    sourceSets {
-        getByName("main") {
-            jniLibs.srcDirs("libs")
-        }
-    }
 }
 
 // 普通测试只读资产；只有显式传入生成开关时才允许重写手工维护的 JSON。
@@ -113,7 +107,6 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
-    implementation(fileTree("libs") { include("*.jar") })
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.base.recycler.view.adapter.helper)
@@ -140,7 +133,6 @@ dependencies {
     implementation(libs.circle.image.view)
     implementation(libs.play.services.maps)
     implementation(libs.eventbus)
-    implementation(libs.androidx.multidex)
     implementation(libs.agentweb)
     implementation(libs.xbanner)
     implementation(libs.range.seek.bar)

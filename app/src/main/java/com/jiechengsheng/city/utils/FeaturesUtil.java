@@ -628,7 +628,7 @@ public class FeaturesUtil {
             mImageUri = activity.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             // Android N版本需要用FileProvider
-            mImageUri = FileProvider.getUriForFile(activity, BuildConfig.APPLICATION_ID + "fileProvider", file);
+            mImageUri = FileProvider.getUriForFile(activity, BuildConfig.APPLICATION_ID + ".fileprovider", file);
         } else {
             // 古老的版本用这个
             mImageUri = Uri.fromFile(file);

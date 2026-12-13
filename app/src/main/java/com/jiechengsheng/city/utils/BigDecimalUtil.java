@@ -11,7 +11,7 @@ public class BigDecimalUtil {
     }
 
     public static BigDecimal getValue(double a, int len) {
-        BigDecimal bigDecimal = new BigDecimal(a);
+        BigDecimal bigDecimal = BigDecimal.valueOf(a);
         return bigDecimal.setScale(len, BigDecimal.ROUND_HALF_UP);
     }
 
@@ -20,8 +20,8 @@ public class BigDecimalUtil {
     }
 
     public static BigDecimal add(double a, double b, int len) {
-        BigDecimal b1 = new BigDecimal(a);
-        BigDecimal b2 = new BigDecimal(b);
+        BigDecimal b1 = BigDecimal.valueOf(a);
+        BigDecimal b2 = BigDecimal.valueOf(b);
         return b1.add(b2).setScale(len, BigDecimal.ROUND_HALF_UP);
     }
 
@@ -32,8 +32,8 @@ public class BigDecimalUtil {
      * @return
      */
     public static BigDecimal addUnNecessary(double a, double b) {
-        BigDecimal b1 = new BigDecimal(a);
-        BigDecimal b2 = new BigDecimal(b);
+        BigDecimal b1 = BigDecimal.valueOf(a);
+        BigDecimal b2 = BigDecimal.valueOf(b);
         return b1.add(b2).setScale(2, BigDecimal.ROUND_DOWN);
     }
 
@@ -68,8 +68,8 @@ public class BigDecimalUtil {
     }
 
     public static BigDecimal sub(double d1, double d2, int len) {
-        BigDecimal b1 = new BigDecimal(d1);
-        BigDecimal b2 = new BigDecimal(d2);
+        BigDecimal b1 = BigDecimal.valueOf(d1);
+        BigDecimal b2 = BigDecimal.valueOf(d2);
         return b1.subtract(b2).setScale(len, BigDecimal.ROUND_HALF_UP);
     }
 
@@ -88,8 +88,8 @@ public class BigDecimalUtil {
     }
 
     public static BigDecimal mul(double d1, double d2, int len) {
-        BigDecimal b1 = new BigDecimal(d1);
-        BigDecimal b2 = new BigDecimal(d2);
+        BigDecimal b1 = BigDecimal.valueOf(d1);
+        BigDecimal b2 = BigDecimal.valueOf(d2);
         return b1.multiply(b2).setScale(len, BigDecimal.ROUND_HALF_UP);
     }
 
@@ -106,8 +106,8 @@ public class BigDecimalUtil {
     }
 
     public static BigDecimal div(double d1, double d2, int len) {
-        BigDecimal b1 = new BigDecimal(d1);
-        BigDecimal b2 = new BigDecimal(d2);
+        BigDecimal b1 = BigDecimal.valueOf(d1);
+        BigDecimal b2 = BigDecimal.valueOf(d2);
         return b1.divide(b2, len, BigDecimal.ROUND_HALF_UP);
     }
 

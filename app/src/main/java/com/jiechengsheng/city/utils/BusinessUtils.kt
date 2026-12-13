@@ -424,9 +424,8 @@ object BusinessUtils {
     }
 
     fun formatPrice(price: BigDecimal): String {
-        price.setScale(2, BigDecimal.ROUND_HALF_UP)
         val decimalFormat = DecimalFormat("0.00#")
-        return decimalFormat.format(price)
+        return decimalFormat.format(price.setScale(2, BigDecimal.ROUND_HALF_UP))
     }
 
     fun initTag(tags: ArrayList<String>, tagRv: RecyclerView) {
@@ -478,7 +477,7 @@ object BusinessUtils {
                 val dialog = JcsCalendarDialog()
                 dialog.initCalendar()
                 bundle.apply {
-                    putInt(Constant.PARAM_HOTEL_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_HOTEL_ID, moduleId.toIntOrNull() ?: return null)
                     putSerializable(Constant.PARAM_START_DATE, dialog.startBean)
                     putSerializable(Constant.PARAM_END_DATE, dialog.endBean)
                 }
@@ -494,42 +493,42 @@ object BusinessUtils {
 
             Html5Url.MODEL_TRAVEL -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, TravelDetailActivity::class.java).putExtras(bundle)
             }
 
             Html5Url.MODEL_GENERAL -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, MechanismActivity::class.java).putExtras(bundle)
             }
 
             Html5Url.MODEL_RESTAURANT -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, RestaurantDetailActivity::class.java).putExtras(bundle)
             }
 
             Html5Url.MODEL_MALL -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, MallDetailActivity::class.java).putExtras(bundle)
             }
 
             Html5Url.MODEL_MALL_SHOP -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_SHOP_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_SHOP_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, MallShopHomeActivity::class.java).putExtras(bundle)
             }
 
             Html5Url.MODEL_JOB -> {
                 bundle.apply {
-                    putInt(Constant.PARAM_ID, moduleId.toInt())
+                    putInt(Constant.PARAM_ID, moduleId.toIntOrNull() ?: return null)
                 }
                 facebookIntent = Intent(context, JobDetailActivity::class.java).putExtras(bundle)
             }

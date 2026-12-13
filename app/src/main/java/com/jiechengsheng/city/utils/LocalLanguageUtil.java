@@ -22,7 +22,7 @@ public class LocalLanguageUtil {
     //采用Double CheckLock(DCL)实现单例
     public static LocalLanguageUtil getInstance() {
         if (mInstance == null) {
-            synchronized (LocationUtil.class) {
+            synchronized (LocalLanguageUtil.class) {
                 if (mInstance == null) {
                     mInstance = new LocalLanguageUtil();
                 }
