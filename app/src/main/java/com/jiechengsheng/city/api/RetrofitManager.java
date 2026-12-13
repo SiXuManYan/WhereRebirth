@@ -6,10 +6,8 @@ import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonElement;
 import com.jiechengsheng.city.BuildConfig;
 import com.jiechengsheng.city.api.convert.NullOrEmptyConvertFactory;
-import com.jiechengsheng.city.api.util.StringConverter;
 import com.jiechengsheng.city.utils.CacheUtil;
 
 import java.io.IOException;
@@ -54,18 +52,7 @@ public class RetrofitManager {
 
         OkHttpClient.Builder okBuilder = new OkHttpClient.Builder();
 
-        // The original backend has been retired. Keep the Retrofit call chain,
-        // converters and observers, but satisfy API calls locally.
-        okBuilder.addInterceptor(new LocalMockInterceptor(context));
-
-        // 连接超时
-        okBuilder.connectTimeout(60, TimeUnit.SECONDS);
-        okBuilder.readTimeout(60, TimeUnit.SECONDS);
-        okBuilder.writeTimeout(60, TimeUnit.SECONDS);
-
-        // 请求超时
-        okBuilder.callTimeout(60, TimeUnit.SECONDS);
-        // 添加请求头
+        // 添加请求头，需先于本地 Mock 执行，否则 Mock 直接返回后不会生效
         okBuilder.addInterceptor(new Interceptor() {
             @Override
             public Response intercept(Chain chain) throws IOException {
@@ -89,6 +76,18 @@ public class RetrofitManager {
                 return chain.proceed(build);
             }
         });
+
+        // The original backend has been retired. Keep the Retrofit call chain,
+        // converters and observers, but satisfy API calls locally.
+        okBuilder.addInterceptor(new LocalMockInterceptor(context));
+
+        // 连接超时
+        okBuilder.connectTimeout(60, TimeUnit.SECONDS);
+        okBuilder.readTimeout(60, TimeUnit.SECONDS);
+        okBuilder.writeTimeout(60, TimeUnit.SECONDS);
+
+        // 请求超时
+        okBuilder.callTimeout(60, TimeUnit.SECONDS);
         if (BuildConfig.DEBUG) {
             okBuilder.addInterceptor(loggingInterceptor);
         }
@@ -114,12 +113,10 @@ public class RetrofitManager {
     }
 
     /**
-     * 增加后台返回"null"的处理
-     * 转换成 "" 字符串
+     * 使用 Gson 默认配置。JsonElement 的输出由 Gson 内置适配器处理，
+     * 为其注册 String 适配器不会生效。
      */
     public Gson buildGson() {
-        return new GsonBuilder()
-            .registerTypeAdapter(JsonElement.class, new StringConverter())
-            .create();
+        return new GsonBuilder().create();
     }
 }

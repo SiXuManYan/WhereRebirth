@@ -24,6 +24,9 @@ class LocalMockInterceptor(context: Context) : Interceptor {
     /** 统一处理查询参数与列表、详情的数据关联。 */
     private val responses = LocalMockResponses { key -> readAsset("mock/api/$key.json") }
 
+    /** 资产在安装包内不会变化，缓存读取结果避免每次请求重复 IO。 */
+    private val assetCache = HashMap<String, String?>()
+
     /** 在应用拦截器直接返回响应，不进入 DNS、连接或上传阶段。 */
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
@@ -39,10 +42,17 @@ class LocalMockInterceptor(context: Context) : Interceptor {
     }
 
     /** 读取失败交给统一生成兜底；不吞掉 JSON 以外的编程错误。 */
-    private fun readAsset(path: String): String? = try {
-        assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
-    } catch (_: IOException) {
-        null
+    private fun readAsset(path: String): String? {
+        if (assetCache.containsKey(path)) {
+            return assetCache[path]
+        }
+        val content = try {
+            assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        } catch (_: IOException) {
+            null
+        }
+        assetCache[path] = content
+        return content
     }
 
     private companion object {

@@ -401,6 +401,12 @@
 
     <string name="use_agreement_content_last">6. The above permissions and sensitive permissions such as cameras, GPS, cameras, albums, microphones, storage space, etc. will not be enabled by default or forcibly to collect information. Only express authorization will be used for the realization of functions or services. You can refuse and Does not affect your continued use of Where.</string>
 
+    <string name="use_agreement_content_disclaimer">7. Disclaimer\n\n
+The information provided by the Where App application (hereinafter referred to as "this application") comes from government public channels, and aims to provide users with a convenient way to obtain government information.\n\n
+Sources of government news and information:\n
+The government information and news information conveyed by the Where application is related to the government organization of the Bataan Provincial Information Office headquartered in Bataan Province, Philippines. For more information, please visit the website registered in the https://1bataan.com domain (provided by the Bataan Provincial Information Office of the province)
+    </string>
+
     <string name="personal_information_protection_guidelines_update">Dear user, thank you for trusting and using Where, we have formulated &#160;[User Agreement]&#160;[Disclaimer]&#160; and &#160;[Privacy Policy]&#160; in accordance with relevant laws , please read carefully and fully understand the relevant terms before you click to agree. \n\n
 Clicking the Agree button means that you have agreed to the above agreement and the following agreements. \n\n
 1. When browsing only, in order to guarantee the service, we will apply for system permission to collect device information and log information to keep the local service running. And apply for storage permissions, which are used to cache related files during browsing and maintain in-app version upgrades. \n\n
