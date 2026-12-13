@@ -18,19 +18,14 @@ open class BaseMvpPresenter(private var mBaseMvpView: BaseMvpView?) : BaseModel(
 
     fun detachView() {
         mBaseMvpView = null
-        if (mObserver != null) {
-            val compositeDisposable = mObserver.compositeDisposable
-            compositeDisposable?.clear()
-        }
+        compositeDisposable.clear()
     }
 
     /**
      * 添加RxBus 订阅
      */
     fun <T> addRxBusSubscribe(eventType: Class<T>, consumer: Consumer<T>) {
-        val compositeDisposable = mObserver.compositeDisposable
-
-        compositeDisposable?.add(
+        compositeDisposable.add(
             RxBus.toFlowable(eventType).observeOn(AndroidSchedulers.mainThread())
                 .subscribe(consumer, Consumer {
                     LogUtils.d(it)
