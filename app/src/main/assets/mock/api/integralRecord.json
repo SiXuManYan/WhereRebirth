@@ -26,7 +26,7 @@
         "id": 602,
         "price": "120.00",
         "title": "₱100 Electricity Bill Voucher",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
         "order_status": 2,
         "type": 3
       },
@@ -34,7 +34,7 @@
         "id": 603,
         "price": "60.00",
         "title": "₱50 Water Bill Voucher",
-        "image": "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+        "image": "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
         "order_status": 2,
         "type": 2
       }

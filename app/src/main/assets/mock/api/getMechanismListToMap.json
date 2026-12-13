@@ -10,9 +10,9 @@
       "lng": 120.5388,
       "distance": 5.4,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
       ],
       "tags": [
         "Government",
@@ -30,8 +30,8 @@
       "lng": 120.5359,
       "distance": 5.9,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
       ],
       "tags": [
         "City Hall",
@@ -48,8 +48,8 @@
       "lng": 120.5342,
       "distance": 6.0,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
       ],
       "tags": [
         "Hospital",
@@ -66,7 +66,7 @@
       "lng": 120.5383,
       "distance": 5.7,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
       ],
       "tags": [
@@ -84,7 +84,7 @@
       "lng": 120.5366,
       "distance": 5.7,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
       ],
       "tags": [
@@ -102,8 +102,8 @@
       "lng": 120.5341,
       "distance": 16.3,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
       ],
       "tags": [
         "Municipal Hall",
@@ -120,7 +120,7 @@
       "lng": 120.486,
       "distance": 27.5,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_4"
       ],
       "tags": [
@@ -138,7 +138,7 @@
       "lng": 120.2859,
       "distance": 32.7,
       "images": [
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_2"
       ],
       "tags": [

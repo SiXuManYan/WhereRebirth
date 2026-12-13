@@ -84,7 +84,7 @@
         "main_image": "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
         "sub_images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "price": 399.0,
         "stock": 24,

@@ -27,8 +27,8 @@
       "images": [
         "android.resource://com.jiechengsheng.city/drawable/mock_job_1",
         "android.resource://com.jiechengsheng.city/drawable/mock_job_2",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-        "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
+        "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
         "android.resource://com.jiechengsheng.city/drawable/mock_banner_2"
       ],
       "website": "https://1bataan.com"

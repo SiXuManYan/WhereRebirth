@@ -46,4 +46,6 @@
 
 构建与基础代码同步清理：移除 minSdk 29 下多余的 multidex 与不存在的 `app/libs` 目录引用；删除未使用的存储、电话、Wi-Fi、唤醒锁权限；关闭 `allowBackup` 并去掉明文流量开关；修正 FileProvider authority 与路径声明、示例仪器测试包名、语言工具类的锁对象；金额工具改用 `BigDecimal.valueOf`，`formatPrice` 使用取整后的结果；深链数字参数改为 `toIntOrNull` 安全解析；请求头拦截器移到本地 Mock 之前；Mock 资产读取增加进程内缓存；移除对 `JsonElement` 无效的 Gson 适配器注册，并补齐 `values-en` 缺失的免责声明字符串。
 
-验证使用 JDK 17 执行 `./gradlew :app:compileDevDebugSources :app:processDevDebugMainManifest` 与 `./gradlew :app:processDevDebugResources :app:testDevDebugUnitTest`，均构建成功，既有单元测试通过。未执行 Lint、安装或真机/模拟器验证，页面交互由作者自测。未删除素材、未引用布局和文件；仓库源站、`allowMainThreadQueries`、Activity `configChanges` 与系统 UI 兼容等改动需要单独验证，本次保持原状。
+在作者明确授权后，清理未被引用的资源与死页面：删除 20 个布局、61 个 drawable、41 个 mipmap 和 8 个死页面源码文件（QRActivity、StoreRecommendActivity 及其 presenter、view、banner 辅助类），并从 Manifest 移除两个 Activity 声明；`mock_city_1`、`mock_city_2` 与 `mock_banner_1`、`mock_banner_3` 内容相同，已将 16 份 JSON 的引用改指后者并删除重复副本。保留仍被 `StoreFilterActivity` 使用的 `StoreRecommendAdapter`，以及仅按 JSON `android.resource` 名称引用的 `mock_*` 图片。
+
+验证使用 JDK 17 执行 `./gradlew :app:compileDevDebugSources :app:processDevDebugMainManifest` 与 `./gradlew :app:processDevDebugResources :app:testDevDebugUnitTest`，均构建成功，既有单元测试通过。未执行 Lint、安装或真机/模拟器验证，页面交互由作者自测。仓库源站、`allowMainThreadQueries`、Activity `configChanges` 与系统 UI 兼容等改动需要单独验证，本次保持原状。

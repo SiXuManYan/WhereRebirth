@@ -231,9 +231,6 @@
             android:configChanges="keyboardHidden|screenSize|orientation" />
 
         <activity
-            android:name=".features.qr.QRActivity"
-            android:configChanges="keyboardHidden|screenSize|orientation" />
-        <activity
             android:name=".features.gourmet.takeaway.TakeawayActivity"
             android:configChanges="keyboardHidden|screenSize|orientation" />
         <activity
@@ -241,9 +238,6 @@
             android:configChanges="keyboardHidden|screenSize|orientation" />
         <activity
             android:name=".features.gourmet.comment.FoodCommentActivity"
-            android:configChanges="keyboardHidden|screenSize|orientation" />
-        <activity
-            android:name=".features.store.recommend.StoreRecommendActivity"
             android:configChanges="keyboardHidden|screenSize|orientation" />
         <activity
             android:name=".features.store.search.StoreSearchActivity"

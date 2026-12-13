@@ -20,9 +20,9 @@
     "email": "services@1bataan.com",
     "facebook": "https://facebook.com/1BataanOfficial",
     "images": [
-      "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+      "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
       "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
-      "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+      "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
     ]
   }
 }

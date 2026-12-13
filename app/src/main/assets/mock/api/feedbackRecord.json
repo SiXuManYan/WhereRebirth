@@ -16,8 +16,8 @@
     "data": [
       {
         "image": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "content": "The checkout button on the mall cart sometimes needs two taps before the order page opens. Tested on a Samsung Galaxy A54, app version 2.6.1.",
         "tel": "0917 555 0175",

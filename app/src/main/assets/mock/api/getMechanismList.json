@@ -22,9 +22,9 @@
         "lng": 120.5388,
         "distance": 5.4,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "tags": [
           "Government",
@@ -42,7 +42,7 @@
         "distance": 5.6,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "tags": [
           "Provincial Government",
@@ -59,7 +59,7 @@
         "distance": 5.8,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_mall_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "tags": [
           "Hospital",
@@ -76,7 +76,7 @@
         "distance": 5.5,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_4",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "tags": [
           "Employment",
@@ -94,7 +94,7 @@
         "distance": 5.7,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "tags": [
           "Social Welfare",

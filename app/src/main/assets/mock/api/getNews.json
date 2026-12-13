@@ -51,7 +51,7 @@
         "collect_status": 0,
         "created_at": "5 hours ago",
         "cover_images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_1"
         ]
@@ -194,7 +194,7 @@
         "created_at": "6 days ago",
         "cover_images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_hotel_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ]
       },

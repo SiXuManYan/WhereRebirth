@@ -72,7 +72,7 @@
           "title": "Bataan Provincial Tourism & One-Stop Service Center",
           "images": [
             "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
-            "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+            "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
           ],
           "price": 0.0,
           "original_cost": 0.0

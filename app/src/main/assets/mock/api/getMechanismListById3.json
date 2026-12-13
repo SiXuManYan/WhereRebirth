@@ -22,9 +22,9 @@
         "lng": 120.5388,
         "distance": 0.5,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "tags": [
           "Government",
@@ -43,7 +43,7 @@
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "tags": [
           "Fire Station",
@@ -59,7 +59,7 @@
         "lng": 120.5361,
         "distance": 1.2,
         "images": [
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_2"
         ],
@@ -79,7 +79,7 @@
         "distance": 1.6,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_4"
         ],
         "tags": [
@@ -99,7 +99,7 @@
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "tags": [
           "Postal",
@@ -116,7 +116,7 @@
         "distance": 2.3,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_1"
         ],
         "tags": [
@@ -134,7 +134,7 @@
         "distance": 2.8,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_4",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_1"
         ],
         "tags": [
@@ -153,7 +153,7 @@
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_1",
           "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_1"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_1"
         ],
         "tags": [
           "Health Insurance",
@@ -170,7 +170,7 @@
         "distance": 16.5,
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_news_2",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2",
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_2"
         ],
         "tags": [
@@ -189,7 +189,7 @@
         "images": [
           "android.resource://com.jiechengsheng.city/drawable/mock_travel_2",
           "android.resource://com.jiechengsheng.city/drawable/mock_banner_3",
-          "android.resource://com.jiechengsheng.city/drawable/mock_city_2"
+          "android.resource://com.jiechengsheng.city/drawable/mock_banner_3"
         ],
         "tags": [
           "Freeport",
