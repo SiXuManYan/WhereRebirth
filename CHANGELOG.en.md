@@ -4,6 +4,13 @@
 
 Historical entries recover local-demo changes using their original committed-source dates; current changes are marked unreleased. The old services have shut down; this project does not restore real accounts, payments, transactions or push services. Historical package-release status is unconfirmed. Dates are not release dates, and no new version number is assigned.
 
+## Unreleased · 2026-12-13
+
+- Fix the loading dialog remaining visible after a failed request.
+- Fix load-more becoming unavailable after a list refresh.
+- Fix a possible crash when leaving the home or mall-home page while releasing its banner.
+- The demo app no longer requests unused storage-write, phone-state, call, Wi-Fi-state or wake-lock permissions, and disables system auto backup and cleartext network traffic.
+
 ## Unreleased · 2026-12-04
 
 - Add local pages for policy information, banner introductions and sample logistics; share local-demo descriptions instead of links to the retired backend.

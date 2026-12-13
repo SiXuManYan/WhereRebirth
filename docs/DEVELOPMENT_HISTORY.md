@@ -39,3 +39,11 @@
 按现有格式约定整理 Java、Kotlin、Gradle Kotlin 脚本、XML 和 Gradle 属性文件，压缩连续空行，清除块首尾与文件末尾的多余空行，并为源码和配置文件保留一个末尾换行。检查 866 个 Java/Kotlin/KTS 文件、706 个 XML 文件及 3 个 properties 文件；其中 910 个文件修改，共减少 2,469 行空白。保留字符串、字符与原始字符串、注释内容、CDATA、XML 属性及资源文本。双语根 README 补充格式规则和 Android Studio 导入 scheme、启用 EditorConfig、执行 Reformat Code 的步骤。本次仅做工程格式维护，因此未增加用户版本日志条目。
 
 用 Android Studio 自带的 Kotlin/Java lexer 对照格式整理前后的 866 个源码文件，490,018 个 token 与注释边界均一致；585 个 Kotlin/KTS PSI 语法树相同，解析错误没有变化。706 个 XML 文件均可解析，元素结构、属性和资源文本保持一致。`git diff --check`、连续空行和源文件末尾换行检查通过。未运行 Gradle 构建、单元测试、Lint 或设备验证。本次开始时工作区已有 1,287 个修改文件及 2 个未跟踪文件；本次保留这些本地工作，没有暂存、提交或推送。
+
+## 2026-12-13：审查缺陷修复与构建清理
+
+按代码审查结论逐项修复。47 个分页列表在首屏数据返回时只调用 `setNewInstance` 和 `checkDisableLoadMoreIfNotFullPage`，没有复位 BRVAH 的加载状态，刷新与上拉并发后自动加载更多会失效；首屏分支统一改用 `loadMoreComplete()`，该方法内部同样执行未占满一屏的禁用判断。`BaseMvpObserver.onError` 误调 `showLoading` 改为 `hideLoading`。`BaseModel` 改为持有 `CompositeDisposable`，`dealResponse` 通过 `doOnSubscribe` 注册，`detachView` 统一清空，修复只能释放最后一次请求的问题；`HomeFragment`、`MallHomeChildFragment` 改为在 `onDestroyView` 置空 binding 之前释放轮播图，避免 `onDestroy` 访问空 binding。
+
+构建与基础代码同步清理：移除 minSdk 29 下多余的 multidex 与不存在的 `app/libs` 目录引用；删除未使用的存储、电话、Wi-Fi、唤醒锁权限；关闭 `allowBackup` 并去掉明文流量开关；修正 FileProvider authority 与路径声明、示例仪器测试包名、语言工具类的锁对象；金额工具改用 `BigDecimal.valueOf`，`formatPrice` 使用取整后的结果；深链数字参数改为 `toIntOrNull` 安全解析；请求头拦截器移到本地 Mock 之前；Mock 资产读取增加进程内缓存；移除对 `JsonElement` 无效的 Gson 适配器注册，并补齐 `values-en` 缺失的免责声明字符串。
+
+验证使用 JDK 17 执行 `./gradlew :app:compileDevDebugSources :app:processDevDebugMainManifest` 与 `./gradlew :app:processDevDebugResources :app:testDevDebugUnitTest`，均构建成功，既有单元测试通过。未执行 Lint、安装或真机/模拟器验证，页面交互由作者自测。未删除素材、未引用布局和文件；仓库源站、`allowMainThreadQueries`、Activity `configChanges` 与系统 UI 兼容等改动需要单独验证，本次保持原状。
