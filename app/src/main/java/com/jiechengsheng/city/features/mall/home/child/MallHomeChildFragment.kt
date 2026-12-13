@@ -144,6 +144,7 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
     }
 
     override fun onDestroyView() {
+        binding.topBanner?.releaseBanner()
         super.onDestroyView()
         _binding = null
     }
@@ -188,7 +189,7 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(data)
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(data)
             if (lastPage) {
@@ -236,8 +237,4 @@ class MallHomeChildFragment : BaseMvpFragment<MallHomeChildPresenter>(), MallHom
         super.onPause()
     }
 
-    override fun onDestroy() {
-        binding.topBanner?.releaseBanner()
-        super.onDestroy()
-    }
 }

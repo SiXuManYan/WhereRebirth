@@ -294,6 +294,7 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
     }
 
     override fun onDestroyView() {
+        binding.topBanner?.releaseBanner()
         super.onDestroyView()
         _binding = null
     }
@@ -348,7 +349,6 @@ class HomeFragment : BaseMvpFragment<HomePresenter>(), HomeView, SwipeRefreshLay
 
     override fun onDestroy() {
         rxTimer.cancel()
-        binding.topBanner?.releaseBanner()
         super.onDestroy()
     }
 
