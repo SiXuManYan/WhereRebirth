@@ -252,7 +252,7 @@ public class MechanismListFragment extends BaseFragment implements OnLoadMoreLis
                 }
                 if (page == Constant.DEFAULT_FIRST_PAGE) {
                     mAdapter.setNewInstance(data);
-                    loadMoreModule.checkDisableLoadMoreIfNotFullPage();
+                    loadMoreModule.loadMoreComplete();
                 } else {
                     mAdapter.addData(data);
                     if (isLastPage) {

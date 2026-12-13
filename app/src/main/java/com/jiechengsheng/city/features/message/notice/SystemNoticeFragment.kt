@@ -118,7 +118,7 @@ class SystemNoticeFragment : BaseMvpFragment<SystemNoticePresenter>(), SystemNot
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter!!.setNewInstance(data.toMutableList())
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter!!.addData(data)
             if (isLastPage) {

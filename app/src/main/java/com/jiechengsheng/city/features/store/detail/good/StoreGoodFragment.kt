@@ -135,7 +135,7 @@ class StoreGoodFragment : BaseMvpFragment<StoreGoodPresenter>(), StoreGoodView, 
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(data)
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(data)
             if (lastPage) {

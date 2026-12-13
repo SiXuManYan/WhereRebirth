@@ -109,7 +109,7 @@ class MallSearchResultActivity : BaseMvpActivity<MallSearchPresenter>(), MallSea
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(data)
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(data)
             if (lastPage) {

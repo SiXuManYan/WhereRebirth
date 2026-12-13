@@ -142,7 +142,7 @@ public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
                     }
                     if (page == Constant.DEFAULT_FIRST_PAGE) {
                         mAdapter.setNewInstance(data);
-                        loadMoreModule.checkDisableLoadMoreIfNotFullPage();
+                        loadMoreModule.loadMoreComplete();
                     } else {
                         mAdapter.addData(data);
                         if (lastPage) {
@@ -178,7 +178,7 @@ public class NewsFragment extends BaseFragment implements OnLoadMoreListener {
                     }
                     if (page == Constant.DEFAULT_FIRST_PAGE) {
                         mAdapter.setNewInstance(data);
-                        loadMoreModule.checkDisableLoadMoreIfNotFullPage();
+                        loadMoreModule.loadMoreComplete();
                     } else {
                         mAdapter.addData(data);
                         if (lastPage) {

@@ -178,7 +178,7 @@ class ComplexChildFragment : BaseMvpFragment<HomeChildPresenter>(), HomeChildVie
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(supportedData)
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(supportedData)
             if (lastPage) {

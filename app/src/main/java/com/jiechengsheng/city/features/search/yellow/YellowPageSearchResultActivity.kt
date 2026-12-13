@@ -98,7 +98,7 @@ class YellowPageSearchResultActivity : BaseMvpActivity<YellowPageSearchResultPre
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(response)
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(response)
             if (isLastPage) {

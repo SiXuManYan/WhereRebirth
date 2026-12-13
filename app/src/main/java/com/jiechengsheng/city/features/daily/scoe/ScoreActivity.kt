@@ -125,7 +125,7 @@ class ScoreActivity : BaseMvpActivity<ScorePresenter>(), ScoreView {
         }
         if (page == Constant.DEFAULT_FIRST_PAGE) {
             mAdapter.setNewInstance(data.toMutableList())
-            loadMoreModule.checkDisableLoadMoreIfNotFullPage()
+            loadMoreModule.loadMoreComplete()
         } else {
             mAdapter.addData(data)
             if (lastPage) {
